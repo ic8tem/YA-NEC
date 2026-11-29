@@ -61,7 +61,7 @@ The program checks 10 seconds after start-up and then every 3 minutes for a new 
 
 ## Credits and license
 
-**GPL-3.0-or-later** ([LICENSE](LICENSE), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)), like nec2c and xnec2c from which the engine derives. YA-NEC exists thanks to the work of fellow radio amateurs and researchers: the full list is in [CREDITI.txt](CREDITI.txt) and in the **Credits** tab. Thanks to Luis IV3PRK for the free publications on his website.
+**GPL-3.0-or-later** ([LICENSE](LICENSE), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)), like nec2c and xnec2c from which the engine derives. YA-NEC exists thanks to the work of fellow radio amateurs and researchers: the full list is in [CREDITI.txt](CREDITI.txt) and in the **Credits** tab. Thanks to Luis IV3PRK for the free publications on his website. The name "YA-NEC", the logo and the IC8TEM signature are not licensed for commercial use, and modified versions must be distributed under another name: additional terms (GPL section 7) in [TERMINI-AGGIUNTIVI.txt](TERMINI-AGGIUNTIVI.txt).
 
 ## Contacts
 

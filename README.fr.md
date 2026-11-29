@@ -61,7 +61,7 @@ SDK .NET 8 requis. Windows : `compila.bat` (programme dans `build\win-x64`), `co
 
 ## Crédits et licence
 
-**GPL-3.0-or-later** ([LICENSE](LICENSE), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)), comme nec2c et xnec2c dont dérive le moteur. YA-NEC existe grâce au travail de radioamateurs et de chercheurs : la liste complète est dans [CREDITI.txt](CREDITI.txt) et dans l'onglet **Crédits**. Merci à Luis IV3PRK pour les publications gratuites sur son site.
+**GPL-3.0-or-later** ([LICENSE](LICENSE), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)), comme nec2c et xnec2c dont dérive le moteur. YA-NEC existe grâce au travail de radioamateurs et de chercheurs : la liste complète est dans [CREDITI.txt](CREDITI.txt) et dans l'onglet **Crédits**. Merci à Luis IV3PRK pour les publications gratuites sur son site. The name "YA-NEC", the logo and the IC8TEM signature are not licensed for commercial use, and modified versions must be distributed under another name: additional terms (GPL section 7) in [TERMINI-AGGIUNTIVI.txt](TERMINI-AGGIUNTIVI.txt).
 
 ## Contacts
 

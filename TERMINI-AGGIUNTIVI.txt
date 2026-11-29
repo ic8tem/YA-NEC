@@ -1,0 +1,61 @@
+YA-NEC - TERMINI AGGIUNTIVI ALLA GPL (sezione 7 della GNU GPL 3.0)
+=================================================================
+
+YA-NEC: Copyright (C) 2026 Costantino Cerrotta IC8TEM
+Licenza: GNU GPL 3.0 o successiva (file LICENSE e COPYING). I termini qui sotto si aggiungono
+alla GPL come consentito dalla sua sezione 7 e valgono per il materiale scritto per YA-NEC
+(nome, logo, firma dell'autore, testi e codice propri); il codice di terze parti resta sotto
+le sue licenze (THIRD-PARTY-NOTICES.txt).
+
+1. Nome e logo (sezione 7, lettera e)
+   La GPL non concede alcun diritto sul nome "YA-NEC", sul logo del programma e sulla firma
+   "IC8TEM". Senza il permesso scritto dell'autore non si possono usare:
+   - per vendere, noleggiare o offrire a pagamento il programma, una sua versione modificata
+     o un servizio basato su di esso;
+   - come nome o marchio di un prodotto commerciale, anche gratuito, che lo includa;
+   - in pubblicita' o confezioni che facciano pensare a un'approvazione dell'autore.
+   Chi distribuisce YA-NEC nella forma originale e senza scopo di lucro (siti, raccolte di
+   programmi, club, corsi) puo' usare il nome per indicarlo correttamente.
+
+2. Versioni modificate (sezione 7, lettera c)
+   Chi distribuisce una versione modificata deve darle un nome diverso da "YA-NEC", togliere
+   il logo e dire chiaramente che e' una versione modificata e da chi.
+
+3. Attribuzione (sezione 7, lettera b)
+   Vanno conservati in ogni copia e versione modificata: l'avviso di copyright di Costantino
+   Cerrotta IC8TEM, la linguetta Crediti, CREDITI.txt e THIRD-PARTY-NOTICES.txt.
+
+Restano tutti i diritti della GPL: usare, studiare, modificare e ridistribuire il programma,
+anche a pagamento, purche' con il codice sorgente, sotto GPL e nel rispetto di questi termini.
+Per i permessi: issue su https://github.com/ic8tem/YA-NEC oppure www.qrz.com/db/ic8tem.
+
+
+YA-NEC - ADDITIONAL TERMS TO THE GPL (section 7 of the GNU GPL 3.0)
+====================================================================
+
+YA-NEC: Copyright (C) 2026 Costantino Cerrotta IC8TEM
+License: GNU GPL 3.0 or later (LICENSE and COPYING). The terms below are added to the GPL as
+permitted by its section 7 and apply to the material written for YA-NEC (name, logo, author's
+signature, own texts and code); third-party code stays under its own licenses
+(THIRD-PARTY-NOTICES.txt).
+
+1. Name and logo (section 7, letter e)
+   The GPL grants no rights to the name "YA-NEC", the program logo or the "IC8TEM" signature.
+   Without the author's written permission they may not be used:
+   - to sell, rent or offer for a fee the program, a modified version or a service based on it;
+   - as the name or trademark of a commercial product, even a free one, that includes it;
+   - in advertising or packaging suggesting the author's endorsement.
+   Those who distribute YA-NEC unmodified and not for profit (websites, software collections,
+   clubs, courses) may use the name to identify it correctly.
+
+2. Modified versions (section 7, letter c)
+   Whoever distributes a modified version must give it a name other than "YA-NEC", remove the
+   logo and state clearly that it is a modified version and by whom.
+
+3. Attribution (section 7, letter b)
+   Every copy and modified version must keep: the copyright notice of Costantino Cerrotta
+   IC8TEM, the Credits tab, CREDITI.txt and THIRD-PARTY-NOTICES.txt.
+
+All GPL rights remain: to use, study, modify and redistribute the program, even for a fee,
+with the source code, under the GPL and in compliance with these terms.
+For permissions: an issue on https://github.com/ic8tem/YA-NEC or www.qrz.com/db/ic8tem.

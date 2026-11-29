@@ -4,6 +4,7 @@ YA-NEC - NOTE DI TERZE PARTI
 YA-NEC: Copyright (C) 2026 Costantino Cerrotta IC8TEM
 Licenza: GNU GPL 3.0 o successiva (SPDX: GPL-3.0-or-later), testo nel file LICENSE (e COPYING).
 Il motore deriva da codice GPL (nec2c, xnec2c-optimize): per questo YA-NEC resta sotto GPL.
+Termini aggiuntivi (sezione 7 della GPL: nome, logo, versioni modificate, attribuzione) nel file TERMINI-AGGIUNTIVI.txt.
 
 Questo programma include o deriva dai componenti di terze parti elencati qui sotto.
 L'elenco completo delle fonti, degli autori dei modelli di esempio e degli articoli usati

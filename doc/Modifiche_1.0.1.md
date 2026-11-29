@@ -384,3 +384,6 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - Autotest: W3DZZ col modello a linea (60 pF a 7,05/3,75 MHz: tratto esterno contro 6,7 m), bande vicine 12/10 m (tratto corto, non il polo), 40-20-15-10 m accordato col NEC. Collaudo: «Accorda le bande» tra i pulsanti NEC provati.
   - Nessuna modifica al motore di calcolo: i risultati dei modelli esistenti non cambiano.
 
+## Licenza: termini aggiuntivi (29/11/2026)
+- 29/11/2026 18:51, IC8TEM («Sì strada 1, aggiorna direttamente tu su github»): un divieto di uso commerciale non e' possibile finche' il motore deriva da codice GPL di altri autori (la GPL vieta restrizioni ulteriori), quindi YA-NEC resta GPL-3.0-or-later con termini aggiuntivi della sezione 7 nel nuovo file TERMINI-AGGIUNTIVI.txt (italiano e inglese): nome «YA-NEC», logo e firma IC8TEM non concessi per usi commerciali (7e), versioni modificate con un altro nome (7c), attribuzione e crediti da conservare (7b). Il file e' citato nei README e in THIRD-PARTY-NOTICES.txt ed entra nei pacchetti (YA-NEC.csproj) dalla prossima versione.
+
