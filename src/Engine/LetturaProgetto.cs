@@ -83,6 +83,8 @@ namespace YaNec.Engine
             string t = Pulisci(testo);
             if (t.StartsWith("(")) return false;
             if (Regex.IsMatch(t, "^[Oo](mm|cm|\"|in)$")) t = "0" + t.Substring(1);   // 1.10.1: "Omm" con la O al posto dello zero
+            var par = Regex.Match(t, @"^(\d+\.?\d*(?:mm|cm|""|in)?)\(.*\)?$");   // 1.10.1: "320mm(12mm)", nota tra parentesi attaccata
+            if (par.Success) t = par.Groups[1].Value;
             var m = ReNum.Match(t);
             if (!m.Success) return false;
             if (!double.TryParse(m.Groups[1].Value, NumberStyles.Float, CI, out v)) return false;
@@ -323,8 +325,9 @@ namespace YaNec.Engine
             // diametri delle colonne di lunghezza: "(10mm)" sopra la colonna (intestazione), il piu' vicino in x
             Func<string, double> diamDa = t =>
             {
-                var m = ReDiamTesto.Match(t);
-                if (!m.Success || !t.Contains("(") && !Regex.IsMatch(t, "[øØ]")) return double.NaN;
+                var m = Regex.Match(t, @"\(\s*[øØ]?\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|""|in)\s*\)?");   // "(12mm)", anche dentro "320mm(12mm)"
+                if (!m.Success) m = Regex.IsMatch(t, "[øØ]") ? ReDiamTesto.Match(t) : m;
+                if (!m.Success) return double.NaN;
                 double d; if (!double.TryParse(m.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out d)) return double.NaN;
                 string un = m.Groups[2].Value;
                 double metri = un == "mm" ? 0.001 * d : un == "cm" ? 0.01 * d : 0.0254 * d;
@@ -383,6 +386,7 @@ namespace YaNec.Engine
                 {
                     var tra = r.P.Where(w => w.X > pL.Item2.X && w.Cx < xL + Math.Abs(xL - xPos) * 0.6 && !double.IsNaN(diamDa(w.Testo))).OrderBy(w => w.X).FirstOrDefault();
                     if (tra != null) { d = diamDa(tra.Testo); e.Fonti.Add(tra); }
+                    else if (pL.Item2.Testo.Contains("(") && !double.IsNaN(diamDa(pL.Item2.Testo))) d = diamDa(pL.Item2.Testo);
                     e.Spezzoni.Add(new SpezzoneLetto { Diam = d, Lung = pL.Item3 / 2 });
                     e.Fonti.Add(pL.Item2);
                     if (pL.Item2.Conf < 70) e.Dubbi.Add("lunghezza letta male (OCR " + pL.Item2.Conf.ToString("0", CI) + " %)");
@@ -614,6 +618,19 @@ namespace YaNec.Engine
                                 string err;
                                 var parole = Tesseract(exe, png, Path.Combine(dir, "uscita_senza_linee"), s0, out err, lingua, psm);
                                 if (parole != null) Unisci(pg.Parole, parole);
+                                // quinta: come Importa tabella (ingrandita, bianco e nero locale, senza griglia, Tesseract a blocco di testo):
+                                // legge meglio le intestazioni "(10mm) (8mm) (6mm)" che danno i diametri delle colonne
+                                byte[] pr = TabellaOcr.Prepara(immagine, 0, false, null);
+                                using (var bp = SkiaSharp.SKBitmap.Decode(pr))
+                                {
+                                    if (bp != null && psm == 11)
+                                    {
+                                        string png5 = Path.Combine(dir, "pagina_tabella.png");
+                                        File.WriteAllBytes(png5, pr);
+                                        var p5 = Tesseract(exe, png5, Path.Combine(dir, "uscita_tabella"), (double)bp.Width / w0, out err, lingua, 6);
+                                        if (p5 != null) Unisci(pg.Parole, p5);
+                                    }
+                                }
                             }
                         }
                     }

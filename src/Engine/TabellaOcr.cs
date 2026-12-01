@@ -82,13 +82,23 @@ namespace YaNec.Engine
                 return ord.Groups[1].Value.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('|', '1').Replace('A', '4').Replace('S', '5').Replace('B', '8') + ord.Groups[2].Value;
             }
             // 1.10.1: unita' attaccata al numero ("295mm", letta male a bassa risoluzione: "295nun", "262i11m", "27Sunn")
+            // nota tra parentesi attaccata al numero: "320mm(12mm)" (tabella DK7ZB: diametro del radiatore) -> 320mm, cella gialla
+            var par = Regex.Match(s, @"^(-?[0-9OolIS.,]+\s*[A-Za-z""]{0,4})\s*\([^)]*\)?$");
+            bool nota = false;
+            if (par.Success && Regex.IsMatch(par.Groups[1].Value, @"\d")) { s = par.Groups[1].Value.Trim(); nota = true; }
             var um = Regex.Match(s, @"^(-?[0-9OolIS]{1,6}(?:[.,]\d+)?)\s*(mm|cm|m|in|""|[mnruiItlwMNvn][A-Za-z0-9]{0,5})$");
-            if (um.Success && !Regex.IsMatch(um.Groups[2].Value, @"^(st|nd|rd|th)$", RegexOptions.IgnoreCase) && Regex.IsMatch(um.Groups[1].Value, @"^\d") && Regex.IsMatch(um.Groups[1].Value, @"\d.*\d|^\d$"))
+            if (um.Success && !Regex.IsMatch(um.Groups[2].Value, @"^(st|nd|rd|th)$", RegexOptions.IgnoreCase))
             {
                 string nn = um.Groups[1].Value.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('S', '5');
-                if (!Regex.IsMatch(um.Groups[2].Value, @"^(mm|cm|m|in|"")$") || nn != um.Groups[1].Value) corretta = true;
-                return nn;
+                string suf = um.Groups[2].Value;
+                if (Regex.IsMatch(suf, @"^[iIl|](mm|nn|rn|nm|mn|rm)$")) nn += "1";   // "32imm": l'1 prima di mm letto come i
+                if (Regex.IsMatch(nn, @"^-?\d") && (Regex.IsMatch(um.Groups[1].Value, @"\d") || um.Groups[1].Value.Length == 1))
+                {
+                    if (nota || !Regex.IsMatch(suf, @"^(mm|cm|m|in|"")$") || nn != um.Groups[1].Value) corretta = true;
+                    return nn;
+                }
             }
+            if (nota && Regex.IsMatch(s, @"^-?[0-9.,]+$")) { corretta = true; return s; }
             if (s != s0 && Regex.IsMatch(s, @"^-?[0-9.,]+$")) { corretta = true; return s; }
             if (Regex.IsMatch(s, @"^-?[0-9.,]+$")) return s;
             if (Regex.IsMatch(s, @"^\(?\d[-~]\d{2,3}$")) { corretta = true; return s.TrimStart('(').Replace('-', '.').Replace('~', '.'); }   // 0-482 = 0.482
@@ -98,11 +108,11 @@ namespace YaNec.Engine
                 return s.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('|', '1').Replace('S', '5').Replace('B', '8');
             }
             // nomi degli elementi: DI = D1, DS = D5, D1O = D10
-            var m = Regex.Match(s, @"^([A-Za-z]{1,2})([0-9OolI|S]+)$");
-            if (m.Success && Regex.IsMatch(m.Groups[2].Value, "[OolI|S]") && m.Groups[1].Value.ToUpperInvariant().StartsWith("D"))
+            var m = Regex.Match(s, @"^([A-Za-z]{1,2})([0-9OolIi|S]+)$");
+            if (m.Success && Regex.IsMatch(m.Groups[2].Value, "[OolIi|S]") && m.Groups[1].Value.ToUpperInvariant().StartsWith("D"))
             {
                 corretta = true;
-                return m.Groups[1].Value + m.Groups[2].Value.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('|', '1').Replace('S', '5');
+                return m.Groups[1].Value + m.Groups[2].Value.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('i', '1').Replace('|', '1').Replace('S', '5');
             }
             return s;
         }
