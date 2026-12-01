@@ -604,33 +604,37 @@ namespace YaNec.Engine
         /// <summary>Toglie le linee della griglia (tratti orizzontali e verticali di nero piu' lunghi del 3 % della larghezza):
         /// con la griglia Tesseract legge le celle come un blocco unico (prova del 28/11 sulla tabella 1 della NBS TN 688, scansione
         /// a 300 dpi: 59 parole con la griglia, quasi tutti i numeri senza).</summary>
-        /// <summary>Bianco e nero (contrasto automatico al 2-98 %, poi soglia di Otsu) solo se il fondo non e' gia' bianco (mediana sotto 225):
-        /// i fondi colorati delle tabelle (verde, giallo, grigio) diventano bianchi.</summary>
+        /// <summary>Bianco e nero con soglia locale (Bradley: nero se piu' scuro dell'85 % della media dei dintorni, finestra di 1/40 della
+        /// larghezza) solo se il fondo non e' gia' bianco (mediana sotto 225): i fondi colorati delle tabelle (verde, giallo, grigio) diventano
+        /// bianchi e il testo resta nero. Una soglia unica (Otsu) metteva il verde dalla parte del nero (prova del 01/12/2026).</summary>
         public static void BiancoNero(SkiaSharp.SKBitmap b)
         {
             var px = b.Pixels;
-            if (px.Length == 0) return;
-            var lum = new byte[px.Length];
+            int w = b.Width, h = b.Height;
+            if (px.Length == 0 || px.Length != w * h) return;
+            var lum = new int[px.Length];
             var ist = new int[256];
-            for (int k = 0; k < px.Length; k++) { int g = (px[k].Red * 299 + px[k].Green * 587 + px[k].Blue * 114) / 1000; lum[k] = (byte)g; ist[g]++; }
-            Func<double, int> quantile = q => { long acc = 0, lim = (long)(q * px.Length); for (int i = 0; i < 256; i++) { acc += ist[i]; if (acc > lim) return i; } return 255; };
-            int med = quantile(0.5);
+            for (int k = 0; k < px.Length; k++) { int g = (px[k].Red * 299 + px[k].Green * 587 + px[k].Blue * 114) / 1000; lum[k] = g; ist[g]++; }
+            long acc = 0; int med = 255; for (int i = 0; i < 256; i++) { acc += ist[i]; if (acc > px.Length / 2) { med = i; break; } }
             if (med >= 225) return;
-            int lo = quantile(0.02), hi = quantile(0.98);
-            if (hi <= lo + 20) return;
-            var ist2 = new double[256];
-            for (int k = 0; k < lum.Length; k++) { int v = Math.Max(0, Math.Min(255, (lum[k] - lo) * 255 / (hi - lo))); lum[k] = (byte)v; ist2[v]++; }
-            double tot = lum.Length, somma = 0; for (int i = 0; i < 256; i++) somma += i * ist2[i];
-            double wb = 0, sb = 0, best = -1; int soglia = 128;
-            for (int t = 0; t < 256; t++)
+            var ii = new long[(w + 1) * (h + 1)];
+            for (int y = 0; y < h; y++)
             {
-                wb += ist2[t]; if (wb == 0) continue;
-                double wf = tot - wb; if (wf == 0) break;
-                sb += t * ist2[t];
-                double mb = sb / wb, mf = (somma - sb) / wf, v = wb * wf * (mb - mf) * (mb - mf);
-                if (v > best) { best = v; soglia = t; }
+                long riga = 0;
+                for (int x = 0; x < w; x++) { riga += lum[y * w + x]; ii[(y + 1) * (w + 1) + x + 1] = ii[y * (w + 1) + x + 1] + riga; }
             }
-            for (int k = 0; k < px.Length; k++) px[k] = lum[k] <= soglia ? SkiaSharp.SKColors.Black : SkiaSharp.SKColors.White;
+            int r = Math.Max(7, w / 80);
+            for (int y = 0; y < h; y++)
+            {
+                int y0 = Math.Max(0, y - r), y1 = Math.Min(h, y + r + 1);
+                for (int x = 0; x < w; x++)
+                {
+                    int x0 = Math.Max(0, x - r), x1 = Math.Min(w, x + r + 1);
+                    long somma = ii[y1 * (w + 1) + x1] - ii[y0 * (w + 1) + x1] - ii[y1 * (w + 1) + x0] + ii[y0 * (w + 1) + x0];
+                    long n = (long)(y1 - y0) * (x1 - x0);
+                    px[y * w + x] = lum[y * w + x] * n * 100 < somma * 85 ? SkiaSharp.SKColors.Black : SkiaSharp.SKColors.White;
+                }
+            }
             b.Pixels = px;
         }
 
