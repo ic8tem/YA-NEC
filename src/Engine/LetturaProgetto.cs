@@ -372,7 +372,7 @@ namespace YaNec.Engine
                 string nome = string.Join(" ", nomi);
                 if (Regex.IsMatch(nome, @"^(refl?|rif|r)\b", RegexOptions.IgnoreCase)) e.Nome = nome;
                 else if (Regex.IsMatch(nome, @"^(rad|dr|de|driv|dip|strahl|alim|ra)", RegexOptions.IgnoreCase)) { e.Nome = nome; e.Alimentato = true; }
-                else if (el.Count >= 2 && Regex.IsMatch(nome, @"^[DdOo0]")) { nDir++; e.Nome = "D" + nDir; }   // D1..Dn (l'OCR legge 013. o D141)
+                else if (el.Count >= 2 && el.Any(x => x.Alimentato)) { nDir++; e.Nome = "D" + nDir; }   // dopo il radiatore: D1..Dn (l'OCR legge 013., D141, [ptt o niente)
                 else e.Nome = nome.Length > 0 ? nome : "elemento " + (el.Count + 1);
                 if (pPos != null) { e.Pos = pPos.Item3; e.Fonti.Add(pPos.Item2); if (pPos.Item2.Conf < 70) { e.DubbioPos = true; e.Dubbi.Add("posizione letta male (OCR " + pPos.Item2.Conf.ToString("0", CI) + " %)"); } }
                 else { e.Pos = double.NaN; e.DubbioPos = true; e.Dubbi.Add("posizione non letta: scriverla"); }
@@ -603,7 +603,7 @@ namespace YaNec.Engine
                         if (senza != null)
                         {
                             var prima = senza.Pixels;
-                            TabellaOcr.TogliLinee(senza, 110);   // soglia piu' bassa: i fondi colorati (verde DK7ZB) non sono linee
+                            TabellaOcr.TogliLinee(senza, 110, 0.15);   // soglia piu' bassa (i fondi colorati, verde DK7ZB, non sono linee) e linee lunghe almeno il 15 % del lato corto (le aste delle cifre grandi non sono linee)
                             var dopo = senza.Pixels;
                             int cambiati = 0; for (int k = 0; k < prima.Length; k++) if (prima[k] != dopo[k]) cambiati++;
                             if (cambiati > 0.005 * prima.Length)
@@ -701,6 +701,13 @@ namespace YaNec.Engine
                 int k = tutte.FindIndex(q => Math.Abs(q.Cx - p.Cx) < 0.5 * Math.Max(q.W, p.W) && Math.Abs(q.Cy - p.Cy) < 0.6 * Math.Max(q.H, p.H));
                 if (k < 0) tutte.Add(p);
                 else if (p.Conf > tutte[k].Conf + 5) tutte[k] = p;
+                else
+                {
+                    // 1.10.1: stesso numero con una cifra in piu' (accanto al bordo della cella l'OCR perde la prima: 780 per 1780)
+                    string a = Pulisci(tutte[k].Testo), b = Pulisci(p.Testo);
+                    double va, vb; bool pa, pb;
+                    if (b.Length > a.Length && (b.EndsWith(a) || b.StartsWith(a)) && p.Conf >= 50 && Numero(a, out va, out pa) && Numero(b, out vb, out pb)) tutte[k] = p;
+                }
             }
         }
 

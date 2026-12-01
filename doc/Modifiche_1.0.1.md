@@ -394,6 +394,7 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - nomi Ref, Rad, D1...Dn anche quando l'OCR legge "Di" o "013."; radiatore alimentato; posizione mancante in giallo;
   - si usa la prima colonna di lunghezza; la nota sotto i pulsanti dice quante colonne ci sono e con quali diametri;
   - una pagina e' tabella solo se posizione e lunghezza stanno sulla stessa riga (i disegni come l'XR-5 non cambiano).
+- Quarta lettura OCR senza le linee della griglia quando l'immagine ne ha (TogliLinee con soglia 110, per non togliere i fondi colorati, e linee lunghe almeno il 15 % del lato corto, per non togliere le aste delle cifre grandi): sulla tabella DK7ZB intestazioni (10mm) (8mm) (6mm) e posizioni lette. Unione delle letture: se una lettura ha lo stesso numero con una cifra in piu' (1780 contro 780) vince quella.
 - Rete neurale: l'OCR (Tesseract) e' gia' una rete neurale LSTM e i numeri li leggeva bene; l'errore era nell'interpretazione della tabella, corretta con regole. Una rete per la struttura delle tabelle (tipo Table Transformer, oltre 100 MB in ONNX) non serve per questo caso.
 - Autotest: tabella con tre colonne di lunghezza (parole come dall'OCR, valori inventati), scelta della terza colonna, disegno di prova non letto come tabella.
 
