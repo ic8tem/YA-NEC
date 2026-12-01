@@ -205,7 +205,7 @@ namespace YaNec
             var el = LetturaProgetto.Analizza(pagina, cbUnita.SelectedIndex);
             Riempi(el);
             int dubbi = el.Count(e => e.Dubbi.Count > 0);
-            tStato.Text = (pagina.DaOcr ? "Letto con l'OCR: " : "Letto dal testo del PDF: ") + el.Count + " elementi" + (dubbi > 0 ? ", " + dubbi + " da controllare (in giallo)" : "") + ". Clic su una riga: i suoi numeri si accendono nel disegno.";
+            tStato.Text = (pagina.DaOcr ? "Letto con l'OCR: " : "Letto dal testo del PDF: ") + el.Count + " elementi" + (dubbi > 0 ? ", " + dubbi + " da controllare (in giallo)" : "") + ". " + (LetturaProgetto.Nota.Length > 0 ? LetturaProgetto.Nota + " " : "") + "Clic su una riga: i suoi numeri si accendono nel disegno.";
             Registro.Scrivi("AZIONE", "leggi progetto: " + pagina.Descrizione + ", " + el.Count + " elementi, " + dubbi + " da controllare");
         }
 

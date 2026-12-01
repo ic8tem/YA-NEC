@@ -117,6 +117,10 @@ namespace YaNec.Engine
         /// <summary>Riconosce gli elementi della pagina. unita: 0 pollici, 1 mm, 2 cm, 3 m (solo per i controlli sui diametri).</summary>
         public static List<ElementoLetto> Analizza(PaginaLetta pg, int unita)
         {
+            // 1.10.1: prima si prova a leggerla come tabella (nome, posizione, una o piu' colonne di lunghezza, es. DK7ZB)
+            Nota = "";
+            var tab = AnalizzaTabella(pg, unita, ColonnaLunghezza);
+            if (tab != null) return tab;
             var el = new List<ElementoLetto>();
             double W = pg.Larghezza, H = pg.Altezza;
             if (W <= 0 || H <= 0 || pg.Parole.Count == 0) return el;
@@ -255,6 +259,143 @@ namespace YaNec.Engine
             if (rad != null) rad.Alimentato = true;
             ControllaPosizioni(el);
             return el;
+        }
+
+        /// <summary>Nota sull'ultima pagina letta (tabella: colonne di lunghezza trovate e quella usata).</summary>
+        public static string Nota = "";
+        /// <summary>Tabella con piu' colonne di lunghezza (una per diametro): indice della colonna da usare (0 = la prima a sinistra).</summary>
+        public static int ColonnaLunghezza = 0;
+        static readonly Regex ReDiamTesto = new Regex(@"\(?\s*[øØ]?\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|""|in)\s*\)?", RegexOptions.Compiled);
+
+        /// <summary>1.10.1 (segnalazione di IC8TEM del 01/12/2026, tabella DK7ZB 16 el. 432 MHz letta come disegno): pagina che e' una tabella
+        /// di misure. Colonne dai numeri allineati in verticale (non dalle intestazioni, che l'OCR legge spesso a pezzi): la colonna che cresce
+        /// da 0 e' la posizione, le altre colonne di valori simili sono lunghezze (una per diametro, "Element-Length (10mm)"); il diametro si
+        /// prende dalle scritte "(10mm)" sopra la colonna e "(12mm)" dentro una cella vale per quell'elemento (radiatore in tubo da 12 mm).
+        /// null se la pagina non sembra una tabella (si passa al disegno).</summary>
+        static List<ElementoLetto> AnalizzaTabella(PaginaLetta pg, int unita, int colonnaScelta)
+        {
+            var righe = Righe(pg.Parole);
+            if (righe.Count < 4) return null;
+            // numeri delle righe (senza quelli tra parentesi), con la loro x
+            var num = new List<Tuple<Riga, ParolaLetta, double>>();
+            foreach (var r in righe)
+                foreach (var w in r.P)
+                {
+                    double v; bool pol;
+                    if (Numero(w.Testo, out v, out pol)) num.Add(Tuple.Create(r, w, v));
+                }
+            if (num.Count < 8) return null;
+            // colonne: raggruppamento dei centri x (tolleranza: 1,2 volte la larghezza mediana di un numero)
+            double wMed = num.Select(n => n.Item2.W).OrderBy(x => x).ElementAt(num.Count / 2);
+            var colonne = new List<List<Tuple<Riga, ParolaLetta, double>>>();
+            foreach (var n in num.OrderBy(n => n.Item2.Cx))
+            {
+                var c = colonne.LastOrDefault();
+                if (c != null && n.Item2.Cx - c.Average(q => q.Item2.Cx) < 1.2 * wMed) c.Add(n);
+                else colonne.Add(new List<Tuple<Riga, ParolaLetta, double>> { n });
+            }
+            int nRighe = num.Select(n => n.Item1).Distinct().Count();
+            colonne = colonne.Where(c => c.Select(q => q.Item1).Distinct().Count() >= Math.Max(4, nRighe / 2)).ToList();
+            if (colonne.Count < 2) return null;
+            // posizione: la colonna che cresce dall'alto in basso partendo da (circa) 0
+            Func<List<Tuple<Riga, ParolaLetta, double>>, double[]> valori = c => c.OrderBy(q => q.Item1.Cy).Select(q => q.Item3).ToArray();
+            int kPos = -1;
+            for (int k = 0; k < colonne.Count && kPos < 0; k++)
+            {
+                double[] v = valori(colonne[k]);
+                int cresc = 0; for (int i = 1; i < v.Length; i++) if (v[i] > v[i - 1]) cresc++;
+                if (cresc >= 0.8 * (v.Length - 1) && v[0] <= 0.15 * v[v.Length - 1]) kPos = k;
+            }
+            if (kPos < 0) return null;
+            var lung = new List<int>();
+            for (int k = 0; k < colonne.Count; k++)
+            {
+                if (k == kPos) continue;
+                double[] v = valori(colonne[k]);
+                double med = v.OrderBy(x => x).ElementAt(v.Length / 2);
+                if (v.Count(x => x > 0.6 * med && x < 1.6 * med) >= 0.8 * v.Length) lung.Add(k);   // lunghezze: valori simili tra loro
+            }
+            if (lung.Count == 0) return null;
+            int kL = lung[Math.Max(0, Math.Min(lung.Count - 1, colonnaScelta))];
+            double xPos = colonne[kPos].Average(q => q.Item2.Cx), xL = colonne[kL].Average(q => q.Item2.Cx);
+            double yPrima = colonne[kPos].Min(q => q.Item1.Cy);
+            // diametri delle colonne di lunghezza: "(10mm)" sopra la colonna (intestazione), il piu' vicino in x
+            Func<string, double> diamDa = t =>
+            {
+                var m = ReDiamTesto.Match(t);
+                if (!m.Success || !t.Contains("(") && !Regex.IsMatch(t, "[øØ]")) return double.NaN;
+                double d; if (!double.TryParse(m.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out d)) return double.NaN;
+                string un = m.Groups[2].Value;
+                double metri = un == "mm" ? 0.001 * d : un == "cm" ? 0.01 * d : 0.0254 * d;
+                return metri / MetriPer(unita);
+            };
+            var intest = pg.Parole.Where(w => w.Cy < yPrima - 0.3 * w.H).ToList();
+            var diamCol = new List<double>();
+            foreach (int k in lung)
+            {
+                double xc = colonne[k].Average(q => q.Item2.Cx), best = double.NaN, bd = double.MaxValue;
+                double larg = colonne.Count > 1 ? 0.5 * colonne.Zip(colonne.Skip(1), (a, b) => b.Average(q => q.Item2.Cx) - a.Average(q => q.Item2.Cx)).Min() : wMed * 3;
+                foreach (var w in intest)
+                {
+                    double d = diamDa(w.Testo);
+                    if (double.IsNaN(d)) continue;
+                    double dx = Math.Abs(w.Cx - xc);
+                    if (dx < Math.Max(larg, 2 * wMed) && dx < bd) { bd = dx; best = d; }
+                }
+                diamCol.Add(best);
+            }
+            // l'OCR spezza spesso le intestazioni: se i diametri trovati in alto sono tanti quante le colonne di lunghezza, vanno in ordine da sinistra
+            if (diamCol.Any(double.IsNaN))
+            {
+                var tutti = intest.Where(w => !double.IsNaN(diamDa(w.Testo))).OrderBy(w => w.Cx).Select(w => diamDa(w.Testo)).ToList();
+                if (tutti.Count == lung.Count) diamCol = tutti;
+            }
+            double diam = diamCol[lung.IndexOf(kL)];
+            // tabella vera: posizione e lunghezza sulla stessa riga quasi sempre (nei disegni come l'XR-5 la posizione sta sulla riga del titolo)
+            var conPos = new HashSet<Riga>(colonne[kPos].Select(q => q.Item1));
+            var conL = colonne[kL].Select(q => q.Item1).Distinct().ToList();
+            if (conL.Count(r => conPos.Contains(r)) < 0.6 * Math.Max(conL.Count, conPos.Count)) return null;
+            // righe della tabella: quelle con un numero nella colonna della lunghezza
+            var el = new List<ElementoLetto>();
+            var righeTab = colonne[kL].Select(q => q.Item1).Distinct().OrderBy(r => r.Cy).ToList();
+            foreach (var r in colonne[kPos].Select(q => q.Item1).Distinct()) if (!righeTab.Contains(r)) righeTab.Add(r);
+            righeTab = righeTab.OrderBy(r => r.Cy).ToList();
+            int nDir = 0;
+            foreach (var r in righeTab)
+            {
+                var e = new ElementoLetto();
+                var pPos = colonne[kPos].FirstOrDefault(q => q.Item1 == r);
+                var pL = colonne[kL].FirstOrDefault(q => q.Item1 == r);
+                // nome: parole a sinistra della prima colonna di numeri
+                double xMin = colonne.Min(c => c.Min(q => q.Item2.X));
+                var nomi = r.P.Where(w => w.Cx < xMin && Regex.IsMatch(w.Testo, "[A-Za-z0-9]")).OrderBy(w => w.X).Select(w => w.Testo.Trim('=', '|', '.', ',', ' ')).Where(t => t.Length > 0).ToList();
+                string nome = string.Join(" ", nomi);
+                if (Regex.IsMatch(nome, @"^(refl?|rif|r)\b", RegexOptions.IgnoreCase)) e.Nome = nome;
+                else if (Regex.IsMatch(nome, @"^(rad|dr|de|driv|dip|strahl|alim|ra)", RegexOptions.IgnoreCase)) { e.Nome = nome; e.Alimentato = true; }
+                else if (el.Count >= 2 && Regex.IsMatch(nome, @"^[DdOo0]")) { nDir++; e.Nome = "D" + nDir; }   // D1..Dn (l'OCR legge 013. o D141)
+                else e.Nome = nome.Length > 0 ? nome : "elemento " + (el.Count + 1);
+                if (pPos != null) { e.Pos = pPos.Item3; e.Fonti.Add(pPos.Item2); if (pPos.Item2.Conf < 70) { e.DubbioPos = true; e.Dubbi.Add("posizione letta male (OCR " + pPos.Item2.Conf.ToString("0", CI) + " %)"); } }
+                else { e.Pos = double.NaN; e.DubbioPos = true; e.Dubbi.Add("posizione non letta: scriverla"); }
+                // diametro della cella: "(12mm)" accanto alla lunghezza
+                double d = diam;
+                if (pL != null)
+                {
+                    var tra = r.P.Where(w => w.X > pL.Item2.X && w.Cx < xL + Math.Abs(xL - xPos) * 0.6 && !double.IsNaN(diamDa(w.Testo))).OrderBy(w => w.X).FirstOrDefault();
+                    if (tra != null) { d = diamDa(tra.Testo); e.Fonti.Add(tra); }
+                    e.Spezzoni.Add(new SpezzoneLetto { Diam = d, Lung = pL.Item3 / 2 });
+                    e.Fonti.Add(pL.Item2);
+                    if (pL.Item2.Conf < 70) e.Dubbi.Add("lunghezza letta male (OCR " + pL.Item2.Conf.ToString("0", CI) + " %)");
+                    if (double.IsNaN(d)) e.Dubbi.Add("diametro non letto: scriverlo al posto di ?");
+                }
+                else { e.Spezzoni.Add(new SpezzoneLetto { Diam = d, Lung = double.NaN }); e.Dubbi.Add("lunghezza non letta: scriverla"); }
+                el.Add(e);
+            }
+            if (!el.Any(x => x.Alimentato) && el.Count > 1) el[1].Alimentato = true;   // tabelle Yagi: riflettore, poi radiatore
+            ControllaPosizioni(el);
+            string u = Unita[Math.Max(0, Math.Min(Unita.Length - 1, unita))];
+            Nota = "Tabella: " + el.Count + " righe, posizione e " + lung.Count + (lung.Count == 1 ? " colonna" : " colonne") + " di lunghezza" +
+                (lung.Count > 1 ? " (diametri " + string.Join(" / ", diamCol.Select(x => double.IsNaN(x) ? "?" : Fmt(x) + " " + u)) + "): usata la " + (lung.IndexOf(kL) + 1) + "ª" : "").";
+            return el.Count >= 3 ? el : null;
         }
 
         // diametro: con l'OCR il punto iniziale si perde spesso (375" invece di .375")
@@ -665,6 +806,36 @@ namespace YaNec.Engine
             }
             catch (Exception ex) { d2 = ex.Message; }
             r.Add(Tuple.Create("Leggi progetto: modello NEC dalla tabella", ok2, d2));
+            // 1.10.1: tabella con posizione e tre colonne di lunghezza (una per diametro), parole come le restituisce l'OCR
+            // (intestazioni a pezzi, "Di" e "013." al posto di D1 e D3, una posizione persa, "(12mm)" del radiatore); valori inventati
+            {
+                var tp = new PaginaLetta { Larghezza = 600, Altezza = 400 };
+                Action<string, double, double> w = (t, x, y) => tp.Parole.Add(new ParolaLetta { Testo = t, X = x, Y = y - 7, W = 7.5 * t.Length, H = 14 });
+                w("Element", 20, 20); w("Element-Length(10mm)", 160, 20); w("(8mm)", 340, 40); w("(6mm)", 470, 40); w("Position", 80, 40);
+                string[] nomi = { "Ref", "Rad", "Di", "D2", "013.", "D4" };
+                string[] posT = { "0mm", "150mm", "210mm", "", "600mm", "880mm" };
+                int[] l10 = { 340, 322, 305, 290, 280, 272 };
+                for (int i = 0; i < nomi.Length; i++)
+                {
+                    double y = 70 + 28 * i;
+                    w(nomi[i], 30, y); w("|", 72, y);
+                    if (posT[i].Length > 0) w(posT[i], 85, y);
+                    w(l10[i] + "mm", 190, y); w((l10[i] + 5) + "mm", 330, y); w((l10[i] + 10) + "mm", 475, y);
+                    if (i == 1) { w("(12mm)", 236, y); w("(12mm)", 376, y); w("(12mm)", 521, y); }
+                }
+                var et = Analizza(tp, 1);
+                string nm = string.Join(" ", et.Select(e => e.Nome)), ps = string.Join(" ", et.Select(e => Fmt(e.Pos))), sp = string.Join(" ", et.Select(e => TestoSpezzoni(e.Spezzoni)));
+                bool ok = et.Count == 6 && nm == "Ref Rad D1 D2 D3 D4" && ps == "0 150 210 NaN 600 880" && et[1].Alimentato
+                    && TestoSpezzoni(et[0].Spezzoni) == "10×170" && TestoSpezzoni(et[1].Spezzoni) == "12×161" && et[3].DubbioPos && Nota.Contains("3 colonne");
+                ColonnaLunghezza = 2;
+                var e6 = Analizza(tp, 1);
+                ColonnaLunghezza = 0;
+                ok = ok && e6.Count == 6 && TestoSpezzoni(e6[0].Spezzoni) == "6×175";
+                r.Add(Tuple.Create("Leggi progetto: tabella con tre colonne di lunghezza (per diametro)", ok, "nomi " + nm + "; posizioni " + ps + "; tratti " + sp + "; colonna 3: " + (e6.Count > 0 ? TestoSpezzoni(e6[0].Spezzoni) : "-")));
+                // il disegno di prova non deve diventare una tabella
+                Analizza(pg, 0);
+                r.Add(Tuple.Create("Leggi progetto: un disegno non e' letto come tabella", Nota.Length == 0, Nota.Length == 0 ? "letto come disegno" : Nota));
+            }
             // OCR della stessa pagina disegnata
             string exe = Tesseract();
             if (exe == null) { r.Add(Tuple.Create("Leggi progetto: OCR (Tesseract non installato, prova saltata)", true, ComeInstallare())); return r; }
