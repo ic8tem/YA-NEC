@@ -18,6 +18,20 @@ namespace YaNec
             double f = txtFreq != null ? ParseNum(txtFreq.Text, double.NaN) : double.NaN;
             var w = new ImportaTabellaWindow { ApriNec = ApriModelloCalcolatore, InserisciFili = InserisciFiliImportati, FreqBarra = double.IsNaN(f) || f <= 0 ? 144.3 : f };
             Registro.Scrivi("AZIONE", "importa tabella da immagine");
+            // 1.10.1: finestra dentro lo schermo (1480 x 860 su uno schermo piu' piccolo usciva dai bordi; segnalazione di IC8TEM del 01/12/2026)
+            try
+            {
+                var sc = Screens.ScreenFromWindow(this) ?? Screens.Primary;
+                if (sc != null)
+                {
+                    double sw = sc.WorkingArea.Width / sc.Scaling, sh = sc.WorkingArea.Height / sc.Scaling;
+                    w.Width = Math.Min(w.Width, sw * 0.96); w.Height = Math.Min(w.Height, sh * 0.92);
+                    w.MinWidth = Math.Min(w.MinWidth, w.Width); w.MinHeight = Math.Min(w.MinHeight, w.Height);
+                    Registro.Scrivi("GRAFICA", "importa tabella: schermo " + sw.ToString("0") + " x " + sh.ToString("0") + ", finestra " + w.Width.ToString("0") + " x " + w.Height.ToString("0"));
+                }
+            }
+            catch (Exception ex) { Registro.Scrivi("ERRORE", "importa tabella, misura dello schermo: " + ex.Message); }
+            w.Opened += (s0, e0) => Registro.Scrivi("GRAFICA", "importa tabella: finestra aperta" + (Program.GraficaSoftware ? " (disegno in software)" : ""));
             // per le prove: YANEC_IMPORTA_TABELLA=<file> apre il file nella finestra
             string prova = Environment.GetEnvironmentVariable("YANEC_IMPORTA_TABELLA");
             if (!string.IsNullOrEmpty(prova) && File.Exists(prova)) Dispatcher.UIThread.Post(async () => await w.Carica(prova));
