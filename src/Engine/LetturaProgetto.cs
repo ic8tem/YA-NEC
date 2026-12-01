@@ -394,7 +394,7 @@ namespace YaNec.Engine
             ControllaPosizioni(el);
             string u = Unita[Math.Max(0, Math.Min(Unita.Length - 1, unita))];
             Nota = "Tabella: " + el.Count + " righe, posizione e " + lung.Count + (lung.Count == 1 ? " colonna" : " colonne") + " di lunghezza" +
-                (lung.Count > 1 ? " (diametri " + string.Join(" / ", diamCol.Select(x => double.IsNaN(x) ? "?" : Fmt(x) + " " + u)) + "): usata la " + (lung.IndexOf(kL) + 1) + "ª" : "").";
+                (lung.Count > 1 ? " (diametri " + string.Join(" / ", diamCol.Select(x => double.IsNaN(x) ? "?" : Fmt(x) + " " + u)) + "): usata la " + (lung.IndexOf(kL) + 1) + "ª" : "") + ".";
             return el.Count >= 3 ? el : null;
         }
 
