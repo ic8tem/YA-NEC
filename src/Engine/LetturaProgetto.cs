@@ -82,6 +82,7 @@ namespace YaNec.Engine
             v = 0; pollici = false;
             string t = Pulisci(testo);
             if (t.StartsWith("(")) return false;
+            if (Regex.IsMatch(t, "^[Oo](mm|cm|\"|in)$")) t = "0" + t.Substring(1);   // 1.10.1: "Omm" con la O al posto dello zero
             var m = ReNum.Match(t);
             if (!m.Success) return false;
             if (!double.TryParse(m.Groups[1].Value, NumberStyles.Float, CI, out v)) return false;
@@ -707,6 +708,8 @@ namespace YaNec.Engine
                     string a = Pulisci(tutte[k].Testo), b = Pulisci(p.Testo);
                     double va, vb; bool pa, pb;
                     if (b.Length > a.Length && (b.EndsWith(a) || b.StartsWith(a)) && p.Conf >= 50 && Numero(a, out va, out pa) && Numero(b, out vb, out pb)) tutte[k] = p;
+                    // un numero al posto di segni senza senso ("=| 2095mm" letto come "=|", "Omm" con la O)
+                    else if (p.Conf >= 40 && Numero(b, out vb, out pb) && !Numero(a, out va, out pa) && !a.StartsWith("(") && !Regex.IsMatch(a, "^[A-Za-z]{2,}")) tutte[k] = p;
                 }
             }
         }
