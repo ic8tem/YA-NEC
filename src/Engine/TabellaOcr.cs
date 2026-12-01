@@ -586,12 +586,12 @@ namespace YaNec.Engine
         /// <summary>Toglie le linee della griglia (tratti orizzontali e verticali di nero piu' lunghi del 3 % della larghezza):
         /// con la griglia Tesseract legge le celle come un blocco unico (prova del 28/11 sulla tabella 1 della NBS TN 688, scansione
         /// a 300 dpi: 59 parole con la griglia, quasi tutti i numeri senza).</summary>
-        public static void TogliLinee(SkiaSharp.SKBitmap b)
+        public static void TogliLinee(SkiaSharp.SKBitmap b, int soglia = 160)
         {
             int w = b.Width, h = b.Height;
             var px = b.Pixels;
             var nero = new bool[w * h];
-            for (int k = 0; k < px.Length; k++) nero[k] = (px[k].Red * 299 + px[k].Green * 587 + px[k].Blue * 114) / 1000 < 160;
+            for (int k = 0; k < px.Length; k++) nero[k] = (px[k].Red * 299 + px[k].Green * 587 + px[k].Blue * 114) / 1000 < soglia;
             var togli = new bool[w * h];
             int L = Math.Max(25, (int)(0.03 * w)), buco = Math.Max(2, w / 800);   // le linee delle scansioni sono interrotte qua e la'
             for (int y = 0; y < h; y++)

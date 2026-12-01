@@ -596,6 +596,26 @@ namespace YaNec.Engine
                         if (parole == null) { if (n == 1) { errore = err; return null; } continue; }
                         Unisci(pg.Parole, parole);
                     }
+                    // 1.10.1: quarta lettura senza le linee della griglia, solo se l'immagine ne ha (tabelle a celle: con le linee l'OCR perde
+                    // la prima cifra accanto al bordo, 1780 letto 780 nella tabella DK7ZB del 01/12/2026)
+                    using (var senza = bmp.Copy())
+                    {
+                        if (senza != null)
+                        {
+                            var prima = senza.Pixels;
+                            TabellaOcr.TogliLinee(senza, 110);   // soglia piu' bassa: i fondi colorati (verde DK7ZB) non sono linee
+                            var dopo = senza.Pixels;
+                            int cambiati = 0; for (int k = 0; k < prima.Length; k++) if (prima[k] != dopo[k]) cambiati++;
+                            if (cambiati > 0.005 * prima.Length)
+                            {
+                                string png = Path.Combine(dir, "pagina_senza_linee.png");
+                                ScriviGrigio(senza, s0, false, png);
+                                string err;
+                                var parole = Tesseract(exe, png, Path.Combine(dir, "uscita_senza_linee"), s0, out err, lingua, psm);
+                                if (parole != null) Unisci(pg.Parole, parole);
+                            }
+                        }
+                    }
                 }
                 pg.NumeriInPollici = Pollici(pg);
                 return pg;
