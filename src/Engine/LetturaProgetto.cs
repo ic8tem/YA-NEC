@@ -604,7 +604,7 @@ namespace YaNec.Engine
                         if (senza != null)
                         {
                             var prima = senza.Pixels;
-                            TabellaOcr.TogliLinee(senza, 110, 0.15);   // soglia piu' bassa (i fondi colorati, verde DK7ZB, non sono linee) e linee lunghe almeno il 15 % del lato corto (le aste delle cifre grandi non sono linee)
+                            TabellaOcr.BiancoNero(senza); TabellaOcr.TogliLinee(senza, 110, 0.15);   // soglia piu' bassa (i fondi colorati, verde DK7ZB, non sono linee) e linee lunghe almeno il 15 % del lato corto (le aste delle cifre grandi non sono linee)
                             var dopo = senza.Pixels;
                             int cambiati = 0; for (int k = 0; k < prima.Length; k++) if (prima[k] != dopo[k]) cambiati++;
                             if (cambiati > 0.005 * prima.Length)

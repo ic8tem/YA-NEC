@@ -81,6 +81,14 @@ namespace YaNec.Engine
                 corretta = true;
                 return ord.Groups[1].Value.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('|', '1').Replace('A', '4').Replace('S', '5').Replace('B', '8') + ord.Groups[2].Value;
             }
+            // 1.10.1: unita' attaccata al numero ("295mm", letta male a bassa risoluzione: "295nun", "262i11m", "27Sunn")
+            var um = Regex.Match(s, @"^(-?[0-9OolIS]{1,6}(?:[.,]\d+)?)\s*(mm|cm|m|in|""|[mnruiItlwMNvn][A-Za-z0-9]{0,5})$");
+            if (um.Success && !Regex.IsMatch(um.Groups[2].Value, @"^(st|nd|rd|th)$", RegexOptions.IgnoreCase) && Regex.IsMatch(um.Groups[1].Value, @"^\d") && Regex.IsMatch(um.Groups[1].Value, @"\d.*\d|^\d$"))
+            {
+                string nn = um.Groups[1].Value.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('S', '5');
+                if (!Regex.IsMatch(um.Groups[2].Value, @"^(mm|cm|m|in|"")$") || nn != um.Groups[1].Value) corretta = true;
+                return nn;
+            }
             if (s != s0 && Regex.IsMatch(s, @"^-?[0-9.,]+$")) { corretta = true; return s; }
             if (Regex.IsMatch(s, @"^-?[0-9.,]+$")) return s;
             if (Regex.IsMatch(s, @"^\(?\d[-~]\d{2,3}$")) { corretta = true; return s.TrimStart('(').Replace('-', '.').Replace('~', '.'); }   // 0-482 = 0.482
@@ -562,6 +570,16 @@ namespace YaNec.Engine
                             var r = new SkiaSharp.SKRectI((int)Math.Max(0, ritaglio[0]), (int)Math.Max(0, ritaglio[1]), (int)Math.Min(w, ritaglio[2]), (int)Math.Min(h, ritaglio[3]));
                             if (r.Width > 10 && r.Height > 10) { var sub = new SkiaSharp.SKBitmap(); if (bmp.ExtractSubset(sub, r)) fin = sub.Copy(); }
                         }
+                        // 1.10.1 (tabella DK7ZB del 01/12/2026: immagine piccola, fondo verde, griglia nera): le immagini piccole si ingrandiscono
+                        // fino a circa 1600 punti di larghezza (cifre di 6-7 punti illeggibili per Tesseract) e quelle con il fondo colorato o
+                        // grigio si portano a bianco e nero (contrasto automatico, poi soglia di Otsu): il fondo diventa bianco e la griglia si toglie
+                        if (fin.Width < 800)
+                        {
+                            double k = Math.Min(4.0, 1600.0 / Math.Max(1, fin.Width));
+                            var grande = fin.Resize(new SkiaSharp.SKImageInfo((int)(fin.Width * k), (int)(fin.Height * k), SkiaSharp.SKColorType.Rgba8888, SkiaSharp.SKAlphaType.Premul), SkiaSharp.SKFilterQuality.High);
+                            if (grande != null) { if (fin != bmp) fin.Dispose(); fin = grande; }
+                        }
+                        if (!forte) BiancoNero(fin);
                         if (linee) TogliLinee(fin);
                         if (forte)
                         {
@@ -586,6 +604,36 @@ namespace YaNec.Engine
         /// <summary>Toglie le linee della griglia (tratti orizzontali e verticali di nero piu' lunghi del 3 % della larghezza):
         /// con la griglia Tesseract legge le celle come un blocco unico (prova del 28/11 sulla tabella 1 della NBS TN 688, scansione
         /// a 300 dpi: 59 parole con la griglia, quasi tutti i numeri senza).</summary>
+        /// <summary>Bianco e nero (contrasto automatico al 2-98 %, poi soglia di Otsu) solo se il fondo non e' gia' bianco (mediana sotto 225):
+        /// i fondi colorati delle tabelle (verde, giallo, grigio) diventano bianchi.</summary>
+        public static void BiancoNero(SkiaSharp.SKBitmap b)
+        {
+            var px = b.Pixels;
+            if (px.Length == 0) return;
+            var lum = new byte[px.Length];
+            var ist = new int[256];
+            for (int k = 0; k < px.Length; k++) { int g = (px[k].Red * 299 + px[k].Green * 587 + px[k].Blue * 114) / 1000; lum[k] = (byte)g; ist[g]++; }
+            Func<double, int> quantile = q => { long acc = 0, lim = (long)(q * px.Length); for (int i = 0; i < 256; i++) { acc += ist[i]; if (acc > lim) return i; } return 255; };
+            int med = quantile(0.5);
+            if (med >= 225) return;
+            int lo = quantile(0.02), hi = quantile(0.98);
+            if (hi <= lo + 20) return;
+            var ist2 = new double[256];
+            for (int k = 0; k < lum.Length; k++) { int v = Math.Max(0, Math.Min(255, (lum[k] - lo) * 255 / (hi - lo))); lum[k] = (byte)v; ist2[v]++; }
+            double tot = lum.Length, somma = 0; for (int i = 0; i < 256; i++) somma += i * ist2[i];
+            double wb = 0, sb = 0, best = -1; int soglia = 128;
+            for (int t = 0; t < 256; t++)
+            {
+                wb += ist2[t]; if (wb == 0) continue;
+                double wf = tot - wb; if (wf == 0) break;
+                sb += t * ist2[t];
+                double mb = sb / wb, mf = (somma - sb) / wf, v = wb * wf * (mb - mf) * (mb - mf);
+                if (v > best) { best = v; soglia = t; }
+            }
+            for (int k = 0; k < px.Length; k++) px[k] = lum[k] <= soglia ? SkiaSharp.SKColors.Black : SkiaSharp.SKColors.White;
+            b.Pixels = px;
+        }
+
         public static void TogliLinee(SkiaSharp.SKBitmap b, int soglia = 160, double frazione = 0.03)
         {
             int w = b.Width, h = b.Height;
@@ -650,11 +698,13 @@ namespace YaNec.Engine
                 var c = surf.Canvas; c.Clear(SkiaSharp.SKColors.White);
                 c.RotateDegrees((float)angolo, W / 2f, H / 2f);
                 c.Scale((float)scala);
+                bool verde = Math.Abs(scala - 0.55) < 1e-6;   // 1.10.1: piccola, fondo verde e griglia nera (come la tabella DK7ZB)
+                if (verde) using (var fp = new SkiaSharp.SKPaint { Color = new SkiaSharp.SKColor(0, 255, 0) }) c.DrawRect(30, 55, 490, (Prova.Length + 1) * 38, fp);
                 c.DrawText("Tab. 4 - Yagi 10 elementi per 144 MHz (misure in mm)", 40, 40, font, paint);
                 string[] h = { "Elem.", "Posiz.", "Lungh.", "Diam." }; float[] xs = { 40, 160, 300, 440 };
                 for (int k = 0; k < 4; k++) c.DrawText(h[k], xs[k], 80, font, paint);
                 for (int i = 0; i < Prova.Length; i++) for (int k = 0; k < 4; k++) c.DrawText(Prova[i][k], xs[k], 115 + i * 38, font, paint);
-                if (Math.Abs(scala - 1.01) < 1e-6)   // griglia: linee orizzontali tra le righe e verticali tra le colonne
+                if (Math.Abs(scala - 1.01) < 1e-6 || verde)   // griglia: linee orizzontali tra le righe e verticali tra le colonne
                 {
                     using (var lp = new SkiaSharp.SKPaint { Color = SkiaSharp.SKColors.Black, StrokeWidth = 2.5f })
                     {
@@ -732,7 +782,7 @@ namespace YaNec.Engine
             r.Add(Tuple.Create("Importa tabella: modello NEC e confronto", ok2, d2));
             // 3. OCR di immagini della tabella: dritta, storta di 1,6 gradi e ridotta al 60 %
             if (LetturaProgetto.Tesseract() == null) { r.Add(Tuple.Create("Importa tabella: OCR (Tesseract non installato, prova saltata)", true, LetturaProgetto.ComeInstallare())); return r; }
-            foreach (var caso in new[] { Tuple.Create(0.0, 1.0, "dritta"), Tuple.Create(1.6, 0.6, "storta di 1,6 gradi e al 60 %"), Tuple.Create(0.0, 1.01, "con la griglia") })
+            foreach (var caso in new[] { Tuple.Create(0.0, 1.0, "dritta"), Tuple.Create(1.6, 0.6, "storta di 1,6 gradi e al 60 %"), Tuple.Create(0.0, 1.01, "con la griglia"), Tuple.Create(0.0, 0.55, "piccola su fondo verde con la griglia") })
             {
                 try
                 {
@@ -745,7 +795,7 @@ namespace YaNec.Engine
                     var to = Riconosci(po);
                     int go; string dd = Confronta(to, out go);
                     bool okA = Math.Abs(ang - caso.Item1) <= 0.4;
-                    r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, go >= 38 && okA, dd + "; raddrizzata di " + ang.ToString("0.0", CI) + " gradi"));
+                    r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, go >= (caso.Item2 < 0.6 ? 34 : 38) && okA, dd + "; raddrizzata di " + ang.ToString("0.0", CI) + " gradi"));
                 }
                 catch (Exception ex) { r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, false, ex.Message)); }
             }
