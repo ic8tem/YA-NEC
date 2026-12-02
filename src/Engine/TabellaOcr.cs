@@ -108,7 +108,8 @@ namespace YaNec.Engine
                 return s.Replace('O', '0').Replace('o', '0').Replace('l', '1').Replace('I', '1').Replace('|', '1').Replace('S', '5').Replace('B', '8');
             }
             // nomi degli elementi: DI = D1, DS = D5, D1O = D10
-            var m = Regex.Match(s, @"^([A-Za-z]{1,2})([0-9OolIi|S]+)$");
+            var m = Regex.Match(s, @"^([Dd])([0-9OolIi|S]+)$");   // 1.10.1: "DI1" -> D11 (prima la sola D)
+            if (!m.Success || !Regex.IsMatch(m.Groups[2].Value, "[OolIi|S]")) m = Regex.Match(s, @"^([A-Za-z]{1,2})([0-9OolIi|S]+)$");
             if (m.Success && Regex.IsMatch(m.Groups[2].Value, "[OolIi|S]") && m.Groups[1].Value.ToUpperInvariant().StartsWith("D"))
             {
                 corretta = true;

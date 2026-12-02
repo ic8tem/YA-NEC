@@ -527,7 +527,7 @@ namespace YaNec
             string err; var el = TabellaOcr.Elementi(tab, ruoli, Freq(), 0.006, out err);
             if (err != null) { tRiassunto.Text = "Da sistemare: " + err + "."; return; }
             string nec = TabellaOcr.Nec(el, cbTipo.SelectedIndex, Freq(), cbPol.SelectedIndex == 1, cbAlim.SelectedIndex, false, tab.Titolo, nomeFonteCompleta, tab, ruoli);
-            tRiassunto.Text = TabellaOcr.Riassunto(el, cbTipo.SelectedIndex, Freq(), nec) + (ruoli.Contains(TabellaOcr.RDiam) || ruoli.Contains(TabellaOcr.RRaggio) ? "" : " Senza colonna del diametro: 6 mm.");
+            tRiassunto.Text = TabellaOcr.Riassunto(el, cbTipo.SelectedIndex, Freq(), nec) + (ruoli.Contains(TabellaOcr.RDiam) || ruoli.Contains(TabellaOcr.RRaggio) || el.Count == 0 ? "" : " Senza colonna del diametro: " + (el[0].Diam * 1000).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " mm" + (Math.Abs(el[0].Diam - 0.006) > 1e-9 ? " (dall'intestazione)" : "") + ".");
         }
 
         void Unisci()
