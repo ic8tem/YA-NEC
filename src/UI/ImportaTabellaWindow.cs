@@ -53,7 +53,7 @@ namespace YaNec
         {
             Title = Lang.T("Importa tabella da immagine (OCR)") + " - YA-NEC";
             Width = 1480; Height = 860; MinWidth = 1000; MinHeight = 600;
-            WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;   // 1.10.1: CenterOwner la metteva in parte fuori dallo schermo (IC8TEM 02/12/2026)
             Background = Pal.B(Pal.Panel);
             Content = Costruisci();
             KeyDown += async (s, e) => { if (e.Key == Key.V && e.KeyModifiers.HasFlag(KeyModifiers.Control) && !(FocusManager?.GetFocusedElement() is TextBox)) { e.Handled = true; await Incolla(); } };
@@ -488,16 +488,22 @@ namespace YaNec
         {
             if (tab == null) return;
             var note = TabellaOcr.Controlla(tab, ruoli, Freq(), Math.Max(0, cbTipo?.SelectedIndex ?? 0));
+            Colora();
+            tNoteControlli.Text = note.Count > 0 ? "Controlli (non bloccano): " + string.Join("; ", note) + "." : "";
+            AggiornaAlim();
+        }
+
+        void Colora()
+        {
             for (int i = 0; i < celle.Count && i < tab.Righe.Count; i++)
                 for (int k = 0; k < celle[i].Count && k < tab.Righe[i].Count; k++)
                 {
                     var c = tab.Righe[i][k];
+                    if (celle[i][k] is TextBox tbc && tbc.Text != c.Testo) tbc.Text = c.Testo;   // 1.10.1: valori messi dai controlli (prima posizione = 0)
                     celle[i][k].Background = c.Rossa ? new SolidColorBrush(Rosso()) : c.Incerta ? new SolidColorBrush(Giallo()) : null;
                     string tip = c.Rossa ? c.Nota : c.Incerta ? (c.Letto != null ? "letto: \"" + c.Letto + "\"" : "letto con poca sicurezza") : null;
                     ToolTip.SetTip(celle[i][k], tip);
                 }
-            tNoteControlli.Text = note.Count > 0 ? "Controlli (non bloccano): " + string.Join("; ", note) + "." : "";
-            AggiornaAlim();
         }
 
         void AggiornaAlim()
@@ -565,7 +571,7 @@ namespace YaNec
             Ricontrolla();
             if (tab.Righe.Count == 0) { tStatoLettura.Text = "Nessuna tabella da mandare: prima «Leggi la tabella»."; return; }
             string err; var el = TabellaOcr.Elementi(tab, ruoli, Freq(), 0.006, out err);
-            if (err != null) { tStatoLettura.Text = "Da sistemare: " + err + "."; return; }
+            if (err != null) { tStatoLettura.Text = tRiassunto.Text = "Da sistemare: " + err + "."; Colora(); return; }
             int tipo = cbTipo.SelectedIndex; double f = Freq();
             if (dest == 2) { Confronta(el); return; }
             string fonte = nomeFonteCompleta + FonteImmagine();

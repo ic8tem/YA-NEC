@@ -324,6 +324,14 @@ namespace YaNec.Engine
             foreach (var r in t.Righe) foreach (var c in r) { c.Rossa = false; c.Nota = null; }
             int kp = ruoli.IndexOf(RPos), kl = ruoli.IndexOf(RLung), ks = ruoli.IndexOf(RSemi), kn = ruoli.IndexOf(RNome);
             double prec = double.NegativeInfinity;
+            // 1.10.1 (IC8TEM 02/12/2026, DK7ZB su Windows: «0mm» del riflettore non letto e «Crea» fermo): prima posizione vuota con
+            // le altre numeriche e crescenti = 0 (il primo elemento e' l'origine), cella gialla
+            if (kp >= 0 && t.Righe.Count >= 3 && string.IsNullOrWhiteSpace(t.Righe[0][kp].Testo))
+            {
+                double a, b;
+                if (Valore(t.Righe[1][kp].Testo, t.Virgola, out a) && Valore(t.Righe[2][kp].Testo, t.Virgola, out b) && a > 0 && b > a)
+                { t.Righe[0][kp].Testo = "0"; t.Righe[0][kp].Incerta = true; t.Righe[0][kp].Letto = "(vuota: messo 0, il primo elemento e' l'origine)"; }
+            }
             if (kp >= 0)
                 for (int i = 0; i < t.Righe.Count; i++)
                 {
@@ -341,7 +349,8 @@ namespace YaNec.Engine
                     double v; if (!Valore(t.Righe[i][kL].Testo, t.Virgola, out v)) continue;
                     double l = v * k;
                     var c = t.Righe[i][kL];
-                    if (fMHz > 0 && (l < 0.85 * mezza || l > 1.15 * mezza)) { c.Rossa = true; c.Nota = "lontana da lambda/2 (" + (l / mezza * 100).ToString("0", CI) + " %): unita' o frequenza giuste?"; note.Add(Nome(t, i, kn) + ": lunghezza " + (l / mezza * 100).ToString("0", CI) + " % di lambda/2"); }
+                    // 1.10.1: direttori corti normali (0,37-0,46 lambda con tubi grossi, DK7ZB 10 mm a 432 MHz = 74-76 % di lambda/2): rosso sotto il 60 %
+                    if (fMHz > 0 && (l < 0.6 * mezza || l > 1.2 * mezza)) { c.Rossa = true; c.Nota = "lontana da lambda/2 (" + (l / mezza * 100).ToString("0", CI) + " %): unita' o frequenza giuste?"; note.Add(Nome(t, i, kn) + ": lunghezza " + (l / mezza * 100).ToString("0", CI) + " % di lambda/2"); }
                     else if (i >= 3 && !double.IsNaN(lPrec) && l > lPrec + 1e-9) { c.Rossa = true; c.Nota = "nei direttori la lunghezza di solito cala andando avanti: se e' giusto si lascia cosi'"; note.Add(Nome(t, i, kn) + ": direttore piu' lungo del precedente (controllo, non errore)"); }
                     if (i >= 2) lPrec = l;
                 }
@@ -378,7 +387,12 @@ namespace YaNec.Engine
                 {
                     double x;
                     if (c < 0) return double.NaN;
-                    if (!Valore(r[c].Testo, t.Virgola, out x)) { if (errore == null) errore = e.Nome + ": " + cosa + " non numerica (\"" + r[c].Testo + "\")"; return double.NaN; }
+                    if (!Valore(r[c].Testo, t.Virgola, out x))
+                    {
+                        if (errore == null) errore = e.Nome + ": " + cosa + (string.IsNullOrWhiteSpace(r[c].Testo) ? " vuota" : " non numerica (\"" + r[c].Testo + "\")") + ": scrivila nella cella rossa e premi di nuovo «Crea»";
+                        r[c].Rossa = true; r[c].Nota = cosa + " da scrivere";
+                        return double.NaN;
+                    }
                     return x;
                 };
                 if (fili)
