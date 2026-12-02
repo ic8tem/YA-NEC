@@ -31,7 +31,7 @@ jobs:
       - name: Prova di compilazione con flatpak-builder (x86_64)
         run: |
           cd "$RUNNER_TEMP/fh"
-          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//24.08 >/dev/null
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//26.08 >/dev/null
           flatpak-builder --user --disable-rofiles-fuse --force-clean --install-deps-from=flathub build io.github.ic8tem.YA-NEC.yml
           ls build/files/lib/ya-nec | head; test -x build/files/lib/ya-nec/YA-NEC; test -d build/files/lib/ya-nec/data
           rm -rf build .flatpak-builder

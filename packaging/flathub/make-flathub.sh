@@ -11,12 +11,12 @@ ID=io.github.ic8tem.YA-NEC
 
 # pacchetti NuGet: una pubblicazione di prova con il .NET dell'SDK di Flathub, per x86_64 e aarch64
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user -y --noninteractive flathub org.freedesktop.Sdk//24.08 org.freedesktop.Sdk.Extension.dotnet8//24.08 >/dev/null
+flatpak install --user -y --noninteractive flathub org.freedesktop.Sdk//26.08 org.freedesktop.Sdk.Extension.dotnet8//26.08 >/dev/null
 PKGS="$(mktemp -d)"
 for rid in linux-x64 linux-arm64; do
   flatpak run --env=DOTNET_CLI_TELEMETRY_OPTOUT=true --env=DOTNET_NOLOGO=true --command=sh \
-    --runtime=org.freedesktop.Sdk//24.08 --share=network --filesystem=host --filesystem="$PKGS" \
-    org.freedesktop.Sdk.Extension.dotnet8//24.08 -c \
+    --runtime=org.freedesktop.Sdk//26.08 --share=network --filesystem=host --filesystem="$PKGS" \
+    org.freedesktop.Sdk.Extension.dotnet8//26.08 -c \
     'PATH="$PATH:/usr/lib/sdk/dotnet8/bin" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:/usr/lib/sdk/dotnet8/lib" exec dotnet publish "$@"' \
     -- "$SRC/YA-NEC.csproj" -c Release -r "$rid" --self-contained true --packages "$PKGS" -o "$PKGS/.prova-$rid"
 done
@@ -36,7 +36,7 @@ PY
 cat > "$OUT/$ID.yml" <<YAML
 id: $ID
 runtime: org.freedesktop.Platform
-runtime-version: '24.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.dotnet8
