@@ -123,6 +123,10 @@ namespace YaNec.Engine
         {
             v = 0;
             if (string.IsNullOrWhiteSpace(t)) return false;
+            // 1.10.1: resti della griglia attaccati ("|1475mm") e numero letto due volte ("2400mm 2400mm")
+            t = t.Trim().Trim('|', '[', ']', '!', '{', '}').Trim();
+            var due = t.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (due.Length == 2 && due[0] == due[1]) t = due[0];
             string s = t.Trim().TrimEnd('"', '”', '″', '*').Replace(" ", "");
             s = Regex.Replace(s, "(mm|cm|m|in|λ)$", "");
             if (virgola) s = s.Replace(".", "").Replace(',', '.');
@@ -170,7 +174,8 @@ namespace YaNec.Engine
                 if (c != null) r.Spazi.Add(new[] { xIni, xFine });
             }
             // corpo: la serie di righe con numeri (al massimo una riga di rumore in mezzo) che contiene piu' numeri
-            Func<Riga, int> numeri = r => r.Celle.Count(c => { bool k; double v; return Valore(Cifre(c.Testo, out k), false, out v) || Valore(Cifre(c.Testo, out k), true, out v); });
+            // 1.10.1: "(10mm)" sotto "Element-Length" e' intestazione, non un numero (tabella DK7ZB)
+            Func<Riga, int> numeri = r => r.Celle.Count(c => { bool k; double v; if (c.Testo.TrimStart().StartsWith("(")) return false; return Valore(Cifre(c.Testo, out k), false, out v) || Valore(Cifre(c.Testo, out k), true, out v); });
             int best0 = -1, bestN = 0, bestNum = 0;
             for (int i = 0; i < righe.Count; i++)
             {
@@ -189,7 +194,10 @@ namespace YaNec.Engine
             var corpo = righe.GetRange(best0, bestN).Where(r => numeri(r) >= 1).ToList();
             Riga intest = null;
             if (best0 > 0 && righe[best0 - 1].Celle.Count >= 2 && numeri(righe[best0 - 1]) < righe[best0 - 1].Celle.Count) intest = righe[best0 - 1];
-            int titoloFino = (intest != null ? best0 - 1 : best0);
+            // 1.10.1: intestazione su due righe ("Element-Length" sopra, "(10mm)" sotto): la riga di sopra si unisce
+            Riga intest2 = null;
+            if (intest != null && best0 > 1 && righe[best0 - 2].Celle.Count >= 2 && numeri(righe[best0 - 2]) == 0 && intest.Cy - righe[best0 - 2].Cy < 2.5 * hMed) intest2 = righe[best0 - 2];
+            int titoloFino = (intest != null ? best0 - 1 : best0) - (intest2 != null ? 1 : 0);
             t.Titolo = string.Join(" ", righe.Take(titoloFino).Skip(Math.Max(0, titoloFino - 2)).Select(r => string.Join(" ", r.P.OrderBy(p => p.X).Select(p => p.Testo)))).Trim();
 
             // colonne: intervalli orizzontali delle celle che si sovrappongono
@@ -219,11 +227,13 @@ namespace YaNec.Engine
             if (intest != null)
             {
                 for (int k = 0; k < col.Count; k++) t.Intestazioni.Add("");
-                for (int k = 0; k < intest.Celle.Count; k++)
-                {
-                    int ci = colonna(intest.Spazi[k][0], intest.Spazi[k][1]);
-                    t.Intestazioni[ci] = (t.Intestazioni[ci] + " " + intest.Celle[k].Testo).Trim();
-                }
+                foreach (var ri in new[] { intest2, intest })
+                    if (ri != null)
+                        for (int k = 0; k < ri.Celle.Count; k++)
+                        {
+                            int ci = colonna(ri.Spazi[k][0], ri.Spazi[k][1]);
+                            t.Intestazioni[ci] = (t.Intestazioni[ci] + " " + ri.Celle[k].Testo).Trim();
+                        }
             }
             foreach (var r in corpo)
             {
@@ -313,6 +323,8 @@ namespace YaNec.Engine
                 r[k] = RDiam; libere.Remove(k);
             }
             for (int k = 0; k < n; k++) if (r[k] < 0) r[k] = RIgnora;
+            // 1.10.1: piu' colonne di lunghezza (una per diametro, DK7ZB): si usa la prima, le altre si ignorano (si cambia dal menu)
+            for (int k = 0, visti = 0; k < n; k++) if (r[k] == RLung && visti++ > 0) r[k] = RIgnora;
             return r;
         }
 
@@ -364,6 +376,14 @@ namespace YaNec.Engine
         public static List<ElementoTab> Elementi(TabellaLetta t, List<int> ruoli, double fMHz, double diamPredef, out string errore)
         {
             string err = null;
+            // 1.10.1: diametro dall'intestazione della colonna di lunghezza ("Element-Length (10mm)", DK7ZB) se non c'e' una colonna dei diametri
+            int kLu = ruoli.IndexOf(RLung);
+            if (kLu >= 0 && !ruoli.Contains(RDiam) && !ruoli.Contains(RRaggio) && kLu < t.Intestazioni.Count)
+            {
+                var md = Regex.Match(t.Intestazioni[kLu], @"\(\s*(\d+(?:[.,]\d+)?)\s*(mm|cm)\s*\)");
+                double dd;
+                if (md.Success && double.TryParse(md.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out dd)) diamPredef = dd * (md.Groups[2].Value == "cm" ? 0.01 : 0.001);
+            }
             var l0 = ElementiInterni(t, ruoli, fMHz, diamPredef, e => { if (err == null) err = e; });
             errore = err;
             return l0;

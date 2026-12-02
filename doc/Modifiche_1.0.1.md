@@ -406,5 +406,5 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - prima posizione vuota con le altre crescenti: 0, in giallo;
   - «Crea» con una cella mancante: la cella diventa rossa e il messaggio dice di scriverla e premere di nuovo «Crea» (anche nella colonna 3, vicino al pulsante);
   - controllo delle lunghezze: rosso sotto il 60 % o sopra il 120 % di lambda/2 (prima 85-115 %: i direttori di una Yagi con tubi grossi stanno al 74-76 %);
-  - finestra al centro dello schermo invece che al centro della finestra principale.
+  - finestra al centro dello schermo invece che al centro della finestra principale.  - prova in interfaccia sulla tabella DK7ZB (lingua italiana dell'OCR): la riga "(10mm) (8mm) (6mm)" finiva nel corpo e la colonna dei 10 mm diventava "diametro"; "|1475mm" (resto della griglia) e "2400mm 2400mm" non erano numeri. Ora: le celle tra parentesi non contano come numeri, intestazione su due righe unita, "|" e "[" ai bordi tolti, numero doppio preso una volta, piu' colonne di lunghezza: la prima, le altre "ignora", diametro dall'intestazione "(10mm)" se non c'e' una colonna dei diametri.
 
