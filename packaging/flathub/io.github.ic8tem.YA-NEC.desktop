@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=YA-NEC
+GenericName=Antenna simulator
+GenericName[it]=Simulatore d'antenne
+Comment=NEC-2 wire antenna simulator for radio amateurs
+Comment[it]=Simulatore d'antenne a fili NEC-2 per radioamatori
+Exec=ya-nec %f
+Icon=io.github.ic8tem.YA-NEC
+Terminal=false
+Categories=Science;Engineering;HamRadio;
+Keywords=antenna;nec;nec2;yagi;ham;radio;
+StartupWMClass=YA-NEC

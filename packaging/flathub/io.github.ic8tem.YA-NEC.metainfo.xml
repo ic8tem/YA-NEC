@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ic8tem.YA-NEC</id>
+  <name>YA-NEC</name>
+  <summary>NEC-2 wire antenna simulator for radio amateurs</summary>
+  <summary xml:lang="it">Simulatore d'antenne a fili NEC-2 per radioamatori</summary>
+  <developer id="io.github.ic8tem">
+    <name>Costantino Cerrotta IC8TEM</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>YA-NEC simulates wire antennas with the NEC-2 method of moments (a C# translation of nec2c) and helps design them.</p>
+    <ul>
+      <li>Calculators for Yagi, dipoles, trap dipoles, verticals, loops, receiving antennas, horns and dishes</li>
+      <li>Optimizer, radiation patterns in 2D and 3D, SWR, Smith chart and currents</li>
+      <li>Reads designs and dimension tables from PDFs and images</li>
+      <li>37 interface languages</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.ic8tem.YA-NEC.desktop</launchable>
+  <url type="homepage">https://github.com/ic8tem/YA-NEC</url>
+  <url type="bugtracker">https://github.com/ic8tem/YA-NEC/issues</url>
+  <url type="vcs-browser">https://github.com/ic8tem/YA-NEC</url>
+  <url type="donation">https://ko-fi.com/ic8tem</url>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="light">#1e2a3a</color>
+    <color type="primary" scheme_preference="dark">#1e2a3a</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/ic8tem/YA-NEC/v@VERSIONE@/data/manuale/immagini/01_struttura_dipolo.png</image>
+      <caption>3D structure with currents</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/ic8tem/YA-NEC/v@VERSIONE@/data/manuale/immagini/07_diagrammi.png</image>
+      <caption>Radiation patterns</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="@VERSIONE@" date="@DATA@"/>
+  </releases>
+</component>

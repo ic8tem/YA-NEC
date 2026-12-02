@@ -1,0 +1,46 @@
+# YA-NEC - file per la richiesta di inserimento su Flathub (manifest dal tag e pacchetti NuGet), messi nel ramo flathub-files.
+# Come per IP-DESK-CTRL: si avvia a mano con la versione (es. 1.10.2).
+name: flathub-files
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: versione (es. 1.10.2)
+        required: true
+permissions:
+  contents: write
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ inputs.version }}
+          path: sorgenti
+      - name: Strumenti
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak flatpak-builder appstream >/dev/null
+      - name: Manifest dal tag e pacchetti NuGet
+        run: |
+          C="$(git -C sorgenti rev-parse HEAD)"
+          packaging/flathub/make-flathub.sh "${{ inputs.version }}" "$C" sorgenti "$RUNNER_TEMP/fh"
+          appstreamcli validate --no-net "$RUNNER_TEMP/fh/io.github.ic8tem.YA-NEC.metainfo.xml" || true
+          desktop-file-validate "$RUNNER_TEMP/fh/io.github.ic8tem.YA-NEC.desktop" || true
+      - name: Prova di compilazione con flatpak-builder (x86_64)
+        run: |
+          cd "$RUNNER_TEMP/fh"
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//24.08 >/dev/null
+          flatpak-builder --user --disable-rofiles-fuse --force-clean --install-deps-from=flathub build io.github.ic8tem.YA-NEC.yml
+          ls build/files/lib/ya-nec | head; test -x build/files/lib/ya-nec/YA-NEC; test -d build/files/lib/ya-nec/data
+          rm -rf build .flatpak-builder
+      - name: Ramo flathub-files
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf sorgenti
+          git checkout --orphan flathub-files
+          git rm -rfq . >/dev/null
+          cp "$RUNNER_TEMP"/fh/* .
+          git add -A && git commit -qm "File per Flathub: YA-NEC ${{ inputs.version }}"
+          git push -f origin HEAD:flathub-files

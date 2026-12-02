@@ -252,10 +252,10 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Descrizioni per winget, Scoop, Chocolatey, Homebrew e Flathub (da inviare ai registri solo se IC8TEM lo decide)
+      - name: Descrizioni per winget, Scoop, Chocolatey e Homebrew (da inviare ai registri solo se IC8TEM lo decide)
         run: |
           python3 installer/gestori/genera.py "$VER" dist gestori
-          (cd gestori && zip -qr "../dist/YA-NEC-$VER-gestori-winget-scoop-chocolatey-homebrew-flatpak.zip" .)
+          (cd gestori && zip -qr "../dist/YA-NEC-$VER-gestori-winget-scoop-chocolatey-homebrew.zip" .)
       - name: Note della versione (tabella dei download con la versione giusta)
         run: sed -i "s/@VER@/$VER/g" .github/release.md
       # 1.7.2 (controllo di sicurezza del 26/11/2026): firma ECDSA P-256 dei pacchetti dell'aggiornamento automatico (<pacchetto>.sig, base64).
