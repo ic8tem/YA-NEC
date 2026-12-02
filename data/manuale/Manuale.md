@@ -2328,6 +2328,8 @@ A destra c'e' la tabella letta: elemento, posizione, tratti dal centro alla punt
 
 OCR: nei pacchetti Windows x64 e ARM64 Tesseract e' nella cartella "tesseract"; su Linux e Mac si installa dal sistema (sudo apt install tesseract-ocr; brew install tesseract). Senza Tesseract si leggono solo i PDF con il testo. Il file resta tuo: YA-NEC lo legge ma non lo copia e non lo distribuisce. PdfPig e Tesseract hanno la licenza Apache 2.0 (Crediti).
 
+**Tabelle (1.10.1).** Se la pagina e' una tabella di misure (nome, posizione e una o piu' colonne di lunghezza, come le tabelle DK7ZB «Element / Element-Position / Element-Length (10mm) (8mm) (6mm)»), Leggi progetto la legge come tabella: la colonna che cresce da 0 e' la posizione, le altre sono lunghezze intere (ogni elemento diventa due meta'), il diametro viene dalle scritte «(10mm)» in alto e «(12mm)» dentro una cella vale per quell'elemento. Si usa la prima colonna di lunghezza; la nota sotto i pulsanti dice quante colonne ci sono e con quali diametri. Per un'altra colonna si usa Importa tabella (28.20) mettendo «ignora» sulle colonne che non servono.
+
 ### 28.20 Importa tabella da immagine (1.9.0)
 
 Pulsante **Importa tabella...** nella barra in alto (accanto a Salva) e nella tabella dei Fili. Serve per le tabelle delle misure degli articoli: posizione sul boom, lunghezza e diametro di ogni elemento. La finestra ha tre passi affiancati.
@@ -2340,6 +2342,8 @@ Pulsante **Importa tabella...** nella barra in alto (accanto a Salva) e nella ta
 
 Il modello porta nelle righe CM il titolo, la fonte, le unita' e la tabella corretta; l'immagine ritagliata si salva in data/fonti_tabelle. OCR: Tesseract (Apache 2.0) con i dati tessdata_fast; Windows x64 e ARM64 lo hanno nel pacchetto, su Linux e Mac si installa dal sistema (capitolo 28.19).
 
+
+**Immagini piccole e fondi colorati (1.10.1).** Le immagini sotto 800 punti di larghezza si ingrandiscono prima della lettura; quelle con il fondo non bianco (celle verdi, gialle, grigie) si portano a bianco e nero confrontando ogni punto con i dintorni, poi si toglie la griglia. Le unita' attaccate ai numeri («295mm») e le note tra parentesi («320mm (12mm)») si tolgono e la cella resta gialla da controllare.
 
 ### 28.21 Dipolo trappolato multibanda, da 2 a 5 bande (1.10.0)
 

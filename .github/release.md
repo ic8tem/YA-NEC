@@ -2,6 +2,11 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.10.1**:
+- **Leggi progetto legge le tabelle** di misure (nome, posizione, una o più colonne di lunghezza per diametro, come quelle di DK7ZB): posizioni, lunghezze e diametri, anche il «(12mm)» del radiatore (manuale 28.19).
+- **Importa tabella**: immagini piccole e con il fondo colorato lette bene (prima il fondo verde cancellava il testo); la finestra si adatta allo schermo (manuale 28.20).
+- Licenza: termini aggiuntivi della GPL sul nome YA-NEC e sul logo (TERMINI-AGGIUNTIVI.txt).
+
 **Novità della 1.10.0**:
 - **Dipolo trappolato multibanda (da 2 a 5 bande)** in Calcolatori > Dipoli: spunti le bande, il programma calcola trappole (C, L, risonanza), tratti e distanze dal centro; «Accorda le bande (NEC)» porta ogni banda in risonanza, sceglie il balun (1:1 ... 9:1) e mostra ROS, banda a ROS 2 e perdite delle trappole (manuale 28.21). Idea: SP3RL.
 - **Grafica**: se la scheda grafica fa chiudere il programma all'avvio, la volta dopo YA-NEC disegna da solo in software (manuale 28.22); tempi dei fotogrammi 3D nel registro.

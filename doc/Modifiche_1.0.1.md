@@ -387,7 +387,7 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
 ## Licenza: termini aggiuntivi (29/11/2026)
 - 29/11/2026 18:51, IC8TEM («Sì strada 1, aggiorna direttamente tu su github»): un divieto di uso commerciale non e' possibile finche' il motore deriva da codice GPL di altri autori (la GPL vieta restrizioni ulteriori), quindi YA-NEC resta GPL-3.0-or-later con termini aggiuntivi della sezione 7 nel nuovo file TERMINI-AGGIUNTIVI.txt (italiano e inglese): nome «YA-NEC», logo e firma IC8TEM non concessi per usi commerciali (7e), versioni modificate con un altro nome (7c), attribuzione e crediti da conservare (7b). Il file e' citato nei README e in THIRD-PARTY-NOTICES.txt ed entra nei pacchetti (YA-NEC.csproj) dalla prossima versione.
 
-## 1.10.1 (in preparazione)
+## 1.10.1
 - 01/12/2026 20:59, IC8TEM: Leggi progetto su un'immagine di tabella (DK7ZB 16 el. 432 MHz: Element, Position, tre colonne Element-Length per tubi da 10/8/6 mm) dava le lunghezze dell'ultima colonna e nessuna posizione, perche' l'analisi cercava un disegno meccanico (posizioni nella colonna di destra, diametri e lunghezze su righe separate). Ora Leggi progetto prova prima la lettura come tabella:
   - colonne dai numeri allineati in verticale (le intestazioni l'OCR le legge spesso a pezzi); la colonna che cresce da 0 e' la posizione, le altre di valori simili sono lunghezze;
   - diametro di ogni colonna di lunghezza dalle scritte "(10mm)" in alto; "(12mm)" dentro una cella vale per quell'elemento (radiatore);
