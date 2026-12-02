@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# YA-NEC - descrizioni per i gestori di pacchetti di Windows (winget, Scoop, Chocolatey), generate a ogni Release dal workflow.
+# YA-NEC - descrizioni per i gestori di pacchetti: Windows (winget, Scoop, Chocolatey), Mac (Homebrew) e Linux (Flatpak/Flathub, dalla 1.10.3), generate a ogni Release dal workflow.
 # Uso: genera.py <versione> <cartella dist con i file della Release> <cartella di uscita>
 # L'invio ai registri (winget-pkgs, Scoop bucket, community.chocolatey.org) NON e' automatico: lo decide IC8TEM.
 import hashlib, json, os, sys
@@ -72,4 +72,150 @@ $args = @{
 }
 Install-ChocolateyPackage @args
 ''' % (R, setup['x86'], sha(setup['x86']), R, setup['x64'], sha(setup['x64'])))
+
+# --- Homebrew (1.10.3, IC8TEM 02/12/2026): cask per il tap ic8tem/homebrew-tap (Casks/ya-nec.rb). Nel .dmg c'e' la cartella YA-NEC
+# (YA-NEC.app con data/ accanto), quindi "suite": la cartella intera va in Applicazioni. Firma ad hoc, senza certificato Apple.
+dmg = {'arm': 'YA-NEC-%s-mac-apple-silicon.dmg' % ver, 'intel': 'YA-NEC-%s-mac-intel.dmg' % ver}
+h = os.path.join(out, 'homebrew', 'Casks'); os.makedirs(h, exist_ok=True)
+CASK = '''cask "ya-nec" do
+  arch arm: "apple-silicon", intel: "intel"
+
+  version "@VER@"
+  sha256 arm:   "@SHAARM@",
+         intel: "@SHAINTEL@"
+
+  url "https://github.com/ic8tem/YA-NEC/releases/download/v#{version}/YA-NEC-#{version}-mac-#{arch}.dmg"
+  name "YA-NEC"
+  desc "NEC-2 wire antenna simulator for radio amateurs"
+  homepage "https://github.com/ic8tem/YA-NEC"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on macos: ">= :big_sur"
+
+  suite "YA-NEC"
+
+  caveats <<~EOS
+    YA-NEC is signed ad hoc (no Apple Developer certificate). If macOS blocks the first start,
+    open System Settings > Privacy & Security and choose "Open Anyway", or run:
+      xattr -dr com.apple.quarantine "/Applications/YA-NEC"
+  EOS
+end
+'''
+open(os.path.join(h, 'ya-nec.rb'), 'w').write(CASK.replace('@VER@', ver).replace('@SHAARM@', sha(dmg['arm']).lower()).replace('@SHAINTEL@', sha(dmg['intel']).lower()))
+
+# --- Flatpak / Flathub (1.10.3): manifesto per il repository flathub/io.github.ic8tem.YA_NEC, dai pacchetti linux-x64 e linux-arm64
+# della Release. Il programma tiene data/ accanto all'eseguibile: /app e' in sola lettura, quindi ya-nec.sh copia il programma in
+# $XDG_DATA_HOME/ya-nec alla prima partenza e a ogni nuova versione, conservando data/config.ini e data/modelli. Il segnalino
+# installato-da-pacchetto spegne l'aggiornamento automatico (si aggiorna con flatpak update). Tesseract (OCR) non e' nel pacchetto.
+AID = 'io.github.ic8tem.YA_NEC'
+tg = {'x86_64': 'YA-NEC-%s-linux-x64.tar.gz' % ver, 'aarch64': 'YA-NEC-%s-linux-arm64.tar.gz' % ver}
+fp = os.path.join(out, 'flatpak'); os.makedirs(fp, exist_ok=True)
+FONTE = '''      - type: archive
+        only-arches: [@A@]
+        url: @URL@
+        sha256: @SHA@
+        dest: ya-nec
+        strip-components: 1
+'''
+fonti = ''.join(FONTE.replace('@A@', a).replace('@URL@', R + tg[a]).replace('@SHA@', sha(tg[a]).lower()) for a in ('x86_64', 'aarch64'))
+icona = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'ya-nec-256.png')
+MAN = '''app-id: @AID@
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: ya-nec
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --filesystem=home
+modules:
+  - name: ya-nec
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib
+      - cp -a ya-nec /app/lib/ya-nec
+      - touch /app/lib/ya-nec/installato-da-pacchetto
+      - echo @VER@ > /app/lib/ya-nec/VERSION
+      - chmod +x /app/lib/ya-nec/YA-NEC
+      - install -Dm755 ya-nec.sh /app/bin/ya-nec
+      - install -Dm644 @AID@.desktop /app/share/applications/@AID@.desktop
+      - install -Dm644 @AID@.metainfo.xml /app/share/metainfo/@AID@.metainfo.xml
+      - install -Dm644 ya-nec-256.png /app/share/icons/hicolor/256x256/apps/@AID@.png
+    sources:
+@FONTI@      - type: file
+        path: ya-nec.sh
+      - type: file
+        path: @AID@.desktop
+      - type: file
+        path: @AID@.metainfo.xml
+      - type: file
+        url: https://raw.githubusercontent.com/ic8tem/YA-NEC/v@VER@/assets/ya-nec-256.png
+        sha256: @ICONA@
+'''
+open(os.path.join(fp, AID + '.yml'), 'w').write(MAN.replace('@FONTI@', fonti).replace('@AID@', AID).replace('@VER@', ver)
+    .replace('@ICONA@', hashlib.sha256(open(icona, 'rb').read()).hexdigest()))
+SH = '''#!/bin/sh
+# YA-NEC nel Flatpak: /app e' in sola lettura e il programma scrive data/ accanto all'eseguibile, quindi gira da una copia
+# in $XDG_DATA_HOME/ya-nec, rinnovata a ogni nuova versione (si conservano data/config.ini e data/modelli).
+D="${XDG_DATA_HOME:-$HOME/.local/share}/ya-nec"
+V="$(cat /app/lib/ya-nec/VERSION)"
+if [ ! -f "$D/.versione-flatpak" ] || [ "$(cat "$D/.versione-flatpak")" != "$V" ]; then
+  T="$(mktemp -d)"
+  [ -f "$D/data/config.ini" ] && cp -a "$D/data/config.ini" "$T/"
+  [ -d "$D/data/modelli" ] && cp -a "$D/data/modelli" "$T/"
+  mkdir -p "$D" && cp -a /app/lib/ya-nec/. "$D/"
+  [ -f "$T/config.ini" ] && cp -a "$T/config.ini" "$D/data/"
+  [ -d "$T/modelli" ] && mkdir -p "$D/data/modelli" && cp -a "$T/modelli/." "$D/data/modelli/"
+  rm -rf "$T"; echo "$V" > "$D/.versione-flatpak"
+fi
+exec "$D/YA-NEC" "$@"
+'''
+open(os.path.join(fp, 'ya-nec.sh'), 'w').write(SH)
+DESK = '''[Desktop Entry]
+Type=Application
+Name=YA-NEC
+GenericName=Antenna simulator
+GenericName[it]=Simulatore d'antenne
+Comment=NEC-2 wire antenna simulator for radio amateurs
+Comment[it]=Simulatore d'antenne a fili NEC-2 per radioamatori
+Exec=ya-nec
+Icon=@AID@
+Terminal=false
+Categories=Science;Engineering;HamRadio;
+Keywords=antenna;nec;yagi;ham;radio;
+'''
+open(os.path.join(fp, AID + '.desktop'), 'w').write(DESK.replace('@AID@', AID))
+META = '''<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@AID@</id>
+  <name>YA-NEC</name>
+  <summary>NEC-2 wire antenna simulator for radio amateurs</summary>
+  <developer id="io.github.ic8tem"><name>Costantino Cerrotta IC8TEM</name></developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>@DESC@</p>
+    <p>Calculators for Yagi, dipoles, verticals, loops, receiving antennas, horns and dishes; optimizer; pattern, SWR and current views; 37 interface languages.</p>
+  </description>
+  <launchable type="desktop-id">@AID@.desktop</launchable>
+  <url type="homepage">https://github.com/ic8tem/YA-NEC</url>
+  <url type="bugtracker">https://github.com/ic8tem/YA-NEC/issues</url>
+  <url type="donation">https://ko-fi.com/ic8tem</url>
+  <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default"><image>https://raw.githubusercontent.com/ic8tem/YA-NEC/v@VER@/data/manuale/immagini/01_struttura_dipolo.png</image></screenshot>
+  </screenshots>
+  <releases>
+    <release version="@VER@"/>
+  </releases>
+</component>
+'''
+open(os.path.join(fp, AID + '.metainfo.xml'), 'w').write(META.replace('@AID@', AID).replace('@VER@', ver).replace('@DESC@', desc_en))
 print('descrizioni scritte in', out)
