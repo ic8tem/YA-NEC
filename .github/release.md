@@ -2,6 +2,9 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.10.2**:
+- **Importa tabella**: «Crea» non si ferma più sulla tabella DK7ZB (prima posizione vuota = 0, intestazioni su due righe, resti della griglia attaccati ai numeri, diametro dall'intestazione «(10mm)»); una cella mancante diventa rossa con il messaggio di cosa scrivere; direttori corti non più segnati in rosso; finestra al centro dello schermo.
+
 **Novità della 1.10.1**:
 - **Leggi progetto legge le tabelle** di misure (nome, posizione, una o più colonne di lunghezza per diametro, come quelle di DK7ZB): posizioni, lunghezze e diametri, anche il «(12mm)» del radiatore (manuale 28.19).
 - **Importa tabella**: immagini piccole e con il fondo colorato lette bene (prima il fondo verde cancellava il testo); la finestra si adatta allo schermo (manuale 28.20).
