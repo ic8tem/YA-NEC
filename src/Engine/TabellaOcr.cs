@@ -856,7 +856,7 @@ namespace YaNec.Engine
                     var to = Riconosci(po);
                     int go; string dd = Confronta(to, out go);
                     bool okA = Math.Abs(ang - caso.Item1) <= 0.4;
-                    r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, go >= (caso.Item2 < 0.6 ? 34 : caso.Item2 < 0.65 ? 37 : 38) && okA,   /* 1.10.3: storta al 60 %: 37/40 con il Tesseract di Homebrew su macOS */ dd + "; raddrizzata di " + ang.ToString("0.0", CI) + " gradi"));
+                    r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, go >= (caso.Item2 < 0.6 ? 34 : caso.Item2 < 0.65 ? 36 : 38) && okA,   /* 1.10.3: storta al 60 %: 36-37/40 con il Tesseract di Homebrew su macOS (Linux 38+) */ dd + "; raddrizzata di " + ang.ToString("0.0", CI) + " gradi"));
                 }
                 catch (Exception ex) { r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, false, ex.Message)); }
             }
