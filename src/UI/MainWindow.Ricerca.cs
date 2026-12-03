@@ -35,7 +35,15 @@ namespace YaNec
                 try { if (File.Exists(DocPath(d))) r.AggiungiDocumento(d, File.ReadAllLines(DocPath(d)), Lang.T(DocTitolo[d])); } catch { }
             if (fasCalc != null)
                 foreach (string[] v in fasCalc.Indice)
-                    r.AggiungiFunzione("calc", v[0], v[1], v[2] + " " + v[3] + " " + Lang.T(v[3]), Lang.T("Calcolatori") + " › " + Lang.T(v[3]));
+                {
+                    string fam = FamigliaDi(v[0]) ?? v[3];
+                    string perc = Lang.T("Calcolatori") + (string.IsNullOrEmpty(fam) ? "" : " › " + Lang.T(fam));
+                    r.AggiungiFunzione("calc", v[0], Lang.T(v[1]), v[1] + " " + v[2] + " " + Lang.T(v[2]), perc);
+                    // le varianti della voce (Dipoli: mezz'onda, V invertita, trappolato multibanda...): si aprono gia' scelte
+                    if (simpleCalcs != null)
+                        foreach (SimpleCalc sc in simpleCalcs.FindAll(c => c.Group == v[0] && !string.IsNullOrEmpty(c.Variant)))
+                            r.AggiungiFunzione("calc", sc.Key, Lang.T(sc.Variant), sc.Variant + " " + sc.Title + " " + Lang.T(sc.Title) + " " + v[1], perc + " › " + Lang.T(v[1]));
+                }
             foreach (var t in tabs)
                 if (t.Tag is string tag)
                     r.AggiungiFunzione("tab", tag, Lang.T(tag), tag, Lang.T("Linguetta"));
@@ -53,8 +61,24 @@ namespace YaNec
             Registro.Scrivi("AZIONE", "ricerca nel manuale: apri " + r.V.Percorso);
             if (popRicerca != null) popRicerca.IsOpen = false;
             if (r.V.Doc >= 0) { ApriDocumento(r.V.Doc, r.V.Chiave); return; }
-            if (r.V.Tipo == "calc") { ApriCalcolatore(r.V.Chiave); return; }
+            if (r.V.Tipo == "calc") { ApriVoceCalc(r.V.Chiave); return; }
             for (int i = 0; i < tabs.Count; i++) if ((tabs[i].Tag as string) == r.V.Chiave) { SelectTab(i); break; }
+        }
+
+        /// <summary>Calcolatore o variante (come i rimandi tra calcolatori): linguetta, famiglia, voce, variante scelta.</summary>
+        void ApriVoceCalc(string key)
+        {
+            SimpleCalc dest = simpleCalcs != null ? simpleCalcs.Find(c => c.Key == key) : null;
+            string voce = dest != null && dest.Group != null ? dest.Group : key;
+            calcVarianteVoluta = dest != null && dest.Group != null ? dest.Key : null;
+            ritornoPer = null;
+            calcPages.Remove(voce);
+            for (int i = 0; i < tabs.Count; i++) if ((tabs[i].Tag as string) == "Calcolatori") { SelectTab(i); break; }
+            if (fasCalc == null) return;
+            bool gia = fasCalc.Current == voce;
+            string fam = FamigliaDi(voce);
+            if (fam != null) ApriFamigliaCalc(fam, voce); else fasCalc.Select(voce);
+            if (gia) fasCalc.Select(voce);
         }
 
         /// <summary>Testo con le parole trovate in grassetto colorato.</summary>

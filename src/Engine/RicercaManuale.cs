@@ -229,21 +229,35 @@ namespace YaNec.Engine
         /// <summary>Testi dell'interfaccia (italiano -> altra lingua): le parole dell'altra lingua portano alle radici italiane.</summary>
         public void AggiungiTraduzioni(IEnumerable<KeyValuePair<string, string>> itAltro)
         {
+            // 1.10.4 (prova dell'interfaccia): una parola straniera porta solo alle parole italiane che stanno con lei in almeno meta'
+            // delle traduzioni (SWR -> ROS, non -> «sotto» di «ROS sotto 2»); le parole con sinonimi o gia' nel manuale non si toccano
             foreach (var kv in itAltro)
             {
-                if (string.IsNullOrEmpty(kv.Key) || string.IsNullOrEmpty(kv.Value) || kv.Key.Length > 60) continue;
-                var it = Parole(kv.Key).Select(Radice).Where(x => x.Length >= 3).ToList();
-                var al = Parole(kv.Value).Select(Radice).Where(x => x.Length >= 3).ToList();
+                if (string.IsNullOrEmpty(kv.Key) || string.IsNullOrEmpty(kv.Value) || kv.Key.Length > 60 || kv.Key == kv.Value) continue;
+                var it = Parole(kv.Key).Select(Radice).Where(x => x.Length >= 3).Distinct().ToList();
+                var al = Parole(kv.Value).Select(Radice).Where(x => x.Length >= 3).Distinct().ToList();
                 if (it.Count == 0 || al.Count == 0 || it.Count > 5 || al.Count > 6) continue;
                 foreach (string a in al)
                 {
-                    if (df.ContainsKey(a) && df[a] > 2) continue;   // parola che c'e' gia' nel manuale (stessa in italiano)
-                    HashSet<string> h;
-                    if (!estere.TryGetValue(a, out h)) estere[a] = h = new HashSet<string>();
-                    if (h.Count < 12) foreach (string i in it) h.Add(i);
+                    if (it.Contains(a) || gruppo.ContainsKey(a) || (df.ContainsKey(a) && df[a] > 2)) continue;
+                    Dictionary<string, int> c;
+                    if (!coppie.TryGetValue(a, out c)) coppie[a] = c = new Dictionary<string, int>();
+                    int n; volte.TryGetValue(a, out n); volte[a] = n + 1;
+                    foreach (string i in it) { int k; c.TryGetValue(i, out k); c[i] = k + 1; }
+                    if (n == 0) primaLunghezza[a] = it.Count;
                 }
             }
+            estere.Clear();
+            foreach (var kv in coppie)
+            {
+                int n = volte[kv.Key];
+                if (n == 1 && primaLunghezza[kv.Key] > 3) continue;
+                var h = new HashSet<string>(kv.Value.Where(x => x.Value * 2 >= n).OrderByDescending(x => x.Value).Take(4).Select(x => x.Key));
+                if (h.Count > 0) estere[kv.Key] = h;
+            }
         }
+        readonly Dictionary<string, Dictionary<string, int>> coppie = new Dictionary<string, Dictionary<string, int>>();
+        readonly Dictionary<string, int> volte = new Dictionary<string, int>(), primaLunghezza = new Dictionary<string, int>();
 
         /// <summary>Le parole della domanda con i loro sostituti (radice -> peso): sinonimi 0,9, traduzioni 0,6.</summary>
         List<Dictionary<string, double>> Domanda(string q)
