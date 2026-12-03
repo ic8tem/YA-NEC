@@ -7749,3 +7749,8 @@ Le trappole riducono banda e rendimento sulle bande basse: la perdita da Q pesa 
 Importa tabella...
 colonna
 La tabella ha piu' colonne di lunghezza (una per diametro dei tubi): scegli quella da usare. Si rilegge subito, senza rifare l'OCR.
+Cerca nel manuale (Ctrl+F)
+Cerca nel manuale d'uso, nel manuale di calcolo, nelle citazioni e tra le funzioni del programma. Parole in qualsiasi ordine, anche in inglese; Invio apre il primo risultato, le frecce scelgono, Esc chiude.
+Vai alla funzione
+Linguetta
+Invio apre, frecce scelgono, Esc chiude

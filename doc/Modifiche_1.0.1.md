@@ -425,3 +425,12 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - dalle prove Mac (prove-mac, Apple Silicon M1 virtuale con macOS 26.7 e Intel i7 con macOS 15.7: 429/429 prove dell'interfaccia su entrambi, autotest con un solo errore, avvio dal .dmg in Applicazioni con data/ e Registri/ accanto all'app, Gatekeeper rifiuta la firma ad hoc come previsto): nome dell'applicazione «YA-NEC» nella barra dei menu (era «Avalonia Application»), cartella ya-nec.iconset tolta dal .dmg, NSLocalNetworkUsageDescription nell'Info.plist (macOS chiedeva il permesso per la rete locale senza spiegazione), memoria libera «non misurata» invece di «-0.0 GB» su macOS, prova OCR storta al 60 %: 36 celle su 40 bastano (Tesseract di Homebrew su macOS: 37 su Intel, 36 o 37 su Apple Silicon da un giro all'altro; su Linux 38 o piu'). Seconde prove Mac della 1.10.3: 429/429 prove dell'interfaccia su entrambi, autotest senza altri errori, nome YA-NEC nella barra dei menu, .dmg senza ya-nec.iconset.
   - Flathub: non si invia (scelta di IC8TEM); i file restano in packaging/flathub.
 
+## 1.10.4
+- 04/12/2026 00:15, IC8TEM («Sì tutti, compila e pubblica», bozzetto della ricerca nel manuale con i punti 1-5):
+  - casella «Cerca nel manuale (Ctrl+F)» nella barra del titolo (MainWindow.Ricerca.cs): risultati mentre si scrive, Invio, frecce, Esc, clic che apre il paragrafo e lo evidenzia;
+  - motore RicercaManuale.cs (Engine): indice per paragrafo (titoli #..####, righe delle citazioni «| C12 |»), parole senza maiuscole e accenti, radici italiane e inglesi leggere, punteggio BM25 con il titolo che pesa tre volte, frammento con le parole in grassetto;
+  - sinonimi radioamatoriali, anche di piu' parole (rapporto avanti indietro = front to back = F/B);
+  - parole delle altre lingue riportate all'italiano con le traduzioni dell'interfaccia (lingua scelta e inglese);
+  - «Vai alla funzione»: calcolatori (Fascione.Indice) e linguette tra i risultati;
+  - la casella Cerca di Documenti tecnici usa la stessa ricerca (prima: testo esatto, al massimo 60 righe);
+  - autotest: tre prove (piccolo manuale di prova con sinonimi, radici, inglese; manuale vero con il tempo); manuale 28.23; 5 voci nuove in chiavi.txt ed en.txt.

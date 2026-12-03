@@ -253,6 +253,10 @@ namespace YaNec
             linCol.Children.Add(cmbTema);
             DockPanel.SetDock(linCol, Dock.Right);
             tp.Children.Add(linCol);
+            // 1.10.4 (bozzetto approvato da IC8TEM il 04/12/2026): casella «Cerca nel manuale (Ctrl+F)» sempre visibile
+            Control casRic = CasellaRicerca();
+            DockPanel.SetDock(casRic, Dock.Right);
+            tp.Children.Add(casRic);
             // cursore della grandezza delle didascalie dei grafici (90-250 %), in alto a destra
             StackPanel leg = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
             double legv = Math.Max(90, Math.Min(250, cfg.GetD("didascalie", 100)));

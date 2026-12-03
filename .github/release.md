@@ -2,6 +2,9 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.10.4**:
+- **Cerca nel manuale (Ctrl+F)**, sempre in alto a destra: parole in qualsiasi ordine, radici (trappola/trappole/trappolato), sinonimi (ROS/SWR, F/B...), anche in inglese; risultati per paragrafo con il testo evidenziato e «Vai alla funzione» per calcolatori e linguette (manuale 28.23). Tutto sul PC, senza rete.
+
 **Novità della 1.10.3**:
 - **Leggi progetto**: menu «colonna» per le tabelle con più colonne di lunghezza (per esempio DK7ZB con tubi da 10, 8 e 6 mm).
 - **Importa tabella**: il «(12mm)» scritto accanto a una lunghezza diventa il diametro di quell'elemento (radiatore DK7ZB).

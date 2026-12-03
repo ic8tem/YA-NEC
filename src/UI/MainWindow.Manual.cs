@@ -293,6 +293,7 @@ namespace YaNec
             bPdf.Margin = new Thickness(14, 0, 0, 0);
             barra.Children.Add(cerca); barra.Children.Add(bCerca); barra.Children.Add(bPdf);
 
+            // 1.10.4: stessa ricerca della casella in alto (parole in qualsiasi ordine, radici, sinonimi, punteggio per paragrafo)
             Action faiRicerca = () =>
             {
                 risultati.Children.Clear();
@@ -305,32 +306,9 @@ namespace YaNec
                 TextBlock conta = new TextBlock { FontWeight = FontWeight.SemiBold, Foreground = Pal.B(Pal.Fore), VerticalAlignment = VerticalAlignment.Center };
                 testa.Children.Add(conta);
                 risultati.Children.Add(testa);
-                int n = 0;
-                for (int d = 0; d < 3 && n < 60; d++)
-                {
-                    string cap = "";
-                    for (int i = 0; i < righe[d].Length && n < 60; i++)
-                    {
-                        string l = righe[d][i];
-                        if (l.StartsWith("## ")) cap = l.Substring(3);
-                        int p = l.IndexOf(q, StringComparison.OrdinalIgnoreCase);
-                        if (p < 0 || l.StartsWith("# ")) continue;
-                        string pezzo = l.Replace("**", "").Replace("`", "");
-                        int pp = Math.Max(0, pezzo.IndexOf(q, StringComparison.OrdinalIgnoreCase) - 50);
-                        pezzo = (pp > 0 ? "..." : "") + pezzo.Substring(pp, Math.Min(140, pezzo.Length - pp)) + (pezzo.Length - pp > 140 ? "..." : "");
-                        int dd = d; string chiave = l.StartsWith("#") ? l.TrimStart('#').Trim() : l.StartsWith("|") ? l.Trim().Trim('|').Split('|')[0].Trim() : q;
-                        if (!l.StartsWith("#") && !l.StartsWith("|")) chiave = l;
-                        Button r = new Button
-                        {
-                            Background = Brushes.Transparent, Padding = new Thickness(4, 2), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left,
-                            Content = new TextBlock { TextWrapping = TextWrapping.Wrap, Inlines = new InlineCollection { new Run(Lang.T(DocTitolo[d]) + " › " + cap + ": ") { Foreground = Pal.B(Pal.Accent) }, new Run(pezzo) { Foreground = Pal.B(Pal.Fore) } } }
-                        };
-                        r.Click += (s, e) => { scegli(dd); vai[dd](chiave); };
-                        risultati.Children.Add(r);
-                        n++;
-                    }
-                }
-                conta.Text = n == 0 ? Lang.F("Nessun risultato per «{0}»", q) : n >= 60 ? Lang.F("Primi {0} risultati per «{1}»", n, q) : Lang.F("{0} risultati per «{1}»", n, q);
+                var ris = IndiceRicerca().Cerca(q, 60).FindAll(x => x.V.Doc >= 0);
+                foreach (var r in ris) risultati.Children.Add(RigaRisultato(r, false));
+                conta.Text = ris.Count == 0 ? Lang.F("Nessun risultato per «{0}»", q) : Lang.F("{0} risultati per «{1}»", ris.Count, q);
                 boxRis.IsVisible = true;
             };
             bCerca.Click += (s, e) => faiRicerca();

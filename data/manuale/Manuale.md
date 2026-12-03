@@ -2364,3 +2364,17 @@ Idea della scheda: il calcolatore di dipoli trappolati di SP3RL (dx10antenne.pl)
 Avalonia prova da se' la scheda grafica e, se non parte, disegna in software. YA-NEC copre anche il caso peggiore: la scheda grafica parte ma il programma si chiude prima che la finestra sia rimasta aperta 8 secondi (driver difettoso). All'avvio dopo, il programma disegna in software, lo scrive nel registro (riga GRAFICA) e crea data/grafica_software.txt: cancellalo per riprovare la scheda grafica. La variabile YANEC_GRAFICA=software oppure gpu forza il modo.
 
 Quando si ruota la struttura 3D col mouse, al rilascio il registro riceve una riga GRAFICA 3D con i fotogrammi, il tempo medio e massimo di disegno, i fotogrammi al secondo e i segmenti: e' la misura che servira' per un dettaglio che si adatta al computer. Il motore di calcolo resta sul processore (la scheda grafica perderebbe precisione).
+
+### 28.23 Cerca nel manuale (1.10.4)
+
+In alto a destra, nella barra del titolo, c'e' sempre la casella **Cerca nel manuale (Ctrl+F)**: si apre con Ctrl+F da qualsiasi linguetta. Mentre si scrive compare la tendina dei risultati; **Invio** apre il primo, le **frecce** scelgono, **Esc** chiude. Il clic su un risultato apre il documento al paragrafo e lo evidenzia in giallo per due secondi.
+
+- **Parole in qualsiasi ordine**, senza badare a maiuscole e accenti; le parole si riducono alla radice, quindi «trappola», «trappole» e «trappolato» si trovano a vicenda. Basta l'inizio di una parola di almeno 4 lettere («trap» trova «trappola»).
+- **Risultati per paragrafo**, in ordine di pertinenza, dal manuale d'uso, dal manuale di calcolo e dalle citazioni: in grigio dove si trova il paragrafo, poi il titolo e un pezzo del testo con le parole cercate in grassetto. Contano di piu' le parole nel titolo e quelle rare; i paragrafi che hanno tutte le parole stanno sopra.
+- **Sinonimi radioamatoriali**: ROS e SWR, guadagno e gain, rapporto avanti-indietro e F/B (front to back), trappola e trap, radiale e radial, impedenza, balun, choke, cavo, terreno e altri.
+- **Altre lingue**: chi usa YA-NEC in inglese (o in un'altra lingua) puo' cercare con le parole dell'interfaccia: le traduzioni dei testi del programma riportano le parole all'italiano del manuale («multiband trap dipole» trova il 28.21).
+- **Vai alla funzione**: in cima ai risultati compaiono anche i calcolatori, gli strumenti e le linguette (per esempio «balun» porta ai calcolatori dei balun); il clic apre direttamente la funzione.
+
+La casella **Cerca** della linguetta Documenti tecnici usa la stessa ricerca. Tutto avviene sul computer, senza rete e senza modelli di intelligenza artificiale: l'indice si fa alla prima ricerca (qualche decina di millisecondi) e il registro ne scrive il tempo.
+
+Fonti del metodo: il punteggio e' il BM25 (S. E. Robertson, K. Sparck Jones, «Relevance weighting of search terms», 1976, e il sistema Okapi di Robertson e colleghi, anni '90), lo stesso principio dei motori di ricerca dei documenti: una parola pesa di piu' se e' rara nei paragrafi (frequenza inversa) e se compare piu' volte, con un tetto che evita che i paragrafi lunghi vincano solo perche' lunghi. La riduzione alla radice e' una versione leggera dell'idea di M. F. Porter («An algorithm for suffix stripping», 1980): Porter toglie i suffissi con regole a piu' passi per l'inglese, qui si tolgono pochi suffissi italiani e inglesi e la vocale finale, che basta per i titoli del manuale ma non e' un'analisi grammaticale.

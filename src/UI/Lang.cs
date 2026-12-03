@@ -102,6 +102,29 @@ namespace YaNec
         // il dizionario viene sostituito per intero (lettura sicura anche dai thread secondari)
         static Dictionary<string, string> map = new Dictionary<string, string>(StringComparer.Ordinal);
 
+        // 1.10.4 (ricerca nel manuale): testi italiani -> lingua attuale, e -> inglese (le parole di chi cerca in un'altra lingua
+        // si riportano all'italiano del manuale)
+        public static IEnumerable<KeyValuePair<string, string>> Mappa { get { return map; } }
+        public static Dictionary<string, string> Inglese()
+        {
+            Dictionary<string, string> m = new Dictionary<string, string>(StringComparer.Ordinal);
+            string file = FindFile("en");
+            if (file == null) return m;
+            try
+            {
+                foreach (string raw in File.ReadAllLines(file, Encoding.UTF8))
+                {
+                    string l = raw.TrimEnd('\r').TrimStart('\uFEFF');
+                    int tab = l.IndexOf('\t');
+                    if (l.StartsWith("#") || tab <= 0) continue;
+                    string val = Unescape(l.Substring(tab + 1));
+                    if (val.Trim().Length > 0) m[Unescape(l.Substring(0, tab))] = val;
+                }
+            }
+            catch { }
+            return m;
+        }
+
         public static int IndexOf(string code)
         {
             for (int i = 0; i < Languages.Length; i++) if (string.Equals(Languages[i][0], code, StringComparison.OrdinalIgnoreCase)) return i;

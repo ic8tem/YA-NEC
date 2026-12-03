@@ -35,8 +35,13 @@ namespace YaNec
             Orientation = Orientation.Vertical;
         }
 
+        // 1.10.4 (ricerca nel manuale, «Vai alla funzione»): elenco delle voci con famiglia e descrizione
+        public readonly List<string[]> Indice = new List<string[]>();   // chiave, titolo, descrizione, famiglia
+        string famigliaCorrente = "";
+
         public void Famiglia(string titolo)
         {
+            famigliaCorrente = titolo;
             Children.Add(new TextBlock
             {
                 Text = titolo, FontSize = 15, FontWeight = FontWeight.Bold, Foreground = new SolidColorBrush(FamigliaTesto),
@@ -89,6 +94,7 @@ namespace YaNec
             else if (futura) ToolTip.SetTip(b, "Prevista (bozzetto approvato), non ancora attiva in questa versione.");
             voci[key] = b;
             Children.Add(b);
+            if (!futura) Indice.Add(new[] { key, testo, ((sottotitolo ?? "") + " " + (fumetto ?? "")).Trim(), famigliaCorrente });
             return b;
         }
 

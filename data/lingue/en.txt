@@ -8198,3 +8198,8 @@ Le trappole riducono banda e rendimento sulle bande basse: la perdita da Q pesa 
 Importa tabella...	Import table...
 colonna	column
 La tabella ha piu' colonne di lunghezza (una per diametro dei tubi): scegli quella da usare. Si rilegge subito, senza rifare l'OCR.	The table has several length columns (one per tube diameter): choose the one to use. It is re-read at once, without running OCR again.
+Cerca nel manuale (Ctrl+F)	Search the manual (Ctrl+F)
+Cerca nel manuale d'uso, nel manuale di calcolo, nelle citazioni e tra le funzioni del programma. Parole in qualsiasi ordine, anche in inglese; Invio apre il primo risultato, le frecce scelgono, Esc chiude.	Searches the user manual, the calculation manual, the citations and the program's functions. Words in any order, English too; Enter opens the first result, arrows choose, Esc closes.
+Vai alla funzione	Go to the function
+Linguetta	Tab
+Invio apre, frecce scelgono, Esc chiude	Enter opens, arrows choose, Esc closes
