@@ -7746,3 +7746,6 @@ Scelte piu' di 5 bande: si usano le 5 piu' alte.
 Scegli almeno 2 bande: con una sola banda e' un dipolo semplice (Dipoli > mezz'onda).
 Le trappole riducono banda e rendimento sulle bande basse: la perdita da Q pesa dove la trappola lavora da bobina di carico (I5WHC, RR 4/2025).
 «Accorda le bande (NEC)» porta in risonanza ogni banda, sceglie il balun e riempie Z, ROS, banda a ROS 2 e perdite.
+Importa tabella...
+colonna
+La tabella ha piu' colonne di lunghezza (una per diametro dei tubi): scegli quella da usare. Si rilegge subito, senza rifare l'OCR.

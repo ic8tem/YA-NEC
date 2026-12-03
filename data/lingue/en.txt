@@ -8195,3 +8195,6 @@ Scelte piu' di 5 bande: si usano le 5 piu' alte.	More than 5 bands chosen: the 5
 Scegli almeno 2 bande: con una sola banda e' un dipolo semplice (Dipoli > mezz'onda).	Choose at least 2 bands: with a single band it is a plain dipole (Dipoles > half-wave).
 Le trappole riducono banda e rendimento sulle bande basse: la perdita da Q pesa dove la trappola lavora da bobina di carico (I5WHC, RR 4/2025).	Traps reduce bandwidth and efficiency on the low bands: the Q loss matters where the trap works as a loading coil (I5WHC, RR 4/2025).
 «Accorda le bande (NEC)» porta in risonanza ogni banda, sceglie il balun e riempie Z, ROS, banda a ROS 2 e perdite.	«Tune the bands (NEC)» brings every band to resonance, chooses the balun and fills in Z, SWR, SWR 2 bandwidth and losses.
+Importa tabella...	Import table...
+colonna	column
+La tabella ha piu' colonne di lunghezza (una per diametro dei tubi): scegli quella da usare. Si rilegge subito, senza rifare l'OCR.	The table has several length columns (one per tube diameter): choose the one to use. It is re-read at once, without running OCR again.
