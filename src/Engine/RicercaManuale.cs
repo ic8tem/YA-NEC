@@ -22,6 +22,7 @@ namespace YaNec.Engine
             public string Titolo = "";
             public string Testo = "";
             public string Tipo = "";          // funzioni: "calc" o "tab"
+            public string Descrizione;        // funzioni: testo da mostrare (Testo ha anche le parole in piu' per cercare)
             internal Dictionary<string, int> Tf = new Dictionary<string, int>();
             internal HashSet<string> NelTitolo = new HashSet<string>();
             internal int Lunghezza;
@@ -207,9 +208,9 @@ namespace YaNec.Engine
         }
 
         /// <summary>Funzione del programma (calcolatore, strumento, linguetta): si apre con «Vai alla funzione».</summary>
-        public void AggiungiFunzione(string tipo, string chiave, string titolo, string descrizione, string percorso)
+        public void AggiungiFunzione(string tipo, string chiave, string titolo, string descrizione, string percorso, string cercaAnche = null)
         {
-            Aggiungi(new Voce { Doc = -1, Tipo = tipo, Chiave = chiave, Titolo = titolo, Testo = descrizione ?? "", Percorso = percorso });
+            Aggiungi(new Voce { Doc = -1, Tipo = tipo, Chiave = chiave, Titolo = titolo, Descrizione = descrizione ?? "", Testo = (descrizione ?? "") + "\n" + (cercaAnche ?? ""), Percorso = percorso });
         }
 
         void Aggiungi(Voce v)
@@ -335,7 +336,7 @@ namespace YaNec.Engine
                 ris.Add(new Risultato { V = v, Punti = punti, Parole = evid.Distinct().ToList() });
             }
             ris = ris.OrderByDescending(r => r.Punti).Take(quanti).ToList();
-            foreach (var r in ris) r.Frammento = Frammento(r.V.Testo, r.Parole);
+            foreach (var r in ris) r.Frammento = r.V.Descrizione ?? Frammento(r.V.Testo, r.Parole);
             return ris;
         }
 

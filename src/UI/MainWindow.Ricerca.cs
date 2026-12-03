@@ -38,15 +38,15 @@ namespace YaNec
                 {
                     string fam = FamigliaDi(v[0]) ?? v[3];
                     string perc = Lang.T("Calcolatori") + (string.IsNullOrEmpty(fam) ? "" : " › " + Lang.T(fam));
-                    r.AggiungiFunzione("calc", v[0], Lang.T(v[1]), v[1] + " " + v[2] + " " + Lang.T(v[2]), perc);
+                    r.AggiungiFunzione("calc", v[0], Lang.T(v[1]), Lang.T(v[2]), perc, v[1] + " " + v[2]);
                     // le varianti della voce (Dipoli: mezz'onda, V invertita, trappolato multibanda...): si aprono gia' scelte
                     if (simpleCalcs != null)
                         foreach (SimpleCalc sc in simpleCalcs.FindAll(c => c.Group == v[0] && !string.IsNullOrEmpty(c.Variant)))
-                            r.AggiungiFunzione("calc", sc.Key, Lang.T(sc.Variant), sc.Variant + " " + sc.Title + " " + Lang.T(sc.Title) + " " + v[1], perc + " › " + Lang.T(v[1]));
+                            r.AggiungiFunzione("calc", sc.Key, Lang.T(sc.Variant), Lang.T(sc.Title), perc + " › " + Lang.T(v[1]), sc.Variant + " " + sc.Title + " " + v[1]);
                 }
             foreach (var t in tabs)
                 if (t.Tag is string tag)
-                    r.AggiungiFunzione("tab", tag, Lang.T(tag), tag, Lang.T("Linguetta"));
+                    r.AggiungiFunzione("tab", tag, Lang.T(tag), "", Lang.T("Linguetta"), tag);
             // parole dell'interfaccia in un'altra lingua -> italiano del manuale: la lingua scelta e l'inglese (sempre)
             try { if (Lang.Code != "it") r.AggiungiTraduzioni(Lang.Mappa); r.AggiungiTraduzioni(Lang.Inglese()); } catch { }
             Registro.Scrivi("CALCOLO", "ricerca nel manuale: indice di " + r.Numero + " voci in " + sw.ElapsedMilliseconds + " ms");
@@ -103,18 +103,22 @@ namespace YaNec
         {
             StackPanel sp = new StackPanel { Spacing = 1 };
             bool funz = r.V.Doc < 0;
-            sp.Children.Add(new TextBlock
+            TextBlock per = new TextBlock
             {
                 Text = funz ? "➜ " + Lang.T("Vai alla funzione") + " · " + r.V.Percorso : r.V.Percorso, FontSize = 11.5, TextTrimming = TextTrimming.CharacterEllipsis,
                 Foreground = Pal.B(funz ? Pal.Accent : Pal.Muted)
-            });
+            };
+            Lang.NonTradurre(per);
+            sp.Children.Add(per);
             TextBlock tit = new TextBlock { FontSize = 13.5, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, Inlines = new InlineCollection() };
             Evidenzia(tit.Inlines, r.V.Titolo, r.Parole, Pal.B(Pal.Fore), Pal.B(Pal.Accent));
+            Lang.NonTradurre(tit);
             sp.Children.Add(tit);
             if (!string.IsNullOrWhiteSpace(r.Frammento))
             {
                 TextBlock fr = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, MaxHeight = 34, Inlines = new InlineCollection() };
                 Evidenzia(fr.Inlines, r.Frammento, r.Parole, Pal.B(Pal.Muted), Pal.B(Pal.Fore));
+                Lang.NonTradurre(fr);
                 sp.Children.Add(fr);
             }
             Border b = new Border
