@@ -415,3 +415,6 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - Homebrew: cask ya-nec nel tap ic8tem/homebrew-tap (gia' esistente con IP-TRX-CTRL), con aggiornamento quotidiano automatico e prove di installazione su Mac Apple Silicon e Intel;
   - Flathub: come per IP-DESK-CTRL, compilazione dai sorgenti del tag con il .NET 8 dell'SDK di Flathub (packaging/flathub/make-flathub.sh, workflow flathub-files che prepara manifest, pacchetti NuGet, desktop e metainfo e prova flatpak-builder); id io.github.ic8tem.YA-NEC. Il file Flatpak generato da genera.py (dai binari della Release) e' stato tolto: Flathub vuole la compilazione dai sorgenti.
 
+## Prove su macOS (03/12/2026)
+- 03/12/2026 14:41, IC8TEM («si procedi»): nuovo workflow prove-mac (a mano) su Mac virtuali di GitHub, Apple Silicon (macos-latest) e Intel (macos-15-intel): compilazione, autotest con Tesseract di Homebrew, prove dell'interfaccia, poi il .dmg come lo usa un utente (cartella YA-NEC in Applicazioni, giudizio di Gatekeeper con la quarantena del browser, avvio, scrittura in data/ e Registri/, schermata). Risultati nella Release in bozza «anteprima» con -mac- nel nome, accanto a quelli di Linux.
+

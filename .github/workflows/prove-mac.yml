@@ -1,0 +1,108 @@
+# YA-NEC - prove su macOS (IC8TEM 03/12/2026 «prove su mac le possiamo fare?» / «si procedi»): Apple Silicon e Intel.
+# Compila, autotest, prove dell'interfaccia, poi il .dmg come lo usa un utente (cartella YA-NEC in Applicazioni, avvio,
+# scrittura in data/, controllo di Gatekeeper, schermata). I risultati vanno nella Release in bozza "anteprima", accanto a
+# quelli di Linux (si sostituiscono solo i file -mac-). Si avvia a mano.
+name: prove-mac
+
+on:
+  workflow_dispatch:
+    inputs:
+      prove:
+        description: "prove dell'interfaccia (circa 30 minuti)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: osx-arm64, nome: apple-silicon, os: macos-latest }
+          - { rid: osx-x64,   nome: intel,         os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Compila
+        run: |
+          VER=$(tr -d ' \r\n' < VERSION)
+          dotnet publish YA-NEC.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:Version=$VER -o pub/YA-NEC
+          codesign --force -s - pub/YA-NEC/YA-NEC; for f in pub/YA-NEC/lib/*.dylib; do codesign --force -s - "$f" || true; done
+          echo "macOS $(sw_vers -productVersion) $(uname -m), $(sysctl -n machdep.cpu.brand_string)" > sistema-mac-${{ matrix.nome }}.txt
+          system_profiler SPDisplaysDataType | sed -n '1,25p' >> sistema-mac-${{ matrix.nome }}.txt || true
+          cat sistema-mac-${{ matrix.nome }}.txt
+      - name: Autotest (con Tesseract per le prove OCR)
+        run: |
+          brew install tesseract coreutils > /dev/null 2>&1 || true
+          which tesseract gtimeout || true
+          chmod +x pub/YA-NEC/YA-NEC
+          gtimeout 1200 ./pub/YA-NEC/YA-NEC --autotest > autotest-mac-${{ matrix.nome }}.txt 2>&1 || true
+          tail -40 autotest-mac-${{ matrix.nome }}.txt
+      - name: Prove dell'interfaccia
+        if: ${{ inputs.prove }}
+        run: |
+          ./pub/YA-NEC/YA-NEC --prove-interfaccia > /dev/null 2>&1 &
+          P=$!; for i in $(seq 1 180); do sleep 10; kill -0 $P 2>/dev/null || break; done; kill $P 2>/dev/null || true
+          cp pub/YA-NEC/data/prove_interfaccia.txt prove_interfaccia-mac-${{ matrix.nome }}.txt 2>/dev/null || echo "prove non concluse" > prove_interfaccia-mac-${{ matrix.nome }}.txt
+          tail -8 prove_interfaccia-mac-${{ matrix.nome }}.txt
+      - name: .dmg come lo usa un utente
+        run: |
+          VER=$(tr -d ' \r\n' < VERSION)
+          R=dmg-mac-${{ matrix.nome }}.txt
+          rm -rf pulito && mkdir pulito && cp -a pub/YA-NEC pulito/YA-NEC
+          rm -rf pulito/YA-NEC/data/prove pulito/YA-NEC/data/config.ini pulito/YA-NEC/Registri pulito/YA-NEC/data/prove_interfaccia.txt
+          bash installer/macos/dmg.sh "$PWD/pulito/YA-NEC" "$VER" mac-${{ matrix.nome }} "$PWD/dmg" > /dev/null
+          D=$(hdiutil attach -nobrowse "dmg/YA-NEC-$VER-mac-${{ matrix.nome }}.dmg" | tail -1 | awk -F'\t' '{print $NF}')
+          echo "dmg montato in: $D" > $R; ls "$D" >> $R
+          sudo rm -rf /Applications/YA-NEC; cp -a "$D/YA-NEC" /Applications/; hdiutil detach "$D" > /dev/null
+          # come se il .dmg fosse stato scaricato dal browser: attributo di quarantena, poi il giudizio di Gatekeeper
+          xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;" /Applications/YA-NEC/YA-NEC.app || true
+          echo "--- Gatekeeper (atteso: rifiutato, firma ad hoc senza certificato Apple)" >> $R
+          spctl --assess --type execute -vv /Applications/YA-NEC/YA-NEC.app >> $R 2>&1 || true
+          codesign -dv /Applications/YA-NEC/YA-NEC.app >> $R 2>&1 || true
+          # avvio come dopo "Apri comunque": senza quarantena
+          xattr -dr com.apple.quarantine /Applications/YA-NEC || true
+          open /Applications/YA-NEC/YA-NEC.app
+          sleep 40
+          echo "--- processo dopo 40 s" >> $R
+          pgrep -fl "YA-NEC.app/Contents/MacOS/YA-NEC" >> $R || echo "NON IN ESECUZIONE" >> $R
+          screencapture -x schermata-mac-${{ matrix.nome }}.png || true
+          echo "--- scritto accanto all'app (data/ e Registri/)" >> $R
+          ls -la /Applications/YA-NEC /Applications/YA-NEC/Registri 2>&1 | head -40 >> $R
+          ls -la /Applications/YA-NEC/data/config.ini >> $R 2>&1 || true
+          f=$(ls -t /Applications/YA-NEC/Registri/* 2>/dev/null | head -1); [ -n "$f" ] && { echo "--- registro: $f" >> $R; head -40 "$f" >> $R; }
+          pkill -f "YA-NEC.app/Contents/MacOS/YA-NEC" || true
+          cat $R
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prove-mac-${{ matrix.nome }}
+          path: |
+            *-mac-${{ matrix.nome }}.txt
+            schermata-mac-${{ matrix.nome }}.png
+
+  carica:
+    needs: [ mac ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prove-mac-*
+          merge-multiple: true
+      - name: Release in bozza "anteprima"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l
+          id=$(gh api repos/${{ github.repository }}/releases --jq '.[] | select(.draft and .name=="anteprima") | .id' | head -1)
+          if [ -z "$id" ]; then id=$(gh api repos/${{ github.repository }}/releases -X POST -f tag_name=anteprima -f name=anteprima -F draft=true -f target_commitish=${{ github.sha }} --jq .id); fi
+          for a in $(gh api repos/${{ github.repository }}/releases/$id/assets --jq '.[] | select(.name | test("-mac-")) | .id'); do gh api -X DELETE repos/${{ github.repository }}/releases/assets/$a; done
+          for f in *-mac-*; do
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary @"$f" "https://uploads.github.com/repos/${{ github.repository }}/releases/$id/assets?name=$f" > /dev/null
+          done
