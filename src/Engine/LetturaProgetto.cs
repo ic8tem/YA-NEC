@@ -121,7 +121,7 @@ namespace YaNec.Engine
         public static List<ElementoLetto> Analizza(PaginaLetta pg, int unita)
         {
             // 1.10.1: prima si prova a leggerla come tabella (nome, posizione, una o piu' colonne di lunghezza, es. DK7ZB)
-            Nota = "";
+            Nota = ""; ColonneLunghezza = new List<string>();
             var tab = AnalizzaTabella(pg, unita, ColonnaLunghezza);
             if (tab != null) return tab;
             var el = new List<ElementoLetto>();
@@ -268,6 +268,8 @@ namespace YaNec.Engine
         public static string Nota = "";
         /// <summary>Tabella con piu' colonne di lunghezza (una per diametro): indice della colonna da usare (0 = la prima a sinistra).</summary>
         public static int ColonnaLunghezza = 0;
+        /// <summary>1.10.3 (bozzetto approvato da IC8TEM il 03/12/2026): voci del menu «colonna» quando la tabella ha piu' colonne di lunghezza.</summary>
+        public static List<string> ColonneLunghezza = new List<string>();
         static readonly Regex ReDiamTesto = new Regex(@"\(?\s*[øØ]?\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|""|in)\s*\)?", RegexOptions.Compiled);
 
         /// <summary>1.10.1 (segnalazione di IC8TEM del 01/12/2026, tabella DK7ZB 16 el. 432 MHz letta come disegno): pagina che e' una tabella
@@ -355,6 +357,10 @@ namespace YaNec.Engine
                 if (tutti.Count == lung.Count) diamCol = tutti;
             }
             double diam = diamCol[lung.IndexOf(kL)];
+            {
+                string uu = Unita[Math.Max(0, Math.Min(Unita.Length - 1, unita))];
+                ColonneLunghezza = diamCol.Select((x, i) => "lunghezza " + (i + 1) + (double.IsNaN(x) ? "" : " - tubi da " + Fmt(x) + " " + uu)).ToList();
+            }
             // tabella vera: posizione e lunghezza sulla stessa riga quasi sempre (nei disegni come l'XR-5 la posizione sta sulla riga del titolo)
             var conPos = new HashSet<Riga>(colonne[kPos].Select(q => q.Item1));
             var conL = colonne[kL].Select(q => q.Item1).Distinct().ToList();

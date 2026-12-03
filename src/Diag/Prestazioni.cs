@@ -165,7 +165,7 @@ namespace YaNec
             sb.AppendLine("Processore:  " + Prova(NomeProcessore) + ", " + Environment.ProcessorCount + " processori logici");
             sb.AppendLine("Grafica:     " + Prova(SchedaGrafica));
             long tot = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
-            sb.AppendLine("Memoria:     " + (tot / 1073741824.0).ToString("0.0", CI) + " GB totali, " + Prova(() => (RamLibera() / 1073741824.0).ToString("0.0", CI) + " GB liberi all'avvio"));
+            sb.AppendLine("Memoria:     " + (tot / 1073741824.0).ToString("0.0", CI) + " GB totali, " + Prova(() => { long lb = RamLibera(); return lb < 0 ? "memoria libera non misurata su questo sistema" : (lb / 1073741824.0).ToString("0.0", CI) + " GB liberi all'avvio"; }));   // 1.10.3: su macOS era "-0.0 GB liberi"
             sb.AppendLine("Disco:       " + Prova(Disco));
             sb.AppendLine("Programma:   " + AppPaths.AppDir);
             return sb.ToString();

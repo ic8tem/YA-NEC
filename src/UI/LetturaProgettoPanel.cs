@@ -35,7 +35,8 @@ namespace YaNec
         PaginaLetta pagina;     // pagina analizzata (testo o OCR)
         readonly List<Riga> righe = new List<Riga>();
 
-        ComboBox cbPagine, cbUnita;
+        ComboBox cbPagine, cbUnita, cbColonna;
+        StackPanel spColonna;
         TextBox tbFreq;
         TextBlock tFile, tStato;
         Vista vista;
@@ -73,13 +74,26 @@ namespace YaNec
             barra.Children.Add(cbPagine);
             barra.Children.Add(new TextBlock { Text = "unità", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 4) });
             cbUnita = new ComboBox { ItemsSource = LetturaProgetto.Unita, SelectedIndex = 0, Margin = new Thickness(0, 0, 12, 4) };
-            cbUnita.SelectionChanged += (s, e) => { if (!caricamento && pagina != null) Riempi(LetturaProgetto.Analizza(pagina, cbUnita.SelectedIndex)); };
+            cbUnita.SelectionChanged += (s, e) => { if (!caricamento && pagina != null) MostraLettura(); };
             barra.Children.Add(cbUnita);
             barra.Children.Add(new TextBlock { Text = "frequenza più alta", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 4) });
             tbFreq = new TextBox { Text = "30", Width = 70, Margin = new Thickness(0, 0, 4, 4) };
             ToolTip.SetTip(tbFreq, "Per i segmenti del modello (circa lambda/40). Con una multibanda: la banda più alta.");
             barra.Children.Add(tbFreq);
-            barra.Children.Add(new TextBlock { Text = "MHz", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 4) });
+            barra.Children.Add(new TextBlock { Text = "MHz", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 4) });
+            // 1.10.3 (bozzetto approvato da IC8TEM il 03/12/2026): tabella con piu' colonne di lunghezza (DK7ZB: tubi da 10, 8, 6 mm)
+            cbColonna = new ComboBox { MinWidth = 200, Margin = new Thickness(0, 0, 0, 0) };
+            cbColonna.SelectionChanged += (s, e) =>
+            {
+                if (caricamento || pagina == null || cbColonna.SelectedIndex < 0) return;
+                LetturaProgetto.ColonnaLunghezza = cbColonna.SelectedIndex;
+                MostraLettura();
+            };
+            spColonna = new StackPanel { Orientation = Orientation.Horizontal, IsVisible = false, Margin = new Thickness(0, 0, 4, 4) };
+            spColonna.Children.Add(new TextBlock { Text = "colonna", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+            spColonna.Children.Add(cbColonna);
+            ToolTip.SetTip(spColonna, "La tabella ha piu' colonne di lunghezza (una per diametro dei tubi): scegli quella da usare. Si rilegge subito, senza rifare l'OCR.");
+            barra.Children.Add(spColonna);
             testa.Children.Add(barra);
             tStato = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(P.CGrigio), FontSize = 12.5,
                 Text = "Apri il manuale o il disegno della direttiva: YA-NEC legge le posizioni sul boom e i tubi (diametro × lunghezza) di ogni elemento. Il file resta tuo: YA-NEC non lo copia." };
@@ -202,11 +216,27 @@ namespace YaNec
             double f = LetturaProgetto.FrequenzaDalTesto(pagine.SelectMany(q => q.Parole.Select(w => w.Testo)).Concat(pagina.Parole.Select(w => w.Testo)));
             if (f > 0) tbFreq.Text = f.ToString("0.##", CI);
             vista.Imposta(pagina, null);
+            LetturaProgetto.ColonnaLunghezza = 0;
+            var el = MostraLettura();
+            Registro.Scrivi("AZIONE", "leggi progetto: " + pagina.Descrizione + ", " + el.Count + " elementi, " + el.Count(e => e.Dubbi.Count > 0) + " da controllare");
+        }
+
+        List<ElementoLetto> MostraLettura()
+        {
             var el = LetturaProgetto.Analizza(pagina, cbUnita.SelectedIndex);
             Riempi(el);
             int dubbi = el.Count(e => e.Dubbi.Count > 0);
             tStato.Text = (pagina.DaOcr ? "Letto con l'OCR: " : "Letto dal testo del PDF: ") + el.Count + " elementi" + (dubbi > 0 ? ", " + dubbi + " da controllare (in giallo)" : "") + ". " + (LetturaProgetto.Nota.Length > 0 ? LetturaProgetto.Nota + " " : "") + "Clic su una riga: i suoi numeri si accendono nel disegno.";
-            Registro.Scrivi("AZIONE", "leggi progetto: " + pagina.Descrizione + ", " + el.Count + " elementi, " + dubbi + " da controllare");
+            caricamento = true;
+            var voci = LetturaProgetto.ColonneLunghezza;
+            spColonna.IsVisible = voci.Count > 1;
+            if (voci.Count > 1)
+            {
+                cbColonna.ItemsSource = voci.ToList();
+                cbColonna.SelectedIndex = Math.Max(0, Math.Min(voci.Count - 1, LetturaProgetto.ColonnaLunghezza));
+            }
+            caricamento = false;
+            return el;
         }
 
         // ------------------------------------------------------------------------------------------ tabella

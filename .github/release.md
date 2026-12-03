@@ -2,6 +2,12 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.10.3**:
+- **Leggi progetto**: menu «colonna» per le tabelle con più colonne di lunghezza (per esempio DK7ZB con tubi da 10, 8 e 6 mm).
+- **Importa tabella**: il «(12mm)» scritto accanto a una lunghezza diventa il diametro di quell'elemento (radiatore DK7ZB).
+- **macOS**: provato su Mac Apple Silicon e Intel (autotest e prove dell'interfaccia); nome «YA-NEC» nella barra dei menu; il .dmg non contiene più la cartella dell'icona; spiegazione per il permesso «rete locale».
+- **Homebrew**: `brew install --cask ic8tem/tap/ya-nec`.
+
 **Novità della 1.10.2**:
 - **Importa tabella**: «Crea» non si ferma più sulla tabella DK7ZB (prima posizione vuota = 0, intestazioni su due righe, resti della griglia attaccati ai numeri, diametro dall'intestazione «(10mm)»); una cella mancante diventa rossa con il messaggio di cosa scrivere; direttori corti non più segnati in rosso; finestra al centro dello schermo.
 

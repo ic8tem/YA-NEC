@@ -418,3 +418,10 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
 ## Prove su macOS (03/12/2026)
 - 03/12/2026 14:41, IC8TEM («si procedi»): nuovo workflow prove-mac (a mano) su Mac virtuali di GitHub, Apple Silicon (macos-latest) e Intel (macos-15-intel): compilazione, autotest con Tesseract di Homebrew, prove dell'interfaccia, poi il .dmg come lo usa un utente (cartella YA-NEC in Applicazioni, giudizio di Gatekeeper con la quarantena del browser, avvio, scrittura in data/ e Registri/, schermata). Risultati nella Release in bozza «anteprima» con -mac- nel nome, accanto a quelli di Linux.
 
+## 1.10.3
+- 03/12/2026 14:4x, IC8TEM (risposte alle 4 domande: Flathub lasciato stare; menu della colonna con bozzetto, approvato alle 14:54; radiatore 12 mm in Importa tabella; 1.10.3 se le prove passano):
+  - Leggi progetto: menu «colonna» (visibile solo con piu' colonne di lunghezza), rilettura senza OCR; LetturaProgetto.ColonneLunghezza;
+  - Importa tabella: "(12mm)" nella cella della lunghezza = diametro di quell'elemento se non c'e' una colonna dei diametri;
+  - dalle prove Mac (prove-mac, Apple Silicon M1 virtuale con macOS 26.7 e Intel i7 con macOS 15.7: 429/429 prove dell'interfaccia su entrambi, autotest con un solo errore, avvio dal .dmg in Applicazioni con data/ e Registri/ accanto all'app, Gatekeeper rifiuta la firma ad hoc come previsto): nome dell'applicazione «YA-NEC» nella barra dei menu (era «Avalonia Application»), cartella ya-nec.iconset tolta dal .dmg, NSLocalNetworkUsageDescription nell'Info.plist (macOS chiedeva il permesso per la rete locale senza spiegazione), memoria libera «non misurata» invece di «-0.0 GB» su macOS, prova OCR storta al 60 %: 37 celle su 40 bastano (Tesseract di Homebrew).
+  - Flathub: non si invia (scelta di IC8TEM); i file restano in packaging/flathub.
+

@@ -17,7 +17,7 @@ cp -a "$SRC/YA-NEC" "$A/MacOS/"; cp -a "$SRC/lib" "$A/MacOS/" 2>/dev/null || tru
 for f in "$SRC"/*; do b=$(basename "$f"); case "$b" in YA-NEC|lib) ;; *) cp -a "$f" "$C/";; esac; done
 touch "$C/installato-da-pacchetto"
 # icona .icns dal PNG 1024
-I="$W/ya-nec.iconset"; mkdir -p "$I"
+I="$(mktemp -d)/ya-nec.iconset"; mkdir -p "$I"   # 1.10.3: fuori da $W, prima finiva dentro il .dmg (prove-mac del 03/12/2026)
 for s in 16 32 128 256 512; do
   sips -z $s $s "$RADICE/assets/ya-nec-1024.png" --out "$I/icon_${s}x${s}.png" >/dev/null
   d=$((s*2)); sips -z $d $d "$RADICE/assets/ya-nec-1024.png" --out "$I/icon_${s}x${s}@2x.png" >/dev/null
@@ -37,6 +37,7 @@ cat > "$A/Info.plist" <<EOP
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>LSMinimumSystemVersion</key><string>10.15</string>
+<key>NSLocalNetworkUsageDescription</key><string>YA-NEC can talk to programs and rotators on your local network (UDP).</string>
 </dict></plist>
 EOP
 chmod +x "$A/MacOS/YA-NEC"

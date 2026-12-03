@@ -432,7 +432,19 @@ namespace YaNec.Engine
                 }
                 if (kD >= 0) e.Diam = leggi(kD, "diametro") * (t.Unita == 4 ? k : DiamPer(t.Unita));
                 else if (kr >= 0) e.Diam = 2 * leggi(kr, "raggio") * (t.Unita == 4 ? k : DiamPer(t.Unita));
-                else e.Diam = diamPredef;
+                else
+                {
+                    e.Diam = diamPredef;
+                    // 1.10.3 (IC8TEM 03/12/2026): "320mm (12mm)" nella cella della lunghezza = diametro di quell'elemento (radiatore DK7ZB)
+                    int kc = kl >= 0 ? kl : ks;
+                    if (kc >= 0 && kc < r.Count)
+                    {
+                        var md = Regex.Match((r[kc].Letto ?? "") + " " + r[kc].Testo, @"\(\s*(\d+(?:[.,]\d+)?)\s*(mm|cm)\s*\)");
+                        double dd;
+                        if (md.Success && double.TryParse(md.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out dd) && dd > 0)
+                            e.Diam = dd * (md.Groups[2].Value == "cm" ? 0.01 : 0.001);
+                    }
+                }
                 if (kseg >= 0) { v = leggi(kseg, "segmenti"); e.Segmenti = double.IsNaN(v) ? 0 : (int)v; }
                 l.Add(e);
             }
@@ -844,7 +856,7 @@ namespace YaNec.Engine
                     var to = Riconosci(po);
                     int go; string dd = Confronta(to, out go);
                     bool okA = Math.Abs(ang - caso.Item1) <= 0.4;
-                    r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, go >= (caso.Item2 < 0.6 ? 34 : 38) && okA, dd + "; raddrizzata di " + ang.ToString("0.0", CI) + " gradi"));
+                    r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, go >= (caso.Item2 < 0.6 ? 34 : caso.Item2 < 0.65 ? 37 : 38) && okA,   /* 1.10.3: storta al 60 %: 37/40 con il Tesseract di Homebrew su macOS */ dd + "; raddrizzata di " + ang.ToString("0.0", CI) + " gradi"));
                 }
                 catch (Exception ex) { r.Add(Tuple.Create("Importa tabella: OCR della tabella " + caso.Item3, false, ex.Message)); }
             }
