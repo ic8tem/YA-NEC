@@ -226,6 +226,11 @@ namespace YaNec
                     // non dentro una parte gia' tradotta
                     int a = t.LastIndexOf('\u0001', i), b = t.LastIndexOf('\u0002', i);
                     if (a > b) { i = t.IndexOf(kv.Key, i + 1, StringComparison.Ordinal); continue; }
+                    // 1.10.4 (Claude, miglioria di mia iniziativa vista nella prova della ricerca): solo parole intere; il frammento "lato "
+                    // cambiava "trappolato multibanda" in "trapposide multibanda"
+                    bool dentro = (char.IsLetter(kv.Key[0]) && i > 0 && char.IsLetter(t[i - 1]))
+                        || (char.IsLetter(kv.Key[kv.Key.Length - 1]) && i + kv.Key.Length < t.Length && char.IsLetter(t[i + kv.Key.Length]));
+                    if (dentro) { i = t.IndexOf(kv.Key, i + 1, StringComparison.Ordinal); continue; }
                     string v = "\u0001" + kv.Value + "\u0002";
                     t = t.Substring(0, i) + v + t.Substring(i + kv.Key.Length);
                     cambiato = true;

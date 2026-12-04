@@ -103,12 +103,9 @@ namespace YaNec
         {
             StackPanel sp = new StackPanel { Spacing = 1 };
             bool funz = r.V.Doc < 0;
-            TextBlock per = new TextBlock
-            {
-                Text = funz ? "➜ " + Lang.T("Vai alla funzione") + " · " + r.V.Percorso : r.V.Percorso, FontSize = 11.5, TextTrimming = TextTrimming.CharacterEllipsis,
-                Foreground = Pal.B(funz ? Pal.Accent : Pal.Muted)
-            };
-            Lang.NonTradurre(per);
+            TextBlock per = new TextBlock { FontSize = 11.5, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = Pal.B(funz ? Pal.Accent : Pal.Muted) };
+            Lang.NonTradurre(per);   // prima del testo: i titoli del manuale restano come sono
+            per.Text = funz ? "➜ " + Lang.T("Vai alla funzione") + " · " + r.V.Percorso : r.V.Percorso;
             sp.Children.Add(per);
             TextBlock tit = new TextBlock { FontSize = 13.5, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, Inlines = new InlineCollection() };
             Evidenzia(tit.Inlines, r.V.Titolo, r.Parole, Pal.B(Pal.Fore), Pal.B(Pal.Accent));

@@ -435,3 +435,4 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - la casella Cerca di Documenti tecnici usa la stessa ricerca (prima: testo esatto, al massimo 60 righe);
   - varianti dei calcolatori tra i risultati (Dipoli › trappolato multibanda si apre gia' scelto); traduzioni ripulite: una parola straniera porta solo alle parole italiane che stanno con lei in almeno meta' delle traduzioni (dalla prova dell'interfaccia: «swr» portava anche a «sotto»);
   - autotest: tre prove (piccolo manuale di prova con sinonimi, radici, inglese; manuale vero con il tempo); manuale 28.23; 5 voci nuove in chiavi.txt ed en.txt.
+  - traduzione a frammenti (Lang.Frammenti) solo su parole intere (miglioria di Claude vista nella prova: in inglese «trappolato multibanda» diventava «trapposide multibanda» per il frammento «lato »); i testi dei risultati della ricerca non passano dalla traduzione a frammenti.
