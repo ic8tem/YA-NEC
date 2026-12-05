@@ -1,0 +1,316 @@
+// YA-NEC 1.11.0 - Scheda PDF dell'antenna: dati per la linguetta "Scheda PDF" (bozzetto approvato da IC8TEM il 05/12/2026 15:05,
+// «via: il bozzetto va bene», con il modello 11 el. 144 MHz doppia polarizzazione). Dal modello: asse del boom, elementi (anche a piu'
+// fili), serie di elementi per orientamento (H, V, +45, -45: la seconda polarizzazione), elemento alimentato, fori sul boom in ordine
+// dalla coda con la distanza dal foro prima e lo spazio libero tra i bordi (avviso sotto la soglia, 10 mm di base: richiesta IC8TEM
+// 05/12/2026 15:04), correzione del boom con le stesse formule del calcolatore (DL6WU/G3SEK, SM5BSZ, DG7YBN), unita' di misura.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Numerics;
+
+namespace YaNec.Engine
+{
+    public class ElementoScheda
+    {
+        public int Serie;
+        public string Nome = "";
+        public double Pos, Lung, Diam;            // m: posizione lungo il boom (coordinata del modello), lunghezza totale, diametro al centro
+        public bool DiamVaria;                    // tubi a gradini
+        public bool Alimentato;
+        public List<int> Tag = new List<int>();
+        public double Corr;                       // m: correzione del boom (0 se non scelta)
+        public double[] A = new double[3], B = new double[3];   // estremi (per la vista 3D)
+    }
+
+    public class SerieScheda
+    {
+        public string Nome = "";
+        public double Angolo;                     // gradi, 0..180, dall'asse orizzontale perpendicolare al boom
+        public bool Alimentata;
+        public List<ElementoScheda> El = new List<ElementoScheda>();
+    }
+
+    public class ForoScheda
+    {
+        public ElementoScheda E;
+        public double Prog, Delta = double.NaN, Libero = double.NaN;   // m
+        public bool Avviso;
+    }
+
+    public class SchedaAntenna
+    {
+        static readonly CultureInfo CI = CultureInfo.InvariantCulture;
+        public static readonly string[] Unita = { "mm", "cm", "m", "pollici", "λ" };
+        public static readonly string[] Montaggi = { "passante conduttivo", "passante isolato", "sopra il boom, isolato", "sopra il boom, staffa" };
+
+        public int AsseBoom;                      // 0 x, 1 y, 2 z
+        public int AsseU = 1, AsseV = 2;          // assi perpendicolari al boom (U orizzontale se possibile)
+        public double[] CentroBoom = new double[3];
+        public List<SerieScheda> Serie = new List<SerieScheda>();
+        public List<ForoScheda> Fori = new List<ForoScheda>();
+        public List<string> Avvisi = new List<string>();
+        public double Coda, Testa;                // m: prima e ultima posizione
+        public int AltriFili;                     // fili che non sono elementi (boom, alimentazione, radiali...)
+        public List<MmanaExport.Wire> Fili = new List<MmanaExport.Wire>();
+
+        public double Lunghezza { get { return Testa - Coda; } }
+        public IEnumerable<ElementoScheda> Elementi { get { return Serie.SelectMany(s => s.El); } }
+
+        static double C(MmanaExport.Wire w, int a, bool fine) { return a == 0 ? (fine ? w.X2 : w.X1) : a == 1 ? (fine ? w.Y2 : w.Y1) : (fine ? w.Z2 : w.Z1); }
+
+        /// <summary>Elementi e serie dal modello; null se non si riconosce un boom con almeno due elementi.</summary>
+        public static SchedaAntenna Analizza(NecModel m, SegmentGeometry g)
+        {
+            if (g == null || g.N == 0) return null;
+            var s = new SchedaAntenna();
+            s.Fili = MmanaExport.Wires(g);
+            if (s.Fili.Count < 2) return null;
+            // asse del boom: quello lungo cui i centri dei fili si spargono di piu', tra i fili che lo attraversano di traverso
+            double best = -1;
+            for (int a = 0; a < 3; a++)
+            {
+                var c = s.Fili.Where(w => Math.Abs(C(w, a, true) - C(w, a, false)) < 0.3 * Lung(w)).Select(w => (C(w, a, true) + C(w, a, false)) / 2).ToList();
+                if (c.Count < 2) continue;
+                double sp = c.Max() - c.Min();
+                if (sp > best) { best = sp; s.AsseBoom = a; }
+            }
+            if (best <= 0) return null;
+            int ab = s.AsseBoom;
+            // U orizzontale (x o y), V verticale (z) se il boom e' orizzontale
+            if (ab == 0) { s.AsseU = 1; s.AsseV = 2; } else if (ab == 1) { s.AsseU = 0; s.AsseV = 2; } else { s.AsseU = 0; s.AsseV = 1; }
+            // elementi: fili di traverso, raggruppati per posizione sul boom (3 mm) e orientamento (5 gradi)
+            var gruppi = new Dictionary<string, List<MmanaExport.Wire>>();
+            var ordine = new List<string>();
+            foreach (var w in s.Fili)
+            {
+                double l = Lung(w);
+                if (l <= 0 || Math.Abs(C(w, ab, true) - C(w, ab, false)) > 0.3 * l) { s.AltriFili++; continue; }
+                double pos = (C(w, ab, true) + C(w, ab, false)) / 2;
+                double du = C(w, s.AsseU, true) - C(w, s.AsseU, false), dv = C(w, s.AsseV, true) - C(w, s.AsseV, false);
+                double ang = Math.Atan2(dv, du) * 180 / Math.PI; if (ang < 0) ang += 180; if (ang >= 177.5) ang -= 180;
+                string key = Math.Round(pos / 0.003).ToString(CI) + "|" + Math.Round(ang / 5).ToString(CI);
+                List<MmanaExport.Wire> lw;
+                if (!gruppi.TryGetValue(key, out lw)) { gruppi[key] = lw = new List<MmanaExport.Wire>(); ordine.Add(key); }
+                lw.Add(w);
+            }
+            // centro del boom: media dei centri degli elementi sugli assi U e V
+            var tutti = gruppi.Values.SelectMany(x => x).ToList();
+            if (tutti.Count == 0) return null;
+            s.CentroBoom[s.AsseU] = tutti.Average(w => (C(w, s.AsseU, true) + C(w, s.AsseU, false)) / 2);
+            s.CentroBoom[s.AsseV] = tutti.Average(w => (C(w, s.AsseV, true) + C(w, s.AsseV, false)) / 2);
+            var fed = new HashSet<int>((m?.Sources ?? new List<SourceSpec>()).Select(x => x.Tag));
+            foreach (string key in ordine)
+            {
+                var lw = gruppi[key];
+                double du = 0, dv = 0;
+                foreach (var w in lw) { double a = C(w, s.AsseU, true) - C(w, s.AsseU, false), b = C(w, s.AsseV, true) - C(w, s.AsseV, false); if (a * du + b * dv < 0) { a = -a; b = -b; } du += a; dv += b; }
+                double n = Math.Sqrt(du * du + dv * dv); du /= n; dv /= n;
+                double ang = Math.Atan2(dv, du) * 180 / Math.PI; if (ang < 0) ang += 180; if (ang >= 177.5) ang -= 180;
+                // estensione lungo la direzione dell'elemento
+                double mn = double.MaxValue, mx = double.MinValue;
+                foreach (var w in lw)
+                    foreach (bool f in new[] { false, true })
+                    {
+                        double t = C(w, s.AsseU, f) * du + C(w, s.AsseV, f) * dv;
+                        mn = Math.Min(mn, t); mx = Math.Max(mx, t);
+                    }
+                var e = new ElementoScheda { Pos = lw.Average(w => (C(w, ab, true) + C(w, ab, false)) / 2), Lung = mx - mn };
+                // diametro del filo piu' vicino al boom
+                var centrale = lw.OrderBy(w => DistanzaDalBoom(s, w)).First();
+                e.Diam = 2 * centrale.R;
+                e.DiamVaria = lw.Any(w => Math.Abs(w.R - centrale.R) > 1e-6);
+                e.Tag = lw.Select(w => w.Tag).Distinct().ToList();
+                e.Alimentato = e.Tag.Any(fed.Contains);
+                double cu = s.CentroBoom[s.AsseU], cv = s.CentroBoom[s.AsseV];
+                e.A[ab] = e.Pos; e.B[ab] = e.Pos;
+                e.A[s.AsseU] = cu + du * (mn - (cu * du + cv * dv)); e.A[s.AsseV] = cv + dv * (mn - (cu * du + cv * dv));
+                e.B[s.AsseU] = cu + du * (mx - (cu * du + cv * dv)); e.B[s.AsseV] = cv + dv * (mx - (cu * du + cv * dv));
+                var se = s.Serie.FirstOrDefault(x => Math.Abs(x.Angolo - ang) < 5 || Math.Abs(Math.Abs(x.Angolo - ang) - 180) < 5);
+                if (se == null) { se = new SerieScheda { Angolo = ang }; s.Serie.Add(se); }
+                se.El.Add(e);
+            }
+            s.Serie = s.Serie.Where(x => x.El.Count > 0).OrderByDescending(x => x.El.Count).ThenBy(x => x.Angolo).ToList();
+            if (!s.Serie.Any(x => x.El.Count >= 2)) return null;
+            for (int i = 0; i < s.Serie.Count; i++)
+            {
+                var se = s.Serie[i];
+                se.El = se.El.OrderBy(x => x.Pos).ToList();
+                foreach (var e in se.El) e.Serie = i;
+                se.Alimentata = se.El.Any(x => x.Alimentato);
+                se.Nome = NomeSerie(se.Angolo, ab == 2);
+            }
+            // nomi uguali per angoli diversi (non dovrebbe succedere): si aggiunge l'angolo
+            foreach (var gr in s.Serie.GroupBy(x => x.Nome).Where(x => x.Count() > 1)) foreach (var se in gr) se.Nome += " " + se.Angolo.ToString("0", CI) + "°";
+            // nomi degli elementi: riflettori prima del radiatore, radiatore DE, direttori D1..Dn
+            int rifRad = -1;
+            var fs = s.Serie.FirstOrDefault(x => x.Alimentata);
+            if (fs != null) rifRad = fs.El.FindIndex(x => x.Alimentato);
+            foreach (var se in s.Serie)
+            {
+                int r = se.El.FindIndex(x => x.Alimentato);
+                if (r < 0) r = rifRad >= 0 && rifRad < se.El.Count ? rifRad : (se.El.Count > 1 ? 1 : 0);
+                for (int i = 0; i < se.El.Count; i++)
+                    se.El[i].Nome = i == r ? "DE" : i < r ? (r == 1 ? "REF" : "R" + (r - i)) : "D" + (i - r);
+            }
+            s.Coda = s.Elementi.Min(x => x.Pos); s.Testa = s.Elementi.Max(x => x.Pos);
+            s.CalcolaFori(0.010);
+            return s;
+        }
+
+        static double Lung(MmanaExport.Wire w) { double dx = w.X2 - w.X1, dy = w.Y2 - w.Y1, dz = w.Z2 - w.Z1; return Math.Sqrt(dx * dx + dy * dy + dz * dz); }
+
+        static double DistanzaDalBoom(SchedaAntenna s, MmanaExport.Wire w)
+        {
+            double u = (C(w, s.AsseU, true) + C(w, s.AsseU, false)) / 2 - s.CentroBoom[s.AsseU], v = (C(w, s.AsseV, true) + C(w, s.AsseV, false)) / 2 - s.CentroBoom[s.AsseV];
+            return u * u + v * v;
+        }
+
+        public static string NomeSerie(double ang, bool boomVerticale)
+        {
+            if (boomVerticale) return ang.ToString("0", CI) + "°";
+            if (ang < 10 || ang > 170) return "H";
+            if (Math.Abs(ang - 90) < 10) return "V";
+            if (Math.Abs(ang - 45) < 10) return "+45°";
+            if (Math.Abs(ang - 135) < 10) return "−45°";
+            return ang.ToString("0", CI) + "°";
+        }
+
+        /// <summary>Correzione del boom (stesse formule del calcolatore): montaggio 0..3, boom e distanza in mm; i radiatori solo se scelto.</summary>
+        public void Correggi(double fMHz, double boomMm, bool quadro, int montaggio, double distMm, bool radiatori)
+        {
+            double c = CorrezioneBoom(fMHz, boomMm, quadro, montaggio, distMm) / 1000.0;
+            foreach (var e in Elementi) e.Corr = e.Nome == "DE" && !radiatori ? 0 : c;   // radiatori di solito isolati e alimentati a parte
+        }
+
+        public void TogliCorrezione() { foreach (var e in Elementi) e.Corr = 0; }
+
+        /// <summary>Formula del calcolatore "Correzione del boom" (mm): DL6WU con il fit di G3SEK, boom quadro x 1,18 (SM5BSZ),
+        /// passante isolato meta', sopra il boom isolato quasi nulla, staffa conduttiva 0,65 (DG7YBN).</summary>
+        public static double CorrezioneBoom(double fMHz, double boomMm, bool quadro, int montaggio, double distMm)
+        {
+            double lam = 299.792458 / fMHz * 1000;
+            double d = boomMm * (quadro ? 1.18 : 1.0), B = d / lam;
+            double c = (25.195 * B - 229 * B * B) * d;
+            switch (montaggio)
+            {
+                case 1: return c / 2;
+                case 2: return distMm > 0 && distMm < d / 2 ? c * 0.25 * (1 - distMm / (d / 2)) : 0;
+                case 3: return c * 0.65;
+                default: return c;
+            }
+        }
+
+        /// <summary>Fori in ordine dalla coda: distanza dal foro prima e spazio libero tra i bordi; avviso sotto la soglia (m).
+        /// Due elementi alla stessa posizione (montaggio a croce sullo stesso piano) non danno avviso.</summary>
+        public void CalcolaFori(double sogliaM)
+        {
+            Fori = Elementi.OrderBy(e => e.Pos).ThenBy(e => e.Serie).Select(e => new ForoScheda { E = e, Prog = e.Pos - Coda }).ToList();
+            Avvisi.Clear();
+            for (int i = 1; i < Fori.Count; i++)
+            {
+                var a = Fori[i - 1]; var b = Fori[i];
+                b.Delta = b.Prog - a.Prog;
+                b.Libero = b.Delta - (a.E.Diam + b.E.Diam) / 2;
+                if (b.Delta > 0.0005 && b.Libero < sogliaM)
+                {
+                    b.Avviso = true;
+                    Avvisi.Add(string.Format(CultureInfo.CurrentCulture, "fori {0} e {1}: {2:0} mm di boom tra i bordi di {3} {4} e {5} {6} (minimo {7:0} mm)",
+                        i, i + 1, Math.Max(0, b.Libero) * 1000, a.E.Nome, Serie[a.E.Serie].Nome, b.E.Nome, Serie[b.E.Serie].Nome, sogliaM * 1000));
+                }
+            }
+        }
+
+        /// <summary>Misura in metri nell'unita' scelta: 0 mm, 1 cm, 2 m, 3 pollici, 4 lambda; passo in mm per mm/cm/m (1, 0,5, 0,1).</summary>
+        public static string Fmt(double metri, int unita, double passoMm, double lambdaM)
+        {
+            if (double.IsNaN(metri)) return "—";
+            switch (unita)
+            {
+                case 1: return (Math.Round(metri * 1000 / passoMm) * passoMm / 10).ToString(passoMm < 1 ? "0.00" : "0.0", CultureInfo.CurrentCulture);
+                case 2: return (Math.Round(metri * 1000 / passoMm) * passoMm / 1000).ToString(passoMm < 1 ? "0.0000" : "0.000", CultureInfo.CurrentCulture);
+                case 3: return (metri / 0.0254).ToString("0.00", CultureInfo.CurrentCulture);
+                case 4: return lambdaM > 0 ? (metri / lambdaM).ToString("0.0000", CultureInfo.CurrentCulture) : "—";
+                default: return (Math.Round(metri * 1000 / passoMm) * passoMm).ToString(passoMm < 1 ? "0.0" : "0", CultureInfo.CurrentCulture);
+            }
+        }
+
+        /// <summary>Modello con la sorgente sul radiatore della serie scelta (le altre serie restano passive); serie -1 = le prime due,
+        /// la seconda sfasata di 90 gradi (polarizzazione circolare). Il modello originale non cambia.</summary>
+        public NecModel ModelloAlimentato(NecModel m, SegmentGeometry g, int serie)
+        {
+            NecModel c = m.Clone();
+            c.Sources = new List<SourceSpec>();
+            c.CurrentSources = false;
+            var quali = serie >= 0 ? new[] { serie } : new[] { 0, 1 };
+            for (int q = 0; q < quali.Length && quali[q] < Serie.Count; q++)
+            {
+                var de = Serie[quali[q]].El.FirstOrDefault(x => x.Nome == "DE");
+                if (de == null) continue;
+                // segmento del radiatore piu' vicino al boom
+                int best = -1; double bd = double.MaxValue;
+                for (int i = 0; i < g.N; i++)
+                {
+                    if (!de.Tag.Contains(g.Tag[i])) continue;
+                    double[] mid = { (g.X1[i] + g.X2[i]) / 2, (g.Y1[i] + g.Y2[i]) / 2, (g.Z1[i] + g.Z2[i]) / 2 };
+                    double du = mid[AsseU] - CentroBoom[AsseU], dv = mid[AsseV] - CentroBoom[AsseV];
+                    double d = du * du + dv * dv;
+                    if (d < bd) { bd = d; best = i; }
+                }
+                if (best < 0) continue;
+                int seg = 1; for (int i = best - 1; i >= 0 && g.Tag[i] == g.Tag[best]; i--) seg++;
+                c.Sources.Add(new SourceSpec { Tag = g.Tag[best], Seg = seg, V = q == 0 ? Complex.One : Complex.ImaginaryOne });
+            }
+            if (c.Sources.Count == 0) return m;
+            return c;
+        }
+
+        /// <summary>Prove dell'autotest su un modello di prova a doppia polarizzazione (5 + 5 elementi, la V spostata di 0,25 m).</summary>
+        public static List<Tuple<string, bool, string>> Prove()
+        {
+            var r = new List<Tuple<string, bool, string>>();
+            try
+            {
+                double[] pos = { -1.0, -0.6, -0.4, 0.1, 0.8 };
+                double[] lun = { 1.04, 0.99, 0.95, 0.93, 0.91 };
+                var sb = new System.Text.StringBuilder();
+                int t = 1;
+                for (int i = 0; i < 5; i++) sb.AppendLine(string.Format(CI, "GW {0} 11 {1} {2} 5 {1} {3} 5 0.005", t++, pos[i], -lun[i] / 2, lun[i] / 2));
+                for (int i = 0; i < 5; i++) sb.AppendLine(string.Format(CI, "GW {0} 11 {1} 0 {2} {1} 0 {3} 0.005", t++, pos[i] + 0.25, 5 - lun[i] / 2, 5 + lun[i] / 2));
+                // un foro troppo vicino: un direttore V spostato a 12 mm dal D2 H
+                sb.AppendLine("GE 0\nEX 0 7 6 0 1 0\nFR 0 1 0 0 144.3 0\nEN");
+                string nec = sb.ToString().Replace("GW 9 11 0.35 0 4.535 0.35 0 5.465", "GW 9 11 0.112 0 4.535 0.112 0 5.465");
+                var m = NecModel.Parse(nec);
+                var g = m.BuildGeometry();
+                var s = Analizza(m, g);
+                bool ok = s != null && s.AsseBoom == 0 && s.Serie.Count == 2 && s.Serie.All(x => x.El.Count == 5)
+                    && s.Serie.Any(x => x.Nome == "H") && s.Serie.Any(x => x.Nome == "V" && x.Alimentata) && s.Fori.Count == 10;
+                string d = s == null ? "non riconosciuta" : s.Serie.Count + " serie (" + string.Join(", ", s.Serie.Select(x => x.Nome + " " + x.El.Count + (x.Alimentata ? " alimentata" : ""))) + "), " + s.Fori.Count + " fori, boom " + Fmt(s.Lunghezza, 0, 1, 0) + " mm";
+                if (s != null)
+                {
+                    var h = s.Serie.First(x => x.Nome == "H");
+                    ok = ok && string.Join(" ", h.El.Select(x => x.Nome)) == "REF DE D1 D2 D3" && Math.Abs(h.El[0].Lung - 1.04) < 1e-9 && Math.Abs(h.El[0].Diam - 0.010) < 1e-9;
+                    d += "; H: " + string.Join(" ", h.El.Select(x => x.Nome));
+                    // avviso del foro a 12 mm (10 mm di elementi da 10 mm: 2 mm liberi)
+                    ok = ok && s.Avvisi.Count == 1 && s.Fori.Count(x => x.Avviso) == 1;
+                    d += "; avvisi " + s.Avvisi.Count + (s.Avvisi.Count > 0 ? " (" + s.Avvisi[0] + ")" : "");
+                    // correzione: boom 25 mm passante isolato a 143,9 MHz = 3,37 mm; radiatori non corretti
+                    s.Correggi(143.9, 25, false, 1, 0, false);
+                    double c = s.Elementi.First(x => x.Nome == "REF").Corr * 1000;
+                    ok = ok && Math.Abs(c - 3.367) < 0.01 && s.Elementi.Where(x => x.Nome == "DE").All(x => x.Corr == 0);
+                    d += "; correzione " + c.ToString("0.00", CI) + " mm (radiatori 0)";
+                    // sorgente spostata sulla H e circolare
+                    int iH = s.Serie.IndexOf(h);
+                    var mh = s.ModelloAlimentato(m, g, iH);
+                    var mc = s.ModelloAlimentato(m, g, -1);
+                    ok = ok && mh.Sources.Count == 1 && mh.Sources[0].Tag == 2 && mh.Sources[0].Seg == 6 && mc.Sources.Count == 2 && mc.Sources[1].V == Complex.ImaginaryOne && m.Sources[0].Tag == 7;
+                    d += "; sorgente H: filo " + mh.Sources[0].Tag + " segmento " + mh.Sources[0].Seg + "; circolare: " + mc.Sources.Count + " sorgenti";
+                    ok = ok && Fmt(0.5194, 0, 1, 0) == "519" && Fmt(0.0047625, 3, 1, 0) == (0.1875).ToString("0.00", CultureInfo.CurrentCulture);
+                }
+                r.Add(Tuple.Create("Scheda PDF: elementi, serie, fori, correzione del boom", ok, d));
+            }
+            catch (Exception ex) { r.Add(Tuple.Create("Scheda PDF: elementi, serie, fori, correzione del boom", false, ex.Message)); }
+            return r;
+        }
+    }
+}

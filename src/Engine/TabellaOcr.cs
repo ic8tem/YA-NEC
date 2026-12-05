@@ -36,6 +36,7 @@ namespace YaNec.Engine
         public List<List<CellaLetta>> Righe = new List<List<CellaLetta>>();
         public int Unita;               // indice di TabellaOcr.Unita
         public bool Virgola;
+        public bool Trasposta;          // 1.11.0: tabella letta al contrario (elementi in colonne), girata da TabellaOcr.Trasponi
         public int Colonne { get { int n = Intestazioni.Count; foreach (var r in Righe) n = Math.Max(n, r.Count); return n; } }
         public void Pareggia()
         {
@@ -142,6 +143,90 @@ namespace YaNec.Engine
         class Riga { public double Cy; public List<ParolaLetta> P = new List<ParolaLetta>(); public List<CellaLetta> Celle = new List<CellaLetta>(); public List<double[]> Spazi = new List<double[]>(); }
 
         /// <summary>Tabella dalle parole di una pagina (OCR o testo del PDF).</summary>
+        // ===================== 1.11.0 (bozzetto approvato da IC8TEM il 05/12/2026 14:42, «ok bozzetto»): tabelle al contrario =====================
+        // Tabelle con gli elementi nelle colonne (REF, DE, D1...Dn), la posizione in una riga e una riga di lunghezze per ogni diametro degli
+        // elementi (4 mm, 3/16", 5 mm...): si girano in una tabella normale (un elemento per riga) e il menu sceglie la riga delle lunghezze.
+
+        /// <summary>Diametro in metri da un testo come "(10mm)", "10 mm", "Ø 6", "3/16\"", "1/4\"", "0.25 in"; NaN se non c'e' un'unita'.</summary>
+        public static double DiametroDa(string s)
+        {
+            if (string.IsNullOrWhiteSpace(s)) return double.NaN;
+            string t = s.Replace('\u201D', '"').Replace('\u2033', '"').Replace("''", "\"");
+            var f = Regex.Match(t, @"(?<![\d.,/])(\d+)\s*/\s*(\d+)\s*(""|in\b|inch)");
+            if (f.Success)
+            {
+                double a = double.Parse(f.Groups[1].Value, CI), b = double.Parse(f.Groups[2].Value, CI);
+                if (b > 0 && a > 0) return a / b * 0.0254;
+            }
+            var m = Regex.Match(t, @"(?<![A-Za-z\d.,])[øØ]?\s*(\d+(?:[.,]\d+)?|[.,]\d+)\s*(mm|cm|""|in\b|inch)");
+            double d;
+            if (m.Success && double.TryParse(m.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out d) && d > 0)
+            {
+                string u = m.Groups[2].Value;
+                return d * (u == "mm" ? 0.001 : u == "cm" ? 0.01 : 0.0254);
+            }
+            return double.NaN;
+        }
+
+        /// <summary>Testo che e' solo un diametro ("4 mm", "3/16\"", "(10mm)"): intestazione di una colonna di lunghezze per quel diametro.</summary>
+        public static bool SoloDiametro(string s)
+        {
+            return !string.IsNullOrWhiteSpace(s) && Regex.IsMatch(s.Trim().Replace('\u201D', '"').Replace('\u2033', '"'),
+                @"^\(?\s*[øØ]?\s*(\d+(?:[.,]\d+)?|[.,]\d+|\d+\s*/\s*\d+)\s*(mm|cm|""|in|inch)\s*\)?$", RegexOptions.IgnoreCase);
+        }
+
+        // testo della cella come e' scritto (le parole lette, prima delle correzioni: "4 mm" diventa "4" nella cella dei numeri)
+        static string Etichetta(CellaLetta c)
+        {
+            string f = string.Join(" ", c.Fonti.OrderBy(p => p.X).Select(p => p.Testo)).Trim();
+            if (f.Length > 0 && f.Contains(c.Testo.Trim())) return f;   // la cella non e' stata cambiata a mano
+            return (!string.IsNullOrEmpty(c.Letto) ? c.Letto : c.Testo).Trim();
+        }
+
+        static readonly Regex ReNomeElemento = new Regex(@"^(refl?|rifl?|r|re|rad|dr|de|dir|d\s*\d+|el\.?\s*\d+|e\s*\d+|\d{1,2})\b", RegexOptions.IgnoreCase);
+
+        /// <summary>La tabella ha gli elementi nelle colonne? Intestazioni con i nomi degli elementi (REF, DE, D1...) e, nella prima colonna,
+        /// la riga della posizione o almeno due righe con un diametro (4 mm, 3/16").</summary>
+        public static bool SembraTrasposta(TabellaLetta t)
+        {
+            t.Pareggia();
+            int n = t.Colonne;
+            if (n < 4 || t.Righe.Count < 2 || t.Righe.Count >= n) return false;
+            int kNomi = t.Intestazioni.Skip(1).Count(h => ReNomeElemento.IsMatch(h.Trim()));
+            var et = t.Righe.Select(r => Etichetta(r[0])).ToList();
+            bool posRiga = et.Any(e => Regex.IsMatch(e.ToLowerInvariant(), @"pos|spac|spaz|dist|abstand|boom|lage"));
+            int diam = et.Count(SoloDiametro);
+            return kNomi >= 3 && kNomi >= 0.6 * (n - 1) && (posRiga || diam >= 2);
+        }
+
+        /// <summary>Righe e colonne scambiate (la prima riga diventa la prima colonna); due volte = la tabella di prima.</summary>
+        public static TabellaLetta Trasponi(TabellaLetta t)
+        {
+            t.Pareggia();
+            int n = t.Colonne;
+            var u = new TabellaLetta { Titolo = t.Titolo, Unita = t.Unita, Virgola = t.Virgola, Trasposta = !t.Trasposta };
+            u.Intestazioni.Add(n > 0 ? t.Intestazioni[0] : "");
+            foreach (var r in t.Righe) u.Intestazioni.Add(Etichetta(r[0]));
+            for (int k = 1; k < n; k++)
+            {
+                var riga = new List<CellaLetta> { new CellaLetta { Testo = t.Intestazioni[k] } };
+                foreach (var r in t.Righe) riga.Add(r[k]);
+                u.Righe.Add(riga);
+            }
+            u.Pareggia();
+            u.Unita = UnitaDalTesto(u.Titolo + " " + string.Join(" ", u.Intestazioni), u);   // "10mm" nell'intestazione non e' "mm", "4 mm" si'
+            return u;
+        }
+
+        /// <summary>Colonne che possono essere la lunghezza (intestazione con un diametro, o gia' scelte come lunghezza): per il menu.</summary>
+        public static List<int> ColonneDiLunghezza(TabellaLetta t, List<int> ruoli)
+        {
+            var l = new List<int>();
+            for (int k = 0; k < t.Intestazioni.Count && k < ruoli.Count; k++)
+                if (ruoli[k] == RLung || (ruoli[k] == RIgnora && !double.IsNaN(DiametroDa(t.Intestazioni[k])))) l.Add(k);
+            return l;
+        }
+
         public static TabellaLetta Riconosci(PaginaLetta pg)
         {
             var t = new TabellaLetta();
@@ -286,6 +371,7 @@ namespace YaNec.Engine
             {
                 string h = (k < t.Intestazioni.Count ? t.Intestazioni[k] : "").ToLowerInvariant().Trim();
                 if (h.Length == 0) continue;
+                if (SoloDiametro(h)) { r[k] = RLung; continue; }   // 1.11.0: "4 mm", "3/16\"" = lunghezze per quel diametro
                 if (Regex.IsMatch(h, @"^(x1|y1|z1|x2|y2|z2)\b")) { r[k] = RX1 + Array.IndexOf(new[] { "x1", "y1", "z1", "x2", "y2", "z2" }, h.Substring(0, 2)); continue; }
                 if (Regex.IsMatch(h, @"seg")) { r[k] = RSeg; continue; }
                 if (Regex.IsMatch(h, @"semi|half|1/2|meta")) { r[k] = RSemi; continue; }
@@ -325,7 +411,18 @@ namespace YaNec.Engine
             }
             for (int k = 0; k < n; k++) if (r[k] < 0) r[k] = RIgnora;
             // 1.10.1: piu' colonne di lunghezza (una per diametro, DK7ZB): si usa la prima, le altre si ignorano (si cambia dal menu)
-            for (int k = 0, visti = 0; k < n; k++) if (r[k] == RLung && visti++ > 0) r[k] = RIgnora;
+            // 1.11.0: se un nome porta il diametro ("DE (10mm)"), si sceglie la colonna di lunghezza con lo stesso diametro
+            int kScelta = -1, kNome = r.IndexOf(RNome);
+            if (kNome >= 0 && r.Count(x => x == RLung) > 1)
+                foreach (var riga in t.Righe)
+                {
+                    var mn = kNome < riga.Count ? Regex.Match(riga[kNome].Testo, @"\([^)]*\)") : Match.Empty;
+                    double dn = mn.Success ? DiametroDa(mn.Value) : double.NaN;
+                    if (double.IsNaN(dn)) continue;
+                    for (int k = 0; k < n && kScelta < 0; k++)
+                        if (r[k] == RLung && k < t.Intestazioni.Count && Math.Abs(DiametroDa(t.Intestazioni[k]) - dn) < 1e-4) kScelta = k;
+                }
+            for (int k = 0, visti = 0; k < n; k++) if (r[k] == RLung && (kScelta >= 0 ? k != kScelta : visti++ > 0)) r[k] = RIgnora;
             return r;
         }
 
@@ -381,9 +478,9 @@ namespace YaNec.Engine
             int kLu = ruoli.IndexOf(RLung);
             if (kLu >= 0 && !ruoli.Contains(RDiam) && !ruoli.Contains(RRaggio) && kLu < t.Intestazioni.Count)
             {
-                var md = Regex.Match(t.Intestazioni[kLu], @"\(\s*(\d+(?:[.,]\d+)?)\s*(mm|cm)\s*\)");
-                double dd;
-                if (md.Success && double.TryParse(md.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out dd)) diamPredef = dd * (md.Groups[2].Value == "cm" ? 0.01 : 0.001);
+                // 1.11.0: anche "4 mm", "3/16\"" (tabelle al contrario)
+                double dd = DiametroDa(t.Intestazioni[kLu]);
+                if (!double.IsNaN(dd)) diamPredef = dd;
             }
             var l0 = ElementiInterni(t, ruoli, fMHz, diamPredef, e => { if (err == null) err = e; });
             errore = err;
@@ -443,6 +540,13 @@ namespace YaNec.Engine
                         double dd;
                         if (md.Success && double.TryParse(md.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CI, out dd) && dd > 0)
                             e.Diam = dd * (md.Groups[2].Value == "cm" ? 0.01 : 0.001);
+                    }
+                    // 1.11.0: diametro nel nome dell'elemento ("DE (10mm)", tabelle al contrario)
+                    if (kn >= 0 && kn < r.Count)
+                    {
+                        var mn = Regex.Match(r[kn].Testo, @"\([^)]*\)");
+                        double dn = mn.Success ? DiametroDa(mn.Value) : double.NaN;
+                        if (!double.IsNaN(dn)) e.Diam = dn;
                     }
                 }
                 if (kseg >= 0) { v = leggi(kseg, "segmenti"); e.Segmenti = double.IsNaN(v) ? 0 : (int)v; }
@@ -841,6 +945,46 @@ namespace YaNec.Engine
             }
             catch (Exception ex) { ok2 = false; d2 += "; " + ex.Message; }
             r.Add(Tuple.Create("Importa tabella: modello NEC e confronto", ok2, d2));
+            // 1.11.0: tabella al contrario (elementi nelle colonne, una riga di lunghezze per diametro), come quella mandata da IC8TEM il 05/12/2026
+            try
+            {
+                var pt = new PaginaLetta { Larghezza = 1200, Altezza = 300 };
+                Action<string, double, double> pw = (w, x, y) => pt.Parole.Add(new ParolaLetta { Testo = w, X = x, Y = y - 7, W = 9 * w.Length, H = 14 });
+                string[] nomiT = { "REF", "DE", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9" };
+                string[] posT = { "0", "405", "551", "915", "1421", "2002", "2738", "3547", "4408", "5263", "5980" };
+                string[] l4 = { "1016", "998", "968", "948", "934", "922", "912", "900", "890", "880", "870" };
+                string[] l316 = { "1015", "999", "965", "946", "931", "919", "906", "895", "886", "876", "866" };
+                string[] l10 = { "1007", "998", "949", "927", "912", "896", "884", "872", "860", "850", "840" };
+                for (int k = 0; k < 11; k++)
+                {
+                    double x = 140 + 90 * k;
+                    pw(nomiT[k], x, 40); if (k == 1) pw("(10mm)", x + 25, 40);
+                    pw(posT[k], x, 70); pw(l4[k], x, 95); pw(l316[k], x, 120); pw(l10[k], x, 145);
+                }
+                pw("POSITION", 20, 70); pw("4", 20, 95); pw("mm", 34, 95); pw("3/16\"", 20, 120); pw("10", 20, 145); pw("mm", 43, 145);
+                var tt = Riconosci(pt);
+                bool sembra = SembraTrasposta(tt);
+                var tg = Trasponi(tt);
+                var rt = RuoliProbabili(tg, 144.3);
+                string et; var elT = Elementi(tg, rt, 144.3, 0.006, out et);
+                Func<int, string> mm = i => i < elT.Count ? (elT[i].Lung * 1000).ToString("0", CI) + "/" + (elT[i].Diam * 1000).ToString("0.##", CI) : "-";
+                bool okT = sembra && tg.Trasposta && tg.Righe.Count == 11 && tg.Unita == 0 && rt[0] == RNome && rt[1] == RPos && et == null && elT.Count == 11
+                    && mm(0) == "1007/10" && mm(1) == "998/10" && mm(10) == "840/10" && Math.Abs(elT[10].Pos - 5.98) < 1e-9;
+                string dT = "girata " + sembra + ", " + tg.Righe.Count + " righe, colonne " + string.Join(",", rt.Select(q => Ruoli[q])) + "; REF " + mm(0) + ", DE " + mm(1) + ", D9 " + mm(10) + (et != null ? "; " + et : "");
+                // riga 3/16": diametro in pollici, il radiatore resta da 10 mm
+                var cl = ColonneDiLunghezza(tg, rt);
+                int k316 = cl.FirstOrDefault(k => tg.Intestazioni[k].Contains("/"));
+                foreach (int k in cl) rt[k] = RIgnora;
+                rt[k316] = RLung;
+                elT = Elementi(tg, rt, 144.3, 0.006, out et);
+                okT = okT && cl.Count == 3 && mm(0) == "1015/4.76" && mm(1) == "999/10" && mm(2) == "965/4.76";
+                dT += "; riga 3/16\": REF " + mm(0) + ", DE " + mm(1) + ", D1 " + mm(2);
+                var indietro = Trasponi(tg);
+                okT = okT && !indietro.Trasposta && indietro.Righe.Count == tt.Righe.Count && indietro.Colonne == tt.Colonne;
+                r.Add(Tuple.Create("Importa tabella: tabella al contrario (elementi nelle colonne, lunghezze per diametro)", okT, dT));
+                r.Add(Tuple.Create("Importa tabella: una tabella normale non si gira", !SembraTrasposta(t), "Tab. 4 di prova: " + (SembraTrasposta(t) ? "girata (sbagliato)" : "lasciata com'e'")));
+            }
+            catch (Exception ex) { r.Add(Tuple.Create("Importa tabella: tabella al contrario", false, ex.Message)); }
             // 3. OCR di immagini della tabella: dritta, storta di 1,6 gradi e ridotta al 60 %
             if (LetturaProgetto.Tesseract() == null) { r.Add(Tuple.Create("Importa tabella: OCR (Tesseract non installato, prova saltata)", true, LetturaProgetto.ComeInstallare())); return r; }
             foreach (var caso in new[] { Tuple.Create(0.0, 1.0, "dritta"), Tuple.Create(1.6, 0.6, "storta di 1,6 gradi e al 60 %"), Tuple.Create(0.0, 1.01, "con la griglia"), Tuple.Create(0.0, 0.55, "piccola su fondo verde con la griglia") })

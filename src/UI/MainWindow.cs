@@ -470,7 +470,7 @@ namespace YaNec
             // 1.5.2 (IC8TEM 19/11/2026 17:06-17:11, schema approvato): Smith dentro Diagrammi; NEC e Correnti in "NEC/correnti";
             // Variabili e Ottimizzatore in "Variabili e ottimizzazione" (al posto dell'Ottimizzatore). Da 16 a 13 linguette.
             // 1.5.3 (IC8TEM 20/11/2026 12:23): Frequenza diventa la voce "Parametri" della fascia dei Diagrammi. 12 linguette.
-            string[] names = { "Struttura 3D", "Diagrammi", "Rumore/GT/Stack", LinNecCorr, LinVarOtt, "Calcolatori", "Avvisi", "Impostazioni", "Documenti tecnici", "Consigli", "Crediti", "Registro", "Autotest" };   // 1.7.0: Consigli (bozzetto U)
+            string[] names = { "Struttura 3D", "Diagrammi", "Rumore/GT/Stack", LinNecCorr, LinVarOtt, "Calcolatori", "Scheda PDF", "Avvisi", "Impostazioni", "Documenti tecnici", "Consigli", "Crediti", "Registro", "Autotest" };   // 1.7.0: Consigli (bozzetto U)
             for (int i = 0; i < names.Length; i++)
             {
                 int idx = i;
@@ -503,6 +503,7 @@ namespace YaNec
             pag[LinNecCorr] = CostruisciNecCorrenti(BuildNecPage(), pCorr);
             Control pVar = BuildVarsPage();
             pag[LinVarOtt] = CostruisciVarOtt(pVar, BuildOttimizzatorePage());
+            pag["Scheda PDF"] = BuildSchedaPage();   // 1.11.0 (bozzetto approvato da IC8TEM il 05/12/2026 15:05)
             pag["Impostazioni"] = BuildImpostazioniPage();
             pag["Avvisi"] = BuildNotesPage();
             pag["Autotest"] = BuildTestPage();
@@ -562,6 +563,7 @@ namespace YaNec
                 if (n == "Impostazioni") SincronizzaImpostazioni();
                 else if (n == "Rumore/GT/Stack") { if (fasGt == null || fasGt.Current == "gt") CalcolaGt(); }
                 else if (n == "Registro") AggiornaRegistro();
+                else if (n == "Scheda PDF") AggiornaScheda();
                 else if (n == "Avvisi" && model != null && agtModello != model && geo != null && geo.N <= 1500) EseguiAgt();
                 else if (n == LinVarOtt && OttimizzatoreAperto()) OttSincronizza();
                 else if (n == "Calcolatori" && lpdaPrimoCalcolo != null && fasCalc != null && fasCalc.Current == "lpda")

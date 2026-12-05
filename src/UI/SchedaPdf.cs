@@ -16,7 +16,7 @@ namespace YaNec
         readonly string titolo, piede;
         int nPagine;
 
-        static SKTypeface Tf(bool bold, bool mono)
+        internal static SKTypeface Tf(bool bold, bool mono)
         {
             string fam = mono ? "Consolas" : "Arial";
             SKTypeface t = SKTypeface.FromFamilyName(fam, bold ? SKFontStyleWeight.Bold : SKFontStyleWeight.Normal, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright);
@@ -24,7 +24,7 @@ namespace YaNec
             return t ?? SKTypeface.Default;
         }
 
-        static SKPaint P(float size, bool bold = false, bool mono = false, uint colore = 0xFF1D2420)
+        internal static SKPaint P(float size, bool bold = false, bool mono = false, uint colore = 0xFF1D2420)
         {
             return new SKPaint { Typeface = Tf(bold, mono), TextSize = size, IsAntialias = true, Color = new SKColor(colore) };
         }
@@ -111,7 +111,7 @@ namespace YaNec
         }
 
         /// <summary>Tabella: la prima riga e' l'intestazione; colonne numeriche allineate a destra (tutte tranne la prima).</summary>
-        public void Tabella(List<string[]> righe, float[] larghezze)
+        public void Tabella(List<string[]> righe, float[] larghezze, ICollection<int> rosse = null)
         {
             float tot = 0; foreach (float l in larghezze) tot += l;
             float k = (W - 2 * M) / tot;
@@ -123,17 +123,18 @@ namespace YaNec
                     // nuova pagina: si ripete l'intestazione
                     Riga(righe[0], larghezze, k, true);
                 }
-                Riga(righe[i], larghezze, k, i == 0);
+                Riga(righe[i], larghezze, k, i == 0, rosse != null && rosse.Contains(i));
             }
             y += 6;
         }
 
-        void Riga(string[] r, float[] larghezze, float k, bool testa)
+        void Riga(string[] r, float[] larghezze, float k, bool testa, bool rossa = false)
         {
             float yy = y + 11;
             string[] rr = r;
             corrente.Add(c =>
             {
+                if (rossa) using (SKPaint f = new SKPaint { Color = new SKColor(0xFFF7C1C1) }) c.DrawRect(M, yy - 11, W - 2 * M, 16, f);   // 1.11.0: fori troppo vicini
                 if (testa) using (SKPaint f = new SKPaint { Color = new SKColor(0xFFE9ECE9) }) c.DrawRect(M, yy - 11, W - 2 * M, 16, f);
                 float x = M;
                 for (int j = 0; j < rr.Length && j < larghezze.Length; j++)
@@ -150,6 +151,43 @@ namespace YaNec
                 using (SKPaint l = new SKPaint { Color = new SKColor(0xFFD5DBD6), StrokeWidth = 0.6f }) c.DrawLine(M, yy + 5, W - M, yy + 5, l);
             });
             y += 17;
+        }
+
+        // 1.11.0 (scheda PDF dell'antenna): larghezza utile e disegni vettoriali (quote, diagrammi, vista 3D) nella pagina
+        public const float Larghezza = W - 2 * M;
+
+        /// <summary>Disegno alto h punti, sulla larghezza utile; va a pagina nuova se non ci sta.</summary>
+        public void Disegno(float h, Action<SKCanvas, SKRect> disegna)
+        {
+            Spazio(h + 6);
+            float yy = y;
+            corrente.Add(c => { c.Save(); disegna(c, new SKRect(M, yy, W - M, yy + h)); c.Restore(); });
+            y += h + 6;
+        }
+
+        /// <summary>Riga con lo sfondo colorato (avvisi), testo a capo automatico.</summary>
+        public void Avviso(string testo, uint sfondo = 0xFFFCEBEB, uint colore = 0xFF791F1F)
+        {
+            using (SKPaint mis = P(9.5f))
+            {
+                List<string> righe = new List<string>();
+                string riga = "";
+                foreach (string w in testo.Split(' '))
+                {
+                    string prova = riga.Length == 0 ? w : riga + " " + w;
+                    if (mis.MeasureText(prova) > W - 2 * M - 12 && riga.Length > 0) { righe.Add(riga); riga = w; } else riga = prova;
+                }
+                righe.Add(riga);
+                float h = righe.Count * 13 + 8;
+                Spazio(h + 4);
+                float yy = y;
+                corrente.Add(c =>
+                {
+                    using (SKPaint f = new SKPaint { Color = new SKColor(sfondo), IsAntialias = true }) c.DrawRoundRect(new SKRect(M, yy, W - M, yy + h), 4, 4, f);
+                    using (SKPaint p = P(9.5f, false, false, colore)) for (int i = 0; i < righe.Count; i++) c.DrawText(righe[i], M + 6, yy + 15 + 13 * i, p);
+                });
+                y += h + 6;
+            }
         }
 
         /// <summary>Scrive il PDF nello stream (le pagine numerate "pagina n di N" con il piede).</summary>

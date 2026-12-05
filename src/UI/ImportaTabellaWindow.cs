@@ -37,6 +37,8 @@ namespace YaNec
         double angolo; double[] ritaglio;
         TabellaLetta tab = new TabellaLetta();
         List<int> ruoli = new List<int>();
+        readonly Button[] bLettura = new Button[2];
+        ComboBox cbLunghezze; TextBlock tLunghezze; StackPanel spLunghezze; List<int> colLunghezze = new List<int>();
         int cellaR = -1, cellaC = -1;
         bool carica;
 
@@ -137,6 +139,25 @@ namespace YaNec
             cbDecimali = new ComboBox { ItemsSource = new[] { "virgola", "punto" }, SelectedIndex = 0 };
             cbDecimali.SelectionChanged += (s, e) => { if (!carica) { tab.Virgola = cbDecimali.SelectedIndex == 0; Ricontrolla(); } };
             s2.Children.Add(Riga(T("Unità"), cbUnita, T("Decimali"), cbDecimali));
+            // 1.11.0 (bozzetto approvato da IC8TEM il 05/12/2026 14:42): lettura al contrario e riga (o colonna) delle lunghezze
+            for (int k = 0; k < 2; k++)
+            {
+                int kk = k;
+                bLettura[k] = new Button { Content = k == 0 ? "elementi in righe" : "⇄ elementi in colonne", Margin = new Thickness(0, 0, 4, 0), CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3) };
+                bLettura[k].Click += (s, e) => GiraTabella(kk == 1);
+            }
+            ToolTip.SetTip(bLettura[1], "Per le tabelle con gli elementi nelle colonne (REF, DE, D1...) e una riga per la posizione e per le lunghezze di ogni diametro: si riconosce da sola, qui si gira a mano.");
+            cbLunghezze = new ComboBox { MinWidth = 150 };
+            cbLunghezze.SelectionChanged += (s, e) => { if (!carica) ScegliLunghezza(); };
+            tLunghezze = T("Riga delle lunghezze");
+            spLunghezze = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, IsVisible = false, Children = { tLunghezze, cbLunghezze } };
+            ToolTip.SetTip(spLunghezze, "La tabella da' le lunghezze per piu' diametri degli elementi: scegli quella del tubo che usi. Il diametro scelto vale per gli elementi senza un diametro scritto nel nome (per esempio «DE (10mm)»).");
+            var wLet = new WrapPanel();
+            wLet.Children.Add(new TextBlock { Text = "Lettura", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0), Foreground = Pal.B(Pal.Muted) });
+            wLet.Children.Add(bLettura[0]); wLet.Children.Add(bLettura[1]);
+            spLunghezze.Margin = new Thickness(12, 0, 0, 0);
+            wLet.Children.Add(spLunghezze);
+            s2.Children.Add(wLet);
             var bPiu = new Button { Content = "+ riga" }; bPiu.Click += (s, e) => { SincronizzaDaCelle(); var r = new List<CellaLetta>(); for (int k = 0; k < tab.Colonne; k++) r.Add(new CellaLetta()); tab.Righe.Insert(cellaR >= 0 ? cellaR + 1 : tab.Righe.Count, r); Disegna(); };
             var bMeno = new Button { Content = "− riga" }; bMeno.Click += (s, e) => { SincronizzaDaCelle(); if (tab.Righe.Count == 0) return; tab.Righe.RemoveAt(cellaR >= 0 && cellaR < tab.Righe.Count ? cellaR : tab.Righe.Count - 1); cellaR = -1; Disegna(); };
             var bUni = new Button { Content = "Unisci colonne" }; bUni.Click += (s, e) => Unisci();
@@ -411,6 +432,7 @@ namespace YaNec
             else { tStatoLettura.Text = "Prima apri, incolla o cattura una tabella."; return; }
             if (pg == null) { tStatoLettura.Text = err; return; }
             tab = TabellaOcr.Riconosci(pg);
+            if (TabellaOcr.SembraTrasposta(tab)) { tab = TabellaOcr.Trasponi(tab); Registro.Scrivi("AZIONE", "importa tabella: elementi in colonne, tabella girata"); }
             double f = LetturaProgetto.FrequenzaDalTesto(new[] { tab.Titolo });
             if (f > 0) tbFreq.Text = f.ToString("0.###", CI);
             ruoli = TabellaOcr.RuoliProbabili(tab, Freq());
@@ -431,6 +453,7 @@ namespace YaNec
         {
             pTabella.Children.Clear(); celle.Clear(); intestazioni.Clear();
             tab.Pareggia();
+            AggiornaLettura();
             int n = tab.Colonne;
             while (ruoli.Count < n) ruoli.Add(TabellaOcr.RIgnora);
             while (ruoli.Count > n) ruoli.RemoveAt(ruoli.Count - 1);
@@ -474,6 +497,55 @@ namespace YaNec
                 pTabella.Children.Add(gg);
             }
             Ricontrolla();
+        }
+
+        /// <summary>1.11.0: interruttore righe/colonne e menu delle lunghezze secondo la tabella attuale.</summary>
+        void AggiornaLettura()
+        {
+            if (bLettura[0] == null || tab == null) return;
+            for (int i = 0; i < 2; i++)
+            {
+                bool on = (i == 1) == tab.Trasposta;
+                bLettura[i].Background = Pal.B(on ? Pal.Accent : Pal.Pill);
+                bLettura[i].Foreground = Pal.B(on ? Pal.AccentFore : Pal.PillFore);
+            }
+            while (ruoli.Count < tab.Colonne) ruoli.Add(TabellaOcr.RIgnora);
+            colLunghezze = TabellaOcr.ColonneDiLunghezza(tab, ruoli);
+            spLunghezze.IsVisible = colLunghezze.Count > 1;
+            tLunghezze.Text = tab.Trasposta ? "Riga delle lunghezze" : "Colonna delle lunghezze";
+            carica = true;
+            cbLunghezze.ItemsSource = colLunghezze.Select(k =>
+            {
+                string h = tab.Intestazioni[k].Trim();
+                double d = TabellaOcr.DiametroDa(h);
+                bool pol = !h.Contains("mm") && !h.Contains("cm");
+                return (h.Length > 0 ? h : "colonna " + (k + 1)) + (pol && !double.IsNaN(d) ? " (" + (d * 1000).ToString("0.##", CultureInfo.CurrentCulture) + " mm)" : "");
+            }).ToList();
+            cbLunghezze.SelectedIndex = Math.Max(0, colLunghezze.FindIndex(k => ruoli[k] == TabellaOcr.RLung));
+            carica = false;
+        }
+
+        void ScegliLunghezza()
+        {
+            int i = cbLunghezze.SelectedIndex;
+            if (i < 0 || i >= colLunghezze.Count) return;
+            SincronizzaDaCelle();
+            foreach (int k in colLunghezze) ruoli[k] = TabellaOcr.RIgnora;
+            ruoli[colLunghezze[i]] = TabellaOcr.RLung;
+            Registro.Scrivi("AZIONE", "importa tabella: lunghezze da «" + tab.Intestazioni[colLunghezze[i]] + "»");
+            Disegna();
+        }
+
+        void GiraTabella(bool colonne)
+        {
+            if (tab == null || tab.Trasposta == colonne || tab.Colonne == 0) { AggiornaLettura(); return; }
+            SincronizzaDaCelle();
+            tab = TabellaOcr.Trasponi(tab);
+            ruoli = TabellaOcr.RuoliProbabili(tab, Freq());
+            carica = true; cbUnita.SelectedIndex = tab.Unita; carica = false;
+            cellaR = cellaC = -1;
+            Registro.Scrivi("AZIONE", "importa tabella: " + (colonne ? "elementi in colonne" : "elementi in righe") + ", tabella girata a mano");
+            Disegna();
         }
 
         void SincronizzaDaCelle()

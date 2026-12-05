@@ -36,6 +36,8 @@ namespace YaNec
         readonly List<Riga> righe = new List<Riga>();
 
         ComboBox cbPagine, cbUnita, cbColonna;
+        TextBlock tColonna;
+        readonly Button[] bLettura = new Button[2];   // 1.11.0: elementi in righe / in colonne
         StackPanel spColonna;
         TextBox tbFreq;
         TextBlock tFile, tStato;
@@ -90,10 +92,28 @@ namespace YaNec
                 MostraLettura();
             };
             spColonna = new StackPanel { Orientation = Orientation.Horizontal, IsVisible = false, Margin = new Thickness(0, 0, 4, 4) };
-            spColonna.Children.Add(new TextBlock { Text = "colonna", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+            tColonna = new TextBlock { Text = "colonna", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) };
+            spColonna.Children.Add(tColonna);
             spColonna.Children.Add(cbColonna);
             ToolTip.SetTip(spColonna, "La tabella ha piu' colonne di lunghezza (una per diametro dei tubi): scegli quella da usare. Si rilegge subito, senza rifare l'OCR.");
             barra.Children.Add(spColonna);
+            // 1.11.0 (bozzetto approvato da IC8TEM il 05/12/2026 14:42): tabelle al contrario, riconosciute da sole o girate a mano
+            var spLet = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(8, 0, 4, 4) };
+            spLet.Children.Add(new TextBlock { Text = "lettura", VerticalAlignment = VerticalAlignment.Center });
+            for (int k = 0; k < 2; k++)
+            {
+                int kk = k;
+                bLettura[k] = new Button { Content = k == 0 ? "elementi in righe" : "⇄ elementi in colonne", CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3) };
+                bLettura[k].Click += (s, e) =>
+                {
+                    LetturaProgetto.Lettura = kk + 1; LetturaProgetto.ColonnaLunghezza = -1;
+                    if (pagina != null) { var l = MostraLettura(); Registro.Scrivi("AZIONE", "leggi progetto: " + (kk == 1 ? "elementi in colonne" : "elementi in righe") + ", " + l.Count + " elementi"); }
+                    else ColoraLettura();
+                };
+                spLet.Children.Add(bLettura[k]);
+            }
+            ToolTip.SetTip(spLet, "Tabelle con gli elementi nelle colonne (REF, DE, D1...), la posizione in una riga e una riga di lunghezze per ogni diametro: YA-NEC le riconosce da solo; qui si sceglie a mano.");
+            barra.Children.Add(spLet);
             testa.Children.Add(barra);
             tStato = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(P.CGrigio), FontSize = 12.5,
                 Text = "Apri il manuale o il disegno della direttiva: YA-NEC legge le posizioni sul boom e i tubi (diametro × lunghezza) di ogni elemento. Il file resta tuo: YA-NEC non lo copia." };
@@ -216,9 +236,20 @@ namespace YaNec
             double f = LetturaProgetto.FrequenzaDalTesto(pagine.SelectMany(q => q.Parole.Select(w => w.Testo)).Concat(pagina.Parole.Select(w => w.Testo)));
             if (f > 0) tbFreq.Text = f.ToString("0.##", CI);
             vista.Imposta(pagina, null);
-            LetturaProgetto.ColonnaLunghezza = 0;
+            LetturaProgetto.ColonnaLunghezza = -1; LetturaProgetto.Lettura = 0;
             var el = MostraLettura();
             Registro.Scrivi("AZIONE", "leggi progetto: " + pagina.Descrizione + ", " + el.Count + " elementi, " + el.Count(e => e.Dubbi.Count > 0) + " da controllare");
+        }
+
+        void ColoraLettura()
+        {
+            bool col = LetturaProgetto.Lettura == 2 || (LetturaProgetto.Lettura == 0 && LetturaProgetto.UltimaTrasposta);
+            for (int i = 0; i < 2; i++)
+            {
+                bool on = (i == 1) == col;
+                bLettura[i].Background = Pal.B(on ? Pal.Accent : Pal.Pill);
+                bLettura[i].Foreground = Pal.B(on ? Pal.AccentFore : Pal.PillFore);
+            }
         }
 
         List<ElementoLetto> MostraLettura()
@@ -230,11 +261,13 @@ namespace YaNec
             caricamento = true;
             var voci = LetturaProgetto.ColonneLunghezza;
             spColonna.IsVisible = voci.Count > 1;
+            tColonna.Text = LetturaProgetto.UltimaTrasposta ? "riga" : "colonna";
             if (voci.Count > 1)
             {
                 cbColonna.ItemsSource = voci.ToList();
-                cbColonna.SelectedIndex = Math.Max(0, Math.Min(voci.Count - 1, LetturaProgetto.ColonnaLunghezza));
+                cbColonna.SelectedIndex = Math.Max(0, Math.Min(voci.Count - 1, LetturaProgetto.LunghezzaUsata));
             }
+            ColoraLettura();
             caricamento = false;
             return el;
         }

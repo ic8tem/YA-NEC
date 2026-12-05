@@ -7754,3 +7754,43 @@ Cerca nel manuale d'uso, nel manuale di calcolo, nelle citazioni e tra le funzio
 Vai alla funzione
 Linguetta
 Invio apre, frecce scelgono, Esc chiude
+elementi in righe
+⇄ elementi in colonne
+Riga delle lunghezze
+Colonna delle lunghezze
+Lettura
+lettura
+riga
+Per le tabelle con gli elementi nelle colonne (REF, DE, D1...) e una riga per la posizione e per le lunghezze di ogni diametro: si riconosce da sola, qui si gira a mano.
+La tabella da' le lunghezze per piu' diametri degli elementi: scegli quella del tubo che usi. Il diametro scelto vale per gli elementi senza un diametro scritto nel nome (per esempio «DE (10mm)»).
+Tabelle con gli elementi nelle colonne (REF, DE, D1...), la posizione in una riga e una riga di lunghezze per ogni diametro: YA-NEC le riconosce da solo; qui si sceglie a mano.
+Scheda PDF
+Cosa mettere nella scheda
+Contenuto
+Dati principali e peculiarità
+Fili originali (tabella NEC)
+Vista 3D
+Angoli (diagrammi E e H, −3 dB)
+Disegno quotato
+progressive da 0
+distanza dal foro prima
+lunghezze degli elementi
+arrotonda
+Polarizzazioni
+alimentata
+calcolo e diagrammi dell'altra
+misure «da tagliare»
+boom Ø
+quadro
+sopra il boom: distanza
+radiatori non corretti
+radiatori corretti
+Fori sul boom
+avviso sotto
+mm tra i bordi
+quote e diagramma dello stack
+Aggiorna l'anteprima
+Salva la scheda PDF…
+Quale serie di elementi e' alimentata nel calcolo: come nel file, l'altra polarizzazione (la sorgente si sposta sul suo radiatore, l'altra serie resta passiva sul boom) o tutte e due sfasate di 90 gradi (circolare).
+Stesse formule del calcolatore Correzione del boom: DL6WU con il fit di G3SEK, meta' per gli elementi isolati, boom quadro x 1,18 (SM5BSZ), staffa conduttiva 0,65 (DG7YBN).
+Apri un modello: la scheda si prepara qui.

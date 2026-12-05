@@ -765,6 +765,23 @@ namespace YaNec
                 PrPasso("linguetta \"" + nome + "\"", "si apre senza errori", ok ? "aperta" : esito, ok);
                 PrImmagine("L_" + Pulito(nome));
                 await ProvaPagina(nome);
+                // 1.11.0: la scheda PDF dell'antenna si scrive davvero (in una cartella temporanea), dopo i calcoli della linguetta
+                if (nome == "Scheda PDF")
+                {
+                    bool okS = false; string esS = "";
+                    try
+                    {
+                        for (int w = 0; w < 60 && (scStato == null || (scStato.Text ?? "").StartsWith("calcolo")); w++) await Task.Delay(250);
+                        string fpdf = Path.Combine(Path.GetTempPath(), "yanec_scheda_prova.pdf");
+                        int parti = SchedaSuFile(fpdf);
+                        long dim = new FileInfo(fpdf).Length;
+                        okS = parti >= 5 && dim > 3000 && scSa != null && scSa.Fori.Count == 10;
+                        esS = parti + " parti, " + dim + " byte, " + (scSa == null ? "nessun boom" : scSa.Fori.Count + " fori, " + scSa.Serie.Count + " serie");
+                        try { File.Delete(fpdf); } catch { }
+                    }
+                    catch (Exception ex) { esS = ex.GetType().Name + ": " + ex.Message; }
+                    PrPasso("scheda PDF del 10el DK7ZB", "PDF scritto, 10 fori", esS, okS);
+                }
                 // 1.5.2: le linguette di prima diventate sottolinguette (Smith in Diagrammi, Correnti, Ottimizzatore)
                 string[] exLin = nome == LinNecCorr ? new[] { "Correnti", "NEC" } : nome == LinVarOtt ? new[] { "Ottimizzatore", "Variabili" } : nome == "Diagrammi" ? new[] { "Smith", "Parametri", "Lobi" } : new string[0];
                 for (int q = 0; q + 1 < exLin.Length; q++)

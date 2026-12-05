@@ -8203,3 +8203,41 @@ Cerca nel manuale d'uso, nel manuale di calcolo, nelle citazioni e tra le funzio
 Vai alla funzione	Go to the function
 Linguetta	Tab
 Invio apre, frecce scelgono, Esc chiude	Enter opens, arrows choose, Esc closes
+elementi in righe	elements in rows
+⇄ elementi in colonne	⇄ elements in columns
+Riga delle lunghezze	Length row
+Colonna delle lunghezze	Length column
+Lettura	Reading
+lettura	reading
+Per le tabelle con gli elementi nelle colonne (REF, DE, D1...) e una riga per la posizione e per le lunghezze di ogni diametro: si riconosce da sola, qui si gira a mano.	For tables with the elements in columns (REF, DE, D1...) and one row for the position and for the lengths of each diameter: recognised automatically, here you can turn it by hand.
+La tabella da' le lunghezze per piu' diametri degli elementi: scegli quella del tubo che usi. Il diametro scelto vale per gli elementi senza un diametro scritto nel nome (per esempio «DE (10mm)»).	The table gives the lengths for several element diameters: choose the one of the tube you use. The chosen diameter applies to the elements without a diameter written in the name (for example «DE (10mm)»).
+Tabelle con gli elementi nelle colonne (REF, DE, D1...), la posizione in una riga e una riga di lunghezze per ogni diametro: YA-NEC le riconosce da solo; qui si sceglie a mano.	Tables with the elements in columns (REF, DE, D1...), the position in one row and one row of lengths for each diameter: YA-NEC recognises them by itself; here you choose by hand.
+Scheda PDF	PDF sheet
+Cosa mettere nella scheda	What to put in the sheet
+Contenuto	Content
+Dati principali e peculiarità	Main data and features
+Fili originali (tabella NEC)	Original wires (NEC table)
+Vista 3D	3D view
+Angoli (diagrammi E e H, −3 dB)	Angles (E and H patterns, −3 dB)
+Disegno quotato	Dimensioned drawing
+progressive da 0	positions from 0
+distanza dal foro prima	distance from the previous hole
+lunghezze degli elementi	element lengths
+arrotonda	round to
+Polarizzazioni	Polarisations
+alimentata	fed
+calcolo e diagrammi dell'altra	calculation and patterns of the other
+misure «da tagliare»	«cut» lengths
+boom Ø	boom Ø
+sopra il boom: distanza	above the boom: distance
+radiatori non corretti	driven elements not corrected
+radiatori corretti	driven elements corrected
+Fori sul boom	Holes on the boom
+avviso sotto	warning below
+mm tra i bordi	mm between edges
+quote e diagramma dello stack	stack dimensions and pattern
+Aggiorna l'anteprima	Refresh the preview
+Salva la scheda PDF…	Save the PDF sheet…
+Quale serie di elementi e' alimentata nel calcolo: come nel file, l'altra polarizzazione (la sorgente si sposta sul suo radiatore, l'altra serie resta passiva sul boom) o tutte e due sfasate di 90 gradi (circolare).	Which set of elements is fed in the calculation: as in the file, the other polarisation (the source moves to its driven element, the other set stays passive on the boom) or both, 90 degrees apart (circular).
+Stesse formule del calcolatore Correzione del boom: DL6WU con il fit di G3SEK, meta' per gli elementi isolati, boom quadro x 1,18 (SM5BSZ), staffa conduttiva 0,65 (DG7YBN).	Same formulas as the Boom correction calculator: DL6WU with the G3SEK fit, half for insulated elements, square boom x 1.18 (SM5BSZ), conductive bracket 0.65 (DG7YBN).
+Apri un modello: la scheda si prepara qui.	Open a model: the sheet is prepared here.

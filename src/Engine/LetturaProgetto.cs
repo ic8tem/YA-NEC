@@ -122,8 +122,13 @@ namespace YaNec.Engine
         {
             // 1.10.1: prima si prova a leggerla come tabella (nome, posizione, una o piu' colonne di lunghezza, es. DK7ZB)
             Nota = ""; ColonneLunghezza = new List<string>();
-            var tab = AnalizzaTabella(pg, unita, ColonnaLunghezza);
+            // 1.11.0 (bozzetto approvato da IC8TEM il 05/12/2026 14:42): anche le tabelle al contrario (elementi nelle colonne)
+            UltimaTrasposta = false; LunghezzaUsata = 0;
+            List<ElementoLetto> tab = null;
+            if (Lettura != 2) tab = AnalizzaTabella(pg, unita, ColonnaLunghezza);
+            if (tab == null && Lettura != 1) { tab = AnalizzaTabellaTrasposta(pg, unita, ColonnaLunghezza); UltimaTrasposta = tab != null; }
             if (tab != null) return tab;
+            if (Lettura == 2) Nota = "Nessuna tabella con gli elementi nelle colonne: pagina letta come disegno.";
             var el = new List<ElementoLetto>();
             double W = pg.Larghezza, H = pg.Altezza;
             if (W <= 0 || H <= 0 || pg.Parole.Count == 0) return el;
@@ -267,9 +272,116 @@ namespace YaNec.Engine
         /// <summary>Nota sull'ultima pagina letta (tabella: colonne di lunghezza trovate e quella usata).</summary>
         public static string Nota = "";
         /// <summary>Tabella con piu' colonne di lunghezza (una per diametro): indice della colonna da usare (0 = la prima a sinistra).</summary>
-        public static int ColonnaLunghezza = 0;
+        public static int ColonnaLunghezza = -1;   // 1.11.0: -1 = scelta automatica (prima colonna; riga del radiatore nelle tabelle al contrario)
         /// <summary>1.10.3 (bozzetto approvato da IC8TEM il 03/12/2026): voci del menu «colonna» quando la tabella ha piu' colonne di lunghezza.</summary>
         public static List<string> ColonneLunghezza = new List<string>();
+        public static int Lettura = 0;            // 1.11.0: 0 da sola, 1 elementi in righe, 2 elementi in colonne
+        public static bool UltimaTrasposta;       // l'ultima pagina era una tabella al contrario
+        public static int LunghezzaUsata;         // colonna (o riga) delle lunghezze usata davvero
+
+        /// <summary>1.11.0: tabella al contrario. Una riga di posizioni che crescono da sinistra partendo da 0 da' le colonne degli
+        /// elementi; le righe con un numero sotto (quasi) ogni elemento e valori simili sono lunghezze, una per diametro, scritto a sinistra
+        /// ("4 mm", "3/16\""); i nomi stanno sopra la riga della posizione, e "(10mm)" sotto un nome e' il diametro di quell'elemento.
+        /// colonnaScelta &lt; 0: la riga con il diametro del radiatore, se c'e', altrimenti la prima.</summary>
+        static List<ElementoLetto> AnalizzaTabellaTrasposta(PaginaLetta pg, int unita, int colonnaScelta)
+        {
+            var righe = Righe(pg.Parole);
+            if (righe.Count < 3) return null;
+            Func<Riga, List<Tuple<ParolaLetta, double>>> numeri = r => r.P.OrderBy(w => w.X)
+                .Select(w => { double v; bool pol; return Numero(w.Testo, out v, out pol) && !w.Testo.Contains("/") ? Tuple.Create(w, v) : null; })
+                .Where(x => x != null).ToList();
+            Riga rPos = null; List<Tuple<ParolaLetta, double>> nPos = null;
+            foreach (var r in righe)
+            {
+                var n = numeri(r);
+                for (int i0 = 0; i0 <= Math.Min(2, n.Count - 4); i0++)
+                {
+                    var v = n.Skip(i0).Select(q => q.Item2).ToList();
+                    int cresc = 0; for (int i = 1; i < v.Count; i++) if (v[i] > v[i - 1]) cresc++;
+                    if (cresc >= 0.8 * (v.Count - 1) && v[v.Count - 1] > 0 && v[0] <= 0.15 * v[v.Count - 1])
+                    {
+                        if (nPos == null || v.Count > nPos.Count) { rPos = r; nPos = n.Skip(i0).ToList(); }
+                        break;
+                    }
+                }
+            }
+            if (rPos == null || nPos.Count < 4) return null;
+            var xs = nPos.Select(q => q.Item1.Cx).ToList();
+            double passo = xs.Zip(xs.Skip(1), (a, b) => b - a).Min();
+            if (passo <= 0) return null;
+            double toll = 0.5 * passo, xSin = xs[0] - toll;
+            var lung = new List<Tuple<Riga, double[], ParolaLetta[], string>>();
+            foreach (var r in righe)
+            {
+                if (r == rPos) continue;
+                var n = numeri(r).Where(q => q.Item1.Cx > xSin).ToList();
+                var v = new double[xs.Count]; var w = new ParolaLetta[xs.Count]; int trovati = 0;
+                for (int k = 0; k < xs.Count; k++)
+                {
+                    var q = n.Where(z => Math.Abs(z.Item1.Cx - xs[k]) < toll).OrderBy(z => Math.Abs(z.Item1.Cx - xs[k])).FirstOrDefault();
+                    if (q != null) { v[k] = q.Item2; w[k] = q.Item1; trovati++; } else v[k] = double.NaN;
+                }
+                if (trovati < 0.8 * xs.Count) continue;
+                var ok = v.Where(x => !double.IsNaN(x)).OrderBy(x => x).ToList();
+                double med = ok[ok.Count / 2];
+                if (med <= 0 || ok.Count(x => x > 0.6 * med && x < 1.6 * med) < 0.8 * ok.Count) continue;
+                string etich = string.Join(" ", r.P.Where(p => p.Cx < xSin).OrderBy(p => p.X).Select(p => p.Testo)).Trim();
+                lung.Add(Tuple.Create(r, v, w, etich));
+            }
+            if (lung.Count == 0) return null;
+            Func<string, double> diamU = t => { double m = TabellaOcr.DiametroDa(t); return double.IsNaN(m) ? m : m / MetriPer(unita); };
+            var diamR = lung.Select(l => diamU(l.Item4)).ToList();
+            // nomi: parole sopra la riga della posizione (al massimo due passi di riga), allineate con le colonne
+            var cy = lung.Select(l => l.Item1.Cy).Concat(new[] { rPos.Cy }).OrderBy(x => x).ToList();
+            double passoR = cy.Count > 1 ? cy.Zip(cy.Skip(1), (a, b) => b - a).OrderBy(x => x).ElementAt((cy.Count - 1) / 2) : 2 * rPos.H;
+            var sopra = pg.Parole.Where(p => p.Cy < rPos.Cy - 0.3 * rPos.H && p.Cy > rPos.Cy - 2.1 * passoR).ToList();
+            var nomi = xs.Select(x => string.Join(" ", sopra.Where(p => Math.Abs(p.Cx - x) < toll).OrderBy(p => p.Cy).ThenBy(p => p.X).Select(p => p.Testo)).Trim()).ToList();
+            // riga delle lunghezze: scelta, o quella con il diametro scritto sotto un nome (radiatore "DE (10mm)"), o la prima
+            int sel = colonnaScelta;
+            if (sel < 0 || sel >= lung.Count)
+            {
+                sel = 0;
+                foreach (string nm in nomi)
+                {
+                    var mp = Regex.Match(nm, @"\([^)]*\)");
+                    double dn = mp.Success ? diamU(mp.Value) : double.NaN;
+                    int j = double.IsNaN(dn) ? -1 : diamR.FindIndex(x => Math.Abs(x - dn) < 1e-6 * Math.Max(1, dn));
+                    if (j >= 0) { sel = j; break; }
+                }
+            }
+            LunghezzaUsata = sel;
+            string u = Unita[Math.Max(0, Math.Min(Unita.Length - 1, unita))];
+            ColonneLunghezza = lung.Select((l, i) => (l.Item4.Length > 0 ? l.Item4 : "riga " + (i + 1)) + (double.IsNaN(diamR[i]) ? "" : " - tubi da " + Fmt(diamR[i]) + " " + u)).ToList();
+            var el = new List<ElementoLetto>();
+            var L = lung[sel];
+            for (int k = 0; k < xs.Count; k++)
+            {
+                var e = new ElementoLetto();
+                string nome = nomi[k];
+                var mp = Regex.Match(nome, @"\([^)]*\)");
+                double d = mp.Success ? diamU(mp.Value) : double.NaN;
+                if (double.IsNaN(d)) d = diamR[sel];
+                nome = Regex.Replace(nome, @"\([^)]*\)", "").Trim();
+                e.Nome = nome.Length > 0 ? nome : "elemento " + (k + 1);
+                if (Regex.IsMatch(nome, @"^(rad|dr|de|driv|dip|strahl|alim|ra)", RegexOptions.IgnoreCase)) e.Alimentato = true;
+                e.Pos = nPos[k].Item2; e.Fonti.Add(nPos[k].Item1);
+                if (nPos[k].Item1.Conf < 70) { e.DubbioPos = true; e.Dubbi.Add("posizione letta male (OCR " + nPos[k].Item1.Conf.ToString("0", CI) + " %)"); }
+                if (double.IsNaN(L.Item2[k])) { e.Spezzoni.Add(new SpezzoneLetto { Diam = d, Lung = double.NaN }); e.Dubbi.Add("lunghezza non letta: scriverla"); }
+                else
+                {
+                    e.Spezzoni.Add(new SpezzoneLetto { Diam = d, Lung = L.Item2[k] / 2 });
+                    e.Fonti.Add(L.Item3[k]);
+                    if (L.Item3[k].Conf < 70) e.Dubbi.Add("lunghezza letta male (OCR " + L.Item3[k].Conf.ToString("0", CI) + " %)");
+                }
+                if (double.IsNaN(d)) e.Dubbi.Add("diametro non letto: scriverlo al posto di ?");
+                el.Add(e);
+            }
+            if (!el.Any(x => x.Alimentato) && el.Count > 1) el[1].Alimentato = true;
+            ControllaPosizioni(el);
+            Nota = "Tabella al contrario (elementi nelle colonne): " + el.Count + " elementi, posizione e " + lung.Count + (lung.Count == 1 ? " riga" : " righe") + " di lunghezza" +
+                (lung.Count > 1 ? ": usata «" + (L.Item4.Length > 0 ? L.Item4 : "riga " + (sel + 1)) + "»" : "") + ".";
+            return el;
+        }
         static readonly Regex ReDiamTesto = new Regex(@"\(?\s*[øØ]?\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|""|in)\s*\)?", RegexOptions.Compiled);
 
         /// <summary>1.10.1 (segnalazione di IC8TEM del 01/12/2026, tabella DK7ZB 16 el. 432 MHz letta come disegno): pagina che e' una tabella
@@ -322,6 +434,7 @@ namespace YaNec.Engine
             }
             if (lung.Count == 0) return null;
             int kL = lung[Math.Max(0, Math.Min(lung.Count - 1, colonnaScelta))];
+            LunghezzaUsata = lung.IndexOf(kL);
             double xPos = colonne[kPos].Average(q => q.Item2.Cx), xL = colonne[kL].Average(q => q.Item2.Cx);
             double yPrima = colonne[kPos].Min(q => q.Item1.Cy);
             // diametri delle colonne di lunghezza: "(10mm)" sopra la colonna (intestazione), il piu' vicino in x
@@ -882,12 +995,49 @@ namespace YaNec.Engine
                     && TestoSpezzoni(et[0].Spezzoni) == "10×170" && TestoSpezzoni(et[1].Spezzoni) == "12×161" && et[3].DubbioPos && Nota.Contains("3 colonne");
                 ColonnaLunghezza = 2;
                 var e6 = Analizza(tp, 1);
-                ColonnaLunghezza = 0;
+                ColonnaLunghezza = -1;
                 ok = ok && e6.Count == 6 && TestoSpezzoni(e6[0].Spezzoni) == "6×175";
                 r.Add(Tuple.Create("Leggi progetto: tabella con tre colonne di lunghezza (per diametro)", ok, "nomi " + nm + "; posizioni " + ps + "; tratti " + sp + "; colonna 3: " + (e6.Count > 0 ? TestoSpezzoni(e6[0].Spezzoni) : "-")));
                 // il disegno di prova non deve diventare una tabella
                 Analizza(pg, 0);
                 r.Add(Tuple.Create("Leggi progetto: un disegno non e' letto come tabella", Nota.Length == 0, Nota.Length == 0 ? "letto come disegno" : Nota));
+            }
+            // 1.11.0: tabella al contrario (elementi nelle colonne), come quella mandata da IC8TEM il 05/12/2026
+            {
+                var tp = new PaginaLetta { Larghezza = 1200, Altezza = 300 };
+                Action<string, double, double> w = (t, x, y) => tp.Parole.Add(new ParolaLetta { Testo = t, X = x, Y = y - 7, W = 9 * t.Length, H = 14 });
+                w("FREE", 500, 10); w("SPACE", 550, 10); w("DIMENSIONS", 610, 10);
+                string[] nomi = { "REF", "DE", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9" };
+                int[] pos = { 0, 405, 551, 915, 1421, 2002, 2738, 3547, 4408, 5263, 5980 };
+                int[] l4 = { 1016, 998, 968, 948, 934, 922, 912, 900, 890, 880, 870 };
+                int[] l316 = { 1015, 999, 965, 946, 931, 919, 906, 895, 886, 876, 866 };
+                int[] l10 = { 1007, 998, 949, 927, 912, 896, 884, 872, 860, 850, 840 };
+                for (int k = 0; k < 11; k++)
+                {
+                    double x = 140 + 90 * k;
+                    w(nomi[k], x, 40); if (k == 1) w("(10mm)", x - 10, 54);
+                    w(pos[k].ToString(CI), x, 78); w(l4[k].ToString(CI), x, 102); w(l316[k].ToString(CI), x, 126); w(l10[k].ToString(CI), x, 150);
+                }
+                w("POSITION", 20, 78); w("4", 30, 102); w("mm", 44, 102); w("3/16\"", 30, 126); w("10", 30, 150); w("mm", 53, 150);
+                var et = Analizza(tp, 1);
+                string nm = string.Join(" ", et.Select(e => e.Nome)), ps = string.Join(" ", et.Select(e => Fmt(e.Pos)));
+                Func<int, string> sp = i => i < et.Count ? TestoSpezzoni(et[i].Spezzoni) : "-";
+                bool ok = UltimaTrasposta && et.Count == 11 && nm == "REF DE D1 D2 D3 D4 D5 D6 D7 D8 D9" && ps.StartsWith("0 405 551") && et[1].Alimentato
+                    && sp(0) == "10×503.5" && sp(1) == "10×499" && ColonneLunghezza.Count == 3 && Nota.Contains("al contrario");
+                string d = "nomi " + nm + "; REF " + sp(0) + ", DE " + sp(1) + "; righe " + string.Join(" / ", ColonneLunghezza);
+                ColonnaLunghezza = 1;
+                var e2 = Analizza(tp, 1);
+                ColonnaLunghezza = -1;
+                ok = ok && e2.Count == 11 && Math.Abs(e2[0].Spezzoni[0].Diam - 4.7625) < 1e-6 && TestoSpezzoni(e2[1].Spezzoni) == "10×499.5";
+                d += "; riga 3/16\": REF " + (e2.Count > 0 ? TestoSpezzoni(e2[0].Spezzoni) : "-");
+                Lettura = 1;
+                var e3 = Analizza(tp, 1);
+                Lettura = 0;
+                ok = ok && !UltimaTrasposta;
+                d += "; con «elementi in righe»: " + e3.Count + " elementi letti come disegno";
+                r.Add(Tuple.Create("Leggi progetto: tabella al contrario (elementi nelle colonne)", ok, d));
+                Analizza(pg, 0);
+                r.Add(Tuple.Create("Leggi progetto: il disegno di prova non e' una tabella al contrario", !UltimaTrasposta && Nota.Length == 0, Nota.Length == 0 ? "letto come disegno" : Nota));
             }
             // OCR della stessa pagina disegnata
             string exe = Tesseract();

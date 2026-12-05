@@ -2318,7 +2318,15 @@ Nelle trombe con ingresso circolare (coffee-can, VE4MA, Super-VE4MA, Chaparral, 
 
 Il ROS lo fa la sonda, non la tromba: flare e sezione di fase decidono il diagramma. Per rifinire: sonda un po' lunga, si sposta il fondo (lunghezza della sonda = resistenza, distanza dal fondo = reattanza) e si accorcia a piccoli passi. Con il filo sottile (circa 0,01 lambda) la sonda va piu' lunga e piu' lontana dal fondo e la banda e' stretta. Il modello NEC della tromba usa un dipolo ideale: va bene per il diagramma, non per il ROS. Per ingressi molto diversi da 0,70 lambda o vicini al taglio le misure sono un'estrapolazione.
 
-### 28.19 Leggi progetto: le misure dal manuale o dal disegno (1.8.0)
+### 28.19 Sicurezza e correzioni (1.7.2 e 1.7.4)
+
+**Aggiornamento automatico firmato (1.7.2).** Il programma installa solo i pacchetti che portano la firma di YA-NEC (ECDSA P-256), oltre a controllare l'impronta SHA-256; il download ha un tempo e una dimensione massimi. Il controllo degli aggiornamenti chiede a GitHub solo se qualcosa e' cambiato (richiesta condizionale) e avvisa se il repository dell'aggiornamento non e' ic8tem/YA-NEC. File e modelli preparati apposta per far danni (espressioni troppo annidate, oltre 40000 segmenti, GeoTIFF guasti) non chiudono piu' il programma: vengono rifiutati con un messaggio.
+
+**Correzione (1.7.4).** Calcoli meccanici > Sollecitazioni elementi (HF) chiudeva il programma all'apertura.
+
+## 29. Novita' della 1.8
+
+### 29.1 Leggi progetto: le misure dal manuale o dal disegno (1.8.0)
 
 Calcolatori > Strumenti > **Leggi progetto (PDF o immagine)**. Si apre il manuale (PDF) o una foto o scansione del disegno della direttiva; YA-NEC propone la pagina con le misure: il testo del PDF quando c'e' (numeri esatti) oppure l'immagine del disegno, letta con l'OCR (Tesseract). Nel disegno cerca la posizione di ogni elemento sul boom (colonna a destra), i diametri sopra ogni tubo e le lunghezze sotto, dalla punta verso il centro; le righe di manicotti e giunzioni e i numeri tra parentesi non contano.
 
@@ -2330,7 +2338,9 @@ OCR: nei pacchetti Windows x64 e ARM64 Tesseract e' nella cartella "tesseract"; 
 
 **Tabelle (1.10.1).** Se la pagina e' una tabella di misure (nome, posizione e una o piu' colonne di lunghezza, come le tabelle DK7ZB «Element / Element-Position / Element-Length (10mm) (8mm) (6mm)»), Leggi progetto la legge come tabella: la colonna che cresce da 0 e' la posizione, le altre sono lunghezze intere (ogni elemento diventa due meta'), il diametro viene dalle scritte «(10mm)» in alto e «(12mm)» dentro una cella vale per quell'elemento. Quando le colonne di lunghezza sono piu' d'una compare il menu **colonna** accanto alla frequenza (dalla 1.10.3): si sceglie quella dei tubi che si useranno e la lettura si rifa' subito, senza rifare l'OCR.
 
-### 28.20 Importa tabella da immagine (1.9.0)
+## 30. Novita' della 1.9
+
+### 30.1 Importa tabella da immagine (1.9.0)
 
 Pulsante **Importa tabella...** nella barra in alto (accanto a Salva) e nella tabella dei Fili. Serve per le tabelle delle misure degli articoli: posizione sul boom, lunghezza e diametro di ogni elemento. La finestra ha tre passi affiancati.
 
@@ -2340,12 +2350,22 @@ Pulsante **Importa tabella...** nella barra in alto (accanto a Salva) e nella ta
 
 **3 Dove la mando.** **Modello nuovo**: Yagi (elementi lungo il boom), quad / loop (la lunghezza e' il perimetro), verticale con radiali (la prima riga e' il radiatore) o fili liberi; frequenza, polarizzazione ed elemento alimentato (di solito il secondo); segmenti automatici a lambda/20; dopo "Crea" si calcola subito. **Tabella dei Fili**: i fili vanno in fondo o al posto dei fili scelti, e "Annulla" della Geometria torna indietro. **Calcolatore**: misure lette e calcolate colonna per colonna con la differenza in mm, per la Yagi lunga DL6WU, i tubi telescopici (rastremazione predefinita con la correzione di Leeson) e la quad.
 
-Il modello porta nelle righe CM il titolo, la fonte, le unita' e la tabella corretta; l'immagine ritagliata si salva in data/fonti_tabelle. OCR: Tesseract (Apache 2.0) con i dati tessdata_fast; Windows x64 e ARM64 lo hanno nel pacchetto, su Linux e Mac si installa dal sistema (capitolo 28.19).
+Il modello porta nelle righe CM il titolo, la fonte, le unita' e la tabella corretta; l'immagine ritagliata si salva in data/fonti_tabelle. OCR: Tesseract (Apache 2.0) con i dati tessdata_fast; Windows x64 e ARM64 lo hanno nel pacchetto, su Linux e Mac si installa dal sistema (capitolo 29.1).
 
 
 **Immagini piccole e fondi colorati (1.10.1).** Le immagini sotto 800 punti di larghezza si ingrandiscono prima della lettura; quelle con il fondo non bianco (celle verdi, gialle, grigie) si portano a bianco e nero confrontando ogni punto con i dintorni, poi si toglie la griglia. Le unita' attaccate ai numeri («295mm») e le note tra parentesi («320mm (12mm)») si tolgono e la cella resta gialla da controllare.
 
-### 28.21 Dipolo trappolato multibanda, da 2 a 5 bande (1.10.0)
+### 30.2 Meno RAM dopo i calcoli grandi (1.9.0)
+
+Dopo un calcolo grande la memoria della matrice torna al sistema invece di restare occupata da YA-NEC. Prova su 24 modelli: risultati del motore identici fino alla 17ª cifra, stesso tempo di calcolo, memoria del programma (working set) da 263 a 93 MB a calcolo finito.
+
+### 30.3 Tabelle con la griglia (1.9.0)
+
+Nelle scansioni con la griglia disegnata, le linee orizzontali e verticali si tolgono prima dell'OCR, cosi' non si attaccano ai numeri. Prova sulla tabella della NBS Technical Note 688: 67 numeri giusti su 70; quelli dubbi restano in giallo da controllare.
+
+## 31. Novita' della 1.10
+
+### 31.1 Dipolo trappolato multibanda, da 2 a 5 bande (1.10.0)
 
 Calcolatori > Dipoli > **trappolato multibanda**. Si spuntano le bande (80, 40, 30, 20, 17, 15, 12, 10 m; da 2 a 5): ogni trappola risuona alla banda appena piu' alta del tratto che la segue. Per esempio con 40-20-15-10 m il tratto 1 (dal centro) risuona sui 10 m, la trappola T1 a 28,5 MHz, il tratto 2 aggiunge i 15 m, T2 a 21,2 MHz, e cosi' via fino ai 40 m in punta.
 
@@ -2359,22 +2379,62 @@ Calcolatori > Dipoli > **trappolato multibanda**. Si spuntano le bande (80, 40, 
 
 Idea della scheda: il calcolatore di dipoli trappolati di SP3RL (dx10antenne.pl), citato nei Crediti; formule e codice sono di YA-NEC.
 
-### 28.22 Grafica: ripiego automatico sul software (1.10.0)
+### 31.2 Grafica: ripiego automatico sul software (1.10.0)
 
 Avalonia prova da se' la scheda grafica e, se non parte, disegna in software. YA-NEC copre anche il caso peggiore: la scheda grafica parte ma il programma si chiude prima che la finestra sia rimasta aperta 8 secondi (driver difettoso). All'avvio dopo, il programma disegna in software, lo scrive nel registro (riga GRAFICA) e crea data/grafica_software.txt: cancellalo per riprovare la scheda grafica. La variabile YANEC_GRAFICA=software oppure gpu forza il modo.
 
 Quando si ruota la struttura 3D col mouse, al rilascio il registro riceve una riga GRAFICA 3D con i fotogrammi, il tempo medio e massimo di disegno, i fotogrammi al secondo e i segmenti: e' la misura che servira' per un dettaglio che si adatta al computer. Il motore di calcolo resta sul processore (la scheda grafica perderebbe precisione).
 
-### 28.23 Cerca nel manuale (1.10.4)
+### 31.3 Licenza: termini aggiuntivi (1.10.1)
+
+YA-NEC resta software libero con la licenza GPL 3 o successiva. Il file TERMINI-AGGIUNTIVI.txt aggiunge, come permette la sezione 7 della GPL, tre condizioni: il nome YA-NEC, il logo e la firma IC8TEM non sono concessi per usi commerciali; chi distribuisce una versione modificata deve cambiarle nome; le attribuzioni agli autori restano. Il testo e' citato nei LEGGIMI in tutte le lingue e nelle note di terze parti.
+
+### 31.4 Mac, Homebrew e winget (1.10.3)
+
+YA-NEC e' provato a ogni versione anche su Mac, sia Apple Silicon sia Intel: autotest, prove dell'interfaccia e installazione del .dmg. Nella barra dei menu del Mac il programma si chiama «YA-NEC»; il .dmg non contiene piu' la cartella dell'icona; quando il Mac chiede il permesso «rete locale», la finestra spiega a cosa serve (YA-NEC parla via UDP con altri programmi e con i rotori della rete di casa).
+
+Installazione con un comando: sul Mac `brew install --cask ic8tem/tap/ya-nec` (Homebrew, aggiornato ogni giorno alla versione nuova). Per Windows e' in preparazione winget (`winget install ic8tem.YA-NEC`), in attesa dell'approvazione di Microsoft; fino ad allora si usa l'installatore della pagina delle versioni.
+
+### 31.5 Cerca nel manuale (1.10.4)
 
 In alto a destra, nella barra del titolo, c'e' sempre la casella **Cerca nel manuale (Ctrl+F)**: si apre con Ctrl+F da qualsiasi linguetta. Mentre si scrive compare la tendina dei risultati; **Invio** apre il primo, le **frecce** scelgono, **Esc** chiude. Il clic su un risultato apre il documento al paragrafo e lo evidenzia in giallo per due secondi.
 
 - **Parole in qualsiasi ordine**, senza badare a maiuscole e accenti; le parole si riducono alla radice, quindi «trappola», «trappole» e «trappolato» si trovano a vicenda. Basta l'inizio di una parola di almeno 4 lettere («trap» trova «trappola»).
 - **Risultati per paragrafo**, in ordine di pertinenza, dal manuale d'uso, dal manuale di calcolo e dalle citazioni: in grigio dove si trova il paragrafo, poi il titolo e un pezzo del testo con le parole cercate in grassetto. Contano di piu' le parole nel titolo e quelle rare; i paragrafi che hanno tutte le parole stanno sopra.
 - **Sinonimi radioamatoriali**: ROS e SWR, guadagno e gain, rapporto avanti-indietro e F/B (front to back), trappola e trap, radiale e radial, impedenza, balun, choke, cavo, terreno e altri.
-- **Altre lingue**: chi usa YA-NEC in inglese (o in un'altra lingua) puo' cercare con le parole dell'interfaccia: le traduzioni dei testi del programma riportano le parole all'italiano del manuale («multiband trap dipole» trova il 28.21).
+- **Altre lingue**: chi usa YA-NEC in inglese (o in un'altra lingua) puo' cercare con le parole dell'interfaccia: le traduzioni dei testi del programma riportano le parole all'italiano del manuale («multiband trap dipole» trova il 31.1).
 - **Vai alla funzione**: in cima ai risultati compaiono anche i calcolatori, gli strumenti e le linguette (per esempio «balun» porta ai calcolatori dei balun); il clic apre direttamente la funzione.
 
 La casella **Cerca** della linguetta Documenti tecnici usa la stessa ricerca. Tutto avviene sul computer, senza rete e senza modelli di intelligenza artificiale: l'indice si fa alla prima ricerca (qualche decina di millisecondi) e il registro ne scrive il tempo.
 
 Fonti del metodo: il punteggio e' il BM25 (S. E. Robertson, K. Sparck Jones, «Relevance weighting of search terms», 1976, e il sistema Okapi di Robertson e colleghi, anni '90), lo stesso principio dei motori di ricerca dei documenti: una parola pesa di piu' se e' rara nei paragrafi (frequenza inversa) e se compare piu' volte, con un tetto che evita che i paragrafi lunghi vincano solo perche' lunghi. La riduzione alla radice e' una versione leggera dell'idea di M. F. Porter («An algorithm for suffix stripping», 1980): Porter toglie i suffissi con regole a piu' passi per l'inglese, qui si tolgono pochi suffissi italiani e inglesi e la vocale finale, che basta per i titoli del manuale ma non e' un'analisi grammaticale.
+
+## 32. Novita' della 1.11
+
+### 32.1 Tabelle al contrario (1.11.0)
+
+Alcuni articoli danno le misure con gli **elementi nelle colonne**: in alto i nomi (REF, DE, D1...D9), una riga con la posizione sul boom e una riga di lunghezze per ogni diametro dei tubi (4 mm, 3/16", 5 mm, 6 mm, 1/4", 8 mm, 10 mm). **Importa tabella** e **Leggi progetto** le riconoscono da sole e le girano: ogni elemento diventa una riga.
+
+- **Lettura: elementi in righe / ⇄ elementi in colonne.** L'interruttore mostra come e' stata letta la tabella e si puo' girare a mano, per esempio quando la tabella e' piccola e non si riconosce da sola.
+- **Riga delle lunghezze.** Quando le lunghezze sono date per piu' diametri, il menu sceglie quella del tubo che usi; il diametro scelto va agli elementi. All'inizio si usa la riga con lo stesso diametro del radiatore, se c'e', altrimenti la prima. Con le tabelle normali lo stesso menu si chiama «Colonna delle lunghezze» (DK7ZB: tubi da 10, 8, 6 mm).
+- **Diametri in pollici**: 3/16" e 1/4" si leggono e si convertono in mm (4,76 e 6,35 mm).
+- **Diametro nel nome**: «DE (10mm)» vuol dire radiatore da 10 mm, qualunque sia la riga scelta per gli altri elementi.
+
+Le lunghezze di queste tabelle sono di solito «free space», cioe' senza boom: per gli elementi da tagliare si aggiunge la correzione del boom (Calcolatori > Strumenti > Correzione del boom, con il montaggio scelto: passante, isolato, sopra il boom a una certa distanza).
+
+### 32.2 Scheda PDF dell'antenna (1.11.0)
+
+Nuova linguetta **Scheda PDF** nel fascione blu, tra Calcolatori e Avvisi. A sinistra si sceglie cosa mettere nella scheda, a destra c'e' l'anteprima: quello che si vede e' quello che va nel PDF (**Salva la scheda PDF…**, pagina A4, disegni vettoriali).
+
+- **Dati principali e peculiarità**: guadagno, F/B e F/R, Z e ROS, apertura a −3 dB in azimut ed elevazione, efficienza, AGT, segmenti, avvisi.
+- **Fili originali**: la tabella dei fili del modello (coordinate in metri, diametro in mm).
+- **Vista 3D**: l'antenna in assonometria, gli elementi colorati per serie, la sorgente in rosso.
+- **Disegno quotato**, in scala lungo il boom, una vista per ogni serie di elementi (dall'alto la serie orizzontale, di lato la verticale): lunghezze degli elementi sopra, **progressive da 0** sotto (dalla coda del boom), i fori delle altre serie a pallini. **Unità**: mm, cm, m, pollici o λ; **arrotonda** a 1, 0,5 o 0,1 mm.
+- **Fori sul boom**: la tabella mette in fila i fori di tutte le serie dalla coda, con la progressiva, la **distanza dal foro prima** e il **bordo libero** (distanza meno meta' dei due diametri). Sotto la soglia (10 mm di base) la riga e' rossa e in alto compare l'avviso: fori che si sovrappongono o restano troppo vicini. Due elementi alla stessa progressiva (montaggio a croce sullo stesso piano) non danno avviso.
+- **Correzione del boom**: le stesse scelte e formule del calcolatore (passante conduttivo o isolato, sopra il boom isolato con la distanza, staffa conduttiva; boom tondo o quadro): nella tabella la correzione e la misura **da tagliare**, nel disegno le lunghezze da tagliare. I radiatori di solito non si correggono (sono isolati): si sceglie.
+- **Angoli**: diagrammi polari in azimut ed elevazione con l'apertura a −3 dB; per gli elementi orizzontali l'azimut e' il piano E, per i verticali l'elevazione.
+- **Seconda polarizzazione**: se il modello ha due serie di elementi incrociate sullo stesso boom (H e V, oppure ±45°), il menu **alimentata** sceglie quale si calcola: come nel file, l'altra (la sorgente si sposta al centro del suo radiatore e la prima serie resta passiva sul boom: e' l'antenna girata di 90°) o tutte e due sfasate di 90° (circolare). **Calcolo e diagrammi dell'altra** aggiunge dati e diagrammi dell'altra polarizzazione, calcolati con la prima presente.
+- **Stack**: se il modello e' uno stack di antenne uguali, o se in Rumore/GT/Stack c'e' una distanza proposta, la vista di fronte dello stack con le quote verticale e orizzontale.
+
+Il modello aperto non cambia: i calcoli dell'altra polarizzazione si fanno su una copia. Formule della correzione del boom: DL6WU con il fit di G3SEK, SM5BSZ per il boom quadro, DG7YBN per la staffa (capitolo del calcolatore Correzione del boom).
+

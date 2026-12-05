@@ -436,3 +436,18 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - varianti dei calcolatori tra i risultati (Dipoli › trappolato multibanda si apre gia' scelto); traduzioni ripulite: una parola straniera porta solo alle parole italiane che stanno con lei in almeno meta' delle traduzioni (dalla prova dell'interfaccia: «swr» portava anche a «sotto»);
   - autotest: tre prove (piccolo manuale di prova con sinonimi, radici, inglese; manuale vero con il tempo); manuale 28.23; 5 voci nuove in chiavi.txt ed en.txt.
   - traduzione a frammenti (Lang.Frammenti) solo su parole intere (miglioria di Claude vista nella prova: in inglese «trappolato multibanda» diventava «trapposide multibanda» per il frammento «lato »); i testi dei risultati della ricerca non passano dalla traduzione a frammenti.
+
+## 1.11.0
+- 05/12/2026 14:42, IC8TEM («in ya-nec mi devi permettere di poter anche leggere al contrario le tabelle», tabella «FREE SPACE DIMENSIONS» REF, DE (10mm), D1...D9 con le lunghezze per diametro; «ok bozzetto»):
+  - TabellaOcr: SembraTrasposta (nomi degli elementi nelle intestazioni, riga della posizione o righe di diametri nella prima colonna), Trasponi (scambio righe e colonne, due volte = come prima), DiametroDa (mm, cm, pollici anche a frazione 3/16"), SoloDiametro (intestazione "4 mm" = lunghezze per quel diametro), ColonneDiLunghezza; diametro dal nome dell'elemento («DE (10mm)»); scelta automatica della lunghezza con il diametro del radiatore;
+  - Importa tabella: «Lettura: elementi in righe / ⇄ elementi in colonne» e menu «Riga (o Colonna) delle lunghezze»;
+  - Leggi progetto: AnalizzaTabellaTrasposta sulle parole della pagina, stessi interruttore e menu (riga/colonna); ColonnaLunghezza -1 = scelta automatica;
+  - autotest: tabella al contrario in Importa tabella (con il ritorno indietro e la riga 3/16") e in Leggi progetto (con «elementi in righe» forzato); una tabella normale e il disegno di prova non si girano;
+  - manuale 32.1; 10 voci nuove in chiavi.txt ed en.txt.
+- 05/12/2026 14:42, IC8TEM («nel manuale mancano le novità alle versioni nuove. siamo fermi alla 1.7»): capitoli 29 (1.8), 30 (1.9, con meno RAM e tabelle con la griglia) e 31 (1.10: trappolato, grafica, licenza, Mac/Homebrew/winget, ricerca); 32 (1.11); 28.19 sicurezza 1.7.2 e correzione 1.7.4; rimandi interni aggiornati.
+- 05/12/2026 14:44-15:05, IC8TEM («manca anche l'esportazione della scheda pdf dell'antenna», linguetta con le opzioni a sinistra e le viste a destra, seconda polarizzazione, «alert per le sovrapposizioni a meno di 1cm», «via: il bozzetto va bene. compila e pubblica»; la versione diventa 1.11):
+  - SchedaAntenna.cs (Engine): asse del boom, elementi anche a piu' fili, serie per orientamento (H, V, ±45°), nomi REF/DE/D1..., fori in ordine dalla coda con distanza e bordo libero, avviso sotto la soglia, correzione del boom (formule del calcolatore), unita', modello con la sorgente sull'altra serie o circolare;
+  - MainWindow.SchedaAntenna.cs: linguetta «Scheda PDF», blocchi disegnati con SkiaSharp uguali nell'anteprima e nel PDF (dati, peculiarita', vista 3D, disegno quotato per serie, tabella dei fori, diagrammi polari, stack, fili);
+  - SchedaPdf: Disegno (vettoriale), Avviso, righe rosse nelle tabelle;
+  - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
+
