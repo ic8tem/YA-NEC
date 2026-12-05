@@ -248,7 +248,7 @@ namespace YaNec
                 {
                     riq.Add(new[] { "Guadagno", rp.GmaxDbi.ToString("0.00", CultureInfo.CurrentCulture) + " dBi" });
                     riq.Add(new[] { "F/B · F/R", rp.FrontBack.ToString("0.0", CultureInfo.CurrentCulture) + " · " + rp.FrontRear.ToString("0.0", CultureInfo.CurrentCulture) + " dB" });
-                    riq.Add(new[] { "Z · ROS", ZTesto(rp.Zin) + " · " + rp.Swr.ToString("0.00", CultureInfo.CurrentCulture) });
+                    riq.Add(new[] { "Z · ROS", ZScheda(rp.Zin) + " · " + rp.Swr.ToString("0.00", CultureInfo.CurrentCulture) });
                     riq.Add(new[] { "−3 dB az · el", rp.HpbwAz.ToString("0.0", CultureInfo.CurrentCulture) + "° · " + rp.HpbwEl.ToString("0.0", CultureInfo.CurrentCulture) + "°" });
                 }
                 else riq.Add(new[] { "Calcolo", "in corso..." });
@@ -266,7 +266,7 @@ namespace YaNec
                         {
                             rq.Add(new[] { "Guadagno", ri.GmaxDbi.ToString("0.00", CultureInfo.CurrentCulture) + " dBi" });
                             rq.Add(new[] { "F/B · F/R", ri.FrontBack.ToString("0.0", CultureInfo.CurrentCulture) + " · " + ri.FrontRear.ToString("0.0", CultureInfo.CurrentCulture) + " dB" });
-                            rq.Add(new[] { "Z · ROS", ZTesto(ri.Zin) + " · " + ri.Swr.ToString("0.00", CultureInfo.CurrentCulture) });
+                            rq.Add(new[] { "Z · ROS", ZScheda(ri.Zin) + " · " + ri.Swr.ToString("0.00", CultureInfo.CurrentCulture) });
                             rq.Add(new[] { "−3 dB az · el", ri.HpbwAz.ToString("0.0", CultureInfo.CurrentCulture) + "° · " + ri.HpbwEl.ToString("0.0", CultureInfo.CurrentCulture) + "°" });
                         }
                         else rq.Add(new[] { "Calcolo", "in corso..." });
@@ -357,7 +357,7 @@ namespace YaNec
         }
 
         static string N4(double v) { return v.ToString("0.0000", CultureInfo.InvariantCulture); }
-        static string ZTesto(System.Numerics.Complex z) { return z.Real.ToString("0.0", CultureInfo.CurrentCulture) + (z.Imaginary >= 0 ? "+j" : "−j") + Math.Abs(z.Imaginary).ToString("0.0", CultureInfo.CurrentCulture); }
+        static string ZScheda(System.Numerics.Complex z) { return z.Real.ToString("0.0", CultureInfo.CurrentCulture) + (z.Imaginary >= 0 ? "+j" : "−j") + Math.Abs(z.Imaginary).ToString("0.0", CultureInfo.CurrentCulture); }
 
         static BloccoScheda Blocco(float h, Action<SKCanvas, SKRect> d, string nome) { return new BloccoScheda { H = h, D = d, Nome = nome }; }
 
