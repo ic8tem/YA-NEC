@@ -450,4 +450,5 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - MainWindow.SchedaAntenna.cs: linguetta «Scheda PDF», blocchi disegnati con SkiaSharp uguali nell'anteprima e nel PDF (dati, peculiarita', vista 3D, disegno quotato per serie, tabella dei fori, diagrammi polari, stack, fili);
   - SchedaPdf: Disegno (vettoriale), Avviso, righe rosse nelle tabelle;
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
+  - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 

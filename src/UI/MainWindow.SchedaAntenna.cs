@@ -202,7 +202,7 @@ namespace YaNec
 
         string NomeCalcolo(string k)
         {
-            if (scSa == null || k == "file") return "come nel file";
+            if (scSa == null || k == "file") { var fs = scSa?.Serie.FirstOrDefault(x => x.Alimentata); return (fs != null ? fs.Nome + " " : "") + "(come nel file)"; }
             if (k == "circ") return "circolare";
             int i; if (int.TryParse(k.Substring(5), NumberStyles.Integer, CultureInfo.InvariantCulture, out i) && i < scSa.Serie.Count) return "alimentata " + scSa.Serie[i].Nome;
             return k;
@@ -301,7 +301,7 @@ namespace YaNec
                 {
                     int ii = i;
                     string tit = (sa.AsseV == 2 && Math.Abs(sa.Serie[i].Angolo) < 10 ? "Vista dall'alto: serie " : Math.Abs(sa.Serie[i].Angolo - 90) < 10 ? "Vista di lato: serie " : "Serie ") + sa.Serie[i].Nome + (sa.Serie[i].Alimentata ? " (alimentata nel file)" : "");
-                    l.Add(Blocco(150, (c, r) => DisegnoSerie(c, r, sa, ii, tit, F, corr), "Disegno " + sa.Serie[i].Nome));
+                    l.Add(Blocco(190, (c, r) => DisegnoSerie(c, r, sa, ii, tit, F, corr), "Disegno " + sa.Serie[i].Nome));
                 }
                 // tabella dei fori
                 var tab = new List<string[]>();
@@ -330,7 +330,7 @@ namespace YaNec
             }
             if (scAngoli.IsChecked == true)
             {
-                if (rp != null) l.Add(Blocco(200, (c, r) => Polari(c, r, rp, "Angoli · alimentata " + NomeCalcolo(chiave).Replace("alimentata ", ""), sa != null && chiave.StartsWith("serie") ? sa.Serie[int.Parse(chiave.Substring(5), CultureInfo.InvariantCulture)].Angolo : (sa != null ? sa.Serie.Where(x => x.Alimentata).Select(x => x.Angolo).DefaultIfEmpty(0).First() : 0), ColSerie(sa == null ? 0 : chiave.StartsWith("serie") ? int.Parse(chiave.Substring(5), CultureInfo.InvariantCulture) : Math.Max(0, sa.Serie.FindIndex(x => x.Alimentata)))), "Angoli"));
+                if (rp != null) l.Add(Blocco(228, (c, r) => Polari(c, r, rp, "Angoli · alimentata " + NomeCalcolo(chiave).Replace("alimentata ", ""), sa != null && chiave.StartsWith("serie") ? sa.Serie[int.Parse(chiave.Substring(5), CultureInfo.InvariantCulture)].Angolo : (sa != null ? sa.Serie.Where(x => x.Alimentata).Select(x => x.Angolo).DefaultIfEmpty(0).First() : 0), ColSerie(sa == null ? 0 : chiave.StartsWith("serie") ? int.Parse(chiave.Substring(5), CultureInfo.InvariantCulture) : Math.Max(0, sa.Serie.FindIndex(x => x.Alimentata)))), "Angoli"));
                 if (sa != null && chiave != "circ" && scAltra.IsChecked == true && scStackInfo == null)
                     for (int i = 0; i < sa.Serie.Count; i++)
                     {
@@ -339,7 +339,7 @@ namespace YaNec
                         if (k == chiave || !scCalcoli.TryGetValue(k, out ri)) continue;
                         double ang = sa.Serie[i].Angolo; uint colr = ColSerie(i);
                         string tt = "Angoli · alimentata " + sa.Serie[i].Nome + " (con le altre serie sul boom)";
-                        l.Add(Blocco(200, (c, r) => Polari(c, r, ri, tt, ang, colr), "Angoli " + sa.Serie[i].Nome));
+                        l.Add(Blocco(228, (c, r) => Polari(c, r, ri, tt, ang, colr), "Angoli " + sa.Serie[i].Nome));
                     }
             }
             if (scStack.IsChecked == true && scStack.IsEnabled) { var bs = BloccoStack(F, u); if (bs != null) l.Add(bs); }
@@ -465,7 +465,7 @@ namespace YaNec
             var se = sa.Serie[si];
             uint col = ColSerie(si);
             using (var p = SchedaPdf.P(9.5f, true, false, col)) c.DrawText(titolo, r.Left, r.Top + 10, p);
-            float x0 = r.Left + 8, x1 = r.Right - 30, yb = r.Top + 78;
+            float x0 = r.Left + 8, x1 = r.Right - 30, yb = r.Top + 100;   // spazio per le quote ruotate sotto il titolo
             double L = Math.Max(sa.Lunghezza, 1e-3);
             Func<double, float> X = pos => x0 + (float)((pos - sa.Coda) / L) * (x1 - x0);
             double lmax = sa.Elementi.Max(e => e.Lung);
@@ -531,7 +531,7 @@ namespace YaNec
             using (var p = SchedaPdf.P(9.5f, true, false, col)) c.DrawText(titolo, r.Left, r.Top + 10, p);
             bool h = angSerie < 10 || angSerie > 170, v = Math.Abs(angSerie - 90) < 10;
             string tAz = "Azimut" + (h ? " (piano E)" : v ? " (piano H)" : ""), tEl = "Elevazione" + (v ? " (piano E)" : h ? " (piano H)" : "");
-            float rad = Math.Min(r.Width / 4 - 14, (r.Height - 40) / 2);
+            float rad = Math.Min(r.Width / 4 - 14, (r.Height - 60) / 2);
             for (int q = 0; q < 2; q++)
             {
                 float cx = r.Left + r.Width / 4 + q * r.Width / 2, cy = r.Top + 22 + rad;
