@@ -265,6 +265,44 @@ namespace YaNec.Engine
             return c;
         }
 
+        /// <summary>1.11.1 (IC8TEM 05/12/2026 17:31: «se faccio lo stack e ricalcolo l'altra polarizzazione, bisogna applicare la fonte
+        /// per ogni antenna»): stack di antenne uguali; le sorgenti messe sull'antenna base (serie scelta, o circolare) si ripetono sul filo
+        /// corrispondente di ogni copia, stesso segmento, stessa ampiezza e fase (antenne in fase come con cavi uguali e un divisore).</summary>
+        public NecModel ModelloAlimentatoStack(NecModel tutto, StackInfo si, NecModel baseM, SegmentGeometry baseG, int serie)
+        {
+            NecModel mb = ModelloAlimentato(baseM, baseG, serie);
+            if (ReferenceEquals(mb, baseM) || si == null) return tutto;
+            NecModel c = tutto.Clone();
+            c.Sources = new List<SourceSpec>();
+            c.CurrentSources = false;
+            int mm = si.WiresPerCopy;
+            foreach (SourceSpec sp in mb.Sources)
+            {
+                int i = -1;
+                for (int k = 0; k < mm; k++) if (tutto.Geometry[si.CardIndex[k]].I1 == sp.Tag) { i = k; break; }
+                if (i < 0) continue;
+                for (int cp = 0; cp < si.Copies; cp++)
+                    c.Sources.Add(new SourceSpec { Tag = tutto.Geometry[si.CardIndex[cp * mm + i]].I1, Seg = sp.Seg, V = sp.V });
+            }
+            return c.Sources.Count == 0 ? tutto : c;
+        }
+
+        /// <summary>Serie di ogni filo del modello intero (anche le copie dello stack): per i colori della vista 3D.</summary>
+        public Dictionary<int, int> SerieDeiFili(NecModel tutto, StackInfo si)
+        {
+            var d = new Dictionary<int, int>();
+            var baseTag = new Dictionary<int, int>();
+            foreach (var e in Elementi) foreach (int t in e.Tag) baseTag[t] = e.Serie;
+            if (si == null) return baseTag;
+            int mm = si.WiresPerCopy;
+            for (int k = 0; k < mm; k++)
+            {
+                int s0; if (!baseTag.TryGetValue(tutto.Geometry[si.CardIndex[k]].I1, out s0)) continue;
+                for (int cp = 0; cp < si.Copies; cp++) d[tutto.Geometry[si.CardIndex[cp * mm + k]].I1] = s0;
+            }
+            return d;
+        }
+
         /// <summary>Prove dell'autotest su un modello di prova a doppia polarizzazione (5 + 5 elementi, la V spostata di 0,25 m).</summary>
         public static List<Tuple<string, bool, string>> Prove()
         {
@@ -305,6 +343,17 @@ namespace YaNec.Engine
                     var mc = s.ModelloAlimentato(m, g, -1);
                     ok = ok && mh.Sources.Count == 1 && mh.Sources[0].Tag == 2 && mh.Sources[0].Seg == 6 && mc.Sources.Count == 2 && mc.Sources[1].V == Complex.ImaginaryOne && m.Sources[0].Tag == 7;
                     d += "; sorgente H: filo " + mh.Sources[0].Tag + " segmento " + mh.Sources[0].Seg + "; circolare: " + mc.Sources.Count + " sorgenti";
+                    // stack 2 x 1 della stessa antenna: la sorgente sull'altra serie va su ogni antenna
+                    var mst = StackDetect.Crea(m, 2, 1, 3.0, double.NaN, 0, null);
+                    var si = StackDetect.Detect(mst);
+                    var mb = StackDetect.BaseAntenna(mst, si);
+                    var sb = Analizza(mb, mb.BuildGeometry());
+                    var ms = sb.ModelloAlimentatoStack(mst, si, mb, mb.BuildGeometry(), sb.Serie.FindIndex(x => x.Nome == "H"));
+                    var tags = ms.Sources.Select(x => x.Tag).OrderBy(x => x).ToList();
+                    var col = sb.SerieDeiFili(mst, si);
+                    bool okS = si != null && si.Copies == 2 && ms.Sources.Count == 2 && tags[0] == 2 && tags[1] == 12 && ms.Sources.All(x => x.Seg == 6) && col.Count == 20 && col[12] == col[2];
+                    ok = ok && okS;
+                    d += "; stack 2x1: sorgenti H sui fili " + string.Join(", ", tags) + (okS ? "" : " (atteso 2, 12)");
                     ok = ok && Fmt(0.5194, 0, 1, 0) == "519" && Fmt(0.0047625, 3, 1, 0) == (0.1875).ToString("0.00", CultureInfo.CurrentCulture);
                 }
                 r.Add(Tuple.Create("Scheda PDF: elementi, serie, fori, correzione del boom", ok, d));

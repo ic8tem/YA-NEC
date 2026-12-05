@@ -452,3 +452,10 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.1
+- 05/12/2026 17:31, IC8TEM («ci sono proprio buchi di visualizzazione nella scheda»; «se faccio lo stack e ricalcolo l'altra polarizzazione, bisogna applicare la fonte per ogni antenna»), provato con il suo stack 2 x 2 dell'11 el. doppio:
+  - SchedaAntenna.ModelloAlimentatoStack: le sorgenti dell'antenna base (serie scelta o circolare) si ripetono sul filo corrispondente di ogni copia, stesso segmento, in fase; menu «alimentata» e «calcolo e diagrammi dell'altra» anche con lo stack;
+  - vista 3D: colori delle serie anche nelle copie (SerieDeiFili), un boom per ogni antenna, altezza del riquadro secondo il formato (niente spazio vuoto);
+  - stack: vista di fronte in scala con gli elementi veri delle due polarizzazioni, quote centrate, spazio tra le punte affiancate;
+  - intestazione «22 elementi × 4 antenne»; autotest con uno stack 2 x 1 (sorgenti sui fili 2 e 12).
+

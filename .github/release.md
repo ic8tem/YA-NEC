@@ -2,6 +2,9 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.11.1**:
+- **Scheda PDF con lo stack**: l'altra polarizzazione si calcola anche per lo stack, con la sorgente su ogni antenna; vista 3D con i colori delle serie e un boom per antenna; disegno dello stack in scala con gli elementi veri e le quote; niente spazi vuoti.
+
 **Novità della 1.11.0**:
 - **Scheda PDF dell'antenna** (nuova linguetta): opzioni a sinistra, anteprima a destra; dati e peculiarità, fili, vista 3D, disegno quotato in scala con le progressive da 0 e le lunghezze, unità (mm, cm, m, pollici, λ), tabella dei fori sul boom con l'avviso dei fori a meno di 1 cm, correzione del boom con le misure da tagliare, diagrammi E e H a −3 dB, seconda polarizzazione (antenna girata di 90° o circolare), stack con le quote (manuale 32.2).
 - **Tabelle al contrario**: Importa tabella e Leggi progetto leggono anche le tabelle con gli elementi nelle colonne (REF, DE, D1...) e una riga di lunghezze per ogni diametro (4 mm, 3/16", 10 mm...); interruttore «elementi in righe / in colonne» e menu «Riga delle lunghezze»; diametri in pollici convertiti, «DE (10mm)» = radiatore da 10 mm (manuale 32.1).

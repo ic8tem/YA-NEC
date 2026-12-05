@@ -32,7 +32,7 @@ namespace YaNec
         StackPanel scAnteprima; TextBlock scStato, scInfoPol; ComboBox scUnita, scPasso, scAlim, scMont, scRad;
         CheckBox scDati, scFili, sc3D, scAngoli, scProg, scDelta, scLung, scAltra, scCorr, scQuadro, scStack;
         TextBox scBoom, scDist, scSoglia;
-        SchedaAntenna scSa; NecModel scModello; SegmentGeometry scGeo; StackInfo scStackInfo;
+        SchedaAntenna scSa; NecModel scModello, scBase; SegmentGeometry scGeo, scBaseGeo; StackInfo scStackInfo;
         readonly Dictionary<string, RunResult> scCalcoli = new Dictionary<string, RunResult>();
         CancellationTokenSource scCts;
         bool scCarica;
@@ -124,8 +124,9 @@ namespace YaNec
             try { scStackInfo = StackDetect.Detect(model); if (scStackInfo != null && scStackInfo.Copies < 2) scStackInfo = null; } catch { scStackInfo = null; }
             try
             {
-                NecModel base0 = scStackInfo != null ? StackDetect.BaseAntenna(model, scStackInfo) : model;
-                scSa = SchedaAntenna.Analizza(base0, ReferenceEquals(base0, model) ? geo : base0.BuildGeometry());
+                scBase = scStackInfo != null ? StackDetect.BaseAntenna(model, scStackInfo) : model;
+                scBaseGeo = ReferenceEquals(scBase, model) ? geo : scBase.BuildGeometry();
+                scSa = SchedaAntenna.Analizza(scBase, scBaseGeo);
             }
             catch (Exception ex) { scSa = null; Registro.Scrivi("ERRORE", "scheda PDF: " + ex.Message); }
             scCarica = true;
@@ -146,12 +147,12 @@ namespace YaNec
                     spost += fr;
                 }
                 scInfoPol.Text = (se.Count >= 2 ? "Modello con " + se.Count + " polarizzazioni: " : "Una polarizzazione: ") + string.Join(", ", se.Select(x => x.El.Count + " elementi " + x.Nome)) + spost +
-                    (scStackInfo != null ? ". Stack di " + scStackInfo.Copies + " antenne: si calcola il modello com'è." : ".");
+                    (scStackInfo != null ? ". Stack di " + scStackInfo.Copies + " antenne: la sorgente si mette su ogni antenna." : ".");
             }
             else scInfoPol.Text = "Non trovo un boom con elementi diritti di traverso: la scheda ha i dati, i fili e la vista 3D.";
             scAlim.ItemsSource = voci;
             scAlim.SelectedIndex = voci.Count > 0 ? sel : -1;
-            scAlim.IsEnabled = scStackInfo == null && voci.Count > 1;
+            scAlim.IsEnabled = voci.Count > 1;
             scStack.IsEnabled = scStackInfo != null || (ssUltimo != null && ssUltimo.Proposta != null);
             scCarica = false;
             Registro.Scrivi("AZIONE", "scheda PDF: " + (scSa == null ? "nessun boom riconosciuto" : scSa.Serie.Count + " serie, " + scSa.Fori.Count + " fori"));
@@ -165,7 +166,7 @@ namespace YaNec
         {
             if (model == null || geo == null) return;
             var serve = new List<string> { ChiaveAlim(scAlim.SelectedIndex) };
-            if (scSa != null && scStackInfo == null && scAltra.IsChecked == true && serve[0] != "circ")
+            if (scSa != null && scAltra.IsChecked == true && serve[0] != "circ")
                 for (int i = 0; i < scSa.Serie.Count; i++) { string k = ChiaveAlim(i); if (!serve.Contains(k)) serve.Add(k); }
             if (run != null && ReferenceEquals(run.Model, model) && !scCalcoli.ContainsKey("file")) scCalcoli["file"] = run;
             var mancano = serve.Where(k => !scCalcoli.ContainsKey(k)).ToList();
@@ -175,6 +176,7 @@ namespace YaNec
             scCts = new CancellationTokenSource();
             CancellationToken ct = scCts.Token;
             NecModel m0 = model; SegmentGeometry g0 = geo; SchedaAntenna sa = scSa; double f = SchedaFreq();
+            StackInfo si0 = scStackInfo; NecModel b0 = scBase; SegmentGeometry bg0 = scBaseGeo;
             scStato.Text = "calcolo in corso: " + string.Join(", ", mancano.Select(NomeCalcolo)) + "...";
             Task.Run(() =>
             {
@@ -182,7 +184,8 @@ namespace YaNec
                 foreach (string k in mancano)
                 {
                     ct.ThrowIfCancellationRequested();
-                    NecModel mm = k == "file" ? m0 : sa.ModelloAlimentato(m0, g0, k == "circ" ? -1 : int.Parse(k.Substring(5), CultureInfo.InvariantCulture));
+                    int quale = k == "circ" ? -1 : k == "file" ? 0 : int.Parse(k.Substring(5), CultureInfo.InvariantCulture);
+                    NecModel mm = k == "file" ? m0 : si0 != null ? sa.ModelloAlimentatoStack(m0, si0, b0, bg0, quale) : sa.ModelloAlimentato(m0, g0, quale);
                     res[k] = Analysis.Run(mm, ReferenceEquals(mm, m0) ? g0 : mm.BuildGeometry(), f, 2.0, ct);
                 }
                 return res;
@@ -235,7 +238,7 @@ namespace YaNec
             l.Add(Blocco(54, (c, r) =>
             {
                 using (var p = SchedaPdf.P(15, true)) c.DrawText(nome, r.Left, r.Top + 16, p);
-                string sotto = f.ToString("0.###", CultureInfo.CurrentCulture) + " MHz" + (sa != null ? " · boom " + F(sa.Lunghezza) + " " + u + " · " + sa.Elementi.Count() + " elementi" + (sa.Elementi.Select(x => Math.Round(x.Diam * 1000, 1)).Distinct().Count() == 1 ? " Ø " + (sa.Elementi.First().Diam * 1000).ToString("0.#", CultureInfo.CurrentCulture) + " mm" : "") : "")
+                string sotto = f.ToString("0.###", CultureInfo.CurrentCulture) + " MHz" + (sa != null ? " · boom " + F(sa.Lunghezza) + " " + u + " · " + sa.Elementi.Count() + " elementi" + (scStackInfo != null ? " × " + scStackInfo.Copies + " antenne" : "") + (sa.Elementi.Select(x => Math.Round(x.Diam * 1000, 1)).Distinct().Count() == 1 ? " Ø " + (sa.Elementi.First().Diam * 1000).ToString("0.#", CultureInfo.CurrentCulture) + " mm" : "") : "")
                     + " · " + (model.Ground == null || model.Ground.Kind == GroundKind.FreeSpace ? "spazio libero" : "terreno " + (model.Ground.Name ?? "")) + " · Z0 " + model.Z0.ToString("0", CultureInfo.CurrentCulture) + " Ω";
                 using (var p = SchedaPdf.P(9.5f, false, false, 0xFF5D6862)) c.DrawText(sotto, r.Left, r.Top + 32, p);
                 using (var p = SchedaPdf.P(8.5f, false, false, 0xFF5D6862)) c.DrawText("YA-NEC " + AppPaths.Version + " · " + DateTime.Now.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture), r.Right - 120, r.Top + 16, p);
@@ -255,7 +258,7 @@ namespace YaNec
                 string titR = "Alimentata: " + NomeCalcolo(chiave);
                 l.Add(Blocco(58, (c, r) => Riquadri(c, r, titR, riq), "Dati principali"));
                 // altre serie
-                if (sa != null && chiave != "circ" && scAltra.IsChecked == true && scStackInfo == null)
+                if (sa != null && chiave != "circ" && scAltra.IsChecked == true)
                     for (int i = 0; i < sa.Serie.Count; i++)
                     {
                         string k = ChiaveAlim(i);
@@ -270,7 +273,7 @@ namespace YaNec
                             rq.Add(new[] { "−3 dB az · el", ri.HpbwAz.ToString("0.0", CultureInfo.CurrentCulture) + "° · " + ri.HpbwEl.ToString("0.0", CultureInfo.CurrentCulture) + "°" });
                         }
                         else rq.Add(new[] { "Calcolo", "in corso..." });
-                        string tt = "Alimentata " + sa.Serie[i].Nome + " (le altre serie passive sul boom)";
+                        string tt = "Alimentata " + sa.Serie[i].Nome + (scStackInfo != null ? " su ogni antenna" : "") + " (le altre serie passive sul boom)";
                         uint col = ColSerie(i);
                         l.Add(Blocco(58, (c, r) => Riquadri(c, r, tt, rq, col), "Dati " + sa.Serie[i].Nome));
                     }
@@ -292,7 +295,7 @@ namespace YaNec
             }
             // avvisi dei fori, in alto
             if (sa != null && sa.Avvisi.Count > 0) l.Add(BloccoAvviso("⚠ " + string.Join("; ", sa.Avvisi) + "."));
-            if (sc3D.IsChecked == true) l.Add(Blocco(230, (c, r) => Vista3D(c, r, sa), "Vista 3D"));
+            if (sc3D.IsChecked == true) l.Add(Blocco(AltezzaVista3D(), (c, r) => Vista3D(c, r, sa), "Vista 3D"));
             if (sa != null && (scProg.IsChecked == true || scLung.IsChecked == true || scDelta.IsChecked == true))
             {
                 bool corr = scCorr.IsChecked == true;
@@ -331,7 +334,7 @@ namespace YaNec
             if (scAngoli.IsChecked == true)
             {
                 if (rp != null) l.Add(Blocco(228, (c, r) => Polari(c, r, rp, "Angoli · alimentata " + NomeCalcolo(chiave).Replace("alimentata ", ""), sa != null && chiave.StartsWith("serie") ? sa.Serie[int.Parse(chiave.Substring(5), CultureInfo.InvariantCulture)].Angolo : (sa != null ? sa.Serie.Where(x => x.Alimentata).Select(x => x.Angolo).DefaultIfEmpty(0).First() : 0), ColSerie(sa == null ? 0 : chiave.StartsWith("serie") ? int.Parse(chiave.Substring(5), CultureInfo.InvariantCulture) : Math.Max(0, sa.Serie.FindIndex(x => x.Alimentata)))), "Angoli"));
-                if (sa != null && chiave != "circ" && scAltra.IsChecked == true && scStackInfo == null)
+                if (sa != null && chiave != "circ" && scAltra.IsChecked == true)
                     for (int i = 0; i < sa.Serie.Count; i++)
                     {
                         string k = ChiaveAlim(i);
@@ -485,34 +488,48 @@ namespace YaNec
                 }
         }
 
+        // stessa proiezione della vista 3D
+        static SKPoint Proietta(double x, double y, double z)
+        {
+            double az = 35 * Math.PI / 180, el = 25 * Math.PI / 180;
+            double sx = x * Math.Cos(az) - y * Math.Sin(az), d = x * Math.Sin(az) + y * Math.Cos(az);
+            return new SKPoint((float)sx, (float)-(z * Math.Cos(el) - d * Math.Sin(el)));
+        }
+
+        /// <summary>Altezza del riquadro 3D secondo il formato dell'antenna (niente spazio vuoto sopra e sotto).</summary>
+        float AltezzaVista3D()
+        {
+            if (geo == null) return 120;
+            var fili = MmanaExport.Wires(geo);
+            if (fili.Count == 0) return 120;
+            var pts = fili.SelectMany(w => new[] { Proietta(w.X1, w.Y1, w.Z1), Proietta(w.X2, w.Y2, w.Z2) }).ToList();
+            float dx = Math.Max(pts.Max(p => p.X) - pts.Min(p => p.X), 1e-6f), dy = pts.Max(p => p.Y) - pts.Min(p => p.Y);
+            return Math.Max(130, Math.Min(330, (SchedaPdf.Larghezza - 20) * dy / dx + 40));
+        }
+
         /// <summary>Vista 3D in assonometria (azimut 35°, elevazione 25°): elementi colorati per serie, gli altri fili in grigio, sorgenti in rosso.</summary>
         void Vista3D(SKCanvas c, SKRect r, SchedaAntenna sa)
         {
             var fili = MmanaExport.Wires(geo);
             if (fili.Count == 0) return;
-            double az = 35 * Math.PI / 180, el = 25 * Math.PI / 180;
-            Func<double, double, double, SKPoint> pr = (x, y, z) =>
-            {
-                double sx = x * Math.Cos(az) - y * Math.Sin(az), d = x * Math.Sin(az) + y * Math.Cos(az);
-                double syy = z * Math.Cos(el) - d * Math.Sin(el);
-                return new SKPoint((float)sx, (float)-syy);
-            };
+            Func<double, double, double, SKPoint> pr = Proietta;
             var pts = fili.SelectMany(w => new[] { pr(w.X1, w.Y1, w.Z1), pr(w.X2, w.Y2, w.Z2) }).ToList();
             float mnx = pts.Min(p => p.X), mxx = pts.Max(p => p.X), mny = pts.Min(p => p.Y), mxy = pts.Max(p => p.Y);
             float k = Math.Min((r.Width - 20) / Math.Max(mxx - mnx, 1e-6f), (r.Height - 30) / Math.Max(mxy - mny, 1e-6f));
             float ox = r.Left + (r.Width - (mxx - mnx) * k) / 2 - mnx * k, oy = r.Top + 18 + (r.Height - 20 - (mxy - mny) * k) / 2 - mny * k;
             using (var p = SchedaPdf.P(9.5f, true, false, 0xFF1F6F5C)) c.DrawText("Vista 3D", r.Left, r.Top + 10, p);
             using (var f = new SKPaint { Color = new SKColor(0xFFF7F8F7) }) c.DrawRect(new SKRect(r.Left, r.Top + 14, r.Right, r.Bottom), f);
-            var tagSerie = new Dictionary<int, int>();
-            if (sa != null && scStackInfo == null) foreach (var e in sa.Elementi) foreach (int t in e.Tag) tagSerie[t] = e.Serie;
+            var tagSerie = sa != null ? sa.SerieDeiFili(model, scStackInfo) : new Dictionary<int, int>();
             // boom
-            if (sa != null && scStackInfo == null)
-            {
-                double[] a = (double[])sa.CentroBoom.Clone(), b = (double[])sa.CentroBoom.Clone();
-                a[sa.AsseBoom] = sa.Coda - 0.03; b[sa.AsseBoom] = sa.Testa + 0.03;
-                SKPoint pa = pr(a[0], a[1], a[2]), pb2 = pr(b[0], b[1], b[2]);
-                using (var pb = new SKPaint { Color = new SKColor(0xFFB4B2A9), StrokeWidth = 3, IsAntialias = true }) c.DrawLine(ox + pa.X * k, oy + pa.Y * k, ox + pb2.X * k, oy + pb2.Y * k, pb);
-            }
+            if (sa != null)
+                for (int cp = 0; cp < (scStackInfo != null ? scStackInfo.Copies : 1); cp++)   // un boom per ogni antenna dello stack
+                {
+                    double[] a = (double[])sa.CentroBoom.Clone(), b = (double[])sa.CentroBoom.Clone();
+                    a[sa.AsseBoom] = sa.Coda - 0.03; b[sa.AsseBoom] = sa.Testa + 0.03;
+                    if (scStackInfo != null) for (int q = 0; q < 3; q++) { a[q] += scStackInfo.Offset[cp][q]; b[q] += scStackInfo.Offset[cp][q]; }
+                    SKPoint pa = pr(a[0], a[1], a[2]), pb2 = pr(b[0], b[1], b[2]);
+                    using (var pb = new SKPaint { Color = new SKColor(0xFFB4B2A9), StrokeWidth = 3, IsAntialias = true }) c.DrawLine(ox + pa.X * k, oy + pa.Y * k, ox + pb2.X * k, oy + pb2.Y * k, pb);
+                }
             var fed = new HashSet<int>(model.Sources.Select(s => s.Tag));
             foreach (var w in fili)
             {
@@ -583,44 +600,59 @@ namespace YaNec
             else return null;
             righe = Math.Max(1, righe); col = Math.Max(1, col);
             int rr0 = righe, cc0 = col; double dv0 = dv, dh0 = dh, hb0 = hb; string fo = fonte;
-            bool pol = scSa == null || scSa.Serie.Count == 0 || Math.Abs(scSa.Serie[0].Angolo) < 10 || scSa.Serie[0].Angolo > 170;
-            return Blocco(190, (c, r) =>
+            // antenna vista di fronte: per ogni serie il riflettore (elemento piu' lungo) con il suo orientamento, in scala
+            var aste = new List<Tuple<double, double, uint>>();   // mezza lunghezza, angolo, colore
+            if (scSa != null)
+                for (int i = 0; i < scSa.Serie.Count; i++) aste.Add(Tuple.Create(scSa.Serie[i].El.Max(e => e.Lung) / 2, scSa.Serie[i].Angolo, ColSerie(i)));
+            else aste.Add(Tuple.Create(0.5, 0.0, ColSerie(0)));
+            double mezza = aste.Max(x => x.Item1);
+            return Blocco(220, (c, r) =>
             {
                 using (var p = SchedaPdf.P(9.5f, true, false, 0xFF1F6F5C)) c.DrawText("Stack " + rr0 + " × " + cc0 + " · " + fo, r.Left, r.Top + 10, p);
-                double W = cc0 > 1 && !double.IsNaN(dh0) ? dh0 * (cc0 - 1) : 1, H = rr0 > 1 && !double.IsNaN(dv0) ? dv0 * (rr0 - 1) : 1;
-                float area = 130, k = (float)Math.Min((r.Width - 160) / Math.Max(W, 0.5), area / Math.Max(H, 0.5));
-                float cx0 = r.Left + 70, cyb = r.Top + 30 + area;
-                using (var pa = new SKPaint { Color = new SKColor(0xFF185FA5), StrokeWidth = 2, IsAntialias = true })
+                double dvv = rr0 > 1 && !double.IsNaN(dv0) ? dv0 : 0, dhh = cc0 > 1 && !double.IsNaN(dh0) ? dh0 : 0;
+                double W = dhh * (cc0 - 1) + 2 * mezza, H = dvv * (rr0 - 1) + 2 * mezza;
+                float zonaW = r.Width - 200, zonaH = r.Height - 50;
+                float k = (float)Math.Min(zonaW / Math.Max(W, 0.1), zonaH / Math.Max(H, 0.1));
+                float cx0 = r.Left + 50 + (zonaW - (float)W * k) / 2 + (float)mezza * k, cyb = r.Top + 22 + (zonaH + (float)H * k) / 2 - (float)mezza * k;
                 using (var pq = new SKPaint { Color = new SKColor(0xFF5D6862), StrokeWidth = 0.8f, IsAntialias = true })
                 using (var pt = SchedaPdf.P(8.5f, false, false, 0xFF3A4440))
                 {
-                    float sz = 14;
                     for (int i = 0; i < rr0; i++)
                         for (int j = 0; j < cc0; j++)
                         {
-                            float x = cx0 + (float)(j * (double.IsNaN(dh0) ? 0 : dh0)) * k, y = cyb - (float)(i * (double.IsNaN(dv0) ? 0 : dv0)) * k;
-                            if (pol) c.DrawLine(x - sz, y, x + sz, y, pa); else c.DrawLine(x, y - sz, x, y + sz, pa);
-                            c.DrawCircle(x, y, 2.5f, pa);
+                            float x = cx0 + (float)(j * dhh) * k, y = cyb - (float)(i * dvv) * k;
+                            foreach (var a in aste)
+                            {
+                                float ex = (float)(a.Item1 * Math.Cos(a.Item2 * Math.PI / 180)) * k, ey = (float)(a.Item1 * Math.Sin(a.Item2 * Math.PI / 180)) * k;
+                                using (var pa = new SKPaint { Color = new SKColor(a.Item3), StrokeWidth = 2, IsAntialias = true }) c.DrawLine(x - ex, y + ey, x + ex, y - ey, pa);
+                            }
+                            using (var pc = new SKPaint { Color = new SKColor(0xFF888780), IsAntialias = true }) c.DrawCircle(x, y, 3, pc);
                         }
-                    if (rr0 > 1 && !double.IsNaN(dv0))
+                    if (rr0 > 1 && dvv > 0)
                     {
-                        float x = cx0 - 30;
-                        c.DrawLine(x, cyb, x, cyb - (float)dv0 * k, pq);
-                        c.DrawLine(x - 4, cyb, x + 4, cyb, pq); c.DrawLine(x - 4, cyb - (float)dv0 * k, x + 4, cyb - (float)dv0 * k, pq);
-                        TestoRuotato(c, F(dv0) + " " + u, x - 4, cyb - (float)dv0 * k / 2 + 20, -90, pt);
+                        float x = cx0 - (float)mezza * k - 16;
+                        c.DrawLine(x, cyb, x, cyb - (float)dvv * k, pq);
+                        c.DrawLine(x - 4, cyb, x + 4, cyb, pq); c.DrawLine(x - 4, cyb - (float)dvv * k, x + 4, cyb - (float)dvv * k, pq);
+                        TestoRuotato(c, F(dvv) + " " + u, x - 5, cyb - (float)dvv * k / 2 + 20, -90, pt);
                     }
-                    if (cc0 > 1 && !double.IsNaN(dh0))
+                    if (cc0 > 1 && dhh > 0)
                     {
-                        float y = cyb + 22;
-                        c.DrawLine(cx0, y, cx0 + (float)dh0 * k, y, pq);
-                        c.DrawLine(cx0, y - 4, cx0, y + 4, pq); c.DrawLine(cx0 + (float)dh0 * k, y - 4, cx0 + (float)dh0 * k, y + 4, pq);
-                        c.DrawText(F(dh0) + " " + u, cx0 + (float)dh0 * k / 2 - 20, y - 3, pt);
+                        float y = cyb + (float)mezza * k + 14;
+                        c.DrawLine(cx0, y, cx0 + (float)dhh * k, y, pq);
+                        c.DrawLine(cx0, y - 4, cx0, y + 4, pq); c.DrawLine(cx0 + (float)dhh * k, y - 4, cx0 + (float)dhh * k, y + 4, pq);
+                        string tq = F(dhh) + " " + u;
+                        c.DrawText(tq, cx0 + (float)dhh * k / 2 - pt.MeasureText(tq) / 2, y + 12, pt);
                     }
-                    float xt = r.Right - 150;
-                    c.DrawText("vista di fronte (dal lobo)", xt, r.Top + 34, pt);
-                    if (!double.IsNaN(dv0) && rr0 > 1) c.DrawText("verticale: " + F(dv0) + " " + u, xt, r.Top + 50, pt);
-                    if (!double.IsNaN(dh0) && cc0 > 1) c.DrawText("orizzontale: " + F(dh0) + " " + u, xt, r.Top + 64, pt);
+                    float xt = r.Right - 145;
+                    c.DrawText("vista di fronte (dal lobo), in scala", xt, r.Top + 34, pt);
+                    if (rr0 > 1 && dvv > 0) c.DrawText("verticale: " + F(dvv) + " " + u, xt, r.Top + 50, pt);
+                    if (cc0 > 1 && dhh > 0) c.DrawText("orizzontale: " + F(dhh) + " " + u, xt, r.Top + 64, pt);
                     if (!double.IsNaN(hb0)) c.DrawText("riga in basso: " + hb0.ToString("0.00", CultureInfo.CurrentCulture) + " m dal suolo", xt, r.Top + 78, pt);
+                    if (mezza > 0)
+                    {
+                        double aria = dhh > 0 ? dhh - 2 * aste.Where(x => Math.Abs(Math.Cos(x.Item2 * Math.PI / 180)) > 0.5).Select(x => x.Item1 * Math.Abs(Math.Cos(x.Item2 * Math.PI / 180))).DefaultIfEmpty(0).Max() : double.NaN;
+                        if (!double.IsNaN(aria)) c.DrawText("tra le punte affiancate: " + F(Math.Max(0, aria)) + " " + u, xt, r.Top + 92, pt);
+                    }
                 }
             }, "Stack");
         }
