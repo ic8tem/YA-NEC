@@ -1008,7 +1008,7 @@ namespace YaNec.Engine
                 Action<string, double, double> w = (t, x, y) => tp.Parole.Add(new ParolaLetta { Testo = t, X = x, Y = y - 7, W = 9 * t.Length, H = 14 });
                 w("FREE", 500, 10); w("SPACE", 550, 10); w("DIMENSIONS", 610, 10);
                 string[] nomi = { "REF", "DE", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9" };
-                int[] pos = { 0, 405, 551, 915, 1421, 2002, 2738, 3547, 4408, 5263, 5980 };
+                int[] posC = { 0, 405, 551, 915, 1421, 2002, 2738, 3547, 4408, 5263, 5980 };
                 int[] l4 = { 1016, 998, 968, 948, 934, 922, 912, 900, 890, 880, 870 };
                 int[] l316 = { 1015, 999, 965, 946, 931, 919, 906, 895, 886, 876, 866 };
                 int[] l10 = { 1007, 998, 949, 927, 912, 896, 884, 872, 860, 850, 840 };
@@ -1016,7 +1016,7 @@ namespace YaNec.Engine
                 {
                     double x = 140 + 90 * k;
                     w(nomi[k], x, 40); if (k == 1) w("(10mm)", x - 10, 54);
-                    w(pos[k].ToString(CI), x, 78); w(l4[k].ToString(CI), x, 102); w(l316[k].ToString(CI), x, 126); w(l10[k].ToString(CI), x, 150);
+                    w(posC[k].ToString(CI), x, 78); w(l4[k].ToString(CI), x, 102); w(l316[k].ToString(CI), x, 126); w(l10[k].ToString(CI), x, 150);
                 }
                 w("POSITION", 20, 78); w("4", 30, 102); w("mm", 44, 102); w("3/16\"", 30, 126); w("10", 30, 150); w("mm", 53, 150);
                 var et = Analizza(tp, 1);
