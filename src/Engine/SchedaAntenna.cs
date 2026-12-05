@@ -347,10 +347,10 @@ namespace YaNec.Engine
                     var mst = StackDetect.Crea(m, 2, 1, 3.0, double.NaN, 0, null);
                     var si = StackDetect.Detect(mst);
                     var mb = StackDetect.BaseAntenna(mst, si);
-                    var sb = Analizza(mb, mb.BuildGeometry());
-                    var ms = sb.ModelloAlimentatoStack(mst, si, mb, mb.BuildGeometry(), sb.Serie.FindIndex(x => x.Nome == "H"));
+                    var sbs = Analizza(mb, mb.BuildGeometry());
+                    var ms = sbs.ModelloAlimentatoStack(mst, si, mb, mb.BuildGeometry(), sbs.Serie.FindIndex(x => x.Nome == "H"));
                     var tags = ms.Sources.Select(x => x.Tag).OrderBy(x => x).ToList();
-                    var col = sb.SerieDeiFili(mst, si);
+                    var col = sbs.SerieDeiFili(mst, si);
                     bool okS = si != null && si.Copies == 2 && ms.Sources.Count == 2 && tags[0] == 2 && tags[1] == 12 && ms.Sources.All(x => x.Seg == 6) && col.Count == 20 && col[12] == col[2];
                     ok = ok && okS;
                     d += "; stack 2x1: sorgenti H sui fili " + string.Join(", ", tags) + (okS ? "" : " (atteso 2, 12)");
