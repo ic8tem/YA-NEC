@@ -41,6 +41,7 @@ From the **[Releases](https://github.com/ic8tem/YA-NEC/releases)** page download
 | Linux ARM64 (Raspberry Pi OS 64-bit, other aarch64) | `YA-NEC-<version>-linux-arm64.tar.gz` |
 | Linux ARM 32-bit (Raspberry Pi OS 32-bit, armv7l) | `YA-NEC-<version>-linux-armv7l.tar.gz` |
 | Alpine and other musl Linux | `YA-NEC-<version>-alpine-x64.tar.gz`, `-alpine-arm64.tar.gz` |
+| FreeBSD amd64 (experimental, untested) | `YA-NEC-<version>-freebsd-amd64-sperimentale.tar.gz` (needs `pkg install dotnet`; see `LEGGIMI-FREEBSD.txt`) |
 | macOS Apple Silicon (M1-M4) | `YA-NEC-<version>-mac-apple-silicon-app.zip` |
 | macOS Intel | `YA-NEC-<version>-mac-intel-app.zip` |
 
