@@ -2438,3 +2438,14 @@ Nuova linguetta **Scheda PDF** nel fascione blu, tra Calcolatori e Avvisi. A sin
 
 Il modello aperto non cambia: i calcoli dell'altra polarizzazione si fanno su una copia. Formule della correzione del boom: DL6WU con il fit di G3SEK, SM5BSZ per il boom quadro, DG7YBN per la staffa (capitolo del calcolatore Correzione del boom).
 
+### 32.3 Copia: inserisci doppia polarizzazione (1.11.1)
+
+Nella barra **Geometria** della Struttura 3D, scheda **Copia**, il **Modo** «inserisci doppia polarizzazione» trasforma una Yagi con una sola polarizzazione in una Yagi incrociata sullo stesso boom, in un passo solo:
+
+- gli elementi (solo quelli diritti di traverso al boom: non boom, alimentazione o fili storti) si copiano **girati di 90°** attorno all'asse del boom;
+- la copia si **sposta di lato e in basso** di isolatore + meta' boom: con boom 30 × 30 mm e isolatore da 12 mm, 12 + 30/2 = **27 mm** di lato e 27 mm in basso, cioe' l'elemento montato sul fianco del boom con lo stesso isolatore di quelli sopra. Il lato (destra o sinistra) si intende guardando verso i direttori. Se gli elementi di partenza sono verticali, la copia orizzontale va sopra: 27 mm in alto e verso il centro;
+- **sfalsamento lungo il boom**: nessuno, λ/8, λ/4 (dalla frequenza del modello) o a mano in mm;
+- **sorgente sulla nuova serie**: nessuna (resta passiva), al posto di quella di adesso, o tutte e due sfasate di 90° (circolare).
+
+Prima di applicare si vede l'anteprima nella vista 3D e il riquadro dice quanti elementi sono stati trovati, i tag nuovi e gli spostamenti; **Annulla** torna indietro. La linguetta Scheda PDF riconosce poi le due serie (capitolo 32.2).
+

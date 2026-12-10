@@ -28,6 +28,12 @@ namespace YaNec
         int geoAsse = 2, geoCentro = 1, geoPiano = 1, geoEstremo;
         TextBox geoA, geoB, geoC, geoAng, geoPx, geoPy, geoPz, geoFilo, geoN;
         TextBlock geoCambia, geoNotaSel;
+        // 1.11.1 (bozzetto approvato da IC8TEM il 07/12/2026 13:27): Copia > inserisci doppia polarizzazione
+        bool geoDoppia, geoDpDestra = true;
+        string geoDpNota = "";
+        int geoDpSfal = 1, geoDpSorg;
+        TextBox geoDpBoom, geoDpIso, geoDpMano;
+        TextBlock geoDpSpost;
 
         Control CreaBarraGeometria()
         {
@@ -230,8 +236,32 @@ namespace YaNec
                         p.Children.Add(tn);
                         break;
                     }
+                case "Copia" when geoDoppia:
+                    {
+                        p.Children.Add(GeoRiga("Modo", Scelta(new[] { "copie", "inserisci doppia polarizzazione" }, 1, k => { geoDoppia = k == 1; struttDestraHost.Content = GeoPannello("Copia"); GeoAnteprima(); })));
+                        p.Children.Add(Nota("Copia gli elementi della Yagi, li gira di 90° attorno al boom e li sposta di lato e in basso, come se fossero montati sul fianco del boom (sempre tutti gli elementi trovati, non la selezione)."));
+                        StackPanel r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+                        geoDpBoom = GeoTb("30", 60); geoDpIso = GeoTb("12", 60);
+                        r.Children.Add(geoDpBoom); r.Children.Add(Lbl("mm (lato o Ø)   isolatore spesso")); r.Children.Add(geoDpIso); r.Children.Add(Lbl("mm"));
+                        p.Children.Add(GeoRiga("Boom", r));
+                        StackPanel r2 = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+                        geoDpSpost = new TextBlock { FontWeight = FontWeight.SemiBold, Foreground = Pal.B(Pal.Fore), VerticalAlignment = VerticalAlignment.Center };
+                        r2.Children.Add(geoDpSpost);
+                        r2.Children.Add(Lbl("di lato"));
+                        r2.Children.Add(Scelta(new[] { "a destra", "a sinistra" }, geoDpDestra ? 0 : 1, k => { geoDpDestra = k == 0; GeoAnteprima(); }));
+                        r2.Children.Add(Lbl("e in basso (guardando verso i direttori)"));
+                        p.Children.Add(GeoRiga("Spostamento", r2));
+                        StackPanel r3 = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+                        geoDpMano = GeoTb("0", 70);
+                        r3.Children.Add(Scelta(new[] { "nessuno", "λ/8", "λ/4", "a mano" }, geoDpSfal, k => { geoDpSfal = k; GeoAnteprima(); }));
+                        r3.Children.Add(geoDpMano); r3.Children.Add(Lbl("mm (a mano)"));
+                        p.Children.Add(GeoRiga("Sfalsamento lungo il boom", r3));
+                        p.Children.Add(GeoRiga("Sorgente sulla nuova serie", Scelta(new[] { "nessuna (passiva)", "al posto di quella di adesso", "tutte e due, 90° (circolare)" }, geoDpSorg, k => { geoDpSorg = k; GeoAnteprima(); })));
+                        break;
+                    }
                 case "Copia":
                     {
+                        p.Children.Add(GeoRiga("Modo", Scelta(new[] { "copie", "inserisci doppia polarizzazione" }, 0, k => { geoDoppia = k == 1; struttDestraHost.Content = GeoPannello("Copia"); GeoAnteprima(); })));
                         geoN = GeoTb("1", 70);
                         p.Children.Add(GeoRiga("Numero di copie", geoN));
                         StackPanel r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
@@ -269,7 +299,9 @@ namespace YaNec
             p.Children.Add(GeoBox(cb));
             p.Children.Add(GeoBox(new TextBlock
             {
-                Text = scheda == "Copia"
+                Text = scheda == "Copia" && geoDoppia
+                    ? "Gli elementi nuovi sono fili GW con i tag dopo l'ultimo, stesse lunghezze, diametri e segmenti. Lo spostamento e' isolatore + meta' boom (12 + 30/2 = 27 mm): di lato e in basso se gli elementi di partenza sono orizzontali, in alto e verso il centro se sono verticali. La scheda PDF li riconosce come seconda polarizzazione."
+                    : scheda == "Copia"
                     ? "Le copie sono fili GW nuovi, senza sorgenti: per uno stack alimentato usa la zona Oggetti del modello (Struttura 3D, in basso a destra), Stack."
                     : "Sorgenti, carichi, linee e rastremazioni restano agganciati a filo e percentuale: seguono l'antenna senza modifiche." +
                       (scheda == "Ruota" ? " Il diagramma ruota di conseguenza: con 90 gradi attorno a Z il massimo passa da 0 a 90 gradi di azimut." : ""),
@@ -278,7 +310,7 @@ namespace YaNec
             StackPanel bt = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 6, Margin = new Thickness(0, 8, 0, 0) };
             Button chiudi = Btn("Chiudi", false);
             chiudi.Click += (s, e) => GeoApri(null);
-            Button ap = Btn(new Dictionary<string, string> { { "Sposta", "Applica spostamento" }, { "Ruota", "Applica rotazione" }, { "Scala", "Applica scala" }, { "Specchia", "Applica specchio" }, { "Copia", "Applica copia" } }[scheda], true);
+            Button ap = Btn(scheda == "Copia" && geoDoppia ? "Inserisci doppia polarizzazione" : new Dictionary<string, string> { { "Sposta", "Applica spostamento" }, { "Ruota", "Applica rotazione" }, { "Scala", "Applica scala" }, { "Specchia", "Applica specchio" }, { "Copia", "Applica copia" } }[scheda], true);
             ap.Click += (s, e) => GeoApplica();
             bt.Children.Add(chiudi); bt.Children.Add(ap);
             p.Children.Add(bt);
@@ -418,6 +450,21 @@ namespace YaNec
                         }
                         return TrasformaGeometria.Applica(m0, a, tags);
                     }
+                case "Copia" when geoDoppia:
+                    {
+                        double boom = GeoNum(geoDpBoom, 30), iso = GeoNum(geoDpIso, 12);
+                        if (boom < 0 || iso < 0) throw new NecException("boom e isolatore non possono essere negativi");
+                        double sp = (iso + boom / 2) / 1000.0;
+                        double lam = 299.792458 / (model.FreqMHz > 0 ? model.FreqMHz : 144.3);
+                        double sf = geoDpSfal == 1 ? lam / 8 : geoDpSfal == 2 ? lam / 4 : geoDpSfal == 3 ? GeoNum(geoDpMano, 0) / 1000.0 : 0;
+                        if (geoDpSpost != null) geoDpSpost.Text = string.Format(CultureInfo.CurrentCulture, "{0:0.#} mm  (= {1:0.#} + {2:0.#}/2)", sp * 1000, iso, boom);
+                        string nota; HashSet<int> nuovi;
+                        NecModel r = SchedaAntenna.InserisciDoppia(m0, m0.BuildGeometry(), sp, geoDpDestra, sf, geoDpSorg, out nota, out nuovi);
+                        toccati = nuovi;
+                        etichetta = "doppia polarizzazione";
+                        geoDpNota = nota;
+                        return r;
+                    }
                 case "Copia":
                     {
                         int n = (int)Math.Round(GeoNum(geoN, 1));
@@ -471,7 +518,7 @@ namespace YaNec
                     string dp = string.Format(CultureInfo.CurrentCulture, "X {0,7:0.000}  Y {1,7:0.000}  Z {2,7:0.000}", dopo.F1, dopo.F2, dopo.F3);
                     string fx = dopo.Src != null && Array.Exists(new[] { dopo.Src[2], dopo.Src[3], dopo.Src[4] }, q => !GeoNumero(q))
                         ? "\nformule: " + dopo.Src[2] + "  " + dopo.Src[3] + "  " + dopo.Src[4] : "";
-                    geoCambia.Text = "filo " + num + ", estremo E1\nprima: " + pr + "\ndopo:  " + dp + fx;
+                    geoCambia.Text = (geoScheda == "Copia" && geoDoppia ? geoDpNota + "\n" : "") + "filo " + num + ", estremo E1\nprima: " + pr + "\ndopo:  " + dp + fx;
                     geoCambia.Foreground = Pal.B(Pal.Fore);
                 }
                 else if (geoCambia != null) { geoCambia.Text = "(nessun filo GW toccato: l'operazione si scrive con una scheda GM in fondo al modello)"; geoCambia.Foreground = Pal.B(Pal.Fore); }
@@ -503,7 +550,7 @@ namespace YaNec
             {
                 HashSet<int> t; double[] c; string et;
                 NecModel m = GeoCalcola(out t, out c, out et);
-                Registro.Scrivi("AZIONE", "geometria: " + geoScheda + (geoSoloScelti ? " (fili " + string.Join(",", geoSel) + ")" : " (tutta l'antenna)"));
+                Registro.Scrivi("AZIONE", "geometria: " + geoScheda + (geoScheda == "Copia" && geoDoppia ? ", doppia polarizzazione: " + geoDpNota : geoSoloScelti ? " (fili " + string.Join(",", geoSel) + ")" : " (tutta l'antenna)"));
                 GeoMetti(m, true);
                 Status("Geometria: " + geoScheda.ToLowerInvariant() + " applicata. \"Annulla\" torna indietro.");
             }

@@ -3,6 +3,7 @@
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
 **Novità della 1.11.1**:
+- **Geometria > Copia: inserisci doppia polarizzazione**: gli elementi della Yagi si copiano girati di 90° attorno al boom e spostati di isolatore + metà boom di lato e in basso (boom 30 × 30, isolatore 12 mm: 27 mm), con lo sfalsamento lungo il boom (λ/8, λ/4 o a mano) e la sorgente a scelta (manuale 32.3).
 - **Scheda PDF con lo stack**: l'altra polarizzazione si calcola anche per lo stack, con la sorgente su ogni antenna; vista 3D con i colori delle serie e un boom per antenna; disegno dello stack in scala con gli elementi veri e le quote; niente spazi vuoti.
 
 **Novità della 1.11.0**:

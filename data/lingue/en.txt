@@ -8241,3 +8241,18 @@ Salva la scheda PDF…	Save the PDF sheet…
 Quale serie di elementi e' alimentata nel calcolo: come nel file, l'altra polarizzazione (la sorgente si sposta sul suo radiatore, l'altra serie resta passiva sul boom) o tutte e due sfasate di 90 gradi (circolare).	Which set of elements is fed in the calculation: as in the file, the other polarisation (the source moves to its driven element, the other set stays passive on the boom) or both, 90 degrees apart (circular).
 Stesse formule del calcolatore Correzione del boom: DL6WU con il fit di G3SEK, meta' per gli elementi isolati, boom quadro x 1,18 (SM5BSZ), staffa conduttiva 0,65 (DG7YBN).	Same formulas as the Boom correction calculator: DL6WU with the G3SEK fit, half for insulated elements, square boom x 1.18 (SM5BSZ), conductive bracket 0.65 (DG7YBN).
 Apri un modello: la scheda si prepara qui.	Open a model: the sheet is prepared here.
+inserisci doppia polarizzazione	insert dual polarisation
+Inserisci doppia polarizzazione	Insert dual polarisation
+Spostamento	Offset
+a destra	on the right
+a sinistra	on the left
+e in basso (guardando verso i direttori)	and downwards (looking towards the directors)
+Sfalsamento lungo il boom	Offset along the boom
+mm (a mano)	mm (by hand)
+Sorgente sulla nuova serie	Source on the new set
+nessuna (passiva)	none (passive)
+al posto di quella di adesso	instead of the current one
+tutte e due, 90° (circolare)	both, 90° (circular)
+mm (lato o Ø)   isolatore spesso	mm (side or Ø)   insulator thickness
+Copia gli elementi della Yagi, li gira di 90° attorno al boom e li sposta di lato e in basso, come se fossero montati sul fianco del boom (sempre tutti gli elementi trovati, non la selezione).	Copies the Yagi elements, turns them 90° around the boom and moves them sideways and down, as if they were mounted on the side of the boom (always all the elements found, not the selection).
+Gli elementi nuovi sono fili GW con i tag dopo l'ultimo, stesse lunghezze, diametri e segmenti. Lo spostamento e' isolatore + meta' boom (12 + 30/2 = 27 mm): di lato e in basso se gli elementi di partenza sono orizzontali, in alto e verso il centro se sono verticali. La scheda PDF li riconosce come seconda polarizzazione.	The new elements are GW wires with tags after the last one, same lengths, diameters and segments. The offset is insulator + half the boom (12 + 30/2 = 27 mm): sideways and down if the starting elements are horizontal, up and towards the centre if they are vertical. The PDF sheet recognises them as the second polarisation.

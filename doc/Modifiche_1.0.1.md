@@ -458,4 +458,9 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - vista 3D: colori delle serie anche nelle copie (SerieDeiFili), un boom per ogni antenna, altezza del riquadro secondo il formato (niente spazio vuoto);
   - stack: vista di fronte in scala con gli elementi veri delle due polarizzazioni, quote centrate, spazio tra le punte affiancate;
   - intestazione «22 elementi × 4 antenne»; autotest con uno stack 2 x 1 (sorgenti sui fili 2 e 12).
+- 05/12/2026 22:42 e 07/12/2026 13:27, IC8TEM («nella sottolinguetta di "copia" ... inserisci una voce semplificata di "inserisci doppia polarizzazione" che comprende la rotazione delle direttive e la traslazione per tenere conto di isolatore e boom da sotto ... boom 30x30 e isolatore spesso 12mm, allora applico uno spostamento di 27mm (12+(30/2)) ed uno spostamento in basso degli elementi sempre di 27mm»; bozzetto approvato con «compila e pubblica»):
+  - SchedaAntenna.InserisciDoppia: copia degli elementi girata di 90 gradi attorno all'asse del boom, spostamento isolatore + meta' boom di lato (destra/sinistra guardando i direttori) e in basso (in alto e verso il centro da elementi verticali), sfalsamento lungo il boom (nessuno, lambda/8, lambda/4, a mano), sorgente (nessuna, sulla nuova serie, circolare);
+  - Geometria > Copia: «Modo: copie / inserisci doppia polarizzazione» con boom, isolatore, spostamento calcolato, lato, sfalsamento, sorgente; anteprima 3D, Annulla;
+  - scelte per le due domande rimaste aperte: uno spostamento unico per lato e basso (come scritto da IC8TEM), solo polarizzazione + (H e V);
+  - autotest: dalla sola serie H, REF V in X -0,750, Y -0,027, Z 4,453..5,493; circolare con 2 sorgenti; manuale 32.3.
 

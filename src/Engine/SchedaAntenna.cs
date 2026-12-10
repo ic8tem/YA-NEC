@@ -303,6 +303,56 @@ namespace YaNec.Engine
             return d;
         }
 
+        /// <summary>1.11.1 (bozzetto approvato da IC8TEM il 07/12/2026 13:27, «compila e pubblica»): «inserisci doppia polarizzazione»
+        /// nella scheda Copia. Gli elementi della Yagi (una sola serie, H o V) si copiano girati di 90 gradi attorno all'asse del boom
+        /// (passante per il centro degli elementi) e si spostano di «spost» di lato e in basso: e' l'elemento montato sul fianco del boom con
+        /// lo stesso isolatore (spost = isolatore + meta' boom, 12 + 30/2 = 27 mm). Con l'originale verticale la copia orizzontale va sopra:
+        /// di «spost» in alto e verso il centro. Sfalsamento lungo il boom (0, lambda/8, lambda/4 o a mano); sorgente: 0 nessuna sulla copia,
+        /// 1 sulla copia al posto dell'originale, 2 tutte e due sfasate di 90 gradi (circolare).</summary>
+        public static NecModel InserisciDoppia(NecModel m0, SegmentGeometry g0, double spostM, bool destra, double sfalsM, int sorgente, out string nota, out HashSet<int> nuovi)
+        {
+            nuovi = new HashSet<int>();
+            var sa = Analizza(m0, g0);
+            if (sa == null) throw new NecException("non trovo un boom con elementi diritti di traverso");
+            if (sa.Serie.Count > 1) throw new NecException("il modello ha gia' " + sa.Serie.Count + " polarizzazioni (" + string.Join(", ", sa.Serie.Select(x => x.Nome)) + ")");
+            var se = sa.Serie[0];
+            bool orizz = se.Nome == "H", vert = se.Nome == "V";
+            if (!orizz && !vert) throw new NecException("per ora la doppia polarizzazione si inserisce da elementi orizzontali o verticali (+), non a " + se.Nome);
+            int ab = sa.AsseBoom;
+            // verso la punta: dai riflettori ai direttori
+            var de = se.El.FirstOrDefault(x => x.Nome == "DE") ?? se.El[0];
+            double fsg = se.El.Where(x => x.Nome.StartsWith("D") && x.Nome != "DE").Select(x => x.Pos).DefaultIfEmpty(sa.Testa).Average() >= de.Pos ? 1 : -1;
+            double[] f = new double[3]; f[ab] = fsg;
+            double[] su = new double[3]; su[sa.AsseV] = 1;
+            double[] dx = { f[1] * su[2] - f[2] * su[1], f[2] * su[0] - f[0] * su[2], f[0] * su[1] - f[1] * su[0] };   // destra guardando verso la punta
+            double ls = destra ? 1 : -1;
+            Affine a = TrasformaGeometria.Ruota(ab, 90, (double[])sa.CentroBoom.Clone());
+            double[] t = new double[3];
+            for (int i = 0; i < 3; i++) t[i] = orizz ? ls * dx[i] * spostM - su[i] * spostM : -ls * dx[i] * spostM + su[i] * spostM;
+            t[ab] += sfalsM;
+            a.T = t;
+            var tags = new HashSet<int>(se.El.SelectMany(x => x.Tag));
+            NecModel m = TrasformaGeometria.Copia(m0, a, tags, 1);
+            var prima = new HashSet<int>(m0.Geometry.Select(x => x.I1));
+            foreach (GeomCard gc in m.Geometry) if (gc.Id == "GW" && !prima.Contains(gc.I1)) nuovi.Add(gc.I1);
+            string nuova = orizz ? "V" : "H";
+            if (sorgente > 0)
+            {
+                var g2 = m.BuildGeometry();
+                var sa2 = Analizza(m, g2);
+                if (sa2 != null && sa2.Serie.Count == 2)
+                {
+                    int iNuova = sa2.Serie.FindIndex(x => x.Nome == nuova);
+                    m = sa2.ModelloAlimentato(m, g2, sorgente == 1 ? iNuova : -1);
+                }
+            }
+            nota = string.Format(CultureInfo.CurrentCulture, "{0} elementi {1} trovati (boom lungo {2}): + {3} fili nuovi {4}, tag {5}-{6}; spostati di {7:0.#} mm di lato ({8}) e {9:0.#} mm {10}, {11:0.#} mm lungo il boom; sorgente: {12}",
+                se.El.Count, se.Nome, "XYZ"[ab], nuovi.Count, nuova, nuovi.Count > 0 ? nuovi.Min() : 0, nuovi.Count > 0 ? nuovi.Max() : 0,
+                spostM * 1000, destra ? "a destra" : "a sinistra", spostM * 1000, orizz ? "in basso" : "in alto", sfalsM * 1000,
+                sorgente == 0 ? "solo sull'originale" : sorgente == 1 ? "sulla nuova serie" : "tutte e due, 90° (circolare)");
+            return m;
+        }
+
         /// <summary>Prove dell'autotest su un modello di prova a doppia polarizzazione (5 + 5 elementi, la V spostata di 0,25 m).</summary>
         public static List<Tuple<string, bool, string>> Prove()
         {
@@ -354,6 +404,20 @@ namespace YaNec.Engine
                     bool okS = si != null && si.Copies == 2 && ms.Sources.Count == 2 && tags[0] == 2 && tags[1] == 12 && ms.Sources.All(x => x.Seg == 6) && col.Count == 20 && col[12] == col[2];
                     ok = ok && okS;
                     d += "; stack 2x1: sorgenti H sui fili " + string.Join(", ", tags) + (okS ? "" : " (atteso 2, 12)");
+                    // inserisci doppia polarizzazione: dalla sola serie H, 27 mm a destra e in basso, 250 mm lungo il boom
+                    var sbH = new System.Text.StringBuilder();
+                    for (int i = 0; i < 5; i++) sbH.AppendLine(string.Format(CI, "GW {0} 11 {1} {2} 5 {1} {3} 5 0.005", i + 1, pos[i], -lun[i] / 2, lun[i] / 2));
+                    sbH.AppendLine("GE 0\nEX 0 2 6 0 1 0\nFR 0 1 0 0 144.3 0\nEN");
+                    var mH = NecModel.Parse(sbH.ToString());
+                    string notaD; HashSet<int> nuoviD;
+                    var md = InserisciDoppia(mH, mH.BuildGeometry(), 0.027, true, 0.25, 0, out notaD, out nuoviD);
+                    var gv = md.Geometry.First(x => x.Id == "GW" && x.I1 == 6);
+                    bool okD = nuoviD.Count == 5 && Math.Abs(gv.F1 - (-1.0 + 0.25)) < 1e-9 && Math.Abs(gv.F2 - (-0.027)) < 1e-9 && Math.Abs(gv.F5 - gv.F2) < 1e-9
+                        && Math.Abs((gv.F3 + gv.F6) / 2 - (5 - 0.027)) < 1e-9 && Math.Abs(Math.Abs(gv.F6 - gv.F3) - 1.04) < 1e-9 && md.Sources.Count == 1 && md.Sources[0].Tag == 2;
+                    var mdc = InserisciDoppia(mH, mH.BuildGeometry(), 0.027, true, 0.25, 2, out notaD, out nuoviD);
+                    okD = okD && mdc.Sources.Count == 2 && mdc.Sources.Any(x => x.Tag == 7);
+                    ok = ok && okD;
+                    d += string.Format(CI, "; doppia polarizzazione: REF V in X {0:0.000} Y {1:0.000} Z {2:0.000}..{3:0.000}, circolare {4} sorgenti", gv.F1, gv.F2, gv.F3, gv.F6, mdc.Sources.Count);
                     ok = ok && Fmt(0.5194, 0, 1, 0) == "519" && Fmt(0.0047625, 3, 1, 0) == (0.1875).ToString("0.00", CultureInfo.CurrentCulture);
                 }
                 r.Add(Tuple.Create("Scheda PDF: elementi, serie, fori, correzione del boom", ok, d));
