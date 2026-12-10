@@ -565,9 +565,10 @@ namespace YaNec.Engine
                     d += string.Format(CI, "; doppia polarizzazione: REF V in X {0:0.000} Y {1:0.000} Z {2:0.000}..{3:0.000}, circolare {4} sorgenti", gv.F1, gv.F2, gv.F3, gv.F6, mdc.Sources.Count);
                     // 1.11.2: distanza migliore da lambda/8 a lambda/4 (3 passi), carico = Z dell'antenna
                     var dm = DistanzaMigliore(mH, 0.027, true, 0, 3, System.Threading.CancellationToken.None, null);
-                    // a lambda/4 (519,6 mm) il D3 V cade a 19,6 mm dal D3 H... cioe' a 9,6 mm tra i bordi: distanza esclusa
-                    bool okM = dm.Righe.Count == 3 && dm.Righe.Take(2).All(x => x.Errore == null && !double.IsNaN(x.PerditaDb) && x.IsolDb < -10)
-                        && dm.Righe[2].Errore != null && dm.Migliore >= 0 && dm.Migliore < 2
+                    // a 0,1875 lambda (389,7 mm) un V cade a 10,3 mm da un H (passo 0,4 m) e a lambda/4 (519,6 mm) a 19,6 mm (passo 0,5 m):
+                    // con elementi da 10 mm restano 0,3 e 9,6 mm tra i bordi, sotto 1 cm: le due distanze si escludono
+                    bool okM = dm.Righe.Count == 3 && dm.Righe[0].Errore == null && !double.IsNaN(dm.Righe[0].PerditaDb) && dm.Righe[0].IsolDb < -10
+                        && dm.Righe[1].Errore != null && dm.Righe[2].Errore != null && dm.Migliore == 0
                         && dm.Migliore >= 0 && Math.Abs(dm.Righe[0].DistM - 299.792458 / 144.3 / 8) < 1e-9
                         && Complex.Abs(dm.ZNuova - dm.ZOrig) < 0.02 * Complex.Abs(dm.ZOrig) && dm.NomeNuova == "V";
                     ok = ok && okM;
