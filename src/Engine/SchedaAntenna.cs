@@ -440,6 +440,9 @@ namespace YaNec.Engine
                     if (sa == null || sa.Serie.Count != 2) throw new NecException("le due serie non si riconoscono");
                     int iO = sa.Serie.FindIndex(x => x.Nome == es.NomeOrig), iN = 1 - iO;
                     if (iO < 0) throw new NecException("serie " + es.NomeOrig + " non trovata");
+                    // fori a meno di 1 cm: elementi H e V allo stesso punto del boom si toccano, il calcolo non ha senso (prova del 10/12/2026
+                    // sulla 10 el. DJ9BV: a 0,188 lambda un V cade sopra un H e il NEC da' 17 dBi); la distanza si esclude
+                    if (sa.Avvisi.Count > 0) throw new NecException(sa.Avvisi.Count == 1 ? "un foro a meno di 1 cm da un altro: esclusa" : sa.Avvisi.Count + " fori a meno di 1 cm: esclusa");
                     // A: alimentata la serie di partenza, carico sulla nuova
                     double isoA, isoB;
                     var rA = ConCarico(sa, md, g, iO, iN, es.ZNuova, carico, f, ct, out isoA); passo();
@@ -562,13 +565,15 @@ namespace YaNec.Engine
                     d += string.Format(CI, "; doppia polarizzazione: REF V in X {0:0.000} Y {1:0.000} Z {2:0.000}..{3:0.000}, circolare {4} sorgenti", gv.F1, gv.F2, gv.F3, gv.F6, mdc.Sources.Count);
                     // 1.11.2: distanza migliore da lambda/8 a lambda/4 (3 passi), carico = Z dell'antenna
                     var dm = DistanzaMigliore(mH, 0.027, true, 0, 3, System.Threading.CancellationToken.None, null);
-                    bool okM = dm.Righe.Count == 3 && dm.Righe.All(x => x.Errore == null && !double.IsNaN(x.PerditaDb) && x.IsolDb < -10)
+                    // a lambda/4 (519,6 mm) il D3 V cade a 19,6 mm dal D3 H... cioe' a 9,6 mm tra i bordi: distanza esclusa
+                    bool okM = dm.Righe.Count == 3 && dm.Righe.Take(2).All(x => x.Errore == null && !double.IsNaN(x.PerditaDb) && x.IsolDb < -10)
+                        && dm.Righe[2].Errore != null && dm.Migliore >= 0 && dm.Migliore < 2
                         && dm.Migliore >= 0 && Math.Abs(dm.Righe[0].DistM - 299.792458 / 144.3 / 8) < 1e-9
                         && Complex.Abs(dm.ZNuova - dm.ZOrig) < 0.02 * Complex.Abs(dm.ZOrig) && dm.NomeNuova == "V";
                     ok = ok && okM;
                     d += string.Format(CI, "; distanza migliore: Z {0:0.0}{1:+0.0;-0.0}j, perdite {2}, isolamento {3}, scelta {4:0.000} lambda",
-                        dm.ZOrig.Real, dm.ZOrig.Imaginary, string.Join("/", dm.Righe.Select(x => x.PerditaDb.ToString("0.00", CI))),
-                        string.Join("/", dm.Righe.Select(x => x.IsolDb.ToString("0", CI))), dm.Migliore >= 0 ? dm.Righe[dm.Migliore].Frazione : double.NaN);
+                        dm.ZOrig.Real, dm.ZOrig.Imaginary, string.Join("/", dm.Righe.Select(x => x.Errore != null ? "esclusa" : x.PerditaDb.ToString("0.00", CI))),
+                        string.Join("/", dm.Righe.Select(x => x.Errore != null ? "-" : x.IsolDb.ToString("0", CI))), dm.Migliore >= 0 ? dm.Righe[dm.Migliore].Frazione : double.NaN);
                     ok = ok && Fmt(0.5194, 0, 1, 0) == "519" && Fmt(0.0047625, 3, 1, 0) == (0.1875).ToString("0.00", CultureInfo.CurrentCulture);
                 }
                 r.Add(Tuple.Create("Scheda PDF: elementi, serie, fori, correzione del boom", ok, d));

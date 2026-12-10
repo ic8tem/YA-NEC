@@ -2457,6 +2457,7 @@ Nella scheda **Copia**, Modo «inserisci doppia polarizzazione», la linguetta *
 - per ogni distanza si alimenta una serie e al centro del radiatore dell'altra, spenta, si mette un **carico pari all'impedenza dell'antenna** (scheda LD 4, R + jX), come se il suo cavo fosse chiuso sul ricevitore; poi il contrario;
 - **perdita** = guadagno dell'antenna da sola meno guadagno con l'altra serie montata; conta la peggiore delle due polarizzazioni;
 - **isolamento** = potenza che finisce nel carico rispetto a quella in ingresso (piu' negativo = le due serie si disturbano meno);
+- le distanze a cui un elemento nuovo cade a meno di 1 cm da uno di partenza (fori sul boom che si toccano, elementi che si incrociano) si **escludono**: la riga lo dice in rosso;
 - la distanza scelta e' quella con la perdita piu' piccola; a pari merito (0,01 dB) la piu' corta. La riga e' in verde nella tabella e una linea verde la segna nel grafico (guadagni a sinistra, isolamento tratteggiato a destra).
 
 Il carico si puo' anche scegliere come **coniugato** (R − jX: un ricevitore adattato all'antenna) o pari alla **Z0 del cavo**; con reattanza piccola cambia poco. **Usa questa** porta la distanza nella linguetta Inserisci.

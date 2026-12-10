@@ -37,7 +37,7 @@ namespace YaNec
             StackPanel r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
             Slider sl = new Slider { Minimum = 0.125, Maximum = 0.25, Value = geoDpFraz, Width = 220, SmallChange = 0.005, LargeChange = 0.025, VerticalAlignment = VerticalAlignment.Center };
             TextBlock lv = new TextBlock { FontWeight = FontWeight.SemiBold, Foreground = Pal.B(Pal.Fore), VerticalAlignment = VerticalAlignment.Center, MinWidth = 70 };
-            TextBox mm = new TextBox { Width = 80, Margin = new Thickness(2), FontFamily = Pal.Mono };
+            TextBox mm = new TextBox { Width = 80, Margin = new Thickness(2), FontFamily = Pal.Mono, VerticalAlignment = VerticalAlignment.Center };
             bool interno = false;
             Action scrivi = () =>
             {
@@ -158,7 +158,12 @@ namespace YaNec
             {
                 var x = es.Righe[k]; bool ev = k == es.Migliore; int r = k + 2;
                 cella(r, 0, string.Format(CultureInfo.CurrentCulture, "{0:0.000} λ · {1:0} mm", x.Frazione, x.DistM * 1000), false, ev);
-                if (x.Errore != null) { cella(r, 1, x.Errore, false, false); continue; }
+                if (x.Errore != null)
+                {
+                    var te = new TextBlock { Text = x.Errore, FontSize = 12.5, Foreground = Pal.B(Pal.Red), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(4, 2) };
+                    Grid.SetRow(te, r); Grid.SetColumn(te, 1); Grid.SetColumnSpan(te, 6); g.Children.Add(te);
+                    continue;
+                }
                 cella(r, 1, x.GOrig.ToString("0.00", CultureInfo.CurrentCulture), false, ev);
                 cella(r, 2, x.GNuova.ToString("0.00", CultureInfo.CurrentCulture), false, ev);
                 cella(r, 3, x.FbPeggiore.ToString("0.0", CultureInfo.CurrentCulture) + " dB", false, ev);

@@ -457,6 +457,7 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - Geometria > Copia > inserisci doppia polarizzazione: la distanza lungo il boom va da lambda/8 a lambda/4 (cursore e mm), al posto di nessuno / lambda/8 / lambda/4 / a mano; boom e isolatore restano scritti cambiando linguetta;
   - linguetta «Distanza migliore» (MainWindow.DistanzaDoppia.cs, SchedaAntenna.DistanzaMigliore): 11 distanze; per ognuna serie di partenza alimentata e carico LD 4 = Z della nuova da sola sul suo radiatore, poi il contrario; tabella (con la riga dell'antenna da sola), grafico, «Usa questa»;
   - migliorie di Claude approvate nel bozzetto: carico coniugato o Z0 del cavo, isolamento tra i connettori (1/2 |I|^2 R sul segmento del carico / potenza d'ingresso);
+  - esclusa la distanza con fori a meno di 1 cm (prova sulla 10 el. DJ9BV: a 0,188 lambda un elemento V cade sopra un H, si incrociano e il NEC dava 17,11 dBi);
   - SchedaAntenna.PuntoDE: il segmento del radiatore vicino al boom, condiviso da sorgente e carico;
   - autotest: distanza migliore sul modello di prova a 5 elementi (3 passi, Z della nuova = Z dell'originale in spazio libero, isolamento sotto -10 dB);
   - manuale 32.3 aggiornato e 32.4 nuovo.
