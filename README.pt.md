@@ -2,7 +2,7 @@
 
 # YA-NEC
 
-**Simulador de antenas de fio baseado no NEC-2** para Windows, Linux e macOS (C#, .NET 8, Avalonia).
+**Simulador de antenas de fio baseado no NEC-2** para Windows, Linux e macOS (C#, .NET 10, Avalonia).
 Por Costantino Cerrotta **IC8TEM**.
 
 > *A história deste programa serão vocês a escrevê-la: com os vossos projetos, as vossas ideias, a vossa genialidade, as vossas descobertas e as vossas certezas.*
@@ -57,7 +57,7 @@ O programa verifica 10 segundos após o arranque e depois a cada 3 minutos se h�
 
 ## Compilar a partir do código-fonte
 
-É necessário o SDK do .NET 8. Windows: `compila.bat` (programa em `build\win-x64`), `compila.bat /distribuzione` para a versão autónoma, `compila_win7.bat` para o Windows 7. Linux e macOS: `./compila.sh`. Pormenores em [LEGGIMI.txt](LEGGIMI.txt) (em italiano).
+É necessário o SDK do .NET 10. Windows: `compila.bat` (programa em `build\win-x64`), `compila.bat /distribuzione` para a versão autónoma, `compila_win7.bat` para o Windows 7. Linux e macOS: `./compila.sh`. Pormenores em [LEGGIMI.txt](LEGGIMI.txt) (em italiano).
 
 ## Créditos e licença
 

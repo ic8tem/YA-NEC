@@ -2,7 +2,7 @@
 
 # YA-NEC
 
-**Drahtantennen-Simulator auf Basis von NEC-2** für Windows, Linux und macOS (C#, .NET 8, Avalonia).
+**Drahtantennen-Simulator auf Basis von NEC-2** für Windows, Linux und macOS (C#, .NET 10, Avalonia).
 Von Costantino Cerrotta **IC8TEM**.
 
 > *Die Geschichte dieses Programms schreibt ihr: mit euren Projekten, euren Ideen, eurer Genialität, euren Entdeckungen und euren Gewissheiten.*
@@ -57,7 +57,7 @@ Das Programm prüft 10 Sekunden nach dem Start und dann alle 3 Minuten, ob es hi
 
 ## Aus dem Quellcode kompilieren
 
-.NET 8 SDK erforderlich. Windows: `compila.bat` (Programm in `build\win-x64`), `compila.bat /distribuzione` für die eigenständige Version, `compila_win7.bat` für Windows 7. Linux und macOS: `./compila.sh`. Einzelheiten in [LEGGIMI.txt](LEGGIMI.txt) (italienisch).
+.NET 10 SDK erforderlich. Windows: `compila.bat` (Programm in `build\win-x64`), `compila.bat /distribuzione` für die eigenständige Version, `compila_win7.bat` für Windows 7. Linux und macOS: `./compila.sh`. Einzelheiten in [LEGGIMI.txt](LEGGIMI.txt) (italienisch).
 
 ## Danksagung und Lizenz
 

@@ -1,7 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <!-- 1.12.0 (IC8TEM 10/12/2026 "correggi tutto"): .NET 10 (LTS fino a novembre 2028) al posto di .NET 8, fuori supporto dal 10/11/2026,
+         come YA-MS. I Mac con macOS 11-13 (.NET 10 vuole macOS 14) hanno i pacchetti "legacy" con .NET 8: dotnet publish -p:Net8=true -->
+    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(Net8)' == 'true'">net8.0</TargetFramework>
+    <CheckEolTargetFramework Condition="'$(Net8)' == 'true'">false</CheckEolTargetFramework>
     <!-- 0.5.3 (richiesta di IC8TEM del 15/11/2026 22:21): pacchetti per Windows 7 SP1, 8 e 8.1 con .NET 6, come YA-MS ed E-LAYER ANALYZER
          (.NET 8 non parte su Windows 7: manca GetSystemTimePreciseAsFileTime). compila_win7.bat: dotnet publish -p:Windows7=true -->
     <TargetFramework Condition="'$(Windows7)' == 'true'">net6.0</TargetFramework>
@@ -33,10 +37,10 @@
     <NoWarn>$(NoWarn);CS0618;CS0168;CS0219;CS0414;CS0649;CS0169;CA1416</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
     <!-- 1.8.0: lettura dei PDF in Leggi progetto (Apache 2.0, solo codice .NET) -->
     <PackageReference Include="PdfPig" Version="0.1.9" />
   </ItemGroup>

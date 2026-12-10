@@ -41,8 +41,8 @@ riepilogo() {
 echo "COLLAUDO DI YA-NEC $VER - compilazione $MODO - $(date) - $(uname -a)" > "$REP"
 
 titolo 1 "COMPILAZIONE ($MODO, $RID)"
-command -v dotnet >/dev/null || { scrivi "ERRORE: dotnet non trovato (installare .NET 8 SDK)"; riepilogo; }
-scrivi "SDK installati (serve almeno uno 8.x o successivo):"; dotnet --list-sdks | tee -a "$REP"
+command -v dotnet >/dev/null || { scrivi "ERRORE: dotnet non trovato (installare .NET 10 SDK)"; riepilogo; }
+scrivi "SDK installati (serve almeno uno 10.x o successivo):"; dotnet --list-sdks | tee -a "$REP"
 # dalla 0.4.2: file unico, librerie native nella sottocartella lib; si tolgono le librerie delle compilazioni vecchie (non i dati)
 [ -d "$OUT" ] && rm -f "$OUT"/*.dll "$OUT"/*.so "$OUT"/*.dylib "$OUT"/*.pdb "$OUT"/*.deps.json "$OUT"/*.runtimeconfig.json
 if [ "$MODO" = veloce ]; then

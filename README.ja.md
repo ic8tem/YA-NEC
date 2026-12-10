@@ -2,7 +2,7 @@
 
 # YA-NEC
 
-**NEC-2 ベースのワイヤーアンテナ・シミュレーター**（Windows、Linux、macOS 対応。C#、.NET 8、Avalonia）。
+**NEC-2 ベースのワイヤーアンテナ・シミュレーター**（Windows、Linux、macOS 対応。C#、.NET 10、Avalonia）。
 作者：Costantino Cerrotta **IC8TEM**。
 
 > *このプログラムの歴史を作るのは皆さんです。皆さんのプロジェクト、アイデア、才能、発見、そして確信によって。*
@@ -57,7 +57,7 @@
 
 ## ソースからのビルド
 
-.NET 8 SDK が必要です。Windows：`compila.bat`（プログラムは `build\win-x64`）、単独実行版は `compila.bat /distribuzione`、Windows 7 用は `compila_win7.bat`。Linux と macOS：`./compila.sh`。詳細は [LEGGIMI.txt](LEGGIMI.txt)（イタリア語）にあります。
+.NET 10 SDK が必要です。Windows：`compila.bat`（プログラムは `build\win-x64`）、単独実行版は `compila.bat /distribuzione`、Windows 7 用は `compila_win7.bat`。Linux と macOS：`./compila.sh`。詳細は [LEGGIMI.txt](LEGGIMI.txt)（イタリア語）にあります。
 
 ## クレジットとライセンス
 

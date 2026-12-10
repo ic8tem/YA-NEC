@@ -1,12 +1,12 @@
 YA-NEC 1.0 - a cura di Costantino IC8TEM
-Simulatore d'antenne a fili basato sul NEC2, per Windows, Linux e Mac (C#, .NET 8, Avalonia).
+Simulatore d'antenne a fili basato sul NEC2, per Windows, Linux e Mac (C#, .NET 10, Avalonia).
 YA-NEC (Yet Another NEC), sulla scia di YA-MS e YAEC.
 
   La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità,
   con le vostre scoperte e con le vostre certezze.
 
 COMPILAZIONE E COLLAUDO
-  Windows: doppio clic su compila.bat (Linux / Mac: ./compila.sh). Serve il .NET 8 SDK (o successivo); la prima
+  Windows: doppio clic su compila.bat (Linux / Mac: ./compila.sh). Serve il .NET 10 SDK (o successivo); la prima
   volta scarica i pacchetti Avalonia da internet. Se la compilazione non riesce, il resoconto completo e' in
   compila_log.txt.
     compila.bat                 compilazione veloce (usa il .NET installato): programma in build\win-x64\YA-NEC.exe

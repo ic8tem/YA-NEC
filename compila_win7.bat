@@ -3,7 +3,7 @@ rem ============================================================================
 rem YA-NEC - pacchetti per Windows 7 SP1, 8 e 8.1 (0.5.3, richiesta di IC8TEM del 15/11/2026 22:21)
 rem .NET 8 non parte su Windows 7 (manca GetSystemTimePreciseAsFileTime in KERNEL32): come YA-MS 1.8.19 ed E-LAYER ANALYZER 0.5.1
 rem si compila con .NET 6, l'ultimo che gira su Windows 7, autonomo (non serve installare .NET sul PC con Windows 7).
-rem Basta l'SDK 8 gia' installato: i pacchetti di .NET 6 si scaricano da soli da NuGet la prima volta (serve internet).
+rem Basta l'SDK 10 gia' installato: i pacchetti di .NET 6 si scaricano da soli da NuGet la prima volta (serve internet).
 rem Risultato: pubblicazione\YA-NEC-<versione>-win7-x64.zip e -win7-x86.zip, con l'impronta .sha256 (per l'aggiornamento automatico).
 rem Su Windows 7 servono SP1 e gli aggiornamenti KB2533623 e KB2999226 (come YA-MS). Non e' un collaudo: il collaudo resta compila.bat.
 rem ===========================================================================================
@@ -18,7 +18,7 @@ echo YA-NEC %VER% per Windows 7, 8 e 8.1 (.NET 6) - %DATE% %TIME%> "%LOG%"
 set "ERR=0"
 for %%A in (x64 x86) do call :pacchetto %%A
 echo.
-rem la compilazione normale (.NET 8) ritrova i suoi pacchetti
+rem la compilazione normale (.NET 10) ritrova i suoi pacchetti
 dotnet restore YA-NEC.csproj >> "%LOG%" 2>&1
 if "%ERR%"=="0" (
   echo FATTO: pubblicazione\YA-NEC-%VER%-win7-x64.zip e pubblicazione\YA-NEC-%VER%-win7-x86.zip ^(con .sha256^).

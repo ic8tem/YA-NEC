@@ -2,7 +2,7 @@
 
 # YA-NEC
 
-**Simulador de antenas de hilo basado en NEC-2** para Windows, Linux y macOS (C#, .NET 8, Avalonia).
+**Simulador de antenas de hilo basado en NEC-2** para Windows, Linux y macOS (C#, .NET 10, Avalonia).
 Por Costantino Cerrotta **IC8TEM**.
 
 > *La historia de este programa la escribiréis vosotros: con vuestros proyectos, vuestras ideas, vuestro ingenio, vuestros descubrimientos y vuestras certezas.*
@@ -57,7 +57,7 @@ El programa comprueba 10 segundos después del arranque y luego cada 3 minutos s
 
 ## Compilar desde el código fuente
 
-Se necesita el SDK de .NET 8. Windows: `compila.bat` (programa en `build\win-x64`), `compila.bat /distribuzione` para la versión autónoma, `compila_win7.bat` para Windows 7. Linux y macOS: `./compila.sh`. Detalles en [LEGGIMI.txt](LEGGIMI.txt) (en italiano).
+Se necesita el SDK de .NET 10. Windows: `compila.bat` (programa en `build\win-x64`), `compila.bat /distribuzione` para la versión autónoma, `compila_win7.bat` para Windows 7. Linux y macOS: `./compila.sh`. Detalles en [LEGGIMI.txt](LEGGIMI.txt) (en italiano).
 
 ## Créditos y licencia
 

@@ -61,7 +61,7 @@ MMANA / MMANA-GAL
   modificato, riconoscendo il copyright (help di MMANA-GAL basic, hamsoft.ca). I programmi MM di JE3HHT rilasciati come
   sorgente aperto (LGPL, 2013) sono MMTTY, MMVARI e MMSSTV, non MMANA.
 
-AVALONIA UI 11.2.3 E .NET 8
+AVALONIA UI 11.3.23 E .NET 10
   Team di Avalonia UI; Microsoft e .NET Foundation
   L'interfaccia multipiattaforma (Windows, Linux, Mac) e l'ambiente di esecuzione.
   github.com/AvaloniaUI/Avalonia - dotnet.microsoft.com

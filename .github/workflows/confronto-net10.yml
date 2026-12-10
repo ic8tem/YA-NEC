@@ -1,0 +1,90 @@
+# 1.12.0 (IC8TEM 10/12/2026 "correggi tutto"): prova del passaggio a .NET 10, solo sul ramo freebsd-sperimentale, senza pubblicare nulla.
+# (Claude) 1) i numeri del motore della 1.11.1 (ramo main, .NET 8 + Avalonia 11.2.3) e della 1.12.0 (.NET 10 + Avalonia 11.3) si confrontano
+#    riga per riga con "--prova-memoria data/modelli" (17 cifre) e "--autotest"; 2) si compilano anche i pacchetti piu' delicati
+#    (Windows 7 con .NET 6, Mac legacy con .NET 8, FreeBSD dipendente dal framework). Il resoconto va nel ramo ci-confronto-net10.
+name: confronto-net10
+
+on:
+  push:
+    branches: [ freebsd-sperimentale ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  numeri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: vecchia
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Compila la 1.11.1 (main, .NET 8) e la 1.12.0 (.NET 10)
+        run: |
+          set -o pipefail
+          (cd vecchia && dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o ../p-vecchia 2>&1 | tail -3)
+          dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o p-nuova 2>&1 | tail -3
+          grep -o 'Microsoft.NETCore.App.*' p-vecchia/*.deps.json 2>/dev/null | head -1 || true
+      - name: Numeri del motore con le due versioni
+        run: |
+          mkdir -p esito
+          # i modelli sono quelli del ramo nuovo per entrambe (stessi file)
+          for v in vecchia nuova; do
+            timeout 1800 ./p-$v/YA-NEC --prova-memoria "$PWD/data/modelli" > esito/memoria-$v.txt 2>&1 || true
+            timeout 1800 ./p-$v/YA-NEC --autotest > esito/autotest-$v.txt 2>&1 || true
+            grep '^NUMERI' esito/memoria-$v.txt > esito/numeri-$v.txt || true
+            # tolti i tempi e la memoria, che cambiano da una prova all'altra
+            sed -E 's/[0-9]+([.,][0-9]+)? ?(ms|s|MB|KB|GB)\b/T/g' esito/autotest-$v.txt | grep -v -i -E 'prestazion|tempo|durata|memoria' > esito/autotest-pulito-$v.txt || true
+          done
+          {
+            echo "Confronto YA-NEC 1.11.1 (.NET 8) / 1.12.0 (.NET 10) - commit $GITHUB_SHA"
+            echo "Righe NUMERI: vecchia $(wc -l < esito/numeri-vecchia.txt), nuova $(wc -l < esito/numeri-nuova.txt)"
+            if cmp -s esito/numeri-vecchia.txt esito/numeri-nuova.txt; then echo "NUMERI DEL MOTORE: IDENTICI"; else echo "NUMERI DEL MOTORE: DIVERSI"; diff esito/numeri-vecchia.txt esito/numeri-nuova.txt | head -200; fi
+            if cmp -s esito/autotest-pulito-vecchia.txt esito/autotest-pulito-nuova.txt; then echo "AUTOTEST: IDENTICO"; else echo "AUTOTEST: DIVERSO"; diff esito/autotest-pulito-vecchia.txt esito/autotest-pulito-nuova.txt | head -200; fi
+          } > esito/RESOCONTO.txt
+          cat esito/RESOCONTO.txt
+      - name: Resoconto nel ramo ci-confronto-net10
+        if: always()
+        run: |
+          git config user.name "IC8TEM"; git config user.email "ic8tem@users.noreply.github.com"
+          rm -rf vecchia p-vecchia p-nuova
+          git checkout --orphan ci-confronto-net10
+          git rm -rf --cached . > /dev/null
+          git add -f esito
+          git commit -m "confronto .NET 8 / .NET 10 ($GITHUB_SHA)"
+          git push -f origin ci-confronto-net10
+
+  compilazioni:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: win-x64,          os: ubuntu-latest, args: "-r win-x64 --self-contained true" }
+          - { nome: win7-x86,         os: ubuntu-latest, args: "-r win-x86 --self-contained true -p:Windows7=true" }
+          - { nome: osx-legacy-arm64, os: macos-latest,  args: "-r osx-arm64 --self-contained true -p:Net8=true" }
+          - { nome: freebsd,          os: ubuntu-latest, args: "--self-contained false -p:UseAppHost=false" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+            10.0.x
+      - name: Compila ${{ matrix.nome }}
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet publish YA-NEC.csproj -c Release ${{ matrix.args }} -o pub 2>&1 | tail -5

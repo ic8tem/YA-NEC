@@ -2,6 +2,12 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.12.0**:
+- **.NET 10 e Avalonia 11.3**: YA-NEC passa da .NET 8 (fuori supporto Microsoft dal 10 novembre 2026, niente più correzioni di sicurezza) a .NET 10, supportato fino a novembre 2028, come YA-MS; la grafica passa ad Avalonia 11.3. I numeri del motore sono stati confrontati con quelli della 1.11.1 prima della pubblicazione.
+- **Mac con macOS 11, 12 e 13**: nuovi pacchetti `-mac-legacy-` compilati con .NET 8 (.NET 10 richiede macOS 14 o successivo).
+- **FreeBSD amd64**: nuovo pacchetto sperimentale e non verificato (serve il .NET della comunità FreeBSD, `pkg install dotnet`; vedi `LEGGIMI-FREEBSD.txt`).
+- Windows 7 SP1, 8 e 8.1 restano con i loro pacchetti (.NET 6).
+
 **Novità della 1.11.1**:
 - **Geometria > Copia: inserisci doppia polarizzazione**: gli elementi della Yagi si copiano girati di 90° attorno al boom e spostati di isolatore + metà boom di lato e in basso (boom 30 × 30, isolatore 12 mm: 27 mm), con lo sfalsamento lungo il boom (λ/8, λ/4 o a mano) e la sorgente a scelta (manuale 32.3).
 - **Scheda PDF con lo stack**: l'altra polarizzazione si calcola anche per lo stack, con la sorgente su ogni antenna; vista 3D con i colori delle serie e un boom per antenna; disegno dello stack in scala con gli elementi veri e le quote; niente spazi vuoti.
@@ -225,6 +231,8 @@ Fonti della scheda Filari: AA5TB, TF5NN (HF Antenna Impedance Visualizer, CC BY 
 | Windows 7 SP1, 8, 8.1 - 32 bit | [YA-NEC-@VER@-windows7-x86-setup.exe](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-windows7-x86-setup.exe) | [YA-NEC-@VER@-windows7-x86-portatile.zip](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-windows7-x86-portatile.zip) |
 | macOS Apple Silicon (M1-M4) | [YA-NEC-@VER@-mac-apple-silicon.dmg](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-apple-silicon.dmg) | [YA-NEC-@VER@-mac-apple-silicon-app.zip](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-apple-silicon-app.zip) |
 | macOS Intel | [YA-NEC-@VER@-mac-intel.dmg](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-intel.dmg) | [YA-NEC-@VER@-mac-intel-app.zip](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-intel-app.zip) |
+| macOS 11-13 Apple Silicon (.NET 8) | [YA-NEC-@VER@-mac-legacy-apple-silicon.dmg](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-legacy-apple-silicon.dmg) | [YA-NEC-@VER@-mac-legacy-apple-silicon-app.zip](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-legacy-apple-silicon-app.zip) |
+| macOS 11-13 Intel (.NET 8) | [YA-NEC-@VER@-mac-legacy-intel.dmg](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-legacy-intel.dmg) | [YA-NEC-@VER@-mac-legacy-intel-app.zip](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-mac-legacy-intel-app.zip) |
 | Debian, Ubuntu, Mint (x86_64) | [ya-nec_@VER@_amd64.deb](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/ya-nec_@VER@_amd64.deb) | [YA-NEC-@VER@-linux-x64.tar.gz](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-linux-x64.tar.gz) |
 | Fedora, openSUSE (x86_64) | [ya-nec-@VER@.x86_64.rpm](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/ya-nec-@VER@.x86_64.rpm) | [YA-NEC-@VER@-linux-x64.tar.gz](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-linux-x64.tar.gz) |
 | Arch, Manjaro, EndeavourOS (x86_64) | [ya-nec-@VER@-1-x86_64.pkg.tar.zst](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/ya-nec-@VER@-1-x86_64.pkg.tar.zst) | [YA-NEC-@VER@-linux-x64.tar.gz](https://github.com/ic8tem/YA-NEC/releases/download/v@VER@/YA-NEC-@VER@-linux-x64.tar.gz) |

@@ -70,11 +70,11 @@ rem ----------------------------------------------------------------------------
 call :titolo 1 "COMPILAZIONE (%MODO%)"
 where dotnet >nul 2>&1
 if errorlevel 1 (
-  call :scrivi "ERRORE: il comando dotnet non esiste. Installare .NET 8 SDK da https://dotnet.microsoft.com/download"
+  call :scrivi "ERRORE: il comando dotnet non esiste. Installare .NET 10 SDK da https://dotnet.microsoft.com/download"
   goto :riepilogo
 )
 dotnet --list-sdks > "%TMPC%\yanec_sdk.txt" 2>&1
-call :scrivi "SDK installati (serve almeno uno 8.x o successivo):"
+call :scrivi "SDK installati (serve almeno uno 10.x o successivo):"
 type "%TMPC%\yanec_sdk.txt"
 type "%TMPC%\yanec_sdk.txt" >> "%REP%"
 rem dalla 0.4.2: file unico (YA-NEC.exe con dentro le librerie .NET), librerie native nella sottocartella lib

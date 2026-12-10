@@ -2,7 +2,7 @@
 
 # YA-NEC
 
-**NEC-2 wire antenna simulator** for Windows, Linux and macOS (C#, .NET 8, Avalonia).
+**NEC-2 wire antenna simulator** for Windows, Linux and macOS (C#, .NET 10, Avalonia).
 By Costantino Cerrotta **IC8TEM**.
 
 > *The story of this program will be written by you: with your projects, your ideas, your ingenuity, your discoveries and your certainties.*
@@ -44,6 +44,7 @@ From the **[Releases](https://github.com/ic8tem/YA-NEC/releases)** page download
 | FreeBSD amd64 (experimental, untested) | `YA-NEC-<version>-freebsd-amd64-sperimentale.tar.gz` (needs `pkg install dotnet`; see `LEGGIMI-FREEBSD.txt`) |
 | macOS Apple Silicon (M1-M4) | `YA-NEC-<version>-mac-apple-silicon-app.zip` |
 | macOS Intel | `YA-NEC-<version>-mac-intel-app.zip` |
+| macOS 11, 12, 13 (.NET 8) | `YA-NEC-<version>-mac-legacy-apple-silicon-app.zip`, `-mac-legacy-intel-app.zip` |
 
 Each zip comes with its `.sha256` checksum.
 
@@ -58,7 +59,7 @@ The program checks 10 seconds after start-up and then every 3 minutes for a new 
 
 ## Building from source
 
-.NET 8 SDK required. Windows: `compila.bat` (program in `build\win-x64`), `compila.bat /distribuzione` for the self-contained version, `compila_win7.bat` for Windows 7. Linux and macOS: `./compila.sh`. Details in [LEGGIMI.txt](LEGGIMI.txt) (Italian).
+.NET 10 SDK required. Windows: `compila.bat` (program in `build\win-x64`), `compila.bat /distribuzione` for the self-contained version, `compila_win7.bat` for Windows 7. Linux and macOS: `./compila.sh`. Details in [LEGGIMI.txt](LEGGIMI.txt) (Italian).
 
 ## Credits and license
 

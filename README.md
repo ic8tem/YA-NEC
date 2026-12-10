@@ -2,7 +2,7 @@
 
 # YA-NEC
 
-**Simulatore d'antenne a fili basato sul NEC-2**, per Windows, Linux e macOS (C#, .NET 8, Avalonia).
+**Simulatore d'antenne a fili basato sul NEC-2**, per Windows, Linux e macOS (C#, .NET 10, Avalonia).
 A cura di Costantino Cerrotta **IC8TEM**.
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
@@ -42,6 +42,7 @@ Dalla pagina **[Releases](https://github.com/ic8tem/YA-NEC/releases)** si scaric
 | FreeBSD amd64 (sperimentale, non verificato) | `YA-NEC-<versione>-freebsd-amd64-sperimentale.tar.gz` (serve `pkg install dotnet`; vedi `LEGGIMI-FREEBSD.txt`) |
 | macOS Apple Silicon (M1-M4) | `YA-NEC-<versione>-mac-apple-silicon-app.zip` |
 | macOS Intel | `YA-NEC-<versione>-mac-intel-app.zip` |
+| macOS 11, 12, 13 (.NET 8) | `YA-NEC-<versione>-mac-legacy-apple-silicon-app.zip`, `-mac-legacy-intel-app.zip` |
 
 Ogni zip ha accanto la sua impronta `.sha256`.
 
@@ -56,7 +57,7 @@ Il programma controlla 10 secondi dopo l'avvio e poi ogni 3 minuti se qui c'è u
 
 ## Compilare dal sorgente
 
-Serve il .NET 8 SDK. Windows: `compila.bat` (programma in `build\win-x64`), `compila.bat /distribuzione` per la versione autonoma, `compila_win7.bat` per Windows 7. Linux e macOS: `./compila.sh`. Dettagli in [LEGGIMI.txt](LEGGIMI.txt).
+Serve il .NET 10 SDK. Windows: `compila.bat` (programma in `build\win-x64`), `compila.bat /distribuzione` per la versione autonoma, `compila_win7.bat` per Windows 7. Linux e macOS: `./compila.sh`. Dettagli in [LEGGIMI.txt](LEGGIMI.txt).
 
 ## Crediti e licenza
 
