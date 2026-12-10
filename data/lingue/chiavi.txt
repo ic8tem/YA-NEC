@@ -7809,3 +7809,17 @@ tutte e due, 90° (circolare)
 mm (lato o Ø)   isolatore spesso
 Copia gli elementi della Yagi, li gira di 90° attorno al boom e li sposta di lato e in basso, come se fossero montati sul fianco del boom (sempre tutti gli elementi trovati, non la selezione).
 Gli elementi nuovi sono fili GW con i tag dopo l'ultimo, stesse lunghezze, diametri e segmenti. Lo spostamento e' isolatore + meta' boom (12 + 30/2 = 27 mm): di lato e in basso se gli elementi di partenza sono orizzontali, in alto e verso il centro se sono verticali. La scheda PDF li riconosce come seconda polarizzazione.
+Distanza migliore
+Distanza lungo il boom
+λ/8 e' la piu' prudente. Il valore migliore si calcola nella linguetta Distanza migliore e arriva qui con «Usa questa».
+Carico sul radiatore spento
+Z dell'antenna (R + jX)
+coniugato (R − jX)
+Z0 del cavo
+Usa questa
+da sola
+F/B peggiore
+isolamento
+perdita max
+il modello e' cambiato: ricalcola
+boom e isolatore non possono essere negativi

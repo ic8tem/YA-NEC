@@ -237,6 +237,28 @@ namespace YaNec.Engine
 
         /// <summary>Modello con la sorgente sul radiatore della serie scelta (le altre serie restano passive); serie -1 = le prime due,
         /// la seconda sfasata di 90 gradi (polarizzazione circolare). Il modello originale non cambia.</summary>
+        /// <summary>Segmento del radiatore (DE) della serie piu' vicino al boom: indice globale nella geometria e numero del segmento nel filo
+        /// (1 = primo). E' il punto dove va la sorgente, o il carico quando la serie e' spenta.</summary>
+        public bool PuntoDE(int serie, SegmentGeometry g, out int best, out int seg)
+        {
+            best = -1; seg = 0;
+            if (serie < 0 || serie >= Serie.Count) return false;
+            var de = Serie[serie].El.FirstOrDefault(x => x.Nome == "DE");
+            if (de == null) return false;
+            double bd = double.MaxValue;
+            for (int i = 0; i < g.N; i++)
+            {
+                if (!de.Tag.Contains(g.Tag[i])) continue;
+                double[] mid = { (g.X1[i] + g.X2[i]) / 2, (g.Y1[i] + g.Y2[i]) / 2, (g.Z1[i] + g.Z2[i]) / 2 };
+                double du = mid[AsseU] - CentroBoom[AsseU], dv = mid[AsseV] - CentroBoom[AsseV];
+                double d = du * du + dv * dv;
+                if (d < bd) { bd = d; best = i; }
+            }
+            if (best < 0) return false;
+            seg = 1; for (int i = best - 1; i >= 0 && g.Tag[i] == g.Tag[best]; i--) seg++;
+            return true;
+        }
+
         public NecModel ModelloAlimentato(NecModel m, SegmentGeometry g, int serie)
         {
             NecModel c = m.Clone();
@@ -245,20 +267,8 @@ namespace YaNec.Engine
             var quali = serie >= 0 ? new[] { serie } : new[] { 0, 1 };
             for (int q = 0; q < quali.Length && quali[q] < Serie.Count; q++)
             {
-                var de = Serie[quali[q]].El.FirstOrDefault(x => x.Nome == "DE");
-                if (de == null) continue;
-                // segmento del radiatore piu' vicino al boom
-                int best = -1; double bd = double.MaxValue;
-                for (int i = 0; i < g.N; i++)
-                {
-                    if (!de.Tag.Contains(g.Tag[i])) continue;
-                    double[] mid = { (g.X1[i] + g.X2[i]) / 2, (g.Y1[i] + g.Y2[i]) / 2, (g.Z1[i] + g.Z2[i]) / 2 };
-                    double du = mid[AsseU] - CentroBoom[AsseU], dv = mid[AsseV] - CentroBoom[AsseV];
-                    double d = du * du + dv * dv;
-                    if (d < bd) { bd = d; best = i; }
-                }
-                if (best < 0) continue;
-                int seg = 1; for (int i = best - 1; i >= 0 && g.Tag[i] == g.Tag[best]; i--) seg++;
+                int best, seg;
+                if (!PuntoDE(quali[q], g, out best, out seg)) continue;
                 c.Sources.Add(new SourceSpec { Tag = g.Tag[best], Seg = seg, V = q == 0 ? Complex.One : Complex.ImaginaryOne });
             }
             if (c.Sources.Count == 0) return m;
@@ -353,6 +363,138 @@ namespace YaNec.Engine
             return m;
         }
 
+        /// <summary>1.11.2: una riga della linguetta «Distanza migliore».</summary>
+        public class RigaDistanza
+        {
+            public double Frazione, DistM, GOrig, GNuova, FbPeggiore, RosPeggiore, IsolDb, PerditaDb;
+            public string Errore;
+        }
+
+        public class EsitoDistanza
+        {
+            public List<RigaDistanza> Righe = new List<RigaDistanza>();
+            public string NomeOrig = "", NomeNuova = "";
+            public Complex ZOrig, ZNuova;
+            public double GrifOrig, GrifNuova, LambdaM;
+            public int Migliore = -1;
+            public string Nota = "";
+        }
+
+        /// <summary>1.11.2 (bozzetto approvato da IC8TEM il 10/12/2026 13:00, «si procedi»): distanza migliore lungo il boom tra le due
+        /// polarizzazioni, da lambda/8 a lambda/4 in «passi» passi. Metodo di IC8TEM: per ogni distanza si alimenta una serie e al centro del
+        /// radiatore dell'altra, spenta, si mette un carico LD 4 pari all'impedenza dell'antenna calcolata da sola (carico 0 = R + jX); poi il
+        /// contrario. Perdita = guadagno dell'antenna da sola meno guadagno nella doppia, la peggiore delle due polarizzazioni; la migliore
+        /// distanza e' quella con la perdita piu' piccola, a pari merito (0,01 dB) la piu' corta.
+        /// Miglioria di Claude (approvata nel bozzetto): carico 1 = coniugato R - jX (ricevitore adattato), 2 = Z0 del cavo (R = Z0), e
+        /// l'isolamento tra i due connettori: potenza nel carico (1/2 |I|^2 R) sulla potenza d'ingresso, il peggiore dei due versi.</summary>
+        public static EsitoDistanza DistanzaMigliore(NecModel m0, double spostM, bool destra, int carico, int passi,
+            System.Threading.CancellationToken ct, Action<int, int> avanz)
+        {
+            if (passi < 2) passi = 2;
+            var es = new EsitoDistanza();
+            double f = m0.FreqMHz > 0 ? m0.FreqMHz : 144.3;
+            double lam = 299.792458 / f;
+            es.LambdaM = lam;
+            var g0 = m0.BuildGeometry();
+            var sa0 = Analizza(m0, g0);
+            if (sa0 == null) throw new NecException("non trovo un boom con elementi diritti di traverso");
+            if (sa0.Serie.Count > 1) throw new NecException("il modello ha gia' due polarizzazioni: la distanza migliore si calcola partendo da una sola serie");
+            es.NomeOrig = sa0.Serie[0].Nome;
+            es.NomeNuova = es.NomeOrig == "H" ? "V" : "H";
+            var origTags = new HashSet<int>(sa0.Serie[0].El.SelectMany(x => x.Tag));
+            int tot = 2 + 2 * passi, fatti = 0;
+            Action passo = () => { fatti++; if (avanz != null) avanz(fatti, tot); };
+
+            // antenna di partenza da sola
+            NecModel mO = Pronto(sa0.ModelloAlimentato(m0, g0, 0), null);
+            var rO = Analysis.Run(mO, mO.BuildGeometry(), f, 2.0, ct);
+            es.ZOrig = rO.Zin; es.GrifOrig = rO.GmaxDbi;
+            passo();
+            // nuova serie da sola (girata e spostata): in spazio libero uguale all'originale, sul terreno no
+            try
+            {
+                string nn; HashSet<int> nv;
+                NecModel mN = InserisciDoppia(m0, g0, spostM, destra, lam / 8, 1, out nn, out nv).Clone();
+                mN.Geometry.RemoveAll(x => x.Id == "GW" && origTags.Contains(x.I1));
+                mN.Loads.RemoveAll(x => origTags.Contains(x.Tag));
+                mN.Sources.RemoveAll(x => origTags.Contains(x.Tag));
+                mN = Pronto(mN, null);
+                var rN = Analysis.Run(mN, mN.BuildGeometry(), f, 2.0, ct);
+                es.ZNuova = rN.Zin; es.GrifNuova = rN.GmaxDbi;
+            }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) { es.ZNuova = es.ZOrig; es.GrifNuova = es.GrifOrig; es.Nota = "nuova serie da sola non calcolabile (" + ex.Message + "): uso l'impedenza e il guadagno dell'originale"; }
+            passo();
+
+            for (int k = 0; k < passi; k++)
+            {
+                ct.ThrowIfCancellationRequested();
+                var rg = new RigaDistanza { Frazione = 0.125 + 0.125 * k / (passi - 1) };
+                rg.DistM = rg.Frazione * lam;
+                try
+                {
+                    string nn; HashSet<int> nv;
+                    NecModel md = InserisciDoppia(m0, g0, spostM, destra, rg.DistM, 0, out nn, out nv);
+                    var g = md.BuildGeometry();
+                    var sa = Analizza(md, g);
+                    if (sa == null || sa.Serie.Count != 2) throw new NecException("le due serie non si riconoscono");
+                    int iO = sa.Serie.FindIndex(x => x.Nome == es.NomeOrig), iN = 1 - iO;
+                    if (iO < 0) throw new NecException("serie " + es.NomeOrig + " non trovata");
+                    // A: alimentata la serie di partenza, carico sulla nuova
+                    double isoA, isoB;
+                    var rA = ConCarico(sa, md, g, iO, iN, es.ZNuova, carico, f, ct, out isoA); passo();
+                    var rB = ConCarico(sa, md, g, iN, iO, es.ZOrig, carico, f, ct, out isoB); passo();
+                    rg.GOrig = rA.GmaxDbi; rg.GNuova = rB.GmaxDbi;
+                    rg.FbPeggiore = Math.Min(rA.FrontBack, rB.FrontBack);
+                    rg.RosPeggiore = Math.Max(rA.Swr, rB.Swr);
+                    rg.IsolDb = Math.Max(isoA, isoB);
+                    rg.PerditaDb = Math.Max(es.GrifOrig - rg.GOrig, es.GrifNuova - rg.GNuova);
+                }
+                catch (OperationCanceledException) { throw; }
+                catch (Exception ex) { rg.Errore = ex.Message; rg.PerditaDb = double.NaN; fatti = 2 + 2 * (k + 1); if (avanz != null) avanz(fatti, tot); }
+                es.Righe.Add(rg);
+            }
+            double pm = double.MaxValue;
+            for (int k = 0; k < es.Righe.Count; k++)
+            {
+                double p = es.Righe[k].PerditaDb;
+                if (double.IsNaN(p)) continue;
+                if (p < pm - 0.01) { pm = p; es.Migliore = k; }
+            }
+            return es;
+        }
+
+        /// <summary>Modello pronto per il calcolo con un carico in piu': se i carichi del file sono spenti li tolgo e accendo solo il nostro.</summary>
+        static NecModel Pronto(NecModel m, LoadSpec piu)
+        {
+            NecModel c = m.Clone();
+            if (!c.UseLoads) { c.Loads.Clear(); c.UseLoads = true; }
+            if (piu != null) c.Loads.Add(piu);
+            return c;
+        }
+
+        static RunResult ConCarico(SchedaAntenna sa, NecModel md, SegmentGeometry g, int accesa, int spenta, Complex z, int carico, double f,
+            System.Threading.CancellationToken ct, out double isoDb)
+        {
+            isoDb = double.NaN;
+            int iL, sL;
+            if (!sa.PuntoDE(spenta, g, out iL, out sL)) throw new NecException("radiatore della serie " + sa.Serie[spenta].Nome + " non trovato");
+            double R = carico == 2 ? (md.Z0 > 0 ? md.Z0 : 50) : Math.Max(0, z.Real);
+            double X = carico == 0 ? z.Imaginary : carico == 1 ? -z.Imaginary : 0;
+            var ld = new LoadSpec { Type = 4, Tag = g.Tag[iL], From = sL, To = sL, F1 = R, F2 = X };
+            NecModel m = Pronto(sa.ModelloAlimentato(md, g, accesa), ld);
+            var gg = m.BuildGeometry();
+            var r = Analysis.Run(m, gg, f, 2.0, ct);
+            // stesso segmento nella geometria del modello alimentato (stessi fili)
+            if (r.Engine != null && iL < gg.N && r.InputPower > 0)
+            {
+                double ia = Complex.Abs(r.Engine.SegmentCurrent(iL));
+                double pl = 0.5 * ia * ia * R;
+                isoDb = pl > 0 ? 10 * Math.Log10(pl / r.InputPower) : -99;
+            }
+            return r;
+        }
+
         /// <summary>Prove dell'autotest su un modello di prova a doppia polarizzazione (5 + 5 elementi, la V spostata di 0,25 m).</summary>
         public static List<Tuple<string, bool, string>> Prove()
         {
@@ -418,6 +560,15 @@ namespace YaNec.Engine
                     okD = okD && mdc.Sources.Count == 2 && mdc.Sources.Any(x => x.Tag == 7);
                     ok = ok && okD;
                     d += string.Format(CI, "; doppia polarizzazione: REF V in X {0:0.000} Y {1:0.000} Z {2:0.000}..{3:0.000}, circolare {4} sorgenti", gv.F1, gv.F2, gv.F3, gv.F6, mdc.Sources.Count);
+                    // 1.11.2: distanza migliore da lambda/8 a lambda/4 (3 passi), carico = Z dell'antenna
+                    var dm = DistanzaMigliore(mH, 0.027, true, 0, 3, System.Threading.CancellationToken.None, null);
+                    bool okM = dm.Righe.Count == 3 && dm.Righe.All(x => x.Errore == null && !double.IsNaN(x.PerditaDb) && x.IsolDb < -10)
+                        && dm.Migliore >= 0 && Math.Abs(dm.Righe[0].DistM - 299.792458 / 144.3 / 8) < 1e-9
+                        && Complex.Abs(dm.ZNuova - dm.ZOrig) < 0.02 * Complex.Abs(dm.ZOrig) && dm.NomeNuova == "V";
+                    ok = ok && okM;
+                    d += string.Format(CI, "; distanza migliore: Z {0:0.0}{1:+0.0;-0.0}j, perdite {2}, isolamento {3}, scelta {4:0.000} lambda",
+                        dm.ZOrig.Real, dm.ZOrig.Imaginary, string.Join("/", dm.Righe.Select(x => x.PerditaDb.ToString("0.00", CI))),
+                        string.Join("/", dm.Righe.Select(x => x.IsolDb.ToString("0", CI))), dm.Migliore >= 0 ? dm.Righe[dm.Migliore].Frazione : double.NaN);
                     ok = ok && Fmt(0.5194, 0, 1, 0) == "519" && Fmt(0.0047625, 3, 1, 0) == (0.1875).ToString("0.00", CultureInfo.CurrentCulture);
                 }
                 r.Add(Tuple.Create("Scheda PDF: elementi, serie, fori, correzione del boom", ok, d));

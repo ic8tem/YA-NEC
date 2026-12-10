@@ -452,6 +452,15 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.2
+- 10/12/2026 10:06, IC8TEM («la distanza me la fai scegliere tra lambda/8 (più conservativa), fino a lambda/4 ... la proposta di calcolo della migliore distanza, in una linguetta ulteriore ... nel dipolo che dovrai disalimentare metterai al centro un carico pari all'impedenza dell'antenna»), bozzetto approvato alle 13:00 («si procedi»):
+  - Geometria > Copia > inserisci doppia polarizzazione: la distanza lungo il boom va da lambda/8 a lambda/4 (cursore e mm), al posto di nessuno / lambda/8 / lambda/4 / a mano; boom e isolatore restano scritti cambiando linguetta;
+  - linguetta «Distanza migliore» (MainWindow.DistanzaDoppia.cs, SchedaAntenna.DistanzaMigliore): 11 distanze; per ognuna serie di partenza alimentata e carico LD 4 = Z della nuova da sola sul suo radiatore, poi il contrario; tabella (con la riga dell'antenna da sola), grafico, «Usa questa»;
+  - migliorie di Claude approvate nel bozzetto: carico coniugato o Z0 del cavo, isolamento tra i connettori (1/2 |I|^2 R sul segmento del carico / potenza d'ingresso);
+  - SchedaAntenna.PuntoDE: il segmento del radiatore vicino al boom, condiviso da sorgente e carico;
+  - autotest: distanza migliore sul modello di prova a 5 elementi (3 passi, Z della nuova = Z dell'originale in spazio libero, isolamento sotto -10 dB);
+  - manuale 32.3 aggiornato e 32.4 nuovo.
+
 ## 1.11.1
 - 05/12/2026 17:31, IC8TEM («ci sono proprio buchi di visualizzazione nella scheda»; «se faccio lo stack e ricalcolo l'altra polarizzazione, bisogna applicare la fonte per ogni antenna»), provato con il suo stack 2 x 2 dell'11 el. doppio:
   - SchedaAntenna.ModelloAlimentatoStack: le sorgenti dell'antenna base (serie scelta o circolare) si ripetono sul filo corrispondente di ogni copia, stesso segmento, in fase; menu «alimentata» e «calcolo e diagrammi dell'altra» anche con lo stack;

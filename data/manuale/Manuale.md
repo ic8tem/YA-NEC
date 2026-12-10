@@ -2444,8 +2444,20 @@ Nella barra **Geometria** della Struttura 3D, scheda **Copia**, il **Modo** «in
 
 - gli elementi (solo quelli diritti di traverso al boom: non boom, alimentazione o fili storti) si copiano **girati di 90°** attorno all'asse del boom;
 - la copia si **sposta di lato e in basso** di isolatore + meta' boom: con boom 30 × 30 mm e isolatore da 12 mm, 12 + 30/2 = **27 mm** di lato e 27 mm in basso, cioe' l'elemento montato sul fianco del boom con lo stesso isolatore di quelli sopra. Il lato (destra o sinistra) si intende guardando verso i direttori. Se gli elementi di partenza sono verticali, la copia orizzontale va sopra: 27 mm in alto e verso il centro;
-- **sfalsamento lungo il boom**: nessuno, λ/8, λ/4 (dalla frequenza del modello) o a mano in mm;
+- **distanza lungo il boom** (dalla 1.11.2): da λ/8, la piu' prudente, a λ/4 (dalla frequenza del modello), con il cursore o scrivendo i mm;
 - **sorgente sulla nuova serie**: nessuna (resta passiva), al posto di quella di adesso, o tutte e due sfasate di 90° (circolare).
 
 Prima di applicare si vede l'anteprima nella vista 3D e il riquadro dice quanti elementi sono stati trovati, i tag nuovi e gli spostamenti; **Annulla** torna indietro. La linguetta Scheda PDF riconosce poi le due serie (capitolo 32.2).
+
+### 32.4 Distanza migliore tra le due polarizzazioni (1.11.2)
+
+Nella scheda **Copia**, Modo «inserisci doppia polarizzazione», la linguetta **Distanza migliore** calcola a che distanza lungo il boom montare la seconda serie di elementi, da λ/8 a λ/4 in 11 passi. Il metodo e' di IC8TEM:
+
+- prima si calcola l'antenna da sola: impedenza e guadagno della serie di partenza e di quella nuova (in spazio libero sono uguali, sul terreno no);
+- per ogni distanza si alimenta una serie e al centro del radiatore dell'altra, spenta, si mette un **carico pari all'impedenza dell'antenna** (scheda LD 4, R + jX), come se il suo cavo fosse chiuso sul ricevitore; poi il contrario;
+- **perdita** = guadagno dell'antenna da sola meno guadagno con l'altra serie montata; conta la peggiore delle due polarizzazioni;
+- **isolamento** = potenza che finisce nel carico rispetto a quella in ingresso (piu' negativo = le due serie si disturbano meno);
+- la distanza scelta e' quella con la perdita piu' piccola; a pari merito (0,01 dB) la piu' corta. La riga e' in verde nella tabella e una linea verde la segna nel grafico (guadagni a sinistra, isolamento tratteggiato a destra).
+
+Il carico si puo' anche scegliere come **coniugato** (R − jX: un ricevitore adattato all'antenna) o pari alla **Z0 del cavo**; con reattanza piccola cambia poco. **Usa questa** porta la distanza nella linguetta Inserisci.
 

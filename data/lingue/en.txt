@@ -8256,3 +8256,16 @@ tutte e due, 90° (circolare)	both, 90° (circular)
 mm (lato o Ø)   isolatore spesso	mm (side or Ø)   insulator thickness
 Copia gli elementi della Yagi, li gira di 90° attorno al boom e li sposta di lato e in basso, come se fossero montati sul fianco del boom (sempre tutti gli elementi trovati, non la selezione).	Copies the Yagi elements, turns them 90° around the boom and moves them sideways and down, as if they were mounted on the side of the boom (always all the elements found, not the selection).
 Gli elementi nuovi sono fili GW con i tag dopo l'ultimo, stesse lunghezze, diametri e segmenti. Lo spostamento e' isolatore + meta' boom (12 + 30/2 = 27 mm): di lato e in basso se gli elementi di partenza sono orizzontali, in alto e verso il centro se sono verticali. La scheda PDF li riconosce come seconda polarizzazione.	The new elements are GW wires with tags after the last one, same lengths, diameters and segments. The offset is insulator + half the boom (12 + 30/2 = 27 mm): sideways and down if the starting elements are horizontal, up and towards the centre if they are vertical. The PDF sheet recognises them as the second polarisation.
+Distanza migliore	Best spacing
+Distanza lungo il boom	Spacing along the boom
+λ/8 e' la piu' prudente. Il valore migliore si calcola nella linguetta Distanza migliore e arriva qui con «Usa questa».	λ/8 is the most conservative. The best value is calculated in the Best spacing tab and comes here with «Use this one».
+Carico sul radiatore spento	Load on the unfed driven element
+Z dell'antenna (R + jX)	antenna Z (R + jX)
+coniugato (R − jX)	conjugate (R − jX)
+Z0 del cavo	cable Z0
+Usa questa	Use this one
+da sola	alone
+isolamento	isolation
+perdita max	max loss
+il modello e' cambiato: ricalcola	the model has changed: calculate again
+boom e isolatore non possono essere negativi	boom and insulator cannot be negative

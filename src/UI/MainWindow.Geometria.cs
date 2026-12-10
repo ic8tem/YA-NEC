@@ -31,8 +31,8 @@ namespace YaNec
         // 1.11.1 (bozzetto approvato da IC8TEM il 07/12/2026 13:27): Copia > inserisci doppia polarizzazione
         bool geoDoppia, geoDpDestra = true;
         string geoDpNota = "";
-        int geoDpSfal = 1, geoDpSorg;
-        TextBox geoDpBoom, geoDpIso, geoDpMano;
+        int geoDpSorg;   // 1.11.2: lo sfalsamento e' geoDpFraz (MainWindow.DistanzaDoppia.cs)
+        TextBox geoDpBoom, geoDpIso;
         TextBlock geoDpSpost;
 
         Control CreaBarraGeometria()
@@ -239,9 +239,12 @@ namespace YaNec
                 case "Copia" when geoDoppia:
                     {
                         p.Children.Add(GeoRiga("Modo", Scelta(new[] { "copie", "inserisci doppia polarizzazione" }, 1, k => { geoDoppia = k == 1; struttDestraHost.Content = GeoPannello("Copia"); GeoAnteprima(); })));
+                        // 1.11.2: due linguette, Inserisci e Distanza migliore
+                        p.Children.Add(GeoRiga("", Scelta(new[] { "Inserisci", "Distanza migliore" }, geoDpVista, k => { geoDpVista = k; struttDestraHost.Content = GeoPannello("Copia"); GeoAnteprima(); })));
                         p.Children.Add(Nota("Copia gli elementi della Yagi, li gira di 90° attorno al boom e li sposta di lato e in basso, come se fossero montati sul fianco del boom (sempre tutti gli elementi trovati, non la selezione)."));
                         StackPanel r = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
-                        geoDpBoom = GeoTb("30", 60); geoDpIso = GeoTb("12", 60);
+                        geoDpBoom = GeoTb(geoDpBoomS, 60); geoDpIso = GeoTb(geoDpIsoS, 60);
+                        geoDpBoom.TextChanged += (s, e) => geoDpBoomS = geoDpBoom.Text ?? ""; geoDpIso.TextChanged += (s, e) => geoDpIsoS = geoDpIso.Text ?? "";
                         r.Children.Add(geoDpBoom); r.Children.Add(Lbl("mm (lato o Ø)   isolatore spesso")); r.Children.Add(geoDpIso); r.Children.Add(Lbl("mm"));
                         p.Children.Add(GeoRiga("Boom", r));
                         StackPanel r2 = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
@@ -251,11 +254,10 @@ namespace YaNec
                         r2.Children.Add(Scelta(new[] { "a destra", "a sinistra" }, geoDpDestra ? 0 : 1, k => { geoDpDestra = k == 0; GeoAnteprima(); }));
                         r2.Children.Add(Lbl("e in basso (guardando verso i direttori)"));
                         p.Children.Add(GeoRiga("Spostamento", r2));
-                        StackPanel r3 = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-                        geoDpMano = GeoTb("0", 70);
-                        r3.Children.Add(Scelta(new[] { "nessuno", "λ/8", "λ/4", "a mano" }, geoDpSfal, k => { geoDpSfal = k; GeoAnteprima(); }));
-                        r3.Children.Add(geoDpMano); r3.Children.Add(Lbl("mm (a mano)"));
-                        p.Children.Add(GeoRiga("Sfalsamento lungo il boom", r3));
+                        if (geoDpVista == 1) { GeoDpPannelloDistanza(p); break; }
+                        // 1.11.2 (bozzetto 10/12/2026): distanza da lambda/8 (la piu' prudente) a lambda/4
+                        p.Children.Add(GeoRiga("Distanza lungo il boom", GeoDpRigaDistanza()));
+                        p.Children.Add(Nota("λ/8 e' la piu' prudente. Il valore migliore si calcola nella linguetta Distanza migliore e arriva qui con «Usa questa»."));
                         p.Children.Add(GeoRiga("Sorgente sulla nuova serie", Scelta(new[] { "nessuna (passiva)", "al posto di quella di adesso", "tutte e due, 90° (circolare)" }, geoDpSorg, k => { geoDpSorg = k; GeoAnteprima(); })));
                         break;
                     }
@@ -456,7 +458,7 @@ namespace YaNec
                         if (boom < 0 || iso < 0) throw new NecException("boom e isolatore non possono essere negativi");
                         double sp = (iso + boom / 2) / 1000.0;
                         double lam = 299.792458 / (model.FreqMHz > 0 ? model.FreqMHz : 144.3);
-                        double sf = geoDpSfal == 1 ? lam / 8 : geoDpSfal == 2 ? lam / 4 : geoDpSfal == 3 ? GeoNum(geoDpMano, 0) / 1000.0 : 0;
+                        double sf = geoDpFraz * lam;
                         if (geoDpSpost != null) geoDpSpost.Text = string.Format(CultureInfo.CurrentCulture, "{0:0.#} mm  (= {1:0.#} + {2:0.#}/2)", sp * 1000, iso, boom);
                         string nota; HashSet<int> nuovi;
                         NecModel r = SchedaAntenna.InserisciDoppia(m0, m0.BuildGeometry(), sp, geoDpDestra, sf, geoDpSorg, out nota, out nuovi);
