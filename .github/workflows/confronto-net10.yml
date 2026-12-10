@@ -38,7 +38,6 @@ jobs:
           set -o pipefail
           (cd vecchia && dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o ../p-vecchia 2>&1 | tail -3)
           (cd nuova && dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o ../p-nuova 2>&1 | tail -3)
-          ls p-vecchia/libcoreclr.so p-nuova/libcoreclr.so
       - name: Numeri del motore con le due versioni
         run: |
           mkdir -p esito
