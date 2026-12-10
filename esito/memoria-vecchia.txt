@@ -1,0 +1,53 @@
+YA-NEC 1.11.1 - prova della memoria - RAM nuova: si', GC: workstation, ConserveMemory=-
+Avvio: heap 0 MB, impegnata 0 MB, privata 128 MB, working set 45 MB
+NUMERI | W2IMU 1296 MHz del calcolatore | 2649 seg | Z 222.67257614645993 -75.5620629843339 | G 11.417152752833173 | FB 0 | eff 100 | P 0.0020135801831372203 | diagramma -952352840.3872691
+MEMORIA | W2IMU 1296 MHz del calcolatore | 4872 ms | subito: heap 4 MB, impegnata 123 MB, privata 351 MB, working set 180 MB
+MEMORIA | W2IMU 1296 MHz del calcolatore | 3 s dopo: heap 3 MB, impegnata 19 MB, privata 353 MB, working set 183 MB
+NUMERI | 8 fili su un anello, simmetria GR (2400 segmenti) | 2400 seg | Z 1038.5749776150833 -864.774772047136 | G 4.9538974419796675 | FB 3.286454994759339 | eff 100 | P 0.0002843115544465393 | diagramma -2248796068.4521236
+MEMORIA | 8 fili su un anello, simmetria GR (2400 segmenti) | 1521 ms | subito: heap 28 MB, impegnata 30 MB, privata 436 MB, working set 202 MB
+MEMORIA | 8 fili su un anello, simmetria GR (2400 segmenti) | 3 s dopo: heap 3 MB, impegnata 17 MB, privata 308 MB, working set 75 MB
+NUMERI | 10 el DJ9BV BVO2-3WL 144 MHz (MMANA).yanec | 185 seg | Z 56.950259243515035 -1.9519270795388903 | G 15.719670235019974 | FB 19.03413255059031 | eff 100 | P 0.008769289796259818 | diagramma -690014797.8370986
+MEMORIA | 10 el DJ9BV BVO2-3WL 144 MHz (MMANA).yanec | 112 ms | subito: heap 4 MB, impegnata 17 MB, privata 309 MB, working set 76 MB
+NUMERI | 10el bvo IC8TEM con variabili (esempio Ottimizzatore).yanec | 208 seg | Z 60.076124550771254 -1.082938439206477 | G 15.718507150972695 | FB 18.385532505601457 | eff 100 | P 0.008320070349241915 | diagramma -687739503.2999206
+MEMORIA | 10el bvo IC8TEM con variabili (esempio Ottimizzatore).yanec | 129 ms | subito: heap 6 MB, impegnata 17 MB, privata 311 MB, working set 78 MB
+NUMERI | 10el DK7ZB 28 ohm (MMANA).yanec | 182 seg | Z 28.14054511228511 -6.089962395408533 | G 15.411881804376614 | FB 26.076386975939357 | eff 100 | P 0.016973036550691257 | diagramma -745944701.3107151
+MEMORIA | 10el DK7ZB 28 ohm (MMANA).yanec | 115 ms | subito: heap 7 MB, impegnata 17 MB, privata 312 MB, working set 79 MB
+NUMERI | 11 el I4GBZ 144 MHz (MMANA).yanec | 205 seg | Z 26.821113514226255 -25.802136499479946 | G 21.667301459882804 | FB 10.649608736768624 | eff 100 | P 0.009681856974756623 | diagramma -702279976.8709788
+MEMORIA | 11 el I4GBZ 144 MHz (MMANA).yanec | 149 ms | subito: heap 8 MB, impegnata 17 MB, privata 312 MB, working set 80 MB
+NUMERI | 12 el loop 1296 MHz (MMANA).yanec | 493 seg | Z 51.13290887533621 -12.46742550735376 | G 15.90867870975952 | FB 19.549798942256018 | eff 100 | P 0.00922973006328892 | diagramma -557969382.3064134
+MEMORIA | 12 el loop 1296 MHz (MMANA).yanec | 333 ms | subito: heap 3 MB, impegnata 16 MB, privata 310 MB, working set 78 MB
+NUMERI | 4 el Box Kite 144 MHz IC8TEM (MMANA).yanec | 505 seg | Z 43.43708345758145 -29.411417688030696 | G 13.334324096454521 | FB 23.296564814369212 | eff 100 | P 0.007892451962490952 | diagramma -656121940.7477299
+MEMORIA | 4 el Box Kite 144 MHz IC8TEM (MMANA).yanec | 346 ms | subito: heap 3 MB, impegnata 19 MB, privata 312 MB, working set 80 MB
+NUMERI | 4x7el DK7ZB H-frame 3 m x 3 m.yanec | 588 seg | Z 28.09826541687731 -1.516621095879609 | G 19.338025150196792 | FB 25.410068204734095 | eff 100 | P 0.07097200353646062 | diagramma -1091432328.1324832
+MEMORIA | 4x7el DK7ZB H-frame 3 m x 3 m.yanec | 386 ms | subito: heap 3 MB, impegnata 19 MB, privata 312 MB, working set 80 MB
+NUMERI | 7 el DK7ZB EME 144 MHz (MMANA).yanec | 130 seg | Z 28.225838911220343 0.7815009094734829 | G 13.346908959959745 | FB 23.913489654710034 | eff 100 | P 0.017700696100419078 | diagramma -526929510.1334079
+MEMORIA | 7 el DK7ZB EME 144 MHz (MMANA).yanec | 86 ms | subito: heap 4 MB, impegnata 19 MB, privata 312 MB, working set 80 MB
+NUMERI | ARRL 520-40H Yagi 5 el 20 m (70 ft).yanec | 145 seg | Z 22.11060521403309 -27.862515471056803 | G 14.9755255945598 | FB 26.28731635460285 | eff 98.81852953043698 | P 0.00873799760248498 | diagramma -783458893.3715953
+MEMORIA | ARRL 520-40H Yagi 5 el 20 m (70 ft).yanec | 258 ms | subito: heap 13 MB, impegnata 19 MB, privata 315 MB, working set 83 MB
+NUMERI | Dipolo 144 con variabili.yanec | 21 seg | Z 74.98837042928703 12.50347208968485 | G 2.143688223716275 | FB -1.3322676295501878E-15 | eff 100 | P 0.006487340608222158 | diagramma -26730221.791848935
+MEMORIA | Dipolo 144 con variabili.yanec | 15 ms | subito: heap 14 MB, impegnata 19 MB, privata 315 MB, working set 83 MB
+NUMERI | Dipolo 144 MHz.yanec | 21 seg | Z 74.98837042928703 12.50347208968485 | G 2.143688223716275 | FB -1.3322676295501878E-15 | eff 100 | P 0.006487340608222158 | diagramma -26730221.791848935
+MEMORIA | Dipolo 144 MHz.yanec | 15 ms | subito: heap 14 MB, impegnata 19 MB, privata 315 MB, working set 83 MB
+NUMERI | Dipolo 20 m a 10 m su terreno medio.yanec | 21 seg | Z 74.23876816848252 10.716113465563378 | G 7.11407725980837 | FB -1.7763568394002505E-15 | eff 100 | P 0.0065975591985485615 | diagramma -783052706.1952225
+MEMORIA | Dipolo 20 m a 10 m su terreno medio.yanec | 16 ms | subito: heap 14 MB, impegnata 19 MB, privata 315 MB, working set 83 MB
+NUMERI | Eco DHF6 Yagi 4 el 6 bande (trappole stimate).yanec | 297 seg | Z 43.05373305434927 -1.40459534953468 | G 8.113149028763369 | FB 2.1160661878273945 | eff 94.00985344571136 | P 0.011601047338638973 | diagramma -781814594.4592097
+MEMORIA | Eco DHF6 Yagi 4 el 6 bande (trappole stimate).yanec | 471 ms | subito: heap 11 MB, impegnata 25 MB, privata 319 MB, working set 87 MB
+NUMERI | EF0213 YU7EF 13 el 144 MHz (4 mm).yanec | 273 seg | Z 51.79332211296537 -1.0864755446026868 | G 16.173739292578414 | FB 23.493860181702452 | eff 96.28487920064991 | P 0.009649508011373728 | diagramma -1091575585.8801522
+MEMORIA | EF0213 YU7EF 13 el 144 MHz (4 mm).yanec | 170 ms | subito: heap 4 MB, impegnata 17 MB, privata 312 MB, working set 80 MB
+NUMERI | Force12 XR-5 misure di fabbrica.yanec | 466 seg | Z 60.78666418986918 42.788514517223135 | G 5.900610385797711 | FB 10.533337652503459 | eff 100 | P 0.005500183997333514 | diagramma -126722069.44017138
+MEMORIA | Force12 XR-5 misure di fabbrica.yanec | 310 ms | subito: heap 3 MB, impegnata 22 MB, privata 316 MB, working set 84 MB
+NUMERI | Four-square 7 MHz con radiali (terreno medio).yanec | 228 seg | Z 6.010484220335169 -2.2361097545194717 | G 5.545544843132065 | FB 20.24079859312691 | eff 100 | P 59.34944445676592 | diagramma -873840292.1961745
+MEMORIA | Four-square 7 MHz con radiali (terreno medio).yanec | 173 ms | subito: heap 5 MB, impegnata 22 MB, privata 316 MB, working set 84 MB
+NUMERI | Four-square 7 MHz ideale (terreno perfetto).yanec | 84 seg | Z -1.5456682577133634 -16.023773339759956 | G 10.817874631016991 | FB 30.578903556105104 | eff 100 | P 68.74088031446547 | diagramma -104061788.12649088
+MEMORIA | Four-square 7 MHz ideale (terreno perfetto).yanec | 60 ms | subito: heap 5 MB, impegnata 22 MB, privata 316 MB, working set 84 MB
+NUMERI | Ground plane 144 MHz.yanec | 55 seg | Z 43.84521858109774 10.454253906447592 | G 1.8080788604084088 | FB -5.10702591327572E-15 | eff 100 | P 0.010790307315546508 | diagramma -1786600153.038616
+MEMORIA | Ground plane 144 MHz.yanec | 36 ms | subito: heap 6 MB, impegnata 22 MB, privata 316 MB, working set 84 MB
+NUMERI | Hex beam 6 bande 20-6 m JN1GLB (MMANA).yanec | 611 seg | Z 136.98338792926762 42.90735415308563 | G 13.986981743274047 | FB 17.497847264679315 | eff 92.98848127342902 | P 0.0033239537261334036 | diagramma -360416456.61135226
+MEMORIA | Hex beam 6 bande 20-6 m JN1GLB (MMANA).yanec | 572 ms | subito: heap 13 MB, impegnata 22 MB, privata 321 MB, working set 90 MB
+NUMERI | Hexbeam G3TXQ IU4TPQ-IK4MTL (MMANA).yanec | 388 seg | Z 52.169786770292944 21.367325908221204 | G 9.046584979022683 | FB 13.034118536406616 | eff 95.30327886588307 | P 0.008207315155153704 | diagramma -821328202.3042883
+MEMORIA | Hexbeam G3TXQ IU4TPQ-IK4MTL (MMANA).yanec | 320 ms | subito: heap 5 MB, impegnata 21 MB, privata 315 MB, working set 83 MB
+NUMERI | Monopolo 20 m su terreno perfetto.yanec | 15 seg | Z 39.78159949944108 20.030724500700124 | G 5.175760997016229 | FB 0 | eff 100 | P 0.010026587243533438 | diagramma 21643767.827586275
+MEMORIA | Monopolo 20 m su terreno perfetto.yanec | 11 ms | subito: heap 6 MB, impegnata 21 MB, privata 315 MB, working set 83 MB
+NUMERI | Yagi 4 el 8 m (40,68 MHz) radiatore ripiegato verticale.yanec | 107 seg | Z 50.48426222026199 -4.1148118906138995 | G 11.234663913793703 | FB 13.875776244452524 | eff 100 | P 0.0098387144518203 | diagramma -657185826.762249
+MEMORIA | Yagi 4 el 8 m (40,68 MHz) radiatore ripiegato verticale.yanec | 68 ms | subito: heap 6 MB, impegnata 21 MB, privata 315 MB, working set 83 MB
+Fine (tenuto l'ultimo risultato, 107 segmenti), compattazioni 2: heap 6 MB, impegnata 21 MB, privata 315 MB, working set 83 MB

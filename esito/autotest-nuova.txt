@@ -1,0 +1,261 @@
+OK     Firma degli aggiornamenti  firma di prova accettata, messaggio cambiato rifiutato
+OK     Leggi progetto: riconoscimento di un disegno di prova  posizioni 0 44.5 97; elemento 1 0.5×48 · 0.375×40 · 0.25×30; alimentato il 2; dubbi 0
+OK     Leggi progetto: modello NEC dalla tabella  71 segmenti, 1 sorgente; confronto con se' stesso: 3 su 3 uguali
+OK     Leggi progetto: tabella con tre colonne di lunghezza (per diametro)  nomi Ref Rad D1 D2 D3 D4; posizioni 0 150 210 NaN 600 880; tratti 10×170 12×161 10×152.5 10×145 10×140 10×136; colonna 3: 6×175
+OK     Leggi progetto: un disegno non e' letto come tabella  letto come disegno
+OK     Leggi progetto: tabella al contrario (elementi nelle colonne)  nomi REF DE D1 D2 D3 D4 D5 D6 D7 D8 D9; REF 10×503.5, DE 10×499; righe 4 mm - tubi da 4 mm / 3/16" - tubi da 4.763 mm / 10 mm - tubi da 10 mm; riga 3/16": REF 4.763×507.5; con «elementi in righe»: 5 elementi letti come disegno
+OK     Leggi progetto: il disegno di prova non e' una tabella al contrario  letto come disegno
+OK     Leggi progetto: OCR (Tesseract non installato, prova saltata)  Su Linux: sudo apt install tesseract-ocr (Debian, Ubuntu, Raspberry Pi OS), sudo dnf install tesseract (Fedora), sudo pacman -S tesseract tesseract-data-eng (Arch)
+OK     Importa tabella: riconoscimento di una tabella di prova (parole)  40 celle giuste su 40, 10 righe x 4 colonne; colonne nome,posizione sul boom,lunghezza totale,diametro; unita' mm; DI letto D1 (giallo)
+OK     Importa tabella: modello NEC e confronto  10 elementi, boom 3.99 m, 96 segmenti, sorgente sul DR; controlli: 0; confronto con se' stesso: 10 su 10 uguali
+OK     Importa tabella: tabella al contrario (elementi nelle colonne, lunghezze per diametro)  girata True, 11 righe, colonne nome,posizione sul boom,ignora,ignora,lunghezza totale; REF 1007/10, DE 998/10, D9 840/10; riga 3/16": REF 1015/4.76, DE 999/10, D1 965/4.76
+OK     Importa tabella: una tabella normale non si gira  Tab. 4 di prova: lasciata com'e'
+OK     Importa tabella: OCR (Tesseract non installato, prova saltata)  Su Linux: sudo apt install tesseract-ocr (Debian, Ubuntu, Raspberry Pi OS), sudo dnf install tesseract (Fedora), sudo pacman -S tesseract tesseract-data-eng (Arch)
+OK     Trappolato multibanda: W3DZZ col modello a linea  interno 10.10 m, esterno 6.75 m (W3DZZ 10,1 + 6,7 m), L 8.49 uH (W3DZZ 8,2; 8,49 con 60 pF esatti)
+OK     Trappolato multibanda: bande vicine (12/10 m)  tratto dei 12 m dopo la trappola 0.25 m (atteso sotto 1 m)
+OK     Trappolato multibanda: 40-20-15-10 m accordato col NEC  balun 2:1; 10 m 74.8-j0.1 ROS 1.34; 15 m 105.8+j0.1 ROS 1.06; 20 m 85.1-j0.0 ROS 1.17; 40 m 62.3+j0.0 ROS 1.60
+OK     Scheda PDF: elementi, serie, fori, correzione del boom  2 serie (H 5, V 5 alimentata), 10 fori, boom 2050 mm; H: REF DE D1 D2 D3; avvisi 1 (fori 7 e 8: 2 mm di boom tra i bordi di D2 H e D2 V (minimo 10 mm)); correzione 3.37 mm (radiatori 0); sorgente H: filo 2 segmento 6; circolare: 2 sorgenti; stack 2x1: sorgenti H sui fili 2, 12; doppia polarizzazione: REF V in X -0.750 Y -0.027 Z 4.453..5.493, circolare 2 sorgenti
+OK     Ricerca nel manuale: sinonimi, radici, inglese  swr balun dipolo -> 28.21 Dipolo trappolato multibanda; trappole -> trapmulti; front to back -> 28.5 Yagi; multiband trap dipole -> trapmulti; guadagno -> 28.5 Yagi
+OK     Ricerca nel manuale: risultati attesi  trappole trapmulti, front to back 28.5 Yagi, multiband trap dipole trapmulti, guadagno 28.5 Yagi
+OK     Ricerca nel manuale vero  345 paragrafi; primo: Manuale.md › 31. Novita' della 1.10 › 31.1 Dipolo trappolato multibanda, da 2 a 5 bande (1.10.0); 14.7 ms
+OK     t1_dipolo @ 144.3 MHz  Z11 = 74.982 +12.480j (atteso 74.982 +12.480j); G(90,0) = 2.14 dBi (atteso 2.14); efficienza 100.00% (attesa 100.00%); necpp 74.986 +12.494j (scarto 0.018 %)
+OK     t1_dipolo_variabili @ 144.3 MHz  Z11 = 74.982 +12.480j (atteso 74.982 +12.480j); G(90,0) = 2.14 dBi (atteso 2.14); efficienza 100.00% (attesa 100.00%)
+OK     t_tl_incrociata @ 14 MHz  Z6 = 27.807 +9.649j (atteso 27.807 +9.649j); G(90,0) = -17.13 dBi (atteso -17.13); G(90,180) = 6.69 dBi (atteso 6.69); efficienza 100.00% (attesa 100.00%)
+OK     t_tl_catena_shunt @ 14 MHz  Z6 = 41.000 +11.081j (atteso 41.000 +11.081j); G(90,0) = -3.34 dBi (atteso -3.34); G(90,180) = 6.38 dBi (atteso 6.38); efficienza 100.00% (attesa 100.00%)
+OK     t_tl_lunghezza_0 @ 14 MHz  Z6 = 58.377 -78.326j (atteso 58.377 -78.326j); G(90,0) = -0.64 dBi (atteso -0.64); G(90,180) = 1.05 dBi (atteso 1.05); efficienza 100.00% (attesa 100.00%)
+OK     t_lpda_144_432 @ 144 MHz  Z255 = 56.313 +7.381j (atteso 56.313 +7.381j); G(90,0) = 8.99 dBi (atteso 8.99); G(90,180) = -14.59 dBi (atteso -14.59); efficienza 100.00% (attesa 100.00%)
+OK     t_dk7zb_7el @ 144.3 MHz  Z32 = 26.940 -0.695j (atteso 26.940 -0.695j); G(90,0) = 13.29 dBi (atteso 13.29); G(90,180) = -11.99 dBi (atteso -11.99); efficienza 100.00% (attesa 100.00%); necpp 26.953 -0.682j (scarto 0.068 %)
+OK     t_sommerfeld_beverage @ 1.83 MHz  Z1 = 701.094 -146.499j (atteso 701.090 -146.500j); G(55,0) = -11.46 dBi (atteso -11.46); G(55,180) = -36.01 dBi (atteso -36.01); efficienza 62.34% (attesa 62.34%); necpp 701.080 -146.490j (scarto 0.002 %)
+OK     t_sommerfeld_verticale @ 1.83 MHz  Z1 = 37.498 -8.229j (atteso 37.498 -8.229j); G(60,0) = 0.46 dBi (atteso 0.46); efficienza 100.00% (attesa 100.00%); necpp 37.500 -8.216j (scarto 0.034 %)
+OK     t2_dipolo_ek @ 144.3 MHz  Z11 = 79.976 +22.270j (atteso 79.976 +22.270j); G(90,0) = 2.16 dBi (atteso 2.16); efficienza 100.00% (attesa 100.00%); necpp 79.980 +22.280j (scarto 0.013 %)
+OK     t3_terreno @ 14.2 MHz  Z11 = 74.235 +10.679j (atteso 74.235 +10.679j); G(30,0) = 0.84 dBi (atteso 0.84); efficienza 100.00% (attesa 100.00%); necpp 74.237 +10.700j (scarto 0.028 %)
+OK     t4_groundplane @ 144.3 MHz  Z1 = 43.842 +10.440j (atteso 43.842 +10.440j); G(90,0) = 1.81 dBi (atteso 1.81); G(60,0) = 0.61 dBi (atteso 0.61); efficienza 100.00% (attesa 100.00%); necpp 43.844 +10.448j (scarto 0.019 %)
+OK     t5_rame @ 14.2 MHz  Z16 = 76.702 +21.684j (atteso 76.702 +21.684j); G(90,0) = 2.05 dBi (atteso 2.05); efficienza 97.75% (attesa 97.75%); necpp 76.706 +21.708j (scarto 0.030 %)
+OK     t6_monopolo @ 14.2 MHz  Z1 = 39.779 +20.015j (atteso 39.779 +20.015j); G(80,0) = 4.98 dBi (atteso 4.98); efficienza 100.00% (attesa 100.00%); necpp 39.780 +20.024j (scarto 0.020 %)
+OK     t7_acciaio @ 1.83 MHz  Z21 = 940.596 -197.464j (atteso 940.600 -197.460j); G(90,0) = -9.37 dBi (atteso -9.37); efficienza 7.07% (attesa 7.07%); necpp 940.610 -197.440j (scarto 0.003 %)
+OK     t8_carichi @ 144.3 MHz  Z11 = 80.770 +6.738j (atteso 80.770 +6.738j); G(90,0) = 1.77 dBi (atteso 1.77); efficienza 91.70% (attesa 91.70%); necpp 80.774 +6.751j (scarto 0.017 %)
+OK     t9_gmgx @ 120 MHz  Z1 = 76.738 -2294.201j (atteso 76.738 -2294.200j); Z10 = 76.738 -2294.201j (atteso 76.738 -2294.200j); G(60,0) = 1.64 dBi (atteso 1.64); efficienza 100.00% (attesa 100.00%)
+OK     t10_foursquare @ 7.1 MHz  Z1 = -1.560 -16.019j (atteso -1.560 -16.019j); Z22 = 39.694 -19.355j (atteso 39.694 -19.355j); Z43 = 39.694 -19.355j (atteso 39.694 -19.355j); Z64 = 59.687 +55.089j (atteso 59.689 +55.091j); G(70,0) = 9.89 dBi (atteso 9.89); G(70,180) = -17.02 dBi (atteso -17.02); efficienza 100.00% (attesa 100.00%); necpp -1.552 -16.022j (scarto 0.055 %)
+OK     t_moxon_dk7zb_6m @ 50.1 MHz  Z19 = 45.961 -1.461j (atteso 45.961 -1.461j); G(90,0) = 6.24 dBi (atteso 6.24); G(90,180) = -17.86 dBi (atteso -17.86); efficienza 100.00% (attesa 100.00%); necpp 45.980 -1.440j (scarto 0.061 %)
+OK     t_moxon_dk7zb_10m @ 28.2 MHz  Z19 = 46.701 +0.361j (atteso 46.701 +0.361j); G(90,0) = 6.23 dBi (atteso 6.23); G(90,180) = -17.96 dBi (atteso -17.96); efficienza 100.00% (attesa 100.00%); necpp 46.723 +0.383j (scarto 0.066 %)
+OK     t_moxon_dk7zb_12m @ 24.9 MHz  Z19 = 45.631 -1.025j (atteso 45.631 -1.025j); G(90,0) = 6.26 dBi (atteso 6.26); G(90,180) = -17.22 dBi (atteso -17.22); efficienza 100.00% (attesa 100.00%); necpp 45.653 -1.003j (scarto 0.068 %)
+OK     t_moxon_dk7zb_15m @ 21.1 MHz  Z19 = 43.426 -2.666j (atteso 43.426 -2.666j); G(90,0) = 6.34 dBi (atteso 6.34); G(90,180) = -14.01 dBi (atteso -14.01); efficienza 100.00% (attesa 100.00%); necpp 43.449 -2.641j (scarto 0.078 %)
+OK     t_moxon_dk7zb_17m @ 18.1 MHz  Z19 = 46.034 -2.225j (atteso 46.034 -2.225j); G(90,0) = 6.24 dBi (atteso 6.24); G(90,180) = -18.03 dBi (atteso -18.03); efficienza 100.00% (attesa 100.00%); necpp 46.056 -2.202j (scarto 0.068 %)
+OK     t_moxon_dk7zb_20m @ 14.1 MHz  Z19 = 44.031 -2.603j (atteso 44.031 -2.603j); G(90,0) = 6.32 dBi (atteso 6.32); G(90,180) = -14.37 dBi (atteso -14.37); efficienza 100.00% (attesa 100.00%); necpp 44.055 -2.577j (scarto 0.080 %)
+OK     t_moxon_dk7zb_30m @ 10.12 MHz  Z19 = 43.580 -7.422j (atteso 43.580 -7.422j); G(90,0) = 6.32 dBi (atteso 6.32); G(90,180) = -15.20 dBi (atteso -15.20); efficienza 100.00% (attesa 100.00%); necpp 43.603 -7.396j (scarto 0.079 %)
+OK     t_delta_37 @ 14.2 MHz  Z8 = 49.198 -126.699j (atteso 49.198 -126.700j); G(90,0) = -22.00 dBi (atteso -22.00); G(90,90) = 3.38 dBi (atteso 3.38); efficienza 100.00% (attesa 100.00%); necpp 49.198 -126.660j (scarto 0.029 %)
+OK     t_delta_60 @ 14.2 MHz  Z11 = 107.053 -109.390j (atteso 107.050 -109.390j); G(90,0) = -13.81 dBi (atteso -13.81); G(90,90) = 2.85 dBi (atteso 2.85); efficienza 100.00% (attesa 100.00%); necpp 107.060 -109.350j (scarto 0.027 %)
+OK     t_delta_120 @ 14.2 MHz  Z15 = 245.409 -37.351j (atteso 245.410 -37.351j); G(90,0) = -15.82 dBi (atteso -15.82); G(90,90) = 2.27 dBi (atteso 2.27); efficienza 100.00% (attesa 100.00%); necpp 245.420 -37.307j (scarto 0.018 %)
+OK     t_windom @ 3.6 MHz  Z20 = 51.400 -1.096j (atteso 51.400 -1.096j); G(30,90) = 6.37 dBi (atteso 6.37); G(60,90) = 2.63 dBi (atteso 2.63); efficienza 100.00% (attesa 100.00%); necpp 51.404 -1.067j (scarto 0.056 %)
+OK     t_windom @ 7.2 MHz  Z20 = 95.583 -58.848j (atteso 95.583 -58.848j); G(30,90) = -9.63 dBi (atteso -9.63); G(60,90) = -11.72 dBi (atteso -11.72); efficienza 100.00% (attesa 100.00%); necpp 95.587 -58.797j (scarto 0.046 %)
+OK     t_windom @ 10.8 MHz  Z20 = 3110.895 -92.978j (atteso 3110.900 -92.978j); G(30,90) = 0.78 dBi (atteso 0.78); G(60,90) = 1.61 dBi (atteso 1.61); efficienza 100.00% (attesa 100.00%); necpp 3110.800 -93.658j (scarto 0.022 %)
+OK     t_windom @ 14.4 MHz  Z20 = 119.833 -228.480j (atteso 119.830 -228.480j); G(30,90) = -8.03 dBi (atteso -8.03); G(60,90) = -1.29 dBi (atteso -1.29); efficienza 100.00% (attesa 100.00%); necpp 119.840 -228.390j (scarto 0.035 %)
+OK     t_t2fd @ 3.6 MHz  Z21 = 1056.661 -70.426j (atteso 1056.700 -70.426j); G(30,90) = -6.66 dBi (atteso -6.66); G(60,90) = -10.32 dBi (atteso -10.32); efficienza 6.34% (attesa 6.34%); necpp 1056.600 -70.425j (scarto 0.006 %)
+OK     t_t2fd @ 7.2 MHz  Z21 = 1351.911 -780.660j (atteso 1351.900 -780.660j); G(30,90) = 2.45 dBi (atteso 2.45); G(60,90) = 0.55 dBi (atteso 0.55); efficienza 40.77% (attesa 40.77%); necpp 1351.800 -780.680j (scarto 0.007 %)
+OK     t_t2fd @ 10.8 MHz  Z21 = 557.770 -22.528j (atteso 557.770 -22.528j); G(30,90) = 1.29 dBi (atteso 1.29); G(60,90) = 2.65 dBi (atteso 2.65); efficienza 29.58% (attesa 29.58%); necpp 557.780 -22.496j (scarto 0.006 %)
+OK     t_t2fd @ 14.4 MHz  Z21 = 1059.196 +189.162j (atteso 1059.200 +189.160j); G(30,90) = -4.17 dBi (atteso -4.17); G(60,90) = 2.58 dBi (atteso 2.58); efficienza 28.13% (attesa 28.13%); necpp 1059.200 +189.160j (scarto 0.000 %)
+OK     t_dk7zb @ 143.3 MHz  Z30 = 25.120 -17.048j (atteso 25.120 -17.048j); G(90,0) = 15.22 dBi (atteso 15.22); G(90,180) = -15.62 dBi (atteso -15.62); efficienza 100.00% (attesa 100.00%); necpp 25.118 -17.029j (scarto 0.062 %)
+OK     t_dk7zb @ 144.3 MHz  Z30 = 28.104 -6.132j (atteso 28.104 -6.132j); G(90,0) = 15.41 dBi (atteso 15.41); G(90,180) = -10.72 dBi (atteso -10.72); efficienza 100.00% (attesa 100.00%); necpp 28.124 -6.108j (scarto 0.108 %)
+OK     t_dk7zb @ 145.3 MHz  Z30 = 52.523 -17.308j (atteso 52.523 -17.308j); G(90,0) = 15.35 dBi (atteso 15.35); G(90,180) = -0.49 dBi (atteso -0.49); efficienza 100.00% (attesa 100.00%); necpp 52.536 -17.458j (scarto 0.273 %)
+OK     t_lfa @ 143.3 MHz  Z29 = 36.706 -24.585j (atteso 36.706 -24.585j); G(90,0) = 15.44 dBi (atteso 15.44); G(90,180) = -11.74 dBi (atteso -11.74); efficienza 100.00% (attesa 100.00%); necpp 36.716 -24.529j (scarto 0.128 %)
+OK     t_lfa @ 144.3 MHz  Z29 = 60.067 +5.995j (atteso 60.067 +5.995j); G(90,0) = 15.74 dBi (atteso 15.74); G(90,180) = -2.71 dBi (atteso -2.71); efficienza 100.00% (attesa 100.00%); necpp 60.194 +6.046j (scarto 0.227 %)
+OK     t_lfa @ 145.3 MHz  Z29 = 48.733 -77.053j (atteso 48.733 -77.053j); G(90,0) = 15.72 dBi (atteso 15.72); G(90,180) = 4.39 dBi (atteso 4.39); efficienza 100.00% (attesa 100.00%); necpp 48.378 -76.945j (scarto 0.408 %)
+OK     necpp come terzo riferimento (0.4.30)  36 casi confrontati con nec2++ (necpp), scarto massimo 0.408 % (atteso sotto lo 0,5 %: necpp ha c e eta dalle costanti mu0, eps0)
+OK     espressioni e variabili SY  24 espressioni corrette
+OK     linee di accordo (DK7ZB 28 ohm, stub)  2x75 ohm su 28 ohm: 50.223 +0.000j (atteso 50,223); lunghezza 0.3428 m (attesa 0,3428); 10 m a 10 dB/100 m adattati: 1.000 dB (atteso 1,000); stub ideali lambda/4: corto |Z| = 8.2E+17, aperto |Z| = 3.1E-15
+OK     importazione MMANA DK7ZB 10 el  segmenti: 20,19,19,18,18,18,18,17,18,17; Z = 28.104 -6.132j (atteso 28.104 -6.132j); Z0 = 28 ohm
+OK     importazione MMANA LFA 10 el  segmenti: 20,17,3,17,3,19,19,18,18,18,18,18,18; Z = 60.067 +5.995j (atteso 60.067 +5.995j); Z0 = 50 ohm
+       === Parabola primo fuoco: autotest ===
+       OK    J0(1)                                                      calcolato       0.7652  atteso       0.7652  +/- 1E-06
+       OK    J0(5)                                                      calcolato      -0.1776  atteso      -0.1776  +/- 1E-06
+       OK    J0(10)                                                     calcolato      -0.2459  atteso      -0.2459  +/- 1E-06
+       OK    apertura uniforme: HPBW (lambda/D)                         calcolato       1.0273  atteso       1.0200  +/- 0.01
+       OK    apertura uniforme: primo lobo (dB)                         calcolato     -17.5702  atteso     -17.6000  +/- 0.15
+       OK    pedestal -10 dB n=1: HPBW (lambda/D)                       calcolato       1.1354  atteso       1.1400  +/- 0.012
+       OK    pedestal -10 dB n=1: primo lobo (dB)                       calcolato     -22.2779  atteso     -22.3000  +/- 0.2
+       OK    pedestal -10 dB n=1: efficienza di taper                   calcolato       0.9175  atteso       0.9170  +/- 0.004
+       OK    pedestal -10 dB n=2: HPBW (lambda/D)                       calcolato       1.1645  atteso       1.1700  +/- 0.012
+       OK    pedestal -10 dB n=2: primo lobo (dB)                       calcolato     -27.0482  atteso     -27.0000  +/- 0.2
+       OK    pedestal -10 dB n=2: efficienza di taper                   calcolato       0.8769  atteso       0.8770  +/- 0.004
+       OK    pedestal -18 dB n=1: HPBW (lambda/D)                       calcolato       1.2014  atteso       1.2000  +/- 0.012
+       OK    pedestal -18 dB n=1: primo lobo (dB)                       calcolato     -24.0758  atteso     -24.1000  +/- 0.2
+       OK    pedestal -18 dB n=1: efficienza di taper                   calcolato       0.8327  atteso       0.8330  +/- 0.004
+       OK    pedestal -18 dB n=2: HPBW (lambda/D)                       calcolato       1.2893  atteso       1.2900  +/- 0.012
+       OK    pedestal -18 dB n=2: primo lobo (dB)                       calcolato     -34.4661  atteso     -34.5000  +/- 0.2
+       OK    pedestal -18 dB n=2: efficienza di taper                   calcolato       0.7194  atteso       0.7190  +/- 0.004
+       OK    F (m)                                                      calcolato       1.2600  atteso       1.2600  +/- 1E-06
+       OK    profondita' (m)                                            calcolato       0.4464  atteso       0.4464  +/- 0.0001
+       OK    angolo di bordo (gradi)                                    calcolato      61.5254  atteso      61.5254  +/- 0.001
+       OK    superficie (m2)                                            calcolato       7.6619  atteso       7.6619  +/- 0.001
+       OK    lunghezza centina (m)                                      calcolato       1.5844  atteso       1.5844  +/- 0.001
+       OK    q del feed                                                 calcolato       1.1448  atteso       1.1448  +/- 0.001
+       OK    spillover                                                  calcolato       0.9126  atteso       0.9126  +/- 0.001
+       OK    taper                                                      calcolato       0.9033  atteso       0.9033  +/- 0.001
+       OK    blocco                                                     calcolato       0.9359  atteso       0.9359  +/- 0.0015
+       OK    Ruze (3 mm)                                                calcolato       0.9738  atteso       0.9738  +/- 0.001
+       OK    rete 6 mm / 0,8 mm                                         calcolato       0.9966  atteso       0.9966  +/- 0.001
+       OK    guadagno (dBi)                                             calcolato      30.2451  atteso      30.2460  +/- 0.05
+       OK    HPBW (gradi)                                               calcolato       5.0409  atteso       5.0410  +/- 0.02
+       OK    primo lobo (dB)                                            calcolato     -23.2942  atteso     -23.3000  +/- 0.2
+       OK    fuori fuoco per -0,25 dB (mm)                              calcolato      59.5606  atteso      59.2000  +/- 1
+       OK    BDF                                                        calcolato       0.8326  atteso       0.8326  +/- 0.001
+       OK    lunghezza puntone (m)                                      calcolato       1.4486  atteso       1.4486  +/- 0.001
+       OK    massa puntoni (kg)                                         calcolato       1.0229  atteso       1.0229  +/- 0.002
+       OK    K della rete (Idelchik)                                    calcolato       0.3688  atteso       0.3688  +/- 0.001
+       OK    Cd rete a disco                                            calcolato       0.3752  atteso       0.3752  +/- 0.001
+       OK    spinta del vento (N)                                       calcolato    2991.0673  atteso    2991.1000  +/- 3
+       OK    spinta col ghiaccio (N)                                    calcolato    6904.4319  atteso    6904.4000  +/- 5
+       OK    massa totale (kg)                                          calcolato      46.3160  atteso      46.3160  +/- 0.02
+       OK    baricentro (m)                                             calcolato       0.2451  atteso       0.2451  +/- 0.001
+       OK    contrappeso (kg)                                           calcolato      21.5275  atteso      21.5300  +/- 0.03
+       OK    10 GHz: HPBW (gradi)                                       calcolato       0.6304  atteso       0.6304  +/- 0.005
+       OK    10 GHz: guadagno (dBi)                                     calcolato      40.1934  atteso      40.1940  +/- 0.05
+       OK    10 GHz: perdita eco Luna (dB)                              calcolato       1.8886  atteso       1.8880  +/- 0.03
+       OK    10 GHz: errore ammesso per 0,5 dB (gradi)                  calcolato       0.1287  atteso       0.1287  +/- 0.002
+       OK   10 GHz: compare almeno un avviso critico
+       OK   feed da CSV con la virgola decimale
+       OK    feed tabellato: spillover                                  calcolato       0.9128  atteso       0.9126  +/- 0.003
+       OK    feed tabellato: taper                                      calcolato       0.9033  atteso       0.9033  +/- 0.003
+       OK    feed tabellato: taper al bordo (dB)                        calcolato      10.0015  atteso      10.0000  +/- 0.1
+       OK    feed tabellato: guadagno (dBi)                             calcolato      30.2464  atteso      30.2460  +/- 0.06
+       OK    feed tabellato: HPBW (gradi)                               calcolato       5.0409  atteso       5.0410  +/- 0.03
+       OK   esempio DF3GJ: 6 righe (commento in coda compreso), attenuazione riconosciuta
+       OK    esempio DF3GJ: livello a 20 gradi (dB)                     calcolato      -1.0000  atteso      -1.0000  +/- 1E-09
+       OK    esempio DF3GJ: livello a 90 gradi (dB)                     calcolato     -40.0000  atteso     -40.0000  +/- 1E-09
+       OK   file W1GHZ a 3 colonne: la terza e' la fase, non il piano H
+       OK   CSV di YA-NEC con intestazione: terza colonna = piano H
+       OK    T1 centro di fase (mm, atteso 0,1 lambda)                  calcolato      23.1298  atteso      23.1303  +/- 0.05
+       OK    T1 centro di fase piano E (mm)                             calcolato      23.1298  atteso      23.1303  +/- 0.05
+       OK    T1 centro di fase piano H (mm)                             calcolato      23.1298  atteso      23.1303  +/- 0.05
+       OK    T1 stima di W1GHZ a -10 dB (mm)                            calcolato      23.1303  atteso      23.1303  +/- 0.2
+       OK    T1 efficienza di fase dopo la correzione                   calcolato       1.0000  atteso       1.0000  +/- 1E-06
+       OK    T1 guadagno (dBi, come il cos^q)                           calcolato      30.2464  atteso      30.2480  +/- 0.06
+       OK   T1 la fase risulta usata
+       OK    T2 perdita di fase (dB)                                    calcolato       0.2384  atteso       0.2384  +/- 0.005
+       OK    T2 stessa perdita del feed spostato in asse (dB)           calcolato       0.2384  atteso       0.2384  +/- 0.005
+       OK    T2 centro di fase automatico (mm, atteso -0,25 lambda)     calcolato     -57.8244  atteso     -57.8259  +/- 0.05
+       OK    T3 efficienza di polarizzazione                            calcolato       1.0000  atteso       1.0000  +/- 1E-09
+       OK    T3 efficienza di fase                                      calcolato       1.0000  atteso       1.0000  +/- 1E-09
+       OK    T3 taper                                                   calcolato       0.9033  atteso       0.9033  +/- 0.001
+       OK    T3 spillover                                               calcolato       0.9128  atteso       0.9128  +/- 0.001
+       OK    T4 efficienza di polarizzazione                            calcolato       0.9611  atteso       0.9611  +/- 0.001
+       OK    T4 spillover                                               calcolato       0.8568  atteso       0.8568  +/- 0.001
+       OK    T4 taper (media in campo dei piani)                        calcolato       0.9031  atteso       0.9031  +/- 0.001
+       OK   Feed: analisi presente con fase, 31 punti in f/D e 81 in posizione
+       OK    Feed: efficienza d'apertura del feed a f/D 0,42            calcolato       0.8242  atteso       0.8242  +/- 0.002
+       OK    Feed: f/D del massimo                                      calcolato       0.4000  atteso       0.4000  +/- 0.001
+       OK    Feed: efficienza massima                                   calcolato       0.8263  atteso       0.8263  +/- 0.002
+       OK    Feed: -0,25 dB, limite inferiore (mm)                      calcolato     -59.1672  atteso     -59.1700  +/- 0.5
+       OK    Feed: -0,25 dB, limite superiore (mm)                      calcolato      59.1672  atteso      59.1700  +/- 0.5
+       OK    Feed: perdita con l'origine del modello nel fuoco (dB)     calcolato       0.0380  atteso       0.0380  +/- 0.003
+       OK    Feed: angolo a -3 dB piano E (gradi)                       calcolato      42.3024  atteso      42.3000  +/- 0.05
+       OK    Feed: angolo a -3 dB piano H (gradi)                       calcolato      42.3024  atteso      42.3000  +/- 0.05
+       OK    Feed: fase corretta a 60 gradi (gradi, ~0)                 calcolato      -0.0004  atteso       0.0000  +/- 0.5
+       OK    Offset simmetrico: q del feed                              calcolato       1.1448  atteso       1.1448  +/- 0.001
+       OK    Offset simmetrico: theta* (gradi)                          calcolato      61.5254  atteso      61.5254  +/- 0.001
+       OK    Offset simmetrico: spillover                               calcolato       0.9126  atteso       0.9126  +/- 0.002
+       OK    Offset simmetrico: taper                                   calcolato       0.9033  atteso       0.9033  +/- 0.002
+       OK    Offset simmetrico: efficienza d'apertura                   calcolato       0.8244  atteso       0.8244  +/- 0.002
+       OK    Offset simmetrico: bordo (dB)                              calcolato      -9.9998  atteso     -10.0000  +/- 0.01
+       OK    Offset simmetrico: profondita' (m)                         calcolato       0.4464  atteso       0.4464  +/- 0.001
+       OK    Offset simmetrico: HPBW orizzontale (gradi)                calcolato       5.0617  atteso       5.0620  +/- 0.02
+       OK    Offset simmetrico: HPBW verticale (gradi)                  calcolato       5.0617  atteso       5.0620  +/- 0.02
+       OK    Offset simmetrico: primo lobo (dB)                         calcolato     -24.3697  atteso     -24.3700  +/- 0.3
+       OK    OK1DFC: inclinazione del bordo (gradi)                     calcolato      18.4601  atteso      18.4601  +/- 0.001
+       OK    OK1DFC: asse maggiore (m)                                  calcolato       8.2495  atteso       8.2495  +/- 0.001
+       OK    OK1DFC: profondita' dal piano del bordo (m)                calcolato       1.0151  atteso       1.0151  +/- 0.002
+       OK    OK1DFC: f/D equivalente per il feed                        calcolato       0.4969  atteso       0.4969  +/- 0.001
+       OK    OK1DFC: parabola madre (m)                                 calcolato      12.6000  atteso      12.6000  +/- 1E-06
+       OK    Offset 1 m: q del feed                                     calcolato       4.6179  atteso       4.6179  +/- 0.001
+       OK    Offset 1 m: inclinazione (gradi)                           calcolato      24.6236  atteso      24.6236  +/- 0.001
+       OK    Offset 1 m: efficienza d'apertura (mira sulla bisettrice)  calcolato       0.7962  atteso       0.7962  +/- 0.002
+       OK    Offset 1 m: bordo inferiore (dB)                           calcolato      -8.1618  atteso      -8.1600  +/- 0.02
+       OK    Offset 1 m: bordo superiore (dB)                           calcolato     -13.0847  atteso     -13.0800  +/- 0.02
+       OK    Offset 1 m: HPBW orizzontale (gradi)                       calcolato       1.9357  atteso       1.9360  +/- 0.01
+       OK    Offset 1 m: HPBW verticale (gradi)                         calcolato       1.9301  atteso       1.9300  +/- 0.01
+       OK    Offset 1 m: mira ottima (gradi)                            calcolato       4.0000  atteso       4.0000  +/- 1E-06
+       OK    Offset 1 m: squint in circolare (gradi)                    calcolato       0.1514  atteso       0.1515  +/- 0.001
+       OK    Offset 1 m: efficienza con la mira ottima                  calcolato       0.8077  atteso       0.8077  +/- 0.002
+       OK    cos^2 f/D 0.30: Balanis 15-55                              calcolato       0.7383  atteso       0.7383  +/- 0.002
+       OK    cos^2 f/D 0.30: motore (spill x taper)                     calcolato       0.7382  atteso       0.7383  +/- 0.005
+       OK    cos^4 f/D 0.30: Balanis 15-55                              calcolato       0.5277  atteso       0.5277  +/- 0.002
+       OK    cos^4 f/D 0.30: motore (spill x taper)                     calcolato       0.5276  atteso       0.5277  +/- 0.005
+       OK    cos^6 f/D 0.30: Balanis 15-55                              calcolato       0.3949  atteso       0.3949  +/- 0.002
+       OK    cos^6 f/D 0.30: motore (spill x taper)                     calcolato       0.3948  atteso       0.3949  +/- 0.005
+       OK    cos^8 f/D 0.30: Balanis 15-55                              calcolato       0.3124  atteso       0.3124  +/- 0.002
+       OK    cos^8 f/D 0.30: motore (spill x taper)                     calcolato       0.3124  atteso       0.3124  +/- 0.005
+       OK    cos^2 f/D 0.42: Balanis 15-55                              calcolato       0.8192  atteso       0.8192  +/- 0.002
+       OK    cos^2 f/D 0.42: motore (spill x taper)                     calcolato       0.8195  atteso       0.8192  +/- 0.005
+       OK    cos^4 f/D 0.42: Balanis 15-55                              calcolato       0.7815  atteso       0.7815  +/- 0.002
+       OK    cos^4 f/D 0.42: motore (spill x taper)                     calcolato       0.7816  atteso       0.7815  +/- 0.005
+       OK    cos^6 f/D 0.42: Balanis 15-55                              calcolato       0.6761  atteso       0.6761  +/- 0.002
+       OK    cos^6 f/D 0.42: motore (spill x taper)                     calcolato       0.6761  atteso       0.6761  +/- 0.005
+       OK    cos^8 f/D 0.42: Balanis 15-55                              calcolato       0.5738  atteso       0.5738  +/- 0.002
+       OK    cos^8 f/D 0.42: motore (spill x taper)                     calcolato       0.5738  atteso       0.5738  +/- 0.005
+       OK    cos^2 f/D 0.60: Balanis 15-55                              calcolato       0.6371  atteso       0.6371  +/- 0.002
+       OK    cos^2 f/D 0.60: motore (spill x taper)                     calcolato       0.6373  atteso       0.6371  +/- 0.005
+       OK    cos^4 f/D 0.60: Balanis 15-55                              calcolato       0.7793  atteso       0.7793  +/- 0.002
+       OK    cos^4 f/D 0.60: motore (spill x taper)                     calcolato       0.7795  atteso       0.7793  +/- 0.005
+       OK    cos^6 f/D 0.60: Balanis 15-55                              calcolato       0.8167  atteso       0.8167  +/- 0.002
+       OK    cos^6 f/D 0.60: motore (spill x taper)                     calcolato       0.8168  atteso       0.8167  +/- 0.005
+       OK    cos^8 f/D 0.60: Balanis 15-55                              calcolato       0.8011  atteso       0.8011  +/- 0.002
+       OK    cos^8 f/D 0.60: motore (spill x taper)                     calcolato       0.8012  atteso       0.8011  +/- 0.005
+       OK    cos^2 f/D 0,42: forma chiusa di Balanis                    calcolato       0.8192  atteso       0.8192  +/- 0.002
+       OK    cos^2: massimo della curva di Balanis                      calcolato       0.8290  atteso       0.8290  +/- 0.002
+       OK    quadratica -12 dB: efficienza (Baars 0,893)                calcolato       0.8933  atteso       0.8933  +/- 0.003
+       OK    quadratica -12 dB: formula di Baars 4.8                    calcolato       0.8933  atteso       0.8933  +/- 0.0001
+       OK    quadratica -12 dB: HPBW (Baars 66,3 gradi lambda/D)        calcolato      66.1566  atteso      66.3000  +/- 0.7
+       OK    gaussiana -12 dB: formula di Baars 4.6                     calcolato       0.8664  atteso       0.8664  +/- 0.0001
+       OK    gaussiana -12 dB: integrale numerico                       calcolato       0.8664  atteso       0.8664  +/- 0.003
+       OK    free-space taper f/D 0,3 (Baars 4,58 dB)                   calcolato       4.5805  atteso       4.5800  +/- 0.01
+       OK    fuori fuoco beta = 1 (Baars 0,919)                         calcolato       0.9194  atteso       0.9194  +/- 0.0001
+       OK    Ruze sigma = lambda/20 (dB)                                calcolato      -1.7145  atteso      -1.7145  +/- 0.001
+       INFO  PA0PLY 10 GHz, 3 m, f/D 0,3: guida aperta 13,5 dB contro choke 15,2 dB (sole/rumore); choke avvitata -0,6 dB; cappuccio dell'LNB -0,5 dB.
+       === Parabola: 144 prove superate, 0 fallite ===
+       OK   biquad: lato 30.7 mm, distanza 15.2 mm, Z 50.0 +0.0j, ROS 1.00, G 10.54 dBi, F/B 21.6 dB, 545 segmenti
+       OK   doppia biquad: lato 30.5 mm, distanza 9.3 mm, Z 50.1 +0.0j, ROS 1.00, G 13.06 dBi, F/B 22.2 dB, 1234 segmenti
+       OK   Yagi MathWorks, misure ottimizzate da MathWorks (pubblicato: 10,59 dBi, F/B 15,6 dB, aperture 50 e 62 gradi): G verso +Z 9.89 dBi, F/B 18.4 dB, Z 194.1 +121.6j (ROS a 300 ohm 1.93), aperture 56 (piano E) e 71 gradi (piano H)
+       INFO Yagi MathWorks, nostro ottimizzatore (simplesso, 254 passi, stessa partenza e stessi limiti): G verso +Z 0.56 dBi, F/B 0.3 dB, Z 327.1 +195.2j (ROS a 300 ohm 1.86), aperture 101 (piano E) e 0 gradi (piano H)
+       INFO misure trovate (m): LR 0.8794, LD 0.8176, L1 1.2718, L2 1.2718, L3 1.1810, L4 0.7413, SR 0.5814, S1 0.3634, S2 0.3598, S3 0.4288, S4 0.4143, FS 0.0145 | MathWorks: LR 0,9085, LD 0,8460, L1 0,7210, L2 0,6585, L3 0,7210, L4 0,6585, SR 0,4201, S1 0,3634, S2 0,2384, S3 0,5167, S4 0,5324, FS 0,0161
+       OK   Elica MathWorks (1,65 GHz, raggio 28 mm, passo 11,2 gradi = 34.8 mm, 18 spire invece di 17,5, piano perfetto invece del disco di 600 mm): NEC 13.05 dBic, Kraus 16.86, Emerson 13.60; specifica MathWorks 13 +- 1,5 dBi
+       OK   Big Wheel F1BKM: petalo 1996.3 mm, stub 119.6 mm, Z mozzo 49.8 +0.2j, ROS 1.01, G orizzonte 1.50 dBi, circolarita' 1.73 dB
+       OK   tre dipoli a triangolo: dipolo 882.2 mm, raggio 388.5 mm, Z mozzo 152.3 +4.8j, ROS 1.14, G orizzonte 1.47 dBi, circolarita' 0.24 dB
+       OK   tre dipoli a cerchio: dipolo 805.0 mm, raggio 391.0 mm, Z mozzo 147.4 +5.4j, ROS 1.18, G orizzonte 1.47 dBi, circolarita' 0.09 dB
+       OK   Loop Skywire 80 m (3.650 MHz): Z 122 -j21 Ω, ROS 3.7 sulla scala 450, perdita 0.18 dB, G 7.1 dBi a 90 gradi
+       OK   Loop Skywire 60 m (5.359 MHz): Z 5407 -j259 Ω, ROS 12.0 sulla scala 450, perdita 0.62 dB, G 7.0 dBi a 89 gradi
+       OK   Loop Skywire 40 m (7.100 MHz): Z 90 -j254 Ω, ROS 6.6 sulla scala 450, perdita 0.41 dB, G 6.2 dBi a 43 gradi
+       OK   Loop Skywire 30 m (10.125 MHz): Z 318 -j819 Ω, ROS 6.7 sulla scala 450, perdita 0.49 dB, G 10.1 dBi a 32 gradi
+       OK   Loop Skywire 20 m (14.175 MHz): Z 244 -j311 Ω, ROS 2.9 sulla scala 450, perdita 0.28 dB, G 11.2 dBi a 21 gradi
+       OK   Loop Skywire 17 m (18.118 MHz): Z 318 +j2 Ω, ROS 1.4 sulla scala 450, perdita 0.21 dB, G 14.0 dBi a 16 gradi
+       OK   Loop Skywire 15 m (21.225 MHz): Z 244 -j292 Ω, ROS 2.8 sulla scala 450, perdita 0.34 dB, G 14.1 dBi a 13 gradi
+       OK   Loop Skywire 12 m (24.940 MHz): Z 314 -j199 Ω, ROS 1.9 sulla scala 450, perdita 0.28 dB, G 14.9 dBi a 11 gradi
+       OK   Loop Skywire 10 m (28.500 MHz): Z 237 -j232 Ω, ROS 2.5 sulla scala 450, perdita 0.36 dB, G 13.7 dBi a 10 gradi
+       OK   Mappa del cielo 144 MHz (G8ONH): punto freddo RA 142 Dec 30 = 165.7 K (skynoise: media 190,7 K sul lobo), centro galattico = 22033 K
+       OK   Tempo siderale a J2000 (Greenwich): 280.461 gradi (atteso 280,46)
+       INFO Luna da JN70CN il 17/11/2026 21:00 UTC: azimut 236.2, elevazione 18.5 gradi (Meeus ridotto)
+       OK   Stack 2 Yagi MathWorks sovrapposte a distanza DL6WU (1.550 m): |S21| -27.6 dB, G 12.08 dBi, lobo -8.3 dB (nec2c: -27,6 dB, 12,08 dBi, -8,3 dB); proposta 0.60 x DL6WU (nessuna distanza sotto il ROS attivo massimo)
+       OK   Stack HF 2 Yagi 3 el 20 m (15 m + 0,75 lambda, suolo medio): BIP 15.63 dBi a 11 gradi, sopra da sola 13.28, sotto da sola 12.88 dBi (nec2c: 15,63 a 11; 13,28; 12,88)
+       OK   Trappola LC ideale 8,2 uH / 60 pF: f0 7.175 MHz, |Z(f0)| = 1.0e15 ohm (atteso: infinita)
+       OK   Trappola come carico NEC (LD 1) sul segmento della sorgente, 3,65 / 6,9 / 7,3 MHz: scarto massimo 0.000 % (tolleranza 1 %)
+       OK   Trappola coassiale RG-58 su forma 40 mm per 40 m: 10.98 spire, f0 7.100 MHz, L 3.20 uH, C 157 pF, cavo 1.55 m, Q 216
+       OK   Trappola W8NX (ARRL 24a ed.): 8,75 spire di RG-59 su PVC 60,3 mm: f0 7.194 MHz (W8NX 7,15), L 3.97 uH (4), C 123 pF (123)
+       OK   Trave a sbalzo 30x2 mm lunga 3 m: momento al vincolo 91.1 N m (wL^2/2 = 91.1), freccia in punta 38.94 mm (wL^4/8EI = 38.89); scarti 0.00 % e 0.11 %
+       OK   NTC 2018: coefficiente di esposizione categoria II a 10 m = 2.352 (tabella: 2,35); zona 3 a 0 m: vb = 27.0 m/s
+       OK   RDF del dipolo corto in spazio libero: 1.76 dB (teorico 1,76 dB: direttivita' 1,5); un'antenna isotropa darebbe 0 dB
+       OK   RDF della verticale lambda/4 (4 radiali a 0,5 m, terreno medio) a 20 gradi: 5.05 dB (IV3PRK 5,07; W8JI / ON4UN circa 4,8-5)
+       OK   Test AGT del dipolo 20 m (rame, terreno medio tolti): spazio libero 0.999 (atteso 1,000), terreno perfetto 1.999 (atteso 2,000), segmenti raddoppiati 1.000
+       OK   Terreno reale su profilo piatto (dipolo 20 m a 10 m, suolo 13 / 5 mS/m, 1-80 gradi): scarto massimo dal NEC 0.003 dB (tolleranza 0,1 dB)
+       OK   Integrali di Fresnel: C(1) 0.7798934 S(1) 0.4382591 (Abramowitz-Stegun 0,7798934 / 0,4382591); C(5) 0.5636312 S(5) 0.4991914 (0,5636312 / 0,4991914)
+       OK   Direzioni di traffico da JN70CN82WE (40.5508 N 14.2411 E): USA costa est 302°/7093 km; USA costa ovest 327°/10250 km; Giappone 41°/9871 km; VK4 82°/15990 km; PY5 234°/9836 km; Caraibi 278°/7938 km; 
+       OK   Vento: zona NTC da JN70CN82WE 9 (Capri, attesa 9), vb 31.0 m/s (31); Milano 1 (1), Palermo 4 (4), Cagliari 5 (5); elemento con vento a 0/45/90 gradi dal boom: 1200/600/0 N (flusso trasversale: 1200/600/0)
+       OK   Misure VNA: Touchstone RI e DB letti (S11 0 -> 50 ohm, -20 dB -> |rho| 0.1000); cavo tolto da 37+j22 ohm dietro 18,4 m di cavo: 37.000000+22.000000j
+       OK   Divisore lambda/4 a 4 vie (50 ohm): Z0 25.0 ohm, conduttore nel tubo quadro da 20 mm 14.22 mm (bozzetto 14,2), lambda/4 in aria 519.8 mm (519,7), ingresso a f0 50.000 ohm
+       OK   Cavo e balun (dipolo 144 MHz, calza 0,3 + 2 m): |Z| del manicotto a f0 5423 ohm; corrente sulla calza senza balun 15.1 %, con il manicotto 3.1 %
+       OK   Ricevente dipolo basso 77,8 m a 15 m: RDF 8.38 dB (atteso 6-10), massimo a 90 gradi di elevazione e 0 di azimut
+       OK   Ricevente K9AY 7,6 / 9,2 / 1 m, 390 ohm: RDF 6.76 dB (atteso 5.5-8.5), massimo a 42 gradi di elevazione e 0 di azimut
+       OK   Ricevente 4-square RX lato lambda/8: RDF 11.77 dB (atteso 7-14), massimo a 21 gradi di elevazione e 0 di azimut
+       OK   Ricevente Hi-Z 2 elementi lambda/8: RDF 8.90 dB (atteso 6-12), massimo a 23 gradi di elevazione e 360 di azimut
+       OK   Ricevente Hi-Z 3 a triangolo lambda/6: RDF 8.21 dB (atteso 6-12), massimo a 23 gradi di elevazione e 360 di azimut
+       OK   Ricevente Hi-Z 8 in cerchio 0,37 lambda (fase 220 gradi): RDF 9.14 dB (atteso 6-14), massimo a 24 gradi di elevazione e 360 di azimut
+       OK   Tolleranze: elementi della Yagi a 3 elementi R DR D1 (atteso R DR D1), asse del boom x; tolleranze nulle: scarto del F/B dal nominale 0.000000 dB
+Autotest superato.
