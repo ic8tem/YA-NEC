@@ -20,7 +20,10 @@ jobs:
   numeri:
     runs-on: ubuntu-latest
     steps:
+      # le due versioni in due cartelle separate (una dentro l'altra, Avalonia vedrebbe due volte gli stessi file .axaml)
       - uses: actions/checkout@v4
+        with:
+          path: nuova
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -34,14 +37,14 @@ jobs:
         run: |
           set -o pipefail
           (cd vecchia && dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o ../p-vecchia 2>&1 | tail -3)
-          dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o p-nuova 2>&1 | tail -3
-          grep -o 'Microsoft.NETCore.App.*' p-vecchia/*.deps.json 2>/dev/null | head -1 || true
+          (cd nuova && dotnet publish YA-NEC.csproj -c Release -r linux-x64 --self-contained true -o ../p-nuova 2>&1 | tail -3)
+          ls p-vecchia/libcoreclr.so p-nuova/libcoreclr.so
       - name: Numeri del motore con le due versioni
         run: |
           mkdir -p esito
           # i modelli sono quelli del ramo nuovo per entrambe (stessi file)
           for v in vecchia nuova; do
-            timeout 1800 ./p-$v/YA-NEC --prova-memoria "$PWD/data/modelli" > esito/memoria-$v.txt 2>&1 || true
+            timeout 1800 ./p-$v/YA-NEC --prova-memoria "$PWD/nuova/data/modelli" > esito/memoria-$v.txt 2>&1 || true
             timeout 1800 ./p-$v/YA-NEC --autotest > esito/autotest-$v.txt 2>&1 || true
             grep '^NUMERI' esito/memoria-$v.txt > esito/numeri-$v.txt || true
             # tolti i tempi e la memoria, che cambiano da una prova all'altra
@@ -57,8 +60,8 @@ jobs:
       - name: Resoconto nel ramo ci-confronto-net10
         if: always()
         run: |
+          mkdir -p esito; cp -r esito nuova/; cd nuova
           git config user.name "IC8TEM"; git config user.email "ic8tem@users.noreply.github.com"
-          rm -rf vecchia p-vecchia p-nuova
           git checkout --orphan ci-confronto-net10
           git rm -rf --cached . > /dev/null
           git add -f esito
