@@ -452,6 +452,15 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.3
+- 18/12/2026, IC8TEM («Se il file delle impostazioni (.ini) si rovina ... Copia di sicurezza (Consigliato)» → «mi serve per ya-nec»):
+  - Config (src/UI/AppPaths.cs): config.ini si scrive in un file temporaneo, svuotato sul disco, e poi prende il posto del vecchio con File.Replace, che tiene l'ultima versione buona in config.ini.bak; tentativi ripetuti se un'altra finestra di YA-NEC tiene il file aperto;
+  - all'avvio un config.ini rovinato (vuoto, con caratteri nulli o senza righe chiave=valore) si salva in config.ini.rovinato e le impostazioni si riprendono da config.ini.bak; senza copia si parte da quelle di base; il registro lo scrive come AVVISO;
+  - un config.ini mancante non si riprende dalla copia (prima volta o impostazioni cancellate apposta);
+  - la rilettura prima di ogni salvataggio (piu' finestre aperte, 0.5.0) salta un file rovinato;
+  - autotest «Impostazioni: copia di sicurezza»; .gitignore con config.ini.bak, .rovinato e i temporanei;
+  - nessun risultato del motore cambia.
+
 ## 1.11.2
 - 10/12/2026 10:06, IC8TEM («la distanza me la fai scegliere tra lambda/8 (più conservativa), fino a lambda/4 ... la proposta di calcolo della migliore distanza, in una linguetta ulteriore ... nel dipolo che dovrai disalimentare metterai al centro un carico pari all'impedenza dell'antenna»), bozzetto approvato alle 13:00 («si procedi»):
   - Geometria > Copia > inserisci doppia polarizzazione: la distanza lungo il boom va da lambda/8 a lambda/4 (cursore e mm), al posto di nessuno / lambda/8 / lambda/4 / a mano; boom e isolatore restano scritti cambiando linguetta;

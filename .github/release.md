@@ -2,6 +2,9 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.11.3**:
+- **Impostazioni al sicuro**: config.ini si salva con una copia di sicurezza (config.ini.bak). Se si rovina per un crash o una mancanza di corrente durante il salvataggio, al riavvio YA-NEC riparte dalla copia e lo scrive nel registro.
+
 **Novità della 1.11.2**:
 - **Doppia polarizzazione, distanza lungo il boom** da λ/8 (la più prudente) a λ/4, con il cursore o in mm.
 - **Distanza migliore** (nuova linguetta in Copia > inserisci doppia polarizzazione): da λ/8 a λ/4 alimenta una serie e mette sul radiatore dell'altra un carico pari all'impedenza dell'antenna, poi il contrario; tabella e grafico con guadagni, F/B, ROS, isolamento e perdita, la distanza con la perdita più piccola e «Usa questa» (manuale 32.4).

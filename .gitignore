@@ -9,3 +9,6 @@ data/aggiornamenti/
 data/collaudo_immagini/
 compila_log.txt
 yanec-collaudo-*.zip
+data/config.ini.bak
+data/config.ini.rovinato
+data/config.ini.*.tmp

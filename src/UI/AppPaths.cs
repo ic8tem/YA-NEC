@@ -76,24 +76,58 @@ namespace YaNec
     }
 
     // impostazioni chiave=valore in data/config.ini
+    // 1.11.3 (IC8TEM, 18/12/2026, «Copia di sicurezza»): il file si scrive prima in un file temporaneo e poi prende il posto del vecchio
+    // con un solo passo, tenendo l'ultima versione buona in config.ini.bak. Se config.ini si rovina (crash o mancanza di corrente durante
+    // il salvataggio) all'avvio si riparte dalla copia, e il registro lo dice.
     public class Config
     {
         readonly string path;
         readonly Dictionary<string, string> v = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Cosa e' successo all'ultima lettura: null se tutto bene, altrimenti la frase per il registro.</summary>
+        public string Ripristino { get; private set; }
+
         public Config(string p)
         {
             path = p;
+            Dictionary<string, string> letto;
+            if (Leggi(p, out letto)) { Copia(letto); return; }
+            // file mancante = prima volta o impostazioni cancellate apposta: si parte da quelle di base, senza riprendere la copia
+            if (!File.Exists(p)) return;
+            try { File.Copy(p, p + ".rovinato", true); } catch { }
+            Dictionary<string, string> copia;
+            if (Leggi(p + ".bak", out copia))
+            {
+                Copia(copia);
+                try { File.Delete(p); } catch { }   // cosi' il salvataggio qui sotto non mette il file rovinato al posto della copia buona
+                Ripristino = "config.ini rovinato: impostazioni riprese dalla copia di sicurezza config.ini.bak (il file rovinato resta in config.ini.rovinato)";
+                Save();
+            }
+            else Ripristino = "config.ini rovinato e nessuna copia di sicurezza: si riparte dalle impostazioni di base (il file rovinato resta in config.ini.rovinato)";
+            try { Registro.Scrivi("AVVISO", Ripristino); } catch { }
+        }
+
+        void Copia(Dictionary<string, string> d) { foreach (var kv in d) v[kv.Key] = kv.Value; }
+
+        /// <summary>Legge un file di impostazioni. Falso se manca, e' vuoto, ha caratteri nulli (scrittura interrotta) o nessuna riga chiave=valore.</summary>
+        static bool Leggi(string f, out Dictionary<string, string> d)
+        {
+            d = null;
             try
             {
-                if (File.Exists(p))
-                    foreach (string line in File.ReadAllLines(p))
-                    {
-                        int eq = line.IndexOf('=');
-                        if (eq > 0) v[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
-                    }
+                if (!File.Exists(f)) return false;
+                string t = File.ReadAllText(f);
+                if (t.Length == 0 || t.IndexOf('\0') >= 0) return false;
+                var r = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string line in t.Split('\n'))
+                {
+                    int eq = line.IndexOf('=');
+                    if (eq > 0) r[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+                }
+                if (r.Count == 0) return false;
+                d = r; return true;
             }
-            catch { }
+            catch { return false; }
         }
 
         public string Get(string k, string def) { string s; return v.TryGetValue(k, out s) ? s : def; }
@@ -105,19 +139,11 @@ namespace YaNec
         }
 
         // 0.5.0 (piu' finestre di YA-NEC aperte insieme): prima di scrivere si rilegge il file, cosi' una finestra non cancella le scelte
-        // salvate nel frattempo da un'altra; vince l'ultima scelta fatta per ogni chiave
+        // salvate nel frattempo da un'altra; vince l'ultima scelta fatta per ogni chiave (1.11.3: un file rovinato non si rilegge)
         public void Set(string k, string val)
         {
-            try
-            {
-                if (File.Exists(path))
-                    foreach (string line in File.ReadAllLines(path))
-                    {
-                        int eq = line.IndexOf('=');
-                        if (eq > 0) v[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
-                    }
-            }
-            catch { }
+            Dictionary<string, string> letto;
+            if (Leggi(path, out letto)) Copia(letto);
             v[k] = val;
             Save();
         }
@@ -125,13 +151,60 @@ namespace YaNec
 
         void Save()
         {
+            string tmp = path + "." + Environment.ProcessId + ".tmp";
             try
             {
                 StringBuilder sb = new StringBuilder();
                 foreach (KeyValuePair<string, string> kv in v) sb.AppendLine(kv.Key + "=" + kv.Value);
-                File.WriteAllText(path, sb.ToString());
+                using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
+                using (var w = new StreamWriter(fs, new UTF8Encoding(false)))
+                {
+                    w.Write(sb.ToString());
+                    w.Flush();
+                    fs.Flush(true);   // sul disco, non solo nella cache, prima di sostituire il file buono
+                }
+                Exception ultimo = null;
+                for (int i = 0; i < 5; i++)   // un'altra finestra di YA-NEC puo' tenere il file aperto per un attimo
+                {
+                    try
+                    {
+                        if (File.Exists(path)) File.Replace(tmp, path, path + ".bak", true);
+                        else File.Move(tmp, path);
+                        return;
+                    }
+                    catch (Exception ex) { ultimo = ex; System.Threading.Thread.Sleep(40); }
+                }
+                // sistemi dove File.Replace non e' possibile: copia di sicurezza a mano e sostituzione
+                try { if (File.Exists(path)) File.Copy(path, path + ".bak", true); File.Move(tmp, path, true); }
+                catch { try { Registro.Scrivi("AVVISO", "impostazioni non salvate: " + (ultimo != null ? ultimo.Message : "")); } catch { } }
             }
             catch { }
+            finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch { } }
+        }
+
+        /// <summary>Prove dell'autotest: salvataggio, copia di sicurezza e ripresa da un file rovinato (cartella temporanea).</summary>
+        public static List<Tuple<string, bool, string>> Prove()
+        {
+            var r = new List<Tuple<string, bool, string>>();
+            string dir = Path.Combine(Path.GetTempPath(), "yanec-prova-config-" + Environment.ProcessId);
+            try
+            {
+                Directory.CreateDirectory(dir);
+                string f = Path.Combine(dir, "config.ini");
+                var c = new Config(f); c.Set("lingua", "it"); c.Set("tema", "1");
+                bool ok1 = File.Exists(f) && File.Exists(f + ".bak") && new Config(f).Get("tema", "") == "1" && Directory.GetFiles(dir, "*.tmp").Length == 0;
+                File.WriteAllText(f, "lingua=i\0\0\0");   // scrittura interrotta: caratteri nulli
+                var c2 = new Config(f);
+                bool ok2 = c2.Get("lingua", "") == "it" && c2.Ripristino != null && File.Exists(f + ".rovinato") && new Config(f).Ripristino == null;
+                File.WriteAllText(f, ""); File.Delete(f + ".bak");
+                var c3 = new Config(f);
+                bool ok3 = c3.Get("lingua", "base") == "base" && c3.Ripristino != null;
+                r.Add(Tuple.Create("Impostazioni: copia di sicurezza", ok1 && ok2 && ok3,
+                    "salvataggio con .bak " + (ok1 ? "OK" : "NO") + "; file rovinato ripreso dalla copia " + (ok2 ? "OK" : "NO") + "; senza copia impostazioni di base " + (ok3 ? "OK" : "NO")));
+            }
+            catch (Exception ex) { r.Add(Tuple.Create("Impostazioni: copia di sicurezza", false, ex.Message)); }
+            finally { try { Directory.Delete(dir, true); } catch { } }
+            return r;
         }
     }
 }

@@ -203,6 +203,9 @@ namespace YaNec.Engine
             // 1.11.0: scheda PDF dell'antenna (elementi, serie, fori, correzione del boom, sorgente sull'altra polarizzazione)
             try { foreach (var t in SchedaAntenna.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Scheda PDF", Pass = false, Detail = ex.Message }); }
+            // 1.11.3: impostazioni con copia di sicurezza (config.ini.bak) e ripresa da un file rovinato
+            try { foreach (var t in Config.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
+            catch (Exception ex) { res.Add(new Line { Name = "Impostazioni: copia di sicurezza", Pass = false, Detail = ex.Message }); }
             // 1.10.4: ricerca nel manuale (sinonimi, radici, parole inglesi, manuale vero in data/manuale)
             try { foreach (var t in RicercaManuale.Prove(System.IO.Path.Combine(AppPaths.DataDir, "manuale"))) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Ricerca nel manuale", Pass = false, Detail = ex.Message }); }
