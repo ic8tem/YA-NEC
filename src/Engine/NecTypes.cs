@@ -33,6 +33,8 @@ namespace YaNec.Engine
         public string Id = "";
         public int I1, I2, I3, I4;
         public double F1, F2, F3, F4, F5, F6;
+        /// <summary>1.11.4: i campi come scritti nel file (anche espressioni con le variabili SY), dal primo intero in poi.</summary>
+        public string[] Src;
         public ControlCard Clone() { return (ControlCard)MemberwiseClone(); }
     }
 
@@ -64,6 +66,8 @@ namespace YaNec.Engine
         /// <summary>1.6.0: impedenza in funzione della frequenza (MHz) per i carichi LD 4 ricavati da stub a una porta e carichi di Laplace
         /// importati da EZNEC: il motore la valuta a ogni frequenza al posto di F1 + jF2. Solo nel calcolo, non si scrive nel file.</summary>
         public Func<double, Complex> Zf;
+        /// <summary>1.11.4: F1..F3 come scritti nel file quando c'e' un'espressione con le variabili SY, altrimenti null.</summary>
+        public string[] Src;
         public LoadSpec Clone() { return (LoadSpec)MemberwiseClone(); }
     }
 
@@ -76,6 +80,9 @@ namespace YaNec.Engine
         public bool IsTl = true;
         public int Tag1, Seg1, Tag2, Seg2;
         public double F1, F2, F3, F4, F5, F6;
+        /// <summary>1.11.4: F1..F6 come scritti nel file quando c'e' un'espressione con le variabili SY (TL 1 1 5 1 75 LCAVO/VF), altrimenti null:
+        /// si ricalcolano con le variabili e si riscrivono cosi' nel file.</summary>
+        public string[] Src;
         public NetworkSpec Clone() { return (NetworkSpec)MemberwiseClone(); }
     }
 

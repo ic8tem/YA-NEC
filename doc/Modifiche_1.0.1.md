@@ -452,6 +452,12 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.4
+- 22/12/2026, segnalazioni di un collega girate da IC8TEM:
+  - terreno: con «GN 2 0 0 0 20 0.03» nel file, dopo aver scelto un terreno tipico la voce «Dal modello» non tornava piu' al terreno del file e lo rimetteva a GN 0. Ora NecModel.GroundDalFile tiene la scheda GN letta e «Dal modello» la rimette com'era (anche GN 2); (miglioria di Claude) se il file era a Sommerfeld anche i terreni tipici e il personalizzato restano a Sommerfeld, altrimenti vale Impostazioni > Terreno;
+  - variabili SY nelle schede TL/NT e LD («SY LCAVO=2.35», «SY VF=0.66», «TL 1 1 5 1 75 LCAVO/VF 0 0 0 0», come 4nec2): le espressioni si leggevano solo all'apertura; ora si tengono (NetworkSpec.Src, LoadSpec.Src), si ricalcolano quando cambiano le variabili, si riscrivono nel file come espressioni e le variabili non risultano piu' «non usate»;
+  - autotest «Variabili SY nelle schede TL e terreno del file».
+
 ## 1.11.3
 - 18/12/2026, IC8TEM («Se il file delle impostazioni (.ini) si rovina ... Copia di sicurezza (Consigliato)» → «mi serve per ya-nec»):
   - Config (src/UI/AppPaths.cs): config.ini si scrive in un file temporaneo, svuotato sul disco, e poi prende il posto del vecchio con File.Replace, che tiene l'ultima versione buona in config.ini.bak; tentativi ripetuti se un'altra finestra di YA-NEC tiene il file aperto;

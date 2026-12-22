@@ -2,6 +2,10 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.11.4**:
+- **Terreno «Dal modello»**: torna sempre alla scheda GN del file (anche GN 2, Sommerfeld) dopo aver provato un terreno tipico; un file a Sommerfeld resta a Sommerfeld anche con i terreni tipici.
+- **Variabili SY nelle linee e nei carichi**: espressioni come `TL 1 1 5 1 75 LCAVO/VF` (come in 4nec2) si ricalcolano quando cambiano le variabili e restano scritte così nel file.
+
 **Novità della 1.11.3**:
 - **Impostazioni al sicuro**: config.ini si salva con una copia di sicurezza (config.ini.bak). Se si rovina per un crash o una mancanza di corrente durante il salvataggio, al riavvio YA-NEC riparte dalla copia e lo scrive nel registro.
 

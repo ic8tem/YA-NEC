@@ -206,6 +206,27 @@ namespace YaNec.Engine
             // 1.11.3: impostazioni con copia di sicurezza (config.ini.bak) e ripresa da un file rovinato
             try { foreach (var t in Config.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Impostazioni: copia di sicurezza", Pass = false, Detail = ex.Message }); }
+            // 1.11.4: variabili SY nelle schede TL (segnalazione girata da IC8TEM il 22/12/2026: "TL 1 1 5 1 75 LCAVO/VF" come in 4nec2) e
+            // terreno del file (GN 2) conservato per la voce «Dal modello»
+            try
+            {
+                string baseNec = "CM prova TL con variabili\nCE\nSY LCAVO=2.35\nSY VF=0.66\nGW 1 21 0 -5.1 10 0 5.1 10 0.001\nGW 5 1 20 0 10 20 0.01 10 0.001\nGE 1\n" +
+                    "GN 2 0 0 0 20 0.03\nEX 0 5 1 0 1 0\n{TL}\nFR 0 1 0 0 14.1 0\nEN\n";
+                NecModel mv = NecModel.Parse(baseNec.Replace("{TL}", "TL 1 11 5 1 75 LCAVO/VF 0 0 0 0"));
+                NecModel mn = NecModel.Parse(baseNec.Replace("{TL}", "TL 1 11 5 1 75 " + (2.35 / 0.66).ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " 0 0 0 0"));
+                var rv = Analysis.Run(mv, mv.BuildGeometry(), 14.1, 5.0, System.Threading.CancellationToken.None);
+                var rn = Analysis.Run(mn, mn.BuildGeometry(), 14.1, 5.0, System.Threading.CancellationToken.None);
+                bool uguali = Complex.Abs(rv.Zin - rn.Zin) < 1e-6 * Math.Max(1, Complex.Abs(rn.Zin));
+                bool usate = mv.UsesVariable("LCAVO") && mv.UsesVariable("VF") && mv.DescribeUse("VF").Contains("TL");
+                bool salvata = mv.ToNec().Contains("LCAVO/VF");
+                mv.DefineVariable("VF", "0.82"); var e = mv.Reevaluate();
+                bool ricalc = e.Count == 0 && Math.Abs(mv.Networks[0].F2 - 2.35 / 0.82) < 1e-9 && mv.ToNec().Contains("LCAVO/VF");
+                bool terreno = mv.GroundDalFile != null && mv.GroundDalFile.Sommerfeld && Math.Abs(mv.GroundDalFile.Epsr - 20) < 1e-9 && Math.Abs(mv.GroundDalFile.Sigma - 0.03) < 1e-12;
+                res.Add(new Line { Name = "Variabili SY nelle schede TL e terreno del file", Pass = uguali && usate && salvata && ricalc && terreno,
+                    Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture, "Zin con LCAVO/VF {0:0.00}{1:+0.00;-0.00}j, con il numero {2:0.00}{3:+0.00;-0.00}j; variabili usate {4}; salvata come espressione {5}; ricalcolo con VF 0,82 {6}; GN 2 del file conservato {7}",
+                        rv.Zin.Real, rv.Zin.Imaginary, rn.Zin.Real, rn.Zin.Imaginary, usate ? "si" : "NO", salvata ? "si" : "NO", ricalc ? "si" : "NO", terreno ? "si" : "NO") });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Variabili SY nelle schede TL e terreno del file", Pass = false, Detail = ex.Message }); }
             // 1.10.4: ricerca nel manuale (sinonimi, radici, parole inglesi, manuale vero in data/manuale)
             try { foreach (var t in RicercaManuale.Prove(System.IO.Path.Combine(AppPaths.DataDir, "manuale"))) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Ricerca nel manuale", Pass = false, Detail = ex.Message }); }

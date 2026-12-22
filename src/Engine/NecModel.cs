@@ -22,6 +22,9 @@ namespace YaNec.Engine
         public List<LoadSpec> Loads = new List<LoadSpec>();
         public List<NetworkSpec> Networks = new List<NetworkSpec>();
         public GroundSpec Ground = new GroundSpec();
+        /// <summary>1.11.4: il terreno com'era nel file (scheda GN) quando il modello e' stato letto: la voce «Dal modello» della barra torna a
+        /// questo, anche dopo aver provato un terreno tipico (segnalazione: GN 2 0 0 0 20 0.03 non si ripigliava piu').</summary>
+        public GroundSpec GroundDalFile;
         int calcestruzzoCm;   // 0.5.0: riga CM YA-NEC CALCESTRUZZO=k, applicata al terreno alla fine della lettura
         public bool ExtendedKernel;
         public bool Leeson;            // correzione dei tubi telescopici (diametri a gradini), ricalcolata a ogni frequenza
@@ -202,6 +205,19 @@ namespace YaNec.Engine
             return Expr.Eval(f[idx], varValues);
         }
 
+        /// <summary>1.11.4: i campi da start (count campi) se almeno uno e' un'espressione (non un numero), altrimenti null.</summary>
+        static string[] SrcEspressioni(string[] f, int start, int count)
+        {
+            if (f == null) return null;
+            string[] r = Pad(f, start, count);
+            foreach (string x in r)
+            {
+                double d;
+                if (!double.TryParse(x, NumberStyles.Float, CI, out d)) return r;
+            }
+            return null;
+        }
+
         static string[] Pad(string[] f, int start, int count)
         {
             string[] r = new string[count];
@@ -273,7 +289,39 @@ namespace YaNec.Engine
                     err.Add("Scheda " + g.Id + " " + string.Join(" ", g.Src) + ": " + ex.Message);
                 }
             }
+            // 1.11.4: anche linee e reti (TL/NT) e carichi (LD) scritti con le variabili
+            foreach (NetworkSpec nw in Networks)
+            {
+                if (nw.Src == null) continue;
+                try
+                {
+                    nw.F1 = ParseDouble(nw.Src, 0); nw.F2 = ParseDouble(nw.Src, 1); nw.F3 = ParseDouble(nw.Src, 2);
+                    nw.F4 = ParseDouble(nw.Src, 3); nw.F5 = ParseDouble(nw.Src, 4); nw.F6 = ParseDouble(nw.Src, 5);
+                }
+                catch (Exception ex) { err.Add("Scheda " + (nw.IsTl ? "TL" : "NT") + " " + string.Join(" ", nw.Src) + ": " + ex.Message); }
+            }
+            foreach (LoadSpec l in Loads)
+            {
+                if (l.Src == null) continue;
+                try { l.F1 = ParseDouble(l.Src, 0); l.F2 = ParseDouble(l.Src, 1); l.F3 = ParseDouble(l.Src, 2); }
+                catch (Exception ex) { err.Add("Scheda LD " + string.Join(" ", l.Src) + ": " + ex.Message); }
+            }
             return err;
+        }
+
+        /// <summary>1.11.4: il campo come espressione se vale ancora quanto il numero (altrimenti il numero, per esempio dopo una modifica a mano).</summary>
+        string Campo(string[] src, int k, double v, Func<double, string> num)
+        {
+            if (src != null && k < src.Length)
+            {
+                try
+                {
+                    double e = Expr.Eval(src[k], varValues);
+                    if (Math.Abs(e - v) <= 1e-9 * Math.Max(1.0, Math.Abs(v))) return src[k];
+                }
+                catch { }
+            }
+            return num(v);
         }
 
         static readonly string[] GwFieldNames = { "tag", "segmenti", "X1", "Y1", "Z1", "X2", "Y2", "Z2", "raggio" };
@@ -303,6 +351,11 @@ namespace YaNec.Engine
                 }
                 if (g.GcSrc != null) foreach (string f in g.GcSrc) if (ContainsName(f, name) && !other.Contains("GC")) other.Add("GC");
             }
+            // 1.11.4: anche le schede TL/NT e LD scritte con le variabili
+            foreach (NetworkSpec nw in Networks)
+                if (nw.Src != null && Array.Exists(nw.Src, x => ContainsName(x, name)) && !other.Contains(nw.IsTl ? "TL" : "NT")) other.Add(nw.IsTl ? "TL" : "NT");
+            foreach (LoadSpec l in Loads)
+                if (l.Src != null && Array.Exists(l.Src, x => ContainsName(x, name)) && !other.Contains("LD")) other.Add("LD");
             List<string> parts = new List<string>();
             // raggruppa i campi che compaiono negli stessi fili: "Y1, Y2 del filo 1"
             List<KeyValuePair<string, string>> groups = new List<KeyValuePair<string, string>>();
@@ -332,6 +385,8 @@ namespace YaNec.Engine
                     if (ContainsName(f, name)) return true;
                 if (g.GcSrc != null) foreach (string f in g.GcSrc) if (ContainsName(f, name)) return true;
             }
+            foreach (NetworkSpec nw in Networks) if (nw.Src != null && Array.Exists(nw.Src, x => ContainsName(x, name))) return true;   // 1.11.4
+            foreach (LoadSpec l in Loads) if (l.Src != null && Array.Exists(l.Src, x => ContainsName(x, name))) return true;
             foreach (SyVar v in Variables) if (!string.Equals(v.Name, name, StringComparison.OrdinalIgnoreCase) && ContainsName(v.Expr, name)) return true;
             return false;
         }
@@ -494,6 +549,7 @@ namespace YaNec.Engine
                                 c.I1 = m.ParseInt(f, 0); c.I2 = m.ParseInt(f, 1); c.I3 = m.ParseInt(f, 2); c.I4 = m.ParseInt(f, 3);
                                 c.F1 = m.ParseDouble(f, 4); c.F2 = m.ParseDouble(f, 5); c.F3 = m.ParseDouble(f, 6);
                                 c.F4 = m.ParseDouble(f, 7); c.F5 = m.ParseDouble(f, 8); c.F6 = m.ParseDouble(f, 9);
+                                c.Src = f;
                                 m.ApplyControl(c, lineNo, ref haveFr, line);
                                 break;
                             }
@@ -505,6 +561,7 @@ namespace YaNec.Engine
                 }
             }
             if (m.Geometry.Count == 0) throw new NecException("Il file non contiene schede di geometria.");
+            m.GroundDalFile = m.Ground.Clone();
             m.LeggiRigheExtra();
             // 1.5.9 (IC8TEM 22/11/2026 22:31 «approvato»): senza scheda FR il NEC-2 originale calcola a 299,8 MHz (lambda = 1 m), come serve
             // ai modelli scritti in lunghezze d'onda (W1GHZ, DIPROD e DIPSPLSH); prima YA-NEC usava 144,3 MHz
@@ -665,7 +722,7 @@ namespace YaNec.Engine
                         isolati4nec2.Add(new double[] { c.I2, c.I3, c.I4, c.F1, c.F2, lineNo });
                         break;
                     }
-                    Loads.Add(new LoadSpec { Type = c.I1, Tag = c.I2, From = c.I3, To = c.I4 == 0 ? c.I3 : c.I4, F1 = c.F1, F2 = c.F2, F3 = c.F3 });
+                    Loads.Add(new LoadSpec { Type = c.I1, Tag = c.I2, From = c.I3, To = c.I4 == 0 ? c.I3 : c.I4, F1 = c.F1, F2 = c.F2, F3 = c.F3, Src = SrcEspressioni(c.Src, 4, 3) });
                     break;
                 case "GN":
                     if (c.I1 == -1) { Ground = new GroundSpec { Kind = GroundKind.FreeSpace }; break; }
@@ -713,7 +770,7 @@ namespace YaNec.Engine
                 case "TL":
                     // 0.4.0: linee di trasmissione e reti a due porte calcolate dal motore (come NETWK di nec2c)
                     if (c.I1 == -1) { Networks.Clear(); break; }
-                    Networks.Add(new NetworkSpec { IsTl = c.Id == "TL", Tag1 = c.I1, Seg1 = c.I2, Tag2 = c.I3, Seg2 = c.I4, F1 = c.F1, F2 = c.F2, F3 = c.F3, F4 = c.F4, F5 = c.F5, F6 = c.F6 });
+                    Networks.Add(new NetworkSpec { IsTl = c.Id == "TL", Tag1 = c.I1, Seg1 = c.I2, Tag2 = c.I3, Seg2 = c.I4, F1 = c.F1, F2 = c.F2, F3 = c.F3, F4 = c.F4, F5 = c.F5, F6 = c.F6, Src = SrcEspressioni(c.Src, 4, 6) });
                     break;
                 case "GD":
                 case "CP":
@@ -916,15 +973,17 @@ namespace YaNec.Engine
             if (Math.Abs(Rkh - 1.0) > 1e-12) sb.AppendLine("KH 0 0 0 0 " + F(Rkh));
             if (WireConductivity > 0) sb.AppendLine("LD 5 0 0 0 " + WireConductivity.ToString("0.###E+0", CI));
             foreach (LoadSpec l in Loads)
-                sb.AppendLine(string.Format(CI, "LD {0} {1} {2} {3} {4} {5} {6}", l.Type, l.Tag, l.From, l.To, F(l.F1), F(l.F2), F(l.F3)));
+                sb.AppendLine(string.Format(CI, "LD {0} {1} {2} {3} {4} {5} {6}", l.Type, l.Tag, l.From, l.To, Campo(l.Src, 0, l.F1, F), Campo(l.Src, 1, l.F2, F), Campo(l.Src, 2, l.F3, F)));
             if (Ground.Kind == GroundKind.Perfect) sb.AppendLine("GN 1");
             else if (Ground.Kind == GroundKind.Real && Ground.Nradl > 0 && !Ground.Sommerfeld && !Ground.MiniNec)
                 sb.AppendLine(string.Format(CI, "GN 0 {0} 0 0 {1} {2} {3} {4}", Ground.Nradl, F(Ground.Epsr), F(Ground.Sigma), F(Ground.SchermoL), F(Ground.SchermoR)));
             else if (Ground.Kind == GroundKind.Real) sb.AppendLine(string.Format(CI, "GN {2} 0 0 0 {0} {1}", F(Ground.Epsr), F(Ground.Sigma), Ground.MiniNec ? 3 : (Ground.Sommerfeld ? 2 : 0)));
             foreach (NetworkSpec nw in EffectiveNetworks(FreqMHz))
+            {
+                Func<double, string> fn = nw.IsTl ? (Func<double, string>)F : (v => v.ToString("G10", CI));
                 sb.AppendLine(string.Format(CI, "{0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10}", nw.IsTl ? "TL" : "NT", nw.Tag1, nw.Seg1, nw.Tag2, nw.Seg2,
-                    nw.IsTl ? F(nw.F1) : nw.F1.ToString("G10", CI), nw.IsTl ? F(nw.F2) : nw.F2.ToString("G10", CI), nw.IsTl ? F(nw.F3) : nw.F3.ToString("G10", CI),
-                    nw.IsTl ? F(nw.F4) : nw.F4.ToString("G10", CI), nw.IsTl ? F(nw.F5) : nw.F5.ToString("G10", CI), nw.IsTl ? F(nw.F6) : nw.F6.ToString("G10", CI)));
+                    Campo(nw.Src, 0, nw.F1, fn), Campo(nw.Src, 1, nw.F2, fn), Campo(nw.Src, 2, nw.F3, fn), Campo(nw.Src, 3, nw.F4, fn), Campo(nw.Src, 4, nw.F5, fn), Campo(nw.Src, 5, nw.F6, fn)));
+            }
             foreach (SourceSpec s in Sources)
                 sb.AppendLine(string.Format(CI, "EX {4} {0} {1} 0 {2} {3}", s.Tag, s.Seg, F(s.V.Real), F(s.V.Imaginary), s.Qds ? 5 : 0));
             sb.AppendLine(string.Format(CI, "FR {0} {1} 0 0 {2} {3}", FreqMultiplicative ? 1 : 0, Math.Max(1, FreqCount), F(FreqMHz), F(FreqStep)));

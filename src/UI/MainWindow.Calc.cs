@@ -337,7 +337,10 @@ namespace YaNec
             }
             else if (i == 2)
             {
-                if (model.Ground.Kind != GroundKind.Real) model.Ground = new GroundSpec { Kind = GroundKind.Real, Epsr = 13, Sigma = 0.005 };
+                // 1.11.4 (segnalazione girata da IC8TEM il 22/12/2026: con GN 2 0 0 0 20 0.03 nel file, dopo un terreno tipico «Dal modello»
+                // non tornava piu' al terreno del file): si rimette la scheda GN letta dal file, con il suo GN 2 o GN 0
+                if (model.GroundDalFile != null && model.GroundDalFile.Kind == GroundKind.Real) model.Ground = model.GroundDalFile.Clone();
+                else if (model.Ground.Kind != GroundKind.Real) model.Ground = new GroundSpec { Kind = GroundKind.Real, Epsr = 13, Sigma = 0.005 };
             }
             else if (i - 3 >= PrimoSolaio)
             {
@@ -357,7 +360,11 @@ namespace YaNec
                 Tuple<string, double, double> g = Grounds[i - 3];
                 model.Ground = new GroundSpec { Kind = GroundKind.Real, Epsr = g.Item2, Sigma = g.Item3, Name = g.Item1 };
             }
-            if (model.Ground.Kind == GroundKind.Real) model.Ground.Sommerfeld = cfg.GetD("terreno_sommerfeld", 0) > 0.5;
+            // 1.11.4: «Dal modello» tiene il metodo del file; per gli altri terreni vale l'impostazione (Impostazioni > Terreno), e
+            // (miglioria di Claude) se il file era a Sommerfeld (GN 2) anche i terreni tipici e il personalizzato restano a Sommerfeld
+            if (model.Ground.Kind == GroundKind.Real && i != 2)
+                model.Ground.Sommerfeld = cfg.GetD("terreno_sommerfeld", 0) > 0.5
+                    || (model.GroundDalFile != null && model.GroundDalFile.Kind == GroundKind.Real && model.GroundDalFile.Sommerfeld);
             if (txtNec != null) txtNec.Text = model.ToNec();
             terrenoPrecedente = i;
             Calculate(true);
