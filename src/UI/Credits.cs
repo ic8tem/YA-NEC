@@ -26,7 +26,7 @@ namespace YaNec
             {
                 Title = "Ringraziamenti",
                 Who = "Andrea IU4XCX (ex IK4WMG)",
-                What = "Per le segnalazioni che hanno portato alle correzioni della 1.11.4: il terreno «Dal modello» che torna alla scheda GN del file (anche GN 2, Sommerfeld) le variabili SY nelle schede TL e LD (TL 1 1 5 1 75 LCAVO/VF, come in 4nec2), l'apertura dei .nec con il doppio clic e il salvataggio con nome nuovo; e per le idee delle scale in dBi assoluti nei diagrammi e dello sweep da-a.",
+                What = "Per le segnalazioni che hanno portato alle correzioni della 1.11.4: il terreno «Dal modello» che torna alla scheda GN del file (anche GN 2, Sommerfeld), le variabili SY nelle schede TL e LD (TL 1 1 5 1 75 LCAVO/VF, come in 4nec2), l'apertura dei .nec con il doppio clic e il salvataggio con nome nuovo; e per le idee delle scale in dBi assoluti nei diagrammi e dello sweep da-a.",
                 Link = "",
                 License = "segnalazioni dell'autore, citate"
             },
