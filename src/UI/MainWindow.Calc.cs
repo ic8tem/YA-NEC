@@ -121,6 +121,9 @@ namespace YaNec
             SalvaConNome dlg = new SalvaConNome(model, dir, nome);
             await dlg.ShowDialog(this);
             if (dlg.Risultato == null) return;
+            // 1.11.4 (segnalazione di Andrea IU4XCX, 22/12/2026): il modello aperto diventa il file appena salvato, cosi' il salvataggio
+            // dopo propone il nome nuovo e la barra lo mostra (prima restava il nome del file aperto all'inizio)
+            NuovoNomeFile(dlg.Risultato);
             SegnaSalvato();
             Registro.Scrivi("AZIONE", "salvato " + dlg.Risultato);
             string msg = "Modello salvato: " + dlg.Risultato;
@@ -167,11 +170,33 @@ namespace YaNec
                 string path = f.TryGetLocalPath();
                 if (path == null) { Status("Impossibile scrivere nel percorso scelto.", true); return; }
                 using (Prestazioni.Misura("Salvataggio del modello", Path.GetFileName(path))) File.WriteAllText(path, model.ToNec());
+                NuovoNomeFile(path);   // 1.11.4
                 SegnaSalvato();
                 Registro.Scrivi("AZIONE", "salvato " + path);
                 Status("Modello salvato: " + path);
             }
             catch (Exception ex) { Status("Errore nel salvataggio: " + ex.Message, true); }
+        }
+
+        /// <summary>1.11.4: dopo un salvataggio il modello aperto prende il nome e la cartella del file scritto.</summary>
+        void NuovoNomeFile(string path)
+        {
+            if (model == null || string.IsNullOrEmpty(path)) return;
+            model.FileName = path;
+            if (lblFile != null) lblFile.Text = Path.GetFileName(path);
+        }
+
+        /// <summary>1.11.4 (segnalazione di Andrea IU4XCX): file passato all'avvio (doppio clic su un .nec associato a YA-NEC, «Apri con»).</summary>
+        public void ApriDallAvvio(string path)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
+                Registro.Scrivi("AZIONE", "apertura dall'avvio: " + path);
+                EsempiVuoto();
+                LoadModelFile(path);
+            }
+            catch (Exception ex) { Status("Errore nell'apertura: " + ex.Message, true); }
         }
 
         void LoadModelFile(string path)

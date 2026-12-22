@@ -6,6 +6,8 @@
 - **Terreno «Dal modello»**: torna sempre alla scheda GN del file (anche GN 2, Sommerfeld) dopo aver provato un terreno tipico; un file a Sommerfeld resta a Sommerfeld anche con i terreni tipici.
 - **Variabili SY nelle linee e nei carichi**: espressioni come `TL 1 1 5 1 75 LCAVO/VF` (come in 4nec2) si ricalcolano quando cambiano le variabili e restano scritte così nel file.
 - **Quota dell'antenna**: le frecce cambiano di 1 cm o di 1 m, a scelta con «cm | m» accanto alla quota (per le prove in HF).
+- **Doppio clic su un file .nec** associato a YA-NEC: ora il modello si apre (prima partiva solo il programma).
+- **Salva con nome**: dopo il salvataggio il modello aperto prende il nome nuovo; un file che esiste già non si sovrascrive senza avviso.
 - Grazie ad **Andrea IU4XCX** (ex IK4WMG) per le segnalazioni.
 
 **Novità della 1.11.3**:

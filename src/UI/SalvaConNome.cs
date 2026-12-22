@@ -271,6 +271,8 @@ namespace YaNec
             cTubi.IsEnabled = formato == 2;
         }
 
+        string confermaSovrascrivi;
+
         void Salva()
         {
             try
@@ -280,6 +282,18 @@ namespace YaNec
                 foreach (string e0 in Ext) if (nome.EndsWith(e0, StringComparison.OrdinalIgnoreCase)) nome = nome.Substring(0, nome.Length - e0.Length);
                 Directory.CreateDirectory(dir);
                 string path = Path.Combine(dir, nome + Ext[formato]);
+                // 1.11.4 (segnalazione di Andrea IU4XCX, 22/12/2026): un file che esiste gia' (e non e' quello aperto) non si sovrascrive
+                // senza avvisare: il primo clic su Salva lo dice, il secondo sovrascrive
+                bool stesso = !string.IsNullOrEmpty(model.FileName) && string.Equals(Path.GetFullPath(model.FileName), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase);
+                if (File.Exists(path) && !stesso && !string.Equals(confermaSovrascrivi, path, StringComparison.OrdinalIgnoreCase))
+                {
+                    confermaSovrascrivi = path;
+                    avviso.Children.Clear();
+                    avviso.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(C("#5A4300")),
+                        Text = "Esiste gia' un file con questo nome: " + path + ". Premi di nuovo Salva per sovrascriverlo, oppure cambia il nome." });
+                    avvisoBox.IsVisible = true;
+                    return;
+                }
                 string testo;
                 List<string> perso = new List<string>();
                 if (formato == 4)
