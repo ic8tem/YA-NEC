@@ -271,9 +271,35 @@ namespace YaNec
             cTubi.IsEnabled = formato == 2;
         }
 
-        string confermaSovrascrivi;
+        /// <summary>1.11.4: finestra Si'/No prima di sovrascrivere un file che esiste gia'.</summary>
+        async Task<bool> ChiediSovrascrivi(string path)
+        {
+            Window w = new Window
+            {
+                Title = "Il file esiste già", Width = 460, SizeToContent = SizeToContent.Height, CanResize = false,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Pal.B(Pal.Panel), ShowInTaskbar = false
+            };
+            bool si = false;
+            TextBlock q = new TextBlock { Text = "Il file esiste già. Sovrascrivo?", FontSize = 16, FontWeight = FontWeight.Bold, Foreground = Pal.B(Pal.Fore), TextWrapping = TextWrapping.Wrap };
+            TextBlock p = new TextBlock { Text = path, FontFamily = Pal.Mono, Foreground = Pal.B(Pal.Muted), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
+            Button bSi = new Button { Content = "Sì", MinWidth = 90, HorizontalContentAlignment = HorizontalAlignment.Center };
+            Button bNo = new Button { Content = "No", MinWidth = 90, HorizontalContentAlignment = HorizontalAlignment.Center };
+            bSi.Click += (s, e) => { si = true; w.Close(); };
+            bNo.Click += (s, e) => w.Close();
+            Border barra = new Border
+            {
+                Background = Pal.B(Pal.Panel2), BorderBrush = Pal.B(Pal.Border), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(16, 10),
+                Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right, Children = { bSi, bNo } }
+            };
+            w.Content = new StackPanel { Children = { new StackPanel { Margin = new Thickness(20, 18, 20, 16), Children = { q, p } }, barra } };
+            // Invio = No: la scelta prudente e' quella che non cancella niente
+            w.KeyDown += (s, e) => { if (e.Key == Avalonia.Input.Key.Escape || e.Key == Avalonia.Input.Key.Enter) w.Close(); };
+            await w.ShowDialog(this);
+            Registro.Scrivi("AZIONE", "sovrascrivere " + path + ": " + (si ? "si'" : "no"));
+            return si;
+        }
 
-        void Salva()
+        async void Salva()
         {
             try
             {
@@ -282,18 +308,10 @@ namespace YaNec
                 foreach (string e0 in Ext) if (nome.EndsWith(e0, StringComparison.OrdinalIgnoreCase)) nome = nome.Substring(0, nome.Length - e0.Length);
                 Directory.CreateDirectory(dir);
                 string path = Path.Combine(dir, nome + Ext[formato]);
-                // 1.11.4 (segnalazione di Andrea IU4XCX, 22/12/2026): un file che esiste gia' (e non e' quello aperto) non si sovrascrive
-                // senza avvisare: il primo clic su Salva lo dice, il secondo sovrascrive
+                // 1.11.4 (segnalazione di Andrea IU4XCX, 22/12/2026; scelta dell'autore: finestra Si'/No): un file che esiste gia'
+                // (e non e' quello aperto) non si sovrascrive senza chiedere
                 bool stesso = !string.IsNullOrEmpty(model.FileName) && string.Equals(Path.GetFullPath(model.FileName), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase);
-                if (File.Exists(path) && !stesso && !string.Equals(confermaSovrascrivi, path, StringComparison.OrdinalIgnoreCase))
-                {
-                    confermaSovrascrivi = path;
-                    avviso.Children.Clear();
-                    avviso.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(C("#5A4300")),
-                        Text = "Esiste gia' un file con questo nome: " + path + ". Premi di nuovo Salva per sovrascriverlo, oppure cambia il nome." });
-                    avvisoBox.IsVisible = true;
-                    return;
-                }
+                if (File.Exists(path) && !stesso && !await ChiediSovrascrivi(path)) return;
                 string testo;
                 List<string> perso = new List<string>();
                 if (formato == 4)

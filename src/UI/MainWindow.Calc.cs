@@ -123,7 +123,9 @@ namespace YaNec
             if (dlg.Risultato == null) return;
             // 1.11.4 (segnalazione di Andrea IU4XCX, 22/12/2026): il modello aperto diventa il file appena salvato, cosi' il salvataggio
             // dopo propone il nome nuovo e la barra lo mostra (prima restava il nome del file aperto all'inizio)
-            NuovoNomeFile(dlg.Risultato);
+            // scelta dell'autore: solo .yanec e .nec diventano il file aperto; .maa, .weq, .ez restano esportazioni (possono perdere dati)
+            if (dlg.Risultato.EndsWith(".yanec", StringComparison.OrdinalIgnoreCase) || dlg.Risultato.EndsWith(".nec", StringComparison.OrdinalIgnoreCase))
+                NuovoNomeFile(dlg.Risultato);
             SegnaSalvato();
             Registro.Scrivi("AZIONE", "salvato " + dlg.Risultato);
             string msg = "Modello salvato: " + dlg.Risultato;
