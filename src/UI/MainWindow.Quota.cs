@@ -24,6 +24,26 @@ namespace YaNec
         TextBlock lblQuota;
         TextBox txtQuota;
         Control quotaCtl;
+        StackPanel quotaPassoCtl;
+        int quotaPassoScelta = -1;   // 1.11.4: -1 automatico (dalla frequenza), 0 = 1 cm, 1 = 1 m
+
+        int quotaPassoMostrato = -1;
+
+        StackPanel PassoQuotaCtl()
+        {
+            quotaPassoMostrato = QuotaPasso() >= 1 ? 1 : 0;
+            StackPanel c = Scelta(new[] { "cm", "m" }, quotaPassoMostrato, k => { quotaPassoScelta = k; quotaPassoMostrato = k; cfg.Set("quota_passo", k == 1 ? "m" : "cm"); Registro.Scrivi("AZIONE", "passo della quota: " + (k == 1 ? "1 m" : "1 cm")); });
+            c.Margin = new Thickness(6, 0, 0, 0);
+            ToolTip.SetTip(c, "Passo delle frecce della quota: 1 cm (VHF e UHF) o 1 m (prove in HF). La scelta si salva; finche' non si sceglie, 1 m sotto i 30 MHz e 1 cm sopra.");
+            return c;
+        }
+
+        double QuotaPasso()
+        {
+            if (quotaPassoScelta == 0) return 0.01;
+            if (quotaPassoScelta == 1) return 1.0;
+            return model != null && model.FreqMHz > 0 && model.FreqMHz < 30 ? 1.0 : 0.01;
+        }
         Border quotaAvviso;
         TextBlock quotaAvvisoTesto;
         Button quotaAlza;
@@ -35,12 +55,18 @@ namespace YaNec
         {
             lblQuota = Lbl("Quota");
             txtQuota = Tb("0,00", 64);
-            ToolTip.SetTip(txtQuota, "Quota dell'antenna: punto piu' basso sopra il suolo (o sopra il solaio), in metri con due decimali. Cambiandola tutta l'antenna si sposta in verticale (Annulla torna indietro). Le frecce cambiano di 1 cm.");
+            ToolTip.SetTip(txtQuota, "Quota dell'antenna: punto piu' basso sopra il suolo (o sopra il solaio), in metri con due decimali. Cambiandola tutta l'antenna si sposta in verticale (Annulla torna indietro). Le frecce cambiano di 1 cm o di 1 m, a scelta con «cm | m» qui accanto.");
             txtQuota.KeyDown += (s, e) => { if (e.Key == Key.Enter) { QuotaApplica(); e.Handled = true; } };
             txtQuota.LostFocus += (s, e) => QuotaApplica();
             StackPanel sp = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 3) };
-            sp.Children.Add(ConFrecce(txtQuota, x => 0.01, -100000, 100000, 2, QuotaApplica));
+            // 1.11.4 (IC8TEM 22/12/2026 13:05: «l'altezza varia solo in cm, invece mi devi offrire due scale di variazione ... le prove in hf
+            // vanno in metri»): passo delle frecce 1 cm o 1 m, scelto con «cm | m»; senza una scelta salvata 1 m sotto i 30 MHz, 1 cm sopra
+            sp.Children.Add(ConFrecce(txtQuota, x => QuotaPasso(), -100000, 100000, 2, QuotaApplica));
             sp.Children.Add(new TextBlock { Text = " m", VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Muted) });
+            string ps = cfg.Get("quota_passo", "");
+            quotaPassoScelta = ps == "cm" ? 0 : ps == "m" ? 1 : -1;
+            quotaPassoCtl = PassoQuotaCtl();
+            sp.Children.Add(quotaPassoCtl);
             quotaCtl = sp;
             lblQuota.IsVisible = quotaCtl.IsVisible = false;
             cmd.Children.Add(lblQuota);
@@ -89,6 +115,13 @@ namespace YaNec
             if (lblQuota == null) return;
             bool terreno = model != null && model.Ground.Kind != GroundKind.FreeSpace;
             lblQuota.IsVisible = quotaCtl.IsVisible = terreno;
+            // 1.11.4: senza una scelta salvata il passo segue la frequenza del modello aperto
+            if (quotaPassoScelta < 0 && quotaPassoCtl != null && (QuotaPasso() >= 1 ? 1 : 0) != quotaPassoMostrato && quotaCtl is StackPanel qsp)
+            {
+                int i = qsp.Children.IndexOf(quotaPassoCtl);
+                quotaPassoCtl = PassoQuotaCtl();
+                if (i >= 0) qsp.Children[i] = quotaPassoCtl;
+            }
             if (!terreno) { quotaAvviso.IsVisible = false; return; }
             double z = g != null ? TrasformaGeometria.ZMin(g) : ZMinLibero(model);
             if (!txtQuota.IsFocused && !double.IsNaN(z))

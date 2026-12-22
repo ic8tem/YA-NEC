@@ -456,7 +456,8 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
 - 22/12/2026, segnalazioni di Andrea IU4XCX (ex IK4WMG) girate da IC8TEM (ringraziamento nei Crediti, IC8TEM 22/12/2026 13:03):
   - terreno: con «GN 2 0 0 0 20 0.03» nel file, dopo aver scelto un terreno tipico la voce «Dal modello» non tornava piu' al terreno del file e lo rimetteva a GN 0. Ora NecModel.GroundDalFile tiene la scheda GN letta e «Dal modello» la rimette com'era (anche GN 2); (miglioria di Claude) se il file era a Sommerfeld anche i terreni tipici e il personalizzato restano a Sommerfeld, altrimenti vale Impostazioni > Terreno;
   - variabili SY nelle schede TL/NT e LD («SY LCAVO=2.35», «SY VF=0.66», «TL 1 1 5 1 75 LCAVO/VF 0 0 0 0», come 4nec2): le espressioni si leggevano solo all'apertura; ora si tengono (NetworkSpec.Src, LoadSpec.Src), si ricalcolano quando cambiano le variabili, si riscrivono nel file come espressioni e le variabili non risultano piu' «non usate»;
-  - autotest «Variabili SY nelle schede TL e terreno del file».
+  - autotest «Variabili SY nelle schede TL e terreno del file»;
+  - IC8TEM 22/12/2026 13:05 («l'altezza varia solo in cm, invece mi devi offrire due scale di variazione ... le prove in hf vanno in metri»): accanto alla quota della barra la scelta «cm | m» del passo delle frecce (1 cm o 1 m), salvata in config.ini (quota_passo); senza scelta 1 m sotto i 30 MHz e 1 cm sopra.
 
 ## 1.11.3
 - 18/12/2026, IC8TEM («Se il file delle impostazioni (.ini) si rovina ... Copia di sicurezza (Consigliato)» → «mi serve per ya-nec»):
