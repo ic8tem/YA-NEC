@@ -337,7 +337,7 @@ namespace YaNec
             }
             else if (i == 2)
             {
-                // 1.11.4 (segnalazione girata da IC8TEM il 22/12/2026: con GN 2 0 0 0 20 0.03 nel file, dopo un terreno tipico «Dal modello»
+                // 1.11.4 (segnalazione di Andrea IU4XCX girata da IC8TEM il 22/12/2026: con GN 2 0 0 0 20 0.03 nel file, dopo un terreno tipico «Dal modello»
                 // non tornava piu' al terreno del file): si rimette la scheda GN letta dal file, con il suo GN 2 o GN 0
                 if (model.GroundDalFile != null && model.GroundDalFile.Kind == GroundKind.Real) model.Ground = model.GroundDalFile.Clone();
                 else if (model.Ground.Kind != GroundKind.Real) model.Ground = new GroundSpec { Kind = GroundKind.Real, Epsr = 13, Sigma = 0.005 };

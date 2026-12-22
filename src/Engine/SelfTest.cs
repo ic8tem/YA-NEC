@@ -206,7 +206,7 @@ namespace YaNec.Engine
             // 1.11.3: impostazioni con copia di sicurezza (config.ini.bak) e ripresa da un file rovinato
             try { foreach (var t in Config.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Impostazioni: copia di sicurezza", Pass = false, Detail = ex.Message }); }
-            // 1.11.4: variabili SY nelle schede TL (segnalazione girata da IC8TEM il 22/12/2026: "TL 1 1 5 1 75 LCAVO/VF" come in 4nec2) e
+            // 1.11.4: variabili SY nelle schede TL (segnalazione di Andrea IU4XCX girata da IC8TEM il 22/12/2026: "TL 1 1 5 1 75 LCAVO/VF" come in 4nec2) e
             // terreno del file (GN 2) conservato per la voce «Dal modello»
             try
             {

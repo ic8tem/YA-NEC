@@ -21,6 +21,15 @@ namespace YaNec
                 Link = "iv3prk.it",
                 License = "pubblicazioni gratuite dell'autore, citate"
             },
+            // 1.11.4 (IC8TEM 22/12/2026 13:03): ringraziamento ad Andrea IU4XCX per le segnalazioni su terreno e variabili
+            new CreditEntry
+            {
+                Title = "Ringraziamenti",
+                Who = "Andrea IU4XCX (ex IK4WMG)",
+                What = "Per le segnalazioni che hanno portato alle correzioni della 1.11.4: il terreno «Dal modello» che torna alla scheda GN del file (anche GN 2, Sommerfeld) e le variabili SY nelle schede TL e LD (TL 1 1 5 1 75 LCAVO/VF, come in 4nec2); e per l'idea delle scale in dBi assoluti nei diagrammi.",
+                Link = "",
+                License = "segnalazioni dell'autore, citate"
+            },
             // 1.0 (IC8TEM 16/11/2026 00:08): modelli MMANA aggiunti agli esempi
             new CreditEntry
             {
