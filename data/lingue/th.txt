@@ -7647,3 +7647,21 @@ Ricerca fermata.	หยุดการค้นหาแล้ว
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	ย้ายจุดป้อนไปที่สาย {0} เซกเมนต์ {1}: SWR {2} ที่กึ่งกลาง ไฟล์บนดิสก์ไม่เปลี่ยน: บันทึกหากต้องการเก็บไว้
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	ค้นหาจุดป้อน: โมเดลเปลี่ยนแล้ว ค้นหาใหม่
 Cerca alimentazione annullata: il modello e' quello di prima.	ยกเลิกการค้นหาจุดป้อนแล้ว: โมเดลเป็นแบบก่อนหน้า
+Totale + circolare destra + sinistra	รวม + วงกลมขวา + ซ้าย
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	เส้นแผนภาพ: รวม หรือรวมกับองค์ประกอบแนวตั้งและแนวนอน หรือกับองค์ประกอบโพลาไรซ์วงกลมขวา (RHCP) และซ้าย (LHCP) เหมือนใน NEC บันทึกใน config.ini
+Lineare in dB (30 dB)	เชิงเส้นใน dB (30 dB)
+Lineare in dB (20 dB)	เชิงเส้นใน dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi สัมบูรณ์ ลอการิทึม (เหมือน 4nec2)
+dBi assoluti, lineare	dBi สัมบูรณ์ เชิงเส้น
+Campo E/Emax	สนาม E/Emax
+Potenza P/Pmax	กำลัง P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	สเกลแผนภาพ: ลอการิทึม ARRL หรือเชิงเส้นใน dB เทียบกับค่าสูงสุด (40, 30 หรือ 20 dB) dBi สัมบูรณ์แบบลอการิทึม (เหมือน 4nec2) หรือเชิงเส้น สนาม E/Emax หรือกำลัง P/Pmax ใช้กับแผ่น PDF ด้วย บันทึกใน config.ini
+Piani sovrapposti (come 4nec2)	ระนาบซ้อนกัน (เหมือน 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	แผนภาพแอซิมัทจะวาดระนาบแนวตั้งด้วย (เส้นประ ขอบฟ้าด้านหน้าอยู่ในทิศค่าสูงสุด) เหมือนแผนภาพเดียวของ 4nec2 บันทึกใน config.ini
+circolare destra (RHCP)	วงกลมขวา (RHCP)
+circolare sinistra (LHCP)	วงกลมซ้าย (LHCP)
+piano verticale	ระนาบแนวตั้ง
+scala log, dBi assoluti (come 4nec2)	สเกลล็อก dBi สัมบูรณ์ (เหมือน 4nec2)
+scala lineare, dBi assoluti ({0} dB)	สเกลเชิงเส้น dBi สัมบูรณ์ ({0} dB)
+campo E/Emax, lineare in ampiezza	สนาม E/Emax เชิงเส้นในแอมพลิจูด
+potenza P/Pmax, lineare	กำลัง P/Pmax เชิงเส้น

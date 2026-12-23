@@ -7647,3 +7647,21 @@ Ricerca fermata.	查找已停止。
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	馈电已移到导线 {0} 分段 {1}:中心驻波比 {2}。磁盘上的文件未改变:如需保留请保存。
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	查找馈电点:模型已改变,请重新查找。
 Cerca alimentazione annullata: il modello e' quello di prima.	查找馈电点已撤销:模型为之前的模型。
+Totale + circolare destra + sinistra	总和 + 右旋 + 左旋圆极化
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	方向图曲线:总和,或总和加垂直和水平分量,或加右旋(RHCP)和左旋(LHCP)圆极化分量,与 NEC 相同。保存在 config.ini 中。
+Lineare in dB (30 dB)	dB 线性(30 dB)
+Lineare in dB (20 dB)	dB 线性(20 dB)
+dBi assoluti, logaritmica (come 4nec2)	绝对 dBi,对数(同 4nec2)
+dBi assoluti, lineare	绝对 dBi,线性
+Campo E/Emax	场强 E/Emax
+Potenza P/Pmax	功率 P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	方向图刻度:ARRL 对数,或相对最大值的 dB 线性(40、30 或 20 dB),绝对 dBi 的对数(同 4nec2)或线性刻度,场强 E/Emax 或功率 P/Pmax。也用于 PDF 表。保存在 config.ini 中。
+Piani sovrapposti (come 4nec2)	平面叠加(同 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	方位图中同时画出垂直面(虚线,前方地平线对准最大方向),如同 4nec2 的单一方向图。保存在 config.ini 中。
+circolare destra (RHCP)	右旋圆极化(RHCP)
+circolare sinistra (LHCP)	左旋圆极化(LHCP)
+piano verticale	垂直面
+scala log, dBi assoluti (come 4nec2)	对数刻度,绝对 dBi(同 4nec2)
+scala lineare, dBi assoluti ({0} dB)	线性刻度,绝对 dBi({0} dB)
+campo E/Emax, lineare in ampiezza	场强 E/Emax,幅度线性
+potenza P/Pmax, lineare	功率 P/Pmax,线性

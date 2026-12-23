@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using YaNec.Engine;
 
 namespace YaNec
 {
@@ -24,6 +25,9 @@ namespace YaNec
         public bool ArrlScale = true;
         public double LinRange = 40;           // scala lineare: dB al centro (40, oppure 30 nei calcolatori)
         public double RefDb;            // valore che corrisponde al cerchio esterno
+        /// <summary>1.12.0: tipo di scala (Engine/ScalaPolare: 0 ARRL, 1 lineare in dB, 2 dBi log, 3 dBi lineare, 4 campo, 5 potenza); -1 = da ArrlScale come prima.</summary>
+        public int Scala = -1;
+        int Tipo { get { return Scala >= 0 ? Scala : (ArrlScale ? ScalaPolare.Arrl : ScalaPolare.LinDb); } }
         public List<PolarTrace> Traces = new List<PolarTrace>();
         public string[] Notes = new string[0];
         public double MarkAngle = double.NaN;   // direzione del massimo
@@ -104,10 +108,7 @@ namespace YaNec
 
         double Radius(double db, double R)
         {
-            double d = RefDb - db;      // attenuazione rispetto al riferimento (>= 0)
-            if (d < 0) d = 0;
-            if (ArrlScale) return R * Math.Pow(0.89, d / 2.0);     // ARRL: 0,89 ogni 2 dB
-            return R * Math.Max(0, 1 - d / LinRange);               // lineare: -LinRange dB al centro
+            return R * ScalaPolare.Rho(Tipo, db, RefDb, LinRange);   // 1.12.0: tutte le scale in Engine/ScalaPolare (ARRL e lineare come prima)
         }
 
         public override void Render(DrawingContext ctx)
@@ -122,7 +123,7 @@ namespace YaNec
                 if (!double.IsNaN(Fnbw)) righe.Add(Lang.F("Apertura al primo nullo (FNBW): {0}°;  lobo laterale piu' alto: {1}", Draw.N(Fnbw, 0), double.IsNaN(Sll) ? Lang.T("nessuno") : Lang.F("{0} dB a {1}", Draw.N(Sll, 1), Etichetta(SllAng))));
                 if (!double.IsNaN(C1) || !double.IsNaN(C2))
                 {
-                    double g0 = RefDb;
+                    double g0 = ScalaPolare.Assoluta(Tipo) ? 0 : RefDb;   // 1.12.0: con i dBi assoluti i cursori leggono dBi
                     string t1 = double.IsNaN(C1) ? "" : "C1 " + Etichetta(C1) + ": " + Draw.N(ValoreA(Traces[0], C1) - g0, 1) + " dB";
                     string t2 = double.IsNaN(C2) ? "" : "  C2 " + Etichetta(C2) + ": " + Draw.N(ValoreA(Traces[0], C2) - g0, 1) + " dB";
                     string t3 = "";
@@ -151,13 +152,14 @@ namespace YaNec
             IPen grid2 = Pal.P(Pal.ChartGrid, 1, Pal.Dot);
 
             // cerchi
-            double[] rings = ArrlScale ? new double[] { 0, 3, 6, 10, 20, 30 } : (LinRange <= 30 ? new double[] { 0, 10, 20 } : new double[] { 0, 10, 20, 30 });
-            foreach (double d in rings)
+            double esterno = ScalaPolare.Esterno(Tipo, RefDb);
+            foreach (KeyValuePair<double, string> an in ScalaPolare.Anelli(Tipo, RefDb, LinRange))
             {
-                double r = Radius(RefDb - d, R);
+                double d = an.Key;
+                double r = Radius(esterno - d, R);
                 if (Elevation && GroundHalf) DrawHalfCircle(ctx, c, r, d == 0 ? grid : grid2);
                 else ctx.DrawEllipse(null, d == 0 ? grid : grid2, c, r, r);
-                Draw.Text(ctx, d == 0 ? "0" : "-" + d.ToString("0"), cx + r * Math.Cos(1.309) + 2, cy - r * Math.Sin(1.309) - 13 * ks, 10 * ks, Pal.ChartText);   // lungo il raggio a 75 gradi, lontano dalle scritte degli assi
+                Draw.Text(ctx, an.Value, cx + r * Math.Cos(1.309) + 2, cy - r * Math.Sin(1.309) - 13 * ks, 10 * ks, Pal.ChartText);   // lungo il raggio a 75 gradi, lontano dalle scritte degli assi
             }
             // raggi ogni 30 gradi
             for (int a = 0; a < 360; a += 30)
@@ -243,7 +245,7 @@ namespace YaNec
                 ctx.DrawLine(tr.Dashed ? Pal.P(tr.Color, 2, Pal.Dash) : Pal.P(tr.Color, 2), new Point(lx - 22 * ls, legY), new Point(lx - 4, legY));
                 lx -= 34 * ls;
             }
-            Draw.TextR(ctx, ArrlScale ? Lang.T("scala log ARRL, dB rispetto al massimo") : Lang.F("scala lineare in dB ({0} dB)", LinRange.ToString("0")), W - 12, H - 8 - 12 * ks, 10.5 * ks, Pal.Muted);
+            { string arg; string ds = ScalaPolare.Descrizione(Tipo, LinRange, out arg); Draw.TextR(ctx, ds.Contains("{0}") ? Lang.F(ds, arg) : Lang.T(ds), W - 12, H - 8 - 12 * ks, 10.5 * ks, Pal.Muted); }
         }
 
         void DrawHalfPower(DrawingContext ctx, Point c, double R, PolarTrace tr)

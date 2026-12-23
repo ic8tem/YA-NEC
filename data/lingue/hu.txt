@@ -7647,3 +7647,21 @@ Ricerca fermata.	Keresés leállítva.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Táplálás áthelyezve: {0}. huzal, {1}. szegmens, állóhullámarány a közepén {2}. A lemezen lévő fájl nem változott: mentse, ha meg akarja tartani.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Táppont keresése: a modell megváltozott, ismételje meg a keresést.
 Cerca alimentazione annullata: il modello e' quello di prima.	Táppont keresése visszavonva: a modell az előző.
+Totale + circolare destra + sinistra	Teljes + jobb- és balra cirkuláris
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagramgörbék: a teljes, vagy a teljes a függőleges és vízszintes összetevővel, vagy a jobbra (RHCP) és balra (LHCP) cirkuláris összetevővel, mint a NEC-ben. A config.ini-be mentődik.
+Lineare in dB (30 dB)	Lineáris dB-ben (30 dB)
+Lineare in dB (20 dB)	Lineáris dB-ben (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Abszolút dBi, logaritmikus (mint a 4nec2)
+dBi assoluti, lineare	Abszolút dBi, lineáris
+Campo E/Emax	Térerő E/Emax
+Potenza P/Pmax	Teljesítmény P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagram skálája: logaritmikus ARRL vagy a maximumhoz viszonyított lineáris dB (40, 30 vagy 20 dB), abszolút dBi logaritmikus (mint a 4nec2) vagy lineáris skálán, térerő E/Emax vagy teljesítmény P/Pmax. A PDF lapra is érvényes. A config.ini-be mentődik.
+Piani sovrapposti (come 4nec2)	Egymásra rajzolt síkok (mint a 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Az azimutdiagram a függőleges síkot is mutatja (szaggatottan, az elülső horizonttal a maximum irányában), mint a 4nec2 egyetlen diagramja. A config.ini-be mentődik.
+circolare destra (RHCP)	jobbra cirkuláris (RHCP)
+circolare sinistra (LHCP)	balra cirkuláris (LHCP)
+piano verticale	függőleges sík
+scala log, dBi assoluti (come 4nec2)	log skála, abszolút dBi (mint a 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineáris skála, abszolút dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	térerő E/Emax, amplitúdóban lineáris
+potenza P/Pmax, lineare	teljesítmény P/Pmax, lineáris

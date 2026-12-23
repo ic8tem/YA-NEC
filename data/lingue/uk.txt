@@ -7647,3 +7647,21 @@ Ricerca fermata.	Пошук зупинено.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Живлення перенесено на дріт {0}, сегмент {1}: КСХ {2} у центрі. Файл на диску не змінився: збережіть його, якщо хочете залишити.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Пошук точки живлення: модель змінилася, повторіть пошук.
 Cerca alimentazione annullata: il modello e' quello di prima.	Пошук точки живлення скасовано: модель попередня.
+Totale + circolare destra + sinistra	Повна + права й ліва колова
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Криві діаграм: повна, або повна з вертикальною й горизонтальною складовими, або з правою (RHCP) і лівою (LHCP) коловими складовими, як у NEC. Зберігається в config.ini.
+Lineare in dB (30 dB)	Лінійна в дБ (30 дБ)
+Lineare in dB (20 dB)	Лінійна в дБ (20 дБ)
+dBi assoluti, logaritmica (come 4nec2)	Абсолютні дБі, логарифмічна (як у 4nec2)
+dBi assoluti, lineare	Абсолютні дБі, лінійна
+Campo E/Emax	Поле E/Emax
+Potenza P/Pmax	Потужність P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Шкала діаграм: логарифмічна ARRL або лінійна в дБ відносно максимуму (40, 30 або 20 дБ), абсолютні дБі в логарифмічній (як у 4nec2) або лінійній шкалі, поле E/Emax або потужність P/Pmax. Діє й для аркуша PDF. Зберігається в config.ini.
+Piani sovrapposti (come 4nec2)	Суміщені площини (як у 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	На азимутальній діаграмі малюється й вертикальна площина (пунктиром, з переднім горизонтом у напрямку максимуму), як єдина діаграма 4nec2. Зберігається в config.ini.
+circolare destra (RHCP)	права колова (RHCP)
+circolare sinistra (LHCP)	ліва колова (LHCP)
+piano verticale	вертикальна площина
+scala log, dBi assoluti (come 4nec2)	лог. шкала, абсолютні дБі (як у 4nec2)
+scala lineare, dBi assoluti ({0} dB)	лінійна шкала, абсолютні дБі ({0} дБ)
+campo E/Emax, lineare in ampiezza	поле E/Emax, лінійно за амплітудою
+potenza P/Pmax, lineare	потужність P/Pmax, лінійно

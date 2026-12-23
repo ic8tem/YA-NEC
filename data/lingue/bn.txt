@@ -7647,3 +7647,21 @@ Ricerca fermata.	খোঁজা থামানো হয়েছে।
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	ফিড তার {0}, সেগমেন্ট {1}-এ সরানো হয়েছে: কেন্দ্রে SWR {2}। ডিস্কের ফাইল বদলায়নি: রাখতে চাইলে সংরক্ষণ করুন।
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	ফিড পয়েন্ট খোঁজা: মডেল বদলে গেছে, আবার খুঁজুন।
 Cerca alimentazione annullata: il modello e' quello di prima.	ফিড পয়েন্ট খোঁজা পূর্বাবস্থায়: মডেল আগেরটি।
+Totale + circolare destra + sinistra	মোট + ডান + বাম বৃত্তাকার
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	চিত্রের বক্ররেখা: মোট, অথবা উল্লম্ব ও অনুভূমিক উপাংশসহ মোট, অথবা ডান (RHCP) ও বাম (LHCP) বৃত্তাকার উপাংশসহ, NEC-এর মতো। config.ini-তে সংরক্ষিত।
+Lineare in dB (30 dB)	dB-তে রৈখিক (30 dB)
+Lineare in dB (20 dB)	dB-তে রৈখিক (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	পরম dBi, লগারিদমিক (4nec2-এর মতো)
+dBi assoluti, lineare	পরম dBi, রৈখিক
+Campo E/Emax	ক্ষেত্র E/Emax
+Potenza P/Pmax	শক্তি P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	চিত্রের স্কেল: ARRL লগারিদমিক বা সর্বোচ্চের সাপেক্ষে dB-তে রৈখিক (40, 30 বা 20 dB), লগারিদমিক (4nec2-এর মতো) বা রৈখিক স্কেলে পরম dBi, ক্ষেত্র E/Emax বা শক্তি P/Pmax। PDF শিটেও প্রযোজ্য। config.ini-তে সংরক্ষিত।
+Piani sovrapposti (come 4nec2)	তল একসাথে (4nec2-এর মতো)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	দিগংশ চিত্রে উল্লম্ব তলও আঁকা হয় (ড্যাশ রেখা, সামনের দিগন্ত সর্বোচ্চের দিকে), 4nec2-এর একক চিত্রের মতো। config.ini-তে সংরক্ষিত।
+circolare destra (RHCP)	ডান বৃত্তাকার (RHCP)
+circolare sinistra (LHCP)	বাম বৃত্তাকার (LHCP)
+piano verticale	উল্লম্ব তল
+scala log, dBi assoluti (come 4nec2)	লগ স্কেল, পরম dBi (4nec2-এর মতো)
+scala lineare, dBi assoluti ({0} dB)	রৈখিক স্কেল, পরম dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	ক্ষেত্র E/Emax, বিস্তারে রৈখিক
+potenza P/Pmax, lineare	শক্তি P/Pmax, রৈখিক

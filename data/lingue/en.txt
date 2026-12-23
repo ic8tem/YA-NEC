@@ -8325,3 +8325,21 @@ Ricerca fermata.	Search stopped.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Feed moved to wire {0}, segment {1}: SWR {2} at the centre. The file on disk has not changed: save it if you want to keep it.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Find feed point: the model has changed, repeat the search.
 Cerca alimentazione annullata: il modello e' quello di prima.	Find feed point undone: the model is the previous one.
+Totale + circolare destra + sinistra	Total + right + left circular
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Pattern traces: the total, or the total with the vertical and horizontal components, or with the right (RHCP) and left (LHCP) circular components, as in NEC. Saved in config.ini.
+Lineare in dB (30 dB)	Linear in dB (30 dB)
+Lineare in dB (20 dB)	Linear in dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolute dBi, logarithmic (as in 4nec2)
+dBi assoluti, lineare	Absolute dBi, linear
+Campo E/Emax	Field E/Emax
+Potenza P/Pmax	Power P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Pattern scale: ARRL logarithmic or linear in dB relative to the maximum (40, 30 or 20 dB), absolute dBi on a logarithmic (as in 4nec2) or linear scale, field E/Emax or power P/Pmax. Also used by the PDF sheet. Saved in config.ini.
+Piani sovrapposti (come 4nec2)	Overlaid planes (as in 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	The azimuth pattern also shows the vertical plane (dashed, with the forward horizon in the direction of the maximum), like the single pattern of 4nec2. Saved in config.ini.
+circolare destra (RHCP)	right circular (RHCP)
+circolare sinistra (LHCP)	left circular (LHCP)
+piano verticale	vertical plane
+scala log, dBi assoluti (come 4nec2)	log scale, absolute dBi (as in 4nec2)
+scala lineare, dBi assoluti ({0} dB)	linear scale, absolute dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	field E/Emax, linear in amplitude
+potenza P/Pmax, lineare	power P/Pmax, linear

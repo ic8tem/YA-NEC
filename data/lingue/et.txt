@@ -7647,3 +7647,21 @@ Ricerca fermata.	Otsing peatatud.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Toide viidud juhtmele {0}, segment {1}: SWR {2} keskel. Kettal olev fail ei muutunud: salvesta see, kui tahad seda alles hoida.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Otsi toitepunkt: mudel on muutunud, korda otsingut.
 Cerca alimentazione annullata: il modello e' quello di prima.	Otsi toitepunkt tagasi võetud: mudel on eelmine.
+Totale + circolare destra + sinistra	Kokku + parem- ja vasakringpolarisatsioon
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagrammi kõverad: kogusumma, või kogusumma vertikaalse ja horisontaalse komponendiga, või parema (RHCP) ja vasaku (LHCP) ringpolarisatsiooni komponendiga, nagu NEC-is. Salvestatakse faili config.ini.
+Lineare in dB (30 dB)	Lineaarne dB-des (30 dB)
+Lineare in dB (20 dB)	Lineaarne dB-des (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absoluutsed dBi, logaritmiline (nagu 4nec2)
+dBi assoluti, lineare	Absoluutsed dBi, lineaarne
+Campo E/Emax	Väli E/Emax
+Potenza P/Pmax	Võimsus P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagrammi skaala: logaritmiline ARRL või lineaarne dB-des maksimumi suhtes (40, 30 või 20 dB), absoluutsed dBi logaritmilisel (nagu 4nec2) või lineaarsel skaalal, väli E/Emax või võimsus P/Pmax. Kehtib ka PDF-lehe kohta. Salvestatakse faili config.ini.
+Piani sovrapposti (come 4nec2)	Kattuvad tasandid (nagu 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Asimuudi diagrammil joonistatakse ka vertikaaltasand (katkendjoonega, eesmise horisondiga maksimumi suunas), nagu 4nec2 ainus diagramm. Salvestatakse faili config.ini.
+circolare destra (RHCP)	parem ringpolarisatsioon (RHCP)
+circolare sinistra (LHCP)	vasak ringpolarisatsioon (LHCP)
+piano verticale	vertikaaltasand
+scala log, dBi assoluti (come 4nec2)	log-skaala, absoluutsed dBi (nagu 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineaarne skaala, absoluutsed dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	väli E/Emax, amplituudis lineaarne
+potenza P/Pmax, lineare	võimsus P/Pmax, lineaarne

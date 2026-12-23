@@ -7647,3 +7647,21 @@ Ricerca fermata.	Căutare oprită.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Alimentare mutată pe firul {0}, segmentul {1}: SWR {2} în centru. Fișierul de pe disc nu s-a schimbat: salvați-l dacă vreți să-l păstrați.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Caută alimentarea: modelul s-a schimbat, repetați căutarea.
 Cerca alimentazione annullata: il modello e' quello di prima.	Caută alimentarea anulat: modelul este cel anterior.
+Totale + circolare destra + sinistra	Total + circulară dreapta + stânga
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Curbele diagramelor: totalul, sau totalul cu componentele verticală și orizontală, sau cu componentele circulare dreapta (RHCP) și stânga (LHCP), ca în NEC. Se salvează în config.ini.
+Lineare in dB (30 dB)	Liniară în dB (30 dB)
+Lineare in dB (20 dB)	Liniară în dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi absoluți, logaritmică (ca 4nec2)
+dBi assoluti, lineare	dBi absoluți, liniară
+Campo E/Emax	Câmp E/Emax
+Potenza P/Pmax	Putere P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Scara diagramelor: logaritmică ARRL sau liniară în dB față de maxim (40, 30 sau 20 dB), dBi absoluți pe scară logaritmică (ca 4nec2) sau liniară, câmp E/Emax sau putere P/Pmax. Se aplică și fișei PDF. Se salvează în config.ini.
+Piani sovrapposti (come 4nec2)	Planuri suprapuse (ca 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	În diagrama de azimut se desenează și planul vertical (punctat, cu orizontul din față în direcția maximului), ca diagrama unică din 4nec2. Se salvează în config.ini.
+circolare destra (RHCP)	circulară dreapta (RHCP)
+circolare sinistra (LHCP)	circulară stânga (LHCP)
+piano verticale	plan vertical
+scala log, dBi assoluti (come 4nec2)	scară log, dBi absoluți (ca 4nec2)
+scala lineare, dBi assoluti ({0} dB)	scară liniară, dBi absoluți ({0} dB)
+campo E/Emax, lineare in ampiezza	câmp E/Emax, liniar în amplitudine
+potenza P/Pmax, lineare	putere P/Pmax, liniară

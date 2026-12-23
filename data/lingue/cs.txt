@@ -7647,3 +7647,21 @@ Ricerca fermata.	Hledání zastaveno.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Napájení přesunuto na drát {0}, segment {1}: PSV {2} uprostřed. Soubor na disku se nezměnil: uložte ho, chcete-li ho zachovat.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Hledat napájecí bod: model se změnil, opakujte hledání.
 Cerca alimentazione annullata: il modello e' quello di prima.	Hledat napájecí bod vráceno: model je předchozí.
+Totale + circolare destra + sinistra	Celkem + pravotočivá + levotočivá kruhová
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Křivky diagramů: celková, nebo celková se svislou a vodorovnou složkou, nebo s pravotočivou (RHCP) a levotočivou (LHCP) kruhovou složkou, jako v NEC. Ukládá se do config.ini.
+Lineare in dB (30 dB)	Lineární v dB (30 dB)
+Lineare in dB (20 dB)	Lineární v dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolutní dBi, logaritmická (jako 4nec2)
+dBi assoluti, lineare	Absolutní dBi, lineární
+Campo E/Emax	Pole E/Emax
+Potenza P/Pmax	Výkon P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Stupnice diagramů: logaritmická ARRL nebo lineární v dB vůči maximu (40, 30 nebo 20 dB), absolutní dBi v logaritmické (jako 4nec2) nebo lineární stupnici, pole E/Emax nebo výkon P/Pmax. Platí i pro list PDF. Ukládá se do config.ini.
+Piani sovrapposti (come 4nec2)	Překryté roviny (jako 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	V diagramu azimutu se kreslí i svislá rovina (čárkovaně, s předním horizontem ve směru maxima), jako jediný diagram 4nec2. Ukládá se do config.ini.
+circolare destra (RHCP)	pravotočivá kruhová (RHCP)
+circolare sinistra (LHCP)	levotočivá kruhová (LHCP)
+piano verticale	svislá rovina
+scala log, dBi assoluti (come 4nec2)	log. stupnice, absolutní dBi (jako 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineární stupnice, absolutní dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	pole E/Emax, lineární v amplitudě
+potenza P/Pmax, lineare	výkon P/Pmax, lineární

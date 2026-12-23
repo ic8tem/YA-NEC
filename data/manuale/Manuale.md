@@ -2495,3 +2495,19 @@ Nella finestra, a sinistra:
 **Applica al modello** sposta la sorgente e scrive la bobina come scheda LD con la variabile **LBOB** (µH) o il condensatore con **CBOB** (pF): l'Ottimizzatore puo' rifinirle. Con la rete L YA-NEC aggiunge un morsetto (un filo di 10 cm lontano dall'antenna) e la rete tra morsetto e segmento scelto. Z0 diventa l'impedenza lato antenna del balun, cosi' il ROS mostrato e' quello sul cavo. **Diagramma** e **Sweep** applicano e aprono i Diagrammi o fanno lo sweep sulla banda; **Annulla** rimette il modello di prima. Il file su disco cambia solo quando lo salvi.
 
 In NEC non si alimenta esattamente in uno spigolo: il segmento accanto allo spigolo corrisponde all'isolatore d'angolo. Il balun e' considerato ideale.
+
+### 32.8 Specchio e copia degli stack fatti con GM (1.11.7)
+
+Se la seconda antenna di uno stack nasce da una scheda **GM** (o **GX**), per esempio due Yagi sfalsate di λ/4 e alimentate a 90°, Sposta, Ruota, Scala, Specchia e Copia trasformano prima le copie della scheda in fili GW veri, con gli stessi tag che darebbe il NEC (101, 102... con GM 100). Cosi' lo specchio con l'originale raddoppia tutte e due le antenne, ognuna al suo posto, e le sorgenti sul tag 102 restano valide. Nelle copie seguono il filo anche i carichi messi su tutto il filo (per esempio LD 5, conducibilita'). Il file salvato dopo l'operazione ha i fili scritti uno per uno al posto della scheda GM.
+
+## 33. Novita' della 1.12
+
+### 33.1 Scale dei diagrammi e polarizzazione circolare (1.12.0)
+
+Nella barra dei **Diagrammi**:
+
+- **Scala**: logaritmica ARRL (quella di sempre, 0,89 ogni 2 dB) o lineare in dB rispetto al massimo con 40, 30 o 20 dB al centro; **dBi assoluti** in scala logaritmica, come 4nec2 (anello esterno = massimo arrotondato al dB intero sopra, anelli scritti in dBi), o lineare; **campo E/Emax** (lineare in ampiezza: meta' raggio = -6 dB) e **potenza P/Pmax** (meta' raggio = -3 dB). Con i dBi assoluti i cursori C1 e C2 leggono dBi.
+- **Tracce**: totale; totale con verticale e orizzontale; totale con **circolare destra (RHCP)** e **sinistra (LHCP)**, dai campi complessi del NEC con la stessa convenzione delle sue tabelle (destra quando la componente phi e' in ritardo di 90° sulla theta). Le due circolari sommate danno il totale.
+- **Piani sovrapposti (come 4nec2)**: nel diagramma dell'azimut si disegna anche il piano verticale, tratteggiato, con l'orizzonte avanti nella direzione del massimo.
+
+Le scelte si salvano in config.ini e la **Scheda PDF** usa la stessa scala. Di partenza resta tutto come prima (ARRL, solo il totale): nessun risultato del calcolo cambia.

@@ -860,11 +860,15 @@ namespace YaNec
             polEl.Notes = new string[0];
             polAz.MarkAngle = double.NaN;
             polEl.MarkAngle = double.NaN;
-            bool arrl = cmbScale == null || cmbScale.SelectedIndex != 1;
-            polAz.ArrlScale = polEl.ArrlScale = arrl;
+            int tipoSc; double ampSc;
+            ScalaPolare.DaVoce(cmbScale == null ? 0 : Math.Max(0, cmbScale.SelectedIndex), out tipoSc, out ampSc);   // 1.12.0
+            polAz.Scala = polEl.Scala = tipoSc; polAz.LinRange = polEl.LinRange = ampSc;
+            polAz.ArrlScale = polEl.ArrlScale = tipoSc == ScalaPolare.Arrl;
+            scalaDiag = tipoSc; scalaDiagAmp = ampSc;
             if (run != null)
             {
                 bool vh = cmbPol != null && cmbPol.SelectedIndex == 1;
+                bool circ = cmbPol != null && cmbPol.SelectedIndex == 2 && run.AzCutRhcp != null;   // 1.12.0
                 polAz.RefDb = polEl.RefDb = run.GmaxDbi;
                 polAz.Title = Lang.F("Azimut all'elevazione di {0}°", Fmt(run.ElevationOfMax, 1));   // 1.5.2: tradotto (lezione 13 EN)
                 polEl.Title = Lang.F("Elevazione nel piano di azimut {0}°", Fmt(run.PhiMax, 1));
@@ -879,6 +883,25 @@ namespace YaNec
                     polAz.Traces.Add(new PolarTrace { Db = run.AzCutHor, Color = Pal.Series(2), Width = 1.4, Dashed = true, Name = "orizzontale" });
                     polEl.Traces.Add(new PolarTrace { Db = run.ElCutVert, Color = Pal.Series(1), Width = 1.4, Dashed = true, Name = "verticale" });
                     polEl.Traces.Add(new PolarTrace { Db = run.ElCutHor, Color = Pal.Series(2), Width = 1.4, Dashed = true, Name = "orizzontale" });
+                }
+                if (circ)
+                {
+                    polAz.Traces.Add(new PolarTrace { Db = run.AzCutRhcp, Color = Pal.Series(3), Width = 1.4, Dashed = true, Name = "circolare destra (RHCP)" });
+                    polAz.Traces.Add(new PolarTrace { Db = run.AzCutLhcp, Color = Pal.Series(4), Width = 1.4, Dashed = true, Name = "circolare sinistra (LHCP)" });
+                    polEl.Traces.Add(new PolarTrace { Db = run.ElCutRhcp, Color = Pal.Series(3), Width = 1.4, Dashed = true, Name = "circolare destra (RHCP)" });
+                    polEl.Traces.Add(new PolarTrace { Db = run.ElCutLhcp, Color = Pal.Series(4), Width = 1.4, Dashed = true, Name = "circolare sinistra (LHCP)" });
+                }
+                // 1.12.0: piano verticale anche nell'azimut, con l'orizzonte avanti nella direzione del massimo (diagramma unico di 4nec2)
+                if (chkSovrapponi != null && chkSovrapponi.IsChecked == true && run.ElCut != null)
+                {
+                    double[] v = new double[360];
+                    for (int k = 0; k < 360; k++)
+                    {
+                        int az = (int)Math.Round(k - run.PhiMax);
+                        int el = ((az % 360) + 360) % 360;
+                        v[k] = el < run.ElCut.Length ? run.ElCut[el] : -999.99;
+                    }
+                    polAz.Traces.Add(new PolarTrace { Db = v, Color = Pal.Series(5), Width = 1.8, Dashed = true, Name = "piano verticale" });
                 }
                 if (terrSovrapponi && terrEsito != null) polEl.Traces.Add(TerrTraccia());   // 1.2.0: lobo sul terreno reale
                 polAz.MarkAngle = run.PhiMax;

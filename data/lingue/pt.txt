@@ -7647,3 +7647,21 @@ Ricerca fermata.	Procura parada.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Alimentação movida para o fio {0}, segmento {1}: ROE {2} no centro. O ficheiro no disco não mudou: guarde-o se o quiser manter.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Procurar alimentação: o modelo mudou, repita a procura.
 Cerca alimentazione annullata: il modello e' quello di prima.	Procurar alimentação anulado: o modelo é o anterior.
+Totale + circolare destra + sinistra	Total + circular direita + esquerda
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Traços dos diagramas: o total, ou o total com as componentes vertical e horizontal, ou com as componentes circulares direita (RHCP) e esquerda (LHCP), como no NEC. Guardado em config.ini.
+Lineare in dB (30 dB)	Linear em dB (30 dB)
+Lineare in dB (20 dB)	Linear em dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi absolutos, logarítmica (como 4nec2)
+dBi assoluti, lineare	dBi absolutos, linear
+Campo E/Emax	Campo E/Emax
+Potenza P/Pmax	Potência P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Escala dos diagramas: logarítmica ARRL ou linear em dB em relação ao máximo (40, 30 ou 20 dB), dBi absolutos em escala logarítmica (como 4nec2) ou linear, campo E/Emax ou potência P/Pmax. Vale também para a ficha PDF. Guardado em config.ini.
+Piani sovrapposti (come 4nec2)	Planos sobrepostos (como 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	No diagrama de azimute desenha-se também o plano vertical (tracejado, com o horizonte da frente na direção do máximo), como o diagrama único do 4nec2. Guardado em config.ini.
+circolare destra (RHCP)	circular direita (RHCP)
+circolare sinistra (LHCP)	circular esquerda (LHCP)
+piano verticale	plano vertical
+scala log, dBi assoluti (come 4nec2)	escala log, dBi absolutos (como 4nec2)
+scala lineare, dBi assoluti ({0} dB)	escala linear, dBi absolutos ({0} dB)
+campo E/Emax, lineare in ampiezza	campo E/Emax, linear em amplitude
+potenza P/Pmax, lineare	potência P/Pmax, linear

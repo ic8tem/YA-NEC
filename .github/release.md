@@ -2,6 +2,12 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.12.0**:
+- **Scale dei diagrammi**: oltre alla logaritmica ARRL, lineare in dB (40, 30 o 20 dB), **dBi assoluti** in scala logaritmica come 4nec2 o lineare, **campo E/Emax** e **potenza P/Pmax**; la Scheda PDF usa la stessa scala (manuale 33.1).
+- **Polarizzazione circolare**: tracce della componente circolare destra (RHCP) e sinistra (LHCP) nei diagrammi, utili per eliche, antenne incrociate e satelliti.
+- **Piani sovrapposti come 4nec2**: il piano verticale disegnato anche nel diagramma dell'azimut.
+- Le scelte si salvano; di partenza tutto resta come prima e nessun risultato del calcolo cambia.
+
 **Novità della 1.11.7**:
 - **Specchio e copia di uno stack fatto con la scheda GM** (per esempio due Yagi sfalsate di lambda/4 e alimentate a 90 gradi): ora si copiano tutte e due le antenne, ciascuna al suo posto. Le copie fatte da GM e GX diventano fili GW con gli stessi tag, quindi sorgenti e carichi restano dove sono; i carichi su tutto il filo (conducibilità LD 5) seguono anche i fili copiati.
 - Grazie a **Massimo I5MZY** per la segnalazione.

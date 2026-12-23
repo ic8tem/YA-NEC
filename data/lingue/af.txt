@@ -7647,3 +7647,21 @@ Ricerca fermata.	Soektog gestop.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Voer geskuif na draad {0}, segment {1}: SGV {2} in die middel. Die lêer op skyf het nie verander nie: stoor dit as jy dit wil hou.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Soek voerpunt: die model het verander, herhaal die soektog.
 Cerca alimentazione annullata: il modello e' quello di prima.	Soek voerpunt ontdoen: die model is die vorige een.
+Totale + circolare destra + sinistra	Totaal + regs- + linkssirkulêr
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagramkurwes: die totaal, of die totaal met die vertikale en horisontale komponente, of met die regs- (RHCP) en linkssirkulêre (LHCP) komponente, soos in NEC. Gestoor in config.ini.
+Lineare in dB (30 dB)	Lineêr in dB (30 dB)
+Lineare in dB (20 dB)	Lineêr in dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolute dBi, logaritmies (soos 4nec2)
+dBi assoluti, lineare	Absolute dBi, lineêr
+Campo E/Emax	Veld E/Emax
+Potenza P/Pmax	Drywing P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagramskaal: logaritmies ARRL of lineêr in dB relatief tot die maksimum (40, 30 of 20 dB), absolute dBi logaritmies (soos 4nec2) of lineêr, veld E/Emax of drywing P/Pmax. Geld ook vir die PDF-blad. Gestoor in config.ini.
+Piani sovrapposti (come 4nec2)	Oorvleuelende vlakke (soos 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Die asimutdiagram wys ook die vertikale vlak (gestippel, met die voorste horison in die rigting van die maksimum), soos die enkele diagram van 4nec2. Gestoor in config.ini.
+circolare destra (RHCP)	regssirkulêr (RHCP)
+circolare sinistra (LHCP)	linkssirkulêr (LHCP)
+piano verticale	vertikale vlak
+scala log, dBi assoluti (come 4nec2)	log-skaal, absolute dBi (soos 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineêre skaal, absolute dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	veld E/Emax, lineêr in amplitude
+potenza P/Pmax, lineare	drywing P/Pmax, lineêr

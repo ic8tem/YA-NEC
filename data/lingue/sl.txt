@@ -8769,3 +8769,21 @@ z (mm)	z (mm)
 ⚠ APPROSSIMAZIONE: 	⚠ PRIBLIŽEK: 
 ⚠ RDF 	⚠ RDF 
 Nessuna distanza proposta: tutte superano il ROS attivo massimo. Clicca una riga della tabella per sceglierne una.velocita'	Ni predlagane razdalje: vse presegajo največji aktivni SWR. Klikni vrstico tabele, da izbereš eno.hitrost
+Totale + circolare destra + sinistra	Skupaj + desno in levo krožno
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Krivulje diagramov: skupna, ali skupna z navpično in vodoravno komponento, ali z desno (RHCP) in levo (LHCP) krožno komponento, kot v NEC. Shrani se v config.ini.
+Lineare in dB (30 dB)	Linearno v dB (30 dB)
+Lineare in dB (20 dB)	Linearno v dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolutni dBi, logaritemsko (kot 4nec2)
+dBi assoluti, lineare	Absolutni dBi, linearno
+Campo E/Emax	Polje E/Emax
+Potenza P/Pmax	Moč P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Lestvica diagramov: logaritemska ARRL ali linearna v dB glede na maksimum (40, 30 ali 20 dB), absolutni dBi na logaritemski (kot 4nec2) ali linearni lestvici, polje E/Emax ali moč P/Pmax. Velja tudi za list PDF. Shrani se v config.ini.
+Piani sovrapposti (come 4nec2)	Prekrite ravnine (kot 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	V diagramu azimuta se nariše tudi navpična ravnina (črtkano, s sprednjim obzorjem v smeri maksimuma), kot enotni diagram 4nec2. Shrani se v config.ini.
+circolare destra (RHCP)	desno krožna (RHCP)
+circolare sinistra (LHCP)	levo krožna (LHCP)
+piano verticale	navpična ravnina
+scala log, dBi assoluti (come 4nec2)	log. lestvica, absolutni dBi (kot 4nec2)
+scala lineare, dBi assoluti ({0} dB)	linearna lestvica, absolutni dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	polje E/Emax, linearno v amplitudi
+potenza P/Pmax, lineare	moč P/Pmax, linearno

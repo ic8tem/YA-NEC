@@ -7647,3 +7647,21 @@ Ricerca fermata.	Arama durduruldu.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Besleme tel {0}, segment {1}'e taşındı: ortada DDO {2}. Diskteki dosya değişmedi: saklamak istiyorsanız kaydedin.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Besleme noktası ara: model değişti, aramayı tekrarlayın.
 Cerca alimentazione annullata: il modello e' quello di prima.	Besleme noktası ara geri alındı: model öncekidir.
+Totale + circolare destra + sinistra	Toplam + sağ ve sol dairesel
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diyagram eğrileri: toplam, ya da dikey ve yatay bileşenlerle toplam, ya da sağ (RHCP) ve sol (LHCP) dairesel bileşenlerle, NEC'teki gibi. config.ini'ye kaydedilir.
+Lineare in dB (30 dB)	dB'de doğrusal (30 dB)
+Lineare in dB (20 dB)	dB'de doğrusal (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Mutlak dBi, logaritmik (4nec2 gibi)
+dBi assoluti, lineare	Mutlak dBi, doğrusal
+Campo E/Emax	Alan E/Emax
+Potenza P/Pmax	Güç P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diyagram ölçeği: logaritmik ARRL veya maksimuma göre dB'de doğrusal (40, 30 veya 20 dB), logaritmik (4nec2 gibi) veya doğrusal ölçekte mutlak dBi, alan E/Emax veya güç P/Pmax. PDF sayfası için de geçerlidir. config.ini'ye kaydedilir.
+Piani sovrapposti (come 4nec2)	Üst üste düzlemler (4nec2 gibi)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Azimut diyagramında dikey düzlem de çizilir (kesikli, ön ufuk maksimum yönünde), 4nec2'nin tek diyagramı gibi. config.ini'ye kaydedilir.
+circolare destra (RHCP)	sağ dairesel (RHCP)
+circolare sinistra (LHCP)	sol dairesel (LHCP)
+piano verticale	dikey düzlem
+scala log, dBi assoluti (come 4nec2)	log ölçek, mutlak dBi (4nec2 gibi)
+scala lineare, dBi assoluti ({0} dB)	doğrusal ölçek, mutlak dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	alan E/Emax, genlikte doğrusal
+potenza P/Pmax, lineare	güç P/Pmax, doğrusal

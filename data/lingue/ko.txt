@@ -7647,3 +7647,21 @@ Ricerca fermata.	찾기를 멈췄습니다.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	급전을 와이어 {0}, 세그먼트 {1}로 옮겼습니다: 중심 SWR {2}. 디스크의 파일은 바뀌지 않았습니다. 유지하려면 저장하세요.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	급전점 찾기: 모델이 바뀌었습니다. 다시 찾으세요.
 Cerca alimentazione annullata: il modello e' quello di prima.	급전점 찾기를 되돌렸습니다: 모델은 이전 것입니다.
+Totale + circolare destra + sinistra	전체 + 우선 + 좌선 원편파
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	다이어그램 곡선: 전체, 또는 수직·수평 성분과 함께 전체, 또는 우선(RHCP)·좌선(LHCP) 원편파 성분과 함께 (NEC와 같음). config.ini에 저장됩니다.
+Lineare in dB (30 dB)	dB 선형 (30 dB)
+Lineare in dB (20 dB)	dB 선형 (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	절대 dBi, 로그 (4nec2와 같음)
+dBi assoluti, lineare	절대 dBi, 선형
+Campo E/Emax	전계 E/Emax
+Potenza P/Pmax	전력 P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	다이어그램 눈금: ARRL 로그 또는 최대값 기준 dB 선형(40, 30, 20 dB), 절대 dBi 로그(4nec2와 같음) 또는 선형, 전계 E/Emax 또는 전력 P/Pmax. PDF 시트에도 적용됩니다. config.ini에 저장됩니다.
+Piani sovrapposti (come 4nec2)	평면 겹치기 (4nec2와 같음)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	방위 다이어그램에 수직면도 그립니다(점선, 앞쪽 수평선을 최대 방향에 맞춤). 4nec2의 단일 다이어그램과 같습니다. config.ini에 저장됩니다.
+circolare destra (RHCP)	우선 원편파 (RHCP)
+circolare sinistra (LHCP)	좌선 원편파 (LHCP)
+piano verticale	수직면
+scala log, dBi assoluti (come 4nec2)	로그 눈금, 절대 dBi (4nec2와 같음)
+scala lineare, dBi assoluti ({0} dB)	선형 눈금, 절대 dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	전계 E/Emax, 진폭 선형
+potenza P/Pmax, lineare	전력 P/Pmax, 선형

@@ -7647,3 +7647,21 @@ Ricerca fermata.	تلاش روک دی گئی۔
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	فیڈ تار {0}، سیگمنٹ {1} پر منتقل: مرکز پر SWR {2}۔ ڈسک پر فائل نہیں بدلی: رکھنا ہو تو محفوظ کریں۔
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	فیڈ پوائنٹ تلاش: ماڈل بدل گیا ہے، تلاش دہرائیں۔
 Cerca alimentazione annullata: il modello e' quello di prima.	فیڈ پوائنٹ تلاش واپس لی گئی: ماڈل پچھلا ہے۔
+Totale + circolare destra + sinistra	کل + دائیں + بائیں دائروی
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	ڈایاگرام کے خم: کل، یا کل کے ساتھ عمودی اور افقی اجزاء، یا دائیں (RHCP) اور بائیں (LHCP) دائروی اجزاء، جیسے NEC میں۔ config.ini میں محفوظ ہوتا ہے۔
+Lineare in dB (30 dB)	dB میں خطی (30 dB)
+Lineare in dB (20 dB)	dB میں خطی (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	مطلق dBi، لوگارتھمک (4nec2 کی طرح)
+dBi assoluti, lineare	مطلق dBi، خطی
+Campo E/Emax	میدان E/Emax
+Potenza P/Pmax	طاقت P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	ڈایاگرام کا پیمانہ: ARRL لوگارتھمک یا زیادہ سے زیادہ کے لحاظ سے dB میں خطی (40، 30 یا 20 dB)، لوگارتھمک (4nec2 کی طرح) یا خطی پیمانے پر مطلق dBi، میدان E/Emax یا طاقت P/Pmax۔ PDF شیٹ پر بھی لاگو۔ config.ini میں محفوظ ہوتا ہے۔
+Piani sovrapposti (come 4nec2)	سطحیں ایک ساتھ (4nec2 کی طرح)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	سمتی ڈایاگرام میں عمودی سطح بھی بنتی ہے (ٹوٹی لکیر، اگلا افق زیادہ سے زیادہ کی سمت میں)، 4nec2 کے واحد ڈایاگرام کی طرح۔ config.ini میں محفوظ ہوتا ہے۔
+circolare destra (RHCP)	دائیں دائروی (RHCP)
+circolare sinistra (LHCP)	بائیں دائروی (LHCP)
+piano verticale	عمودی سطح
+scala log, dBi assoluti (come 4nec2)	لاگ پیمانہ، مطلق dBi (4nec2 کی طرح)
+scala lineare, dBi assoluti ({0} dB)	خطی پیمانہ، مطلق dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	میدان E/Emax، طول میں خطی
+potenza P/Pmax, lineare	طاقت P/Pmax، خطی

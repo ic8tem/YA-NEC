@@ -7647,3 +7647,21 @@ Ricerca fermata.	Recherche arrêtée.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Alimentation déplacée sur le fil {0}, segment {1} : ROS {2} au centre. Le fichier sur le disque n'a pas changé : enregistrez-le pour le garder.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Chercher l'alimentation : le modèle a changé, refaites la recherche.
 Cerca alimentazione annullata: il modello e' quello di prima.	Chercher l'alimentation annulé : le modèle est le précédent.
+Totale + circolare destra + sinistra	Total + circulaire droite + gauche
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Tracés des diagrammes : le total, ou le total avec les composantes verticale et horizontale, ou avec les composantes circulaires droite (RHCP) et gauche (LHCP), comme dans NEC. Enregistré dans config.ini.
+Lineare in dB (30 dB)	Linéaire en dB (30 dB)
+Lineare in dB (20 dB)	Linéaire en dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi absolus, logarithmique (comme 4nec2)
+dBi assoluti, lineare	dBi absolus, linéaire
+Campo E/Emax	Champ E/Emax
+Potenza P/Pmax	Puissance P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Échelle des diagrammes : logarithmique ARRL ou linéaire en dB par rapport au maximum (40, 30 ou 20 dB), dBi absolus en échelle logarithmique (comme 4nec2) ou linéaire, champ E/Emax ou puissance P/Pmax. Vaut aussi pour la fiche PDF. Enregistré dans config.ini.
+Piani sovrapposti (come 4nec2)	Plans superposés (comme 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Le diagramme d'azimut montre aussi le plan vertical (en pointillés, avec l'horizon avant dans la direction du maximum), comme le diagramme unique de 4nec2. Enregistré dans config.ini.
+circolare destra (RHCP)	circulaire droite (RHCP)
+circolare sinistra (LHCP)	circulaire gauche (LHCP)
+piano verticale	plan vertical
+scala log, dBi assoluti (come 4nec2)	échelle log, dBi absolus (comme 4nec2)
+scala lineare, dBi assoluti ({0} dB)	échelle linéaire, dBi absolus ({0} dB)
+campo E/Emax, lineare in ampiezza	champ E/Emax, linéaire en amplitude
+potenza P/Pmax, lineare	puissance P/Pmax, linéaire

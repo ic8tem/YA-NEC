@@ -8,6 +8,9 @@ namespace YaNec.Engine
     {
         public double ThetaDeg, PhiDeg;
         public double GainTotal, GainVert, GainHor;   // dBi (guadagno di potenza)
+        /// <summary>1.12.0: componenti circolari destra e sinistra (dBi), dai campi complessi E(theta) ed E(phi) gia' calcolati: E_R = (Eth + j Eph)/sqrt2,
+        /// E_L = (Eth - j Eph)/sqrt2, con la convenzione di NEC (destra se la fase di E(phi) e' in ritardo di 90 gradi su E(theta)). Solo lettura.</summary>
+        public double GainRhcp, GainLhcp;
         public double AxialRatio, TiltDeg;
         public int Sense;                             // 0 lineare, 1 destra, 2 sinistra
     }
@@ -185,6 +188,12 @@ namespace YaNec.Engine
             p.GainVert = Db10(gcon * ethm2);
             p.GainHor = Db10(gcon * ephm2);
             p.GainTotal = Db10(gcon * (ethm2 + ephm2));
+            {
+                Complex jE = Complex.ImaginaryOne * eph;
+                Complex er = (eth + jE) / Math.Sqrt(2), el = (eth - jE) / Math.Sqrt(2);
+                p.GainRhcp = Db10(gcon * (er * Complex.Conjugate(er)).Real);
+                p.GainLhcp = Db10(gcon * (el * Complex.Conjugate(el)).Real);
+            }
             // polarizzazione ellittica (come rdpat)
             if (ethm2 > 1.0e-20 || ephm2 > 1.0e-20)
             {

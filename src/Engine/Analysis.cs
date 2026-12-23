@@ -36,6 +36,7 @@ namespace YaNec.Engine
         public PatternGrid Grid;
         public double[] AzCut, ElCut;   // tagli a 1 grado: azimut (phi 0..359 all'elevazione del massimo), elevazione (theta 0..180 / 0..90)
         public double[] AzCutVert, AzCutHor, ElCutVert, ElCutHor;
+        public double[] AzCutRhcp, AzCutLhcp, ElCutRhcp, ElCutLhcp;   // 1.12.0: polarizzazione circolare destra e sinistra
         public double ElevationOfMax { get { return 90.0 - ThetaMax; } }
         public List<string> Warnings = new List<string>();
         public double MsDiagramma;   // 0.4.18: tempo del diagramma 3D (campo lontano), per il collaudo dei modelli pesanti
@@ -218,14 +219,14 @@ namespace YaNec.Engine
             r.PhiMax = bp;
 
             // tagli a 1 grado
-            r.AzCut = new double[360]; r.AzCutVert = new double[360]; r.AzCutHor = new double[360];
+            r.AzCut = new double[360]; r.AzCutVert = new double[360]; r.AzCutHor = new double[360]; r.AzCutRhcp = new double[360]; r.AzCutLhcp = new double[360];
             for (int k = 0; k < 360; k++)
             {
                 FarFieldPoint p = e.Gain(bt, k);
-                r.AzCut[k] = p.GainTotal; r.AzCutVert[k] = p.GainVert; r.AzCutHor[k] = p.GainHor;
+                r.AzCut[k] = p.GainTotal; r.AzCutVert[k] = p.GainVert; r.AzCutHor[k] = p.GainHor; r.AzCutRhcp[k] = p.GainRhcp; r.AzCutLhcp[k] = p.GainLhcp;
             }
             int nel = 361;   // elevazione nel piano verticale del massimo: theta da 0 a 180 sul lato phiMax e dall'altro lato
-            r.ElCut = new double[nel]; r.ElCutVert = new double[nel]; r.ElCutHor = new double[nel];
+            r.ElCut = new double[nel]; r.ElCutVert = new double[nel]; r.ElCutHor = new double[nel]; r.ElCutRhcp = new double[nel]; r.ElCutLhcp = new double[nel];
             for (int k = 0; k < nel; k++)
             {
                 // k = 0..180: elevazione da 0 (orizzonte avanti) a 180 (orizzonte dietro), passando per lo zenit;
@@ -233,9 +234,9 @@ namespace YaNec.Engine
                 double el = k <= 180 ? k : k - 360;    // gradi di elevazione "avvolta"
                 double th, ph;
                 ElevToThetaPhi(el, bp, out th, out ph);
-                if (gnd && th > 90) { r.ElCut[k] = r.ElCutVert[k] = r.ElCutHor[k] = -999.99; continue; }
+                if (gnd && th > 90) { r.ElCut[k] = r.ElCutVert[k] = r.ElCutHor[k] = r.ElCutRhcp[k] = r.ElCutLhcp[k] = -999.99; continue; }
                 FarFieldPoint p = e.Gain(th, ph);
-                r.ElCut[k] = p.GainTotal; r.ElCutVert[k] = p.GainVert; r.ElCutHor[k] = p.GainHor;
+                r.ElCut[k] = p.GainTotal; r.ElCutVert[k] = p.GainVert; r.ElCutHor[k] = p.GainHor; r.ElCutRhcp[k] = p.GainRhcp; r.ElCutLhcp[k] = p.GainLhcp;
             }
 
             // F/B e F/R all'elevazione del massimo

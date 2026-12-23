@@ -7647,3 +7647,21 @@ Ricerca fermata.	検索を停止しました。
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	給電をワイヤ {0}、セグメント {1} に移しました:中心で SWR {2}。ディスク上のファイルは変わっていません。残したい場合は保存してください。
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	給電点の検索:モデルが変わりました。検索をやり直してください。
 Cerca alimentazione annullata: il modello e' quello di prima.	給電点の検索を取り消しました:モデルは以前のものです。
+Totale + circolare destra + sinistra	合計 + 右旋 + 左旋円偏波
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	ダイアグラムの曲線:合計、または合計と垂直・水平成分、または右旋(RHCP)と左旋(LHCP)の円偏波成分(NEC と同じ)。config.ini に保存されます。
+Lineare in dB (30 dB)	dB でリニア(30 dB)
+Lineare in dB (20 dB)	dB でリニア(20 dB)
+dBi assoluti, logaritmica (come 4nec2)	絶対 dBi、対数(4nec2 と同じ)
+dBi assoluti, lineare	絶対 dBi、リニア
+Campo E/Emax	電界 E/Emax
+Potenza P/Pmax	電力 P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	ダイアグラムの目盛:ARRL 対数、または最大値を基準とした dB のリニア(40・30・20 dB)、絶対 dBi の対数(4nec2 と同じ)またはリニア、電界 E/Emax または電力 P/Pmax。PDF シートにも使われます。config.ini に保存されます。
+Piani sovrapposti (come 4nec2)	面を重ねる(4nec2 と同じ)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	方位ダイアグラムに垂直面も描きます(破線、前方の水平線を最大方向に合わせる)。4nec2 の 1 枚のダイアグラムと同じです。config.ini に保存されます。
+circolare destra (RHCP)	右旋円偏波(RHCP)
+circolare sinistra (LHCP)	左旋円偏波(LHCP)
+piano verticale	垂直面
+scala log, dBi assoluti (come 4nec2)	対数目盛、絶対 dBi(4nec2 と同じ)
+scala lineare, dBi assoluti ({0} dB)	リニア目盛、絶対 dBi({0} dB)
+campo E/Emax, lineare in ampiezza	電界 E/Emax、振幅でリニア
+potenza P/Pmax, lineare	電力 P/Pmax、リニア

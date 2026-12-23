@@ -280,6 +280,23 @@ namespace YaNec.Engine
                         esp ? "si" : "NO", ugualeGeo ? "si" : "NO", dmax, r0.Zin.Real, r0.Zin.Imaginary, ugualeZ ? "si" : "NO", fili, sp.Geometry.FindAll(q => q.Id == "GW" && Math.Abs(q.F3 - 2.5) < 1e-9).Count, sp.Loads.Count) });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Stack con GM: espansione e specchio", Pass = false, Detail = ex.Message }); }
+            // 1.12.0: scale dei diagrammi e polarizzazione circolare (turnstile: due dipoli incrociati alimentati a -90 gradi danno la destra verso +Z)
+            try { foreach (var t in ScalaPolare.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
+            catch (Exception ex) { res.Add(new Line { Name = "Scale dei diagrammi", Pass = false, Detail = ex.Message }); }
+            try
+            {
+                NecModel mt = NecModel.Parse("CM turnstile\nCE\nGW 1 21 -0.235 0 0 0.235 0 0 0.002\nGW 2 21 0 -0.235 0.02 0 0.235 0.02 0.002\nGE 0\nEX 0 1 11 0 1 0\nEX 0 2 11 0 0 -1\nFR 0 1 0 0 300 0\nEN\n");
+                var rt = Analysis.Run(mt, mt.BuildGeometry(), 300, 10.0, System.Threading.CancellationToken.None);
+                FarFieldPoint su = rt.Engine.Gain(0, 0), giu = rt.Engine.Gain(180, 0);
+                bool destra = Math.Abs(su.GainRhcp - su.GainTotal) < 0.5 && su.GainTotal - su.GainLhcp > 15 && su.Sense == 1;
+                bool sinistra = Math.Abs(giu.GainLhcp - giu.GainTotal) < 0.5 && giu.GainTotal - giu.GainRhcp > 15;
+                double somma = 10 * Math.Log10(Math.Pow(10, su.GainRhcp / 10) + Math.Pow(10, su.GainLhcp / 10));
+                bool conserva = Math.Abs(somma - su.GainTotal) < 0.01 && rt.AzCutRhcp != null && rt.ElCutLhcp != null;
+                res.Add(new Line { Name = "Polarizzazione circolare (RHCP/LHCP)", Pass = destra && sinistra && conserva,
+                    Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture, "turnstile verso +Z: totale {0:0.00}, destra {1:0.00}, sinistra {2:0.00} dBi (NEC: {3}); verso -Z: destra {4:0.00}, sinistra {5:0.00} dBi; destra + sinistra = totale {6}",
+                        su.GainTotal, su.GainRhcp, su.GainLhcp, su.Sense == 1 ? "destra" : su.Sense == 2 ? "sinistra" : "lineare", giu.GainRhcp, giu.GainLhcp, conserva ? "si" : "NO") });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Polarizzazione circolare (RHCP/LHCP)", Pass = false, Detail = ex.Message }); }
             // 1.10.4: ricerca nel manuale (sinonimi, radici, parole inglesi, manuale vero in data/manuale)
             try { foreach (var t in RicercaManuale.Prove(System.IO.Path.Combine(AppPaths.DataDir, "manuale"))) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Ricerca nel manuale", Pass = false, Detail = ex.Message }); }

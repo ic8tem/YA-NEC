@@ -7647,3 +7647,21 @@ Ricerca fermata.	Søk stoppet.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Mating flyttet til tråd {0}, segment {1}: SWR {2} i midten. Filen på disken er ikke endret: lagre den hvis du vil beholde den.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Finn matepunkt: modellen er endret, gjenta søket.
 Cerca alimentazione annullata: il modello e' quello di prima.	Finn matepunkt angret: modellen er den forrige.
+Totale + circolare destra + sinistra	Total + høyre- + venstresirkulær
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagramkurver: total, eller total med vertikal og horisontal komponent, eller med høyre- (RHCP) og venstresirkulær (LHCP) komponent, som i NEC. Lagres i config.ini.
+Lineare in dB (30 dB)	Lineær i dB (30 dB)
+Lineare in dB (20 dB)	Lineær i dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolutte dBi, logaritmisk (som 4nec2)
+dBi assoluti, lineare	Absolutte dBi, lineær
+Campo E/Emax	Felt E/Emax
+Potenza P/Pmax	Effekt P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagramskala: logaritmisk ARRL eller lineær i dB i forhold til maksimum (40, 30 eller 20 dB), absolutte dBi logaritmisk (som 4nec2) eller lineær, felt E/Emax eller effekt P/Pmax. Gjelder også PDF-arket. Lagres i config.ini.
+Piani sovrapposti (come 4nec2)	Overlagrede plan (som 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Asimutdiagrammet viser også det vertikale planet (stiplet, med den fremre horisonten i retning av maksimum), som enkeltdiagrammet i 4nec2. Lagres i config.ini.
+circolare destra (RHCP)	høyresirkulær (RHCP)
+circolare sinistra (LHCP)	venstresirkulær (LHCP)
+piano verticale	vertikalt plan
+scala log, dBi assoluti (come 4nec2)	log-skala, absolutte dBi (som 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineær skala, absolutte dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	felt E/Emax, lineær i amplitude
+potenza P/Pmax, lineare	effekt P/Pmax, lineær

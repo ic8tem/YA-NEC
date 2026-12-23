@@ -7647,3 +7647,21 @@ Ricerca fermata.	החיפוש נעצר.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	ההזנה הועברה לחוט {0}, מקטע {1}: יחס {2} במרכז. הקובץ בדיסק לא השתנה: שמרו אותו אם תרצו לשמור.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	חיפוש הזנה: המודל השתנה, חזרו על החיפוש.
 Cerca alimentazione annullata: il modello e' quello di prima.	חיפוש ההזנה בוטל: המודל הוא הקודם.
+Totale + circolare destra + sinistra	כולל + מעגלי ימני + שמאלי
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	עקומות הדיאגרמות: הכולל, או הכולל עם הרכיב האנכי והאופקי, או עם הרכיב המעגלי הימני (RHCP) והשמאלי (LHCP), כמו ב-NEC. נשמר ב-config.ini.
+Lineare in dB (30 dB)	ליניארי ב-dB (30 dB)
+Lineare in dB (20 dB)	ליניארי ב-dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi מוחלטים, לוגריתמי (כמו 4nec2)
+dBi assoluti, lineare	dBi מוחלטים, ליניארי
+Campo E/Emax	שדה E/Emax
+Potenza P/Pmax	הספק P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	סולם הדיאגרמות: לוגריתמי ARRL או ליניארי ב-dB ביחס למקסימום (40, 30 או 20 dB), dBi מוחלטים בסולם לוגריתמי (כמו 4nec2) או ליניארי, שדה E/Emax או הספק P/Pmax. חל גם על גיליון ה-PDF. נשמר ב-config.ini.
+Piani sovrapposti (come 4nec2)	מישורים חופפים (כמו 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	בדיאגרמת האזימוט מצויר גם המישור האנכי (מקווקו, עם האופק הקדמי בכיוון המקסימום), כמו הדיאגרמה היחידה של 4nec2. נשמר ב-config.ini.
+circolare destra (RHCP)	מעגלי ימני (RHCP)
+circolare sinistra (LHCP)	מעגלי שמאלי (LHCP)
+piano verticale	מישור אנכי
+scala log, dBi assoluti (come 4nec2)	סולם לוג, dBi מוחלטים (כמו 4nec2)
+scala lineare, dBi assoluti ({0} dB)	סולם ליניארי, dBi מוחלטים ({0} dB)
+campo E/Emax, lineare in ampiezza	שדה E/Emax, ליניארי באמפליטודה
+potenza P/Pmax, lineare	הספק P/Pmax, ליניארי

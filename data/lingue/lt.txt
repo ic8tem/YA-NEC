@@ -7647,3 +7647,21 @@ Ricerca fermata.	Paieška sustabdyta.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Maitinimas perkeltas į laidą {0}, segmentą {1}: SWR {2} viduryje. Failas diske nepasikeitė: išsaugokite, jei norite jį išlaikyti.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Ieškoti maitinimo taško: modelis pasikeitė, pakartokite paiešką.
 Cerca alimentazione annullata: il modello e' quello di prima.	Ieškoti maitinimo taško atšaukta: modelis ankstesnis.
+Totale + circolare destra + sinistra	Bendra + dešininė ir kairinė apskritiminė
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagramų kreivės: bendra, arba bendra su vertikalia ir horizontalia dedamąja, arba su dešinine (RHCP) ir kairine (LHCP) apskritimine dedamąja, kaip NEC. Išsaugoma config.ini.
+Lineare in dB (30 dB)	Tiesinė dB (30 dB)
+Lineare in dB (20 dB)	Tiesinė dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absoliutūs dBi, logaritminė (kaip 4nec2)
+dBi assoluti, lineare	Absoliutūs dBi, tiesinė
+Campo E/Emax	Laukas E/Emax
+Potenza P/Pmax	Galia P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagramų skalė: logaritminė ARRL arba tiesinė dB maksimumo atžvilgiu (40, 30 ar 20 dB), absoliutūs dBi logaritminėje (kaip 4nec2) ar tiesinėje skalėje, laukas E/Emax ar galia P/Pmax. Galioja ir PDF lapui. Išsaugoma config.ini.
+Piani sovrapposti (come 4nec2)	Sutapdintos plokštumos (kaip 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Azimuto diagramoje braižoma ir vertikali plokštuma (punktyru, su priekiniu horizontu maksimumo kryptimi), kaip vienintelė 4nec2 diagrama. Išsaugoma config.ini.
+circolare destra (RHCP)	dešininė apskritiminė (RHCP)
+circolare sinistra (LHCP)	kairinė apskritiminė (LHCP)
+piano verticale	vertikali plokštuma
+scala log, dBi assoluti (come 4nec2)	log skalė, absoliutūs dBi (kaip 4nec2)
+scala lineare, dBi assoluti ({0} dB)	tiesinė skalė, absoliutūs dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	laukas E/Emax, tiesinis amplitude
+potenza P/Pmax, lineare	galia P/Pmax, tiesinė

@@ -7647,3 +7647,21 @@ Ricerca fermata.	Zoeken gestopt.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Voeding verplaatst naar draad {0}, segment {1}: SWR {2} in het midden. Het bestand op schijf is niet veranderd: sla het op als u het wilt houden.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Voedingspunt zoeken: het model is veranderd, herhaal het zoeken.
 Cerca alimentazione annullata: il modello e' quello di prima.	Voedingspunt zoeken ongedaan gemaakt: het model is het vorige.
+Totale + circolare destra + sinistra	Totaal + rechts- + linkscirculair
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagramcurven: het totaal, of het totaal met de verticale en horizontale component, of met de rechts- (RHCP) en linkscirculaire (LHCP) component, zoals in NEC. Opgeslagen in config.ini.
+Lineare in dB (30 dB)	Lineair in dB (30 dB)
+Lineare in dB (20 dB)	Lineair in dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolute dBi, logaritmisch (zoals 4nec2)
+dBi assoluti, lineare	Absolute dBi, lineair
+Campo E/Emax	Veld E/Emax
+Potenza P/Pmax	Vermogen P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagramschaal: logaritmisch ARRL of lineair in dB t.o.v. het maximum (40, 30 of 20 dB), absolute dBi logaritmisch (zoals 4nec2) of lineair, veld E/Emax of vermogen P/Pmax. Geldt ook voor het PDF-blad. Opgeslagen in config.ini.
+Piani sovrapposti (come 4nec2)	Overlappende vlakken (zoals 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	In het azimutdiagram wordt ook het verticale vlak getekend (gestreept, met de voorste horizon in de richting van het maximum), zoals het enkele diagram van 4nec2. Opgeslagen in config.ini.
+circolare destra (RHCP)	rechtscirculair (RHCP)
+circolare sinistra (LHCP)	linkscirculair (LHCP)
+piano verticale	verticaal vlak
+scala log, dBi assoluti (come 4nec2)	log-schaal, absolute dBi (zoals 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineaire schaal, absolute dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	veld E/Emax, lineair in amplitude
+potenza P/Pmax, lineare	vermogen P/Pmax, lineair

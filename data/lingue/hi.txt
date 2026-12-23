@@ -7647,3 +7647,21 @@ Ricerca fermata.	खोज रोकी गई।
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	फ़ीड तार {0}, सेगमेंट {1} पर ले जाया गया: केंद्र पर SWR {2}। डिस्क पर फ़ाइल नहीं बदली: रखना हो तो सहेजें।
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	फ़ीड पॉइंट खोज: मॉडल बदल गया है, खोज दोहराएँ।
 Cerca alimentazione annullata: il modello e' quello di prima.	फ़ीड पॉइंट खोज पूर्ववत: मॉडल पिछला है।
+Totale + circolare destra + sinistra	कुल + दाएँ + बाएँ वृत्तीय
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	आरेख वक्र: कुल, या कुल के साथ ऊर्ध्वाधर और क्षैतिज घटक, या दाएँ (RHCP) और बाएँ (LHCP) वृत्तीय घटक, जैसे NEC में। config.ini में सहेजा जाता है।
+Lineare in dB (30 dB)	dB में रैखिक (30 dB)
+Lineare in dB (20 dB)	dB में रैखिक (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	निरपेक्ष dBi, लघुगणकीय (4nec2 जैसा)
+dBi assoluti, lineare	निरपेक्ष dBi, रैखिक
+Campo E/Emax	क्षेत्र E/Emax
+Potenza P/Pmax	शक्ति P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	आरेख पैमाना: ARRL लघुगणकीय या अधिकतम के सापेक्ष dB में रैखिक (40, 30 या 20 dB), लघुगणकीय (4nec2 जैसा) या रैखिक पैमाने पर निरपेक्ष dBi, क्षेत्र E/Emax या शक्ति P/Pmax। PDF शीट पर भी लागू। config.ini में सहेजा जाता है।
+Piani sovrapposti (come 4nec2)	परतें मिलाकर (4nec2 जैसा)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	दिगंश आरेख में ऊर्ध्वाधर तल भी खींचा जाता है (धराशायी, आगे का क्षितिज अधिकतम की दिशा में), 4nec2 के एकल आरेख जैसा। config.ini में सहेजा जाता है।
+circolare destra (RHCP)	दायाँ वृत्तीय (RHCP)
+circolare sinistra (LHCP)	बायाँ वृत्तीय (LHCP)
+piano verticale	ऊर्ध्वाधर तल
+scala log, dBi assoluti (come 4nec2)	लॉग पैमाना, निरपेक्ष dBi (4nec2 जैसा)
+scala lineare, dBi assoluti ({0} dB)	रैखिक पैमाना, निरपेक्ष dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	क्षेत्र E/Emax, आयाम में रैखिक
+potenza P/Pmax, lineare	शक्ति P/Pmax, रैखिक

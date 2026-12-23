@@ -452,6 +452,15 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.12.0
+- 23/12/2026 23:15, IC8TEM («si procedi con 1.12»), bozzetto delle scale approvato il 22/12/2026 («le varie tipologie di diagramma devono essere utilizzabili tutte, quindi vanno nelle opzioni, ed aggiunte» → «bozzetto approvato»):
+  - Engine/ScalaPolare.cs: una sola regola per raggio, anelli e scritta delle scale (ARRL, lineare 40/30/20 dB, dBi assoluti log e lineare, campo E/Emax, potenza P/Pmax), con prove nell'autotest;
+  - PolarPlot: proprieta' Scala (ArrlScale e LinRange restano per i diagrammi dei calcolatori); con i dBi assoluti i cursori leggono dBi;
+  - Diagrammi: scelta della scala con 8 voci, tracce «Totale + circolare destra + sinistra», casella «Piani sovrapposti (come 4nec2)»; salvate in config.ini (diagrammi_scala, diagrammi_pol, diagrammi_sovrapponi); Scheda PDF con la stessa scala;
+  - polarizzazione circolare: FarFieldPoint.GainRhcp/GainLhcp dai campi complessi gia' calcolati da Ffld (E_R = (Eth + j Eph)/sqrt2, E_L = (Eth - j Eph)/sqrt2, convenzione di rdpat), tagli AzCutRhcp/Lhcp ed ElCutRhcp/Lhcp in Analysis; nessun cambiamento ai risultati esistenti;
+  - autotest «Scale dei diagrammi» e «Polarizzazione circolare (RHCP/LHCP)» (turnstile a -90 gradi: destra verso +Z, sinistra verso -Z, destra + sinistra = totale);
+  - 18 voci nuove in 37 lingue (anche lo sloveno).
+
 ## 1.11.7
 - 23/12/2026, segnalazione di Massimo I5MZY girata da IC8TEM (file 2x6EL_I5MZY_144MHz.NEC: seconda Yagi fatta con «GM 100 1 0 0 0 -0.52 0 2.5», sorgenti a 90 gradi; «se faccio specchio con YA NEC me raddoppia solo una e la mette sullo stesso piano»):
   - TrasformaGeometria.EspandiSimmetrie: prima di specchio, copia, sposta, ruota e scala le copie delle schede GM (anche ITS, NRPT 0 = spostamento) e GX diventano fili GW, con la stessa matrice e gli stessi tag del motore (101-106 nell'esempio), se prima ci sono solo fili GW; prima Copia e Applica vedevano solo i GW scritti e lo specchio copiava la sola Yagi di base, mentre la GM restava in mezzo;

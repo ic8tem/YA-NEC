@@ -7647,3 +7647,21 @@ Ricerca fermata.	توقف البحث.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	نُقلت التغذية إلى السلك {0}، المقطع {1}: النسبة {2} في المنتصف. الملف على القرص لم يتغير: احفظه إذا أردت الإبقاء عليه.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	البحث عن التغذية: تغيّر النموذج، أعد البحث.
 Cerca alimentazione annullata: il modello e' quello di prima.	تم التراجع عن البحث عن التغذية: النموذج هو السابق.
+Totale + circolare destra + sinistra	الكلي + الدائري الأيمن + الأيسر
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	منحنيات المخططات: الكلي، أو الكلي مع المركبتين الرأسية والأفقية، أو مع المركبتين الدائريتين اليمنى (RHCP) واليسرى (LHCP)، كما في NEC. يُحفظ في config.ini.
+Lineare in dB (30 dB)	خطي بالديسيبل (30 dB)
+Lineare in dB (20 dB)	خطي بالديسيبل (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi مطلقة، لوغاريتمي (مثل 4nec2)
+dBi assoluti, lineare	dBi مطلقة، خطي
+Campo E/Emax	المجال E/Emax
+Potenza P/Pmax	القدرة P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	مقياس المخططات: لوغاريتمي ARRL أو خطي بالديسيبل نسبةً إلى الأقصى (40 أو 30 أو 20 dB)، dBi مطلقة بمقياس لوغاريتمي (مثل 4nec2) أو خطي، المجال E/Emax أو القدرة P/Pmax. يسري أيضًا على ورقة PDF. يُحفظ في config.ini.
+Piani sovrapposti (come 4nec2)	مستويات متراكبة (مثل 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	يُرسم في مخطط السمت أيضًا المستوى الرأسي (متقطعًا، والأفق الأمامي في اتجاه الأقصى)، مثل المخطط الوحيد في 4nec2. يُحفظ في config.ini.
+circolare destra (RHCP)	دائري أيمن (RHCP)
+circolare sinistra (LHCP)	دائري أيسر (LHCP)
+piano verticale	المستوى الرأسي
+scala log, dBi assoluti (come 4nec2)	مقياس لوغاريتمي، dBi مطلقة (مثل 4nec2)
+scala lineare, dBi assoluti ({0} dB)	مقياس خطي، dBi مطلقة ({0} dB)
+campo E/Emax, lineare in ampiezza	المجال E/Emax، خطي في السعة
+potenza P/Pmax, lineare	القدرة P/Pmax، خطية

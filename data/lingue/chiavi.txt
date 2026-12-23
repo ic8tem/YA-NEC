@@ -7879,3 +7879,21 @@ Ricerca fermata.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.
 Cerca alimentazione annullata: il modello e' quello di prima.
+Totale + circolare destra + sinistra
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.
+Lineare in dB (30 dB)
+Lineare in dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)
+dBi assoluti, lineare
+Campo E/Emax
+Potenza P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.
+Piani sovrapposti (come 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.
+circolare destra (RHCP)
+circolare sinistra (LHCP)
+piano verticale
+scala log, dBi assoluti (come 4nec2)
+scala lineare, dBi assoluti ({0} dB)
+campo E/Emax, lineare in ampiezza
+potenza P/Pmax, lineare

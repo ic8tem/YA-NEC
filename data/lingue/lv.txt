@@ -7647,3 +7647,21 @@ Ricerca fermata.	Meklēšana apturēta.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Barošana pārvietota uz vadu {0}, segmentu {1}: SWR {2} vidū. Fails diskā nav mainījies: saglabājiet to, ja vēlaties to paturēt.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Meklēt barošanas punktu: modelis ir mainījies, atkārtojiet meklēšanu.
 Cerca alimentazione annullata: il modello e' quello di prima.	Meklēt barošanas punktu atsaukts: modelis ir iepriekšējais.
+Totale + circolare destra + sinistra	Kopā + labā un kreisā riņķveida
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Diagrammu līknes: kopējā, vai kopējā ar vertikālo un horizontālo komponenti, vai ar labo (RHCP) un kreiso (LHCP) riņķveida komponenti, kā NEC. Saglabā config.ini.
+Lineare in dB (30 dB)	Lineāra dB (30 dB)
+Lineare in dB (20 dB)	Lineāra dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolūtie dBi, logaritmiska (kā 4nec2)
+dBi assoluti, lineare	Absolūtie dBi, lineāra
+Campo E/Emax	Lauks E/Emax
+Potenza P/Pmax	Jauda P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Diagrammu skala: logaritmiska ARRL vai lineāra dB attiecībā pret maksimumu (40, 30 vai 20 dB), absolūtie dBi logaritmiskā (kā 4nec2) vai lineārā skalā, lauks E/Emax vai jauda P/Pmax. Attiecas arī uz PDF lapu. Saglabā config.ini.
+Piani sovrapposti (come 4nec2)	Pārklātas plaknes (kā 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Azimuta diagrammā zīmē arī vertikālo plakni (pārtraukti, ar priekšējo horizontu maksimuma virzienā), kā vienīgo 4nec2 diagrammu. Saglabā config.ini.
+circolare destra (RHCP)	labā riņķveida (RHCP)
+circolare sinistra (LHCP)	kreisā riņķveida (LHCP)
+piano verticale	vertikālā plakne
+scala log, dBi assoluti (come 4nec2)	log skala, absolūtie dBi (kā 4nec2)
+scala lineare, dBi assoluti ({0} dB)	lineāra skala, absolūtie dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	lauks E/Emax, lineārs amplitūdā
+potenza P/Pmax, lineare	jauda P/Pmax, lineāra

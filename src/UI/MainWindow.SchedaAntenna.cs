@@ -541,7 +541,7 @@ namespace YaNec
             using (var p = SchedaPdf.P(8, false, false, 0xFF5D6862)) c.DrawText("pallino rosso: sorgente nel file" + (sa != null && sa.Serie.Count > 1 ? " · colori: " + string.Join(", ", sa.Serie.Select((s, i) => s.Nome)) : ""), r.Left + 4, r.Bottom - 4, p);
         }
 
-        /// <summary>Due diagrammi polari (azimut ed elevazione) normalizzati al massimo, scala 40 dB, con l'apertura a -3 dB.
+        /// <summary>Due diagrammi polari (azimut ed elevazione) con la scala scelta nei Diagrammi (1.12.0; prima lineare 40 dB), con l'apertura a -3 dB.
         /// Piano E e piano H secondo l'orientamento degli elementi (H: azimut = E; V: elevazione = E).</summary>
         static void Polari(SKCanvas c, SKRect r, RunResult rr, string titolo, double angSerie, uint col)
         {
@@ -554,7 +554,9 @@ namespace YaNec
                 float cx = r.Left + r.Width / 4 + q * r.Width / 2, cy = r.Top + 22 + rad;
                 using (var pg = new SKPaint { Color = new SKColor(0xFFD3D1C7), Style = SKPaintStyle.Stroke, StrokeWidth = 0.6f, IsAntialias = true })
                 {
-                    foreach (double db in new[] { 0.0, -3, -10, -20, -30 }) c.DrawCircle(cx, cy, rad * (float)((40 + db) / 40), pg);
+                    // 1.12.0: la scala scelta nei Diagrammi (prima sempre lineare a 40 dB)
+                    foreach (KeyValuePair<double, string> an in ScalaPolare.Anelli(scalaDiag, rr.GmaxDbi, scalaDiagAmp))
+                        c.DrawCircle(cx, cy, rad * (float)ScalaPolare.Rho(scalaDiag, ScalaPolare.Esterno(scalaDiag, rr.GmaxDbi) - an.Key, rr.GmaxDbi, scalaDiagAmp), pg);
                     for (int a = 0; a < 360; a += 30) c.DrawLine(cx, cy, cx + rad * (float)Math.Sin(a * Math.PI / 180), cy - rad * (float)Math.Cos(a * Math.PI / 180), pg);
                 }
                 double[] d = q == 0 ? rr.AzCut : rr.ElCut;
@@ -566,7 +568,7 @@ namespace YaNec
                     {
                         double g = d[k];
                         if (g < -900) { primo = true; continue; }
-                        double rho = Math.Max(0, (g - rr.GmaxDbi + 40) / 40);
+                        double rho = ScalaPolare.Rho(scalaDiag, g, rr.GmaxDbi, scalaDiagAmp);
                         double ang = q == 0 ? (k - rr.PhiMax) * Math.PI / 180 : (90 - (k <= 180 ? k : k - 360)) * Math.PI / 180;   // avanti in alto (azimut), avanti a destra (elevazione)
                         float x = cx + rad * (float)(rho * Math.Sin(ang)), y = cy - rad * (float)(rho * Math.Cos(ang));
                         if (primo) { path.MoveTo(x, y); primo = false; } else path.LineTo(x, y);
@@ -576,8 +578,17 @@ namespace YaNec
                 }
                 double hp = q == 0 ? rr.HpbwAz : rr.HpbwEl;
                 using (var p = SchedaPdf.P(8.5f, true, false, 0xFF3A4440)) c.DrawText(q == 0 ? tAz : tEl, cx - rad, r.Top + 22 + 2 * rad + 12, p);
-                using (var p = SchedaPdf.P(8.5f, false, false, 0xFF5D6862)) c.DrawText("−3 dB: " + (hp > 0 && hp < 360 ? hp.ToString("0.0", CultureInfo.CurrentCulture) + "°" : "—") + " · anelli 0, −3, −10, −20, −30 dB", cx - rad, r.Top + 22 + 2 * rad + 24, p);
+                using (var p = SchedaPdf.P(8.5f, false, false, 0xFF5D6862)) c.DrawText("−3 dB: " + (hp > 0 && hp < 360 ? hp.ToString("0.0", CultureInfo.CurrentCulture) + "°" : "—") + " · " + TestoAnelli(rr.GmaxDbi), cx - rad, r.Top + 22 + 2 * rad + 24, p);
             }
+        }
+
+        /// <summary>1.12.0: scritta degli anelli della Scheda PDF secondo la scala dei Diagrammi.</summary>
+        static string TestoAnelli(double gmax)
+        {
+            List<string> v = new List<string>();
+            foreach (KeyValuePair<double, string> an in ScalaPolare.Anelli(scalaDiag, gmax, scalaDiagAmp)) v.Add(an.Value.Replace("-", "−"));
+            string unita = ScalaPolare.Assoluta(scalaDiag) ? " dBi" : scalaDiag == ScalaPolare.Campo ? " E/Emax" : scalaDiag == ScalaPolare.Potenza ? " P/Pmax" : " dB";
+            return "anelli " + string.Join(", ", v) + unita;
         }
 
         /// <summary>Stack: dal modello (copie uguali) o dalla distanza proposta in Rumore/GT/Stack; vista di fronte con le quote.</summary>

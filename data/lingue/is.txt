@@ -7647,3 +7647,21 @@ Ricerca fermata.	Leit stöðvuð.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Fæðing færð á vír {0}, bút {1}: SWR {2} í miðju. Skráin á diskinum hefur ekki breyst: vistaðu hana ef þú vilt halda henni.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Finna fæðipunkt: líkanið hefur breyst, endurtaktu leitina.
 Cerca alimentazione annullata: il modello e' quello di prima.	Finna fæðipunkt afturkallað: líkanið er það fyrra.
+Totale + circolare destra + sinistra	Heild + hægri- + vinstrihringskautun
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Ferlar grafanna: heildin, eða heildin með lóðréttum og láréttum þætti, eða með hægri (RHCP) og vinstri (LHCP) hringskautunarþætti, eins og í NEC. Vistað í config.ini.
+Lineare in dB (30 dB)	Línulegt í dB (30 dB)
+Lineare in dB (20 dB)	Línulegt í dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Algild dBi, lógaritmískt (eins og 4nec2)
+dBi assoluti, lineare	Algild dBi, línulegt
+Campo E/Emax	Svið E/Emax
+Potenza P/Pmax	Afl P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Kvarði grafanna: lógaritmískur ARRL eða línulegur í dB miðað við hámark (40, 30 eða 20 dB), algild dBi á lógaritmískum (eins og 4nec2) eða línulegum kvarða, svið E/Emax eða afl P/Pmax. Gildir einnig um PDF-blaðið. Vistað í config.ini.
+Piani sovrapposti (come 4nec2)	Lög sett saman (eins og 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Í stefnugrafinu er einnig teiknað lóðrétta planið (strikað, með fremri sjóndeildarhring í stefnu hámarks), eins og eina graf 4nec2. Vistað í config.ini.
+circolare destra (RHCP)	hægri hringskautun (RHCP)
+circolare sinistra (LHCP)	vinstri hringskautun (LHCP)
+piano verticale	lóðrétt plan
+scala log, dBi assoluti (come 4nec2)	lógaritmískur kvarði, algild dBi (eins og 4nec2)
+scala lineare, dBi assoluti ({0} dB)	línulegur kvarði, algild dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	svið E/Emax, línulegt í útslagi
+potenza P/Pmax, lineare	afl P/Pmax, línulegt

@@ -7647,3 +7647,21 @@ Ricerca fermata.	Itinigil ang paghahanap.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Inilipat ang feed sa wire {0}, segment {1}: SWR {2} sa gitna. Hindi nagbago ang file sa disk: i-save ito kung gusto mong itago.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Hanapin ang feed point: nagbago ang modelo, ulitin ang paghahanap.
 Cerca alimentazione annullata: il modello e' quello di prima.	Hanapin ang feed point na-undo: ang modelo ay ang nauna.
+Totale + circolare destra + sinistra	Kabuuan + pakanan at pakaliwang sirkular
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Mga kurba ng diagram: ang kabuuan, o ang kabuuan kasama ang patayo at pahalang na bahagi, o kasama ang pakanan (RHCP) at pakaliwang (LHCP) sirkular na bahagi, gaya ng sa NEC. Naka-save sa config.ini.
+Lineare in dB (30 dB)	Linear sa dB (30 dB)
+Lineare in dB (20 dB)	Linear sa dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Absolutong dBi, logarithmic (gaya ng 4nec2)
+dBi assoluti, lineare	Absolutong dBi, linear
+Campo E/Emax	Field E/Emax
+Potenza P/Pmax	Power P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Iskala ng diagram: logarithmic ARRL o linear sa dB kaugnay ng pinakamataas (40, 30 o 20 dB), absolutong dBi sa logarithmic (gaya ng 4nec2) o linear na iskala, field E/Emax o power P/Pmax. Para rin sa PDF sheet. Naka-save sa config.ini.
+Piani sovrapposti (come 4nec2)	Magkapatong na plano (gaya ng 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Iginuguhit din sa diagram ng azimuth ang patayong plano (putol-putol, na ang harapang abot-tanaw ay nasa direksyon ng pinakamataas), gaya ng iisang diagram ng 4nec2. Naka-save sa config.ini.
+circolare destra (RHCP)	pakanang sirkular (RHCP)
+circolare sinistra (LHCP)	pakaliwang sirkular (LHCP)
+piano verticale	patayong plano
+scala log, dBi assoluti (come 4nec2)	log na iskala, absolutong dBi (gaya ng 4nec2)
+scala lineare, dBi assoluti ({0} dB)	linear na iskala, absolutong dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	field E/Emax, linear sa amplitude
+potenza P/Pmax, lineare	power P/Pmax, linear

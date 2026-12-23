@@ -7647,3 +7647,21 @@ Ricerca fermata.	Pencarian dihentikan.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Catuan dipindah ke kawat {0}, segmen {1}: SWR {2} di tengah. Berkas di disk tidak berubah: simpan jika ingin menyimpannya.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Cari titik catu: model telah berubah, ulangi pencarian.
 Cerca alimentazione annullata: il modello e' quello di prima.	Cari titik catu dibatalkan: model adalah yang sebelumnya.
+Totale + circolare destra + sinistra	Total + sirkular kanan + kiri
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Kurva diagram: total, atau total dengan komponen vertikal dan horizontal, atau dengan komponen sirkular kanan (RHCP) dan kiri (LHCP), seperti di NEC. Disimpan di config.ini.
+Lineare in dB (30 dB)	Linear dalam dB (30 dB)
+Lineare in dB (20 dB)	Linear dalam dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	dBi absolut, logaritmik (seperti 4nec2)
+dBi assoluti, lineare	dBi absolut, linear
+Campo E/Emax	Medan E/Emax
+Potenza P/Pmax	Daya P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Skala diagram: logaritmik ARRL atau linear dalam dB relatif terhadap maksimum (40, 30 atau 20 dB), dBi absolut pada skala logaritmik (seperti 4nec2) atau linear, medan E/Emax atau daya P/Pmax. Berlaku juga untuk lembar PDF. Disimpan di config.ini.
+Piani sovrapposti (come 4nec2)	Bidang ditumpuk (seperti 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Diagram azimut juga menggambar bidang vertikal (putus-putus, dengan cakrawala depan ke arah maksimum), seperti diagram tunggal 4nec2. Disimpan di config.ini.
+circolare destra (RHCP)	sirkular kanan (RHCP)
+circolare sinistra (LHCP)	sirkular kiri (LHCP)
+piano verticale	bidang vertikal
+scala log, dBi assoluti (come 4nec2)	skala log, dBi absolut (seperti 4nec2)
+scala lineare, dBi assoluti ({0} dB)	skala linear, dBi absolut ({0} dB)
+campo E/Emax, lineare in ampiezza	medan E/Emax, linear dalam amplitudo
+potenza P/Pmax, lineare	daya P/Pmax, linear

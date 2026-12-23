@@ -7647,3 +7647,21 @@ Ricerca fermata.	Wyszukiwanie zatrzymane.
 Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Zasilanie przeniesione na drut {0}, segment {1}: WFS {2} w środku. Plik na dysku się nie zmienił: zapisz go, jeśli chcesz go zachować.
 Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Szukaj punktu zasilania: model się zmienił, powtórz wyszukiwanie.
 Cerca alimentazione annullata: il modello e' quello di prima.	Szukaj punktu zasilania cofnięte: model jest poprzedni.
+Totale + circolare destra + sinistra	Całkowita + kołowa prawo- + lewoskrętna
+Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.	Krzywe charakterystyk: całkowita, albo całkowita ze składową pionową i poziomą, albo ze składową kołową prawoskrętną (RHCP) i lewoskrętną (LHCP), jak w NEC. Zapisywane w config.ini.
+Lineare in dB (30 dB)	Liniowa w dB (30 dB)
+Lineare in dB (20 dB)	Liniowa w dB (20 dB)
+dBi assoluti, logaritmica (come 4nec2)	Bezwzględne dBi, logarytmiczna (jak 4nec2)
+dBi assoluti, lineare	Bezwzględne dBi, liniowa
+Campo E/Emax	Pole E/Emax
+Potenza P/Pmax	Moc P/Pmax
+Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.	Skala charakterystyk: logarytmiczna ARRL lub liniowa w dB względem maksimum (40, 30 lub 20 dB), bezwzględne dBi w skali logarytmicznej (jak 4nec2) lub liniowej, pole E/Emax lub moc P/Pmax. Dotyczy też karty PDF. Zapisywane w config.ini.
+Piani sovrapposti (come 4nec2)	Nałożone płaszczyzny (jak 4nec2)
+Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.	Na charakterystyce azymutalnej rysowana jest też płaszczyzna pionowa (przerywana, z przednim horyzontem w kierunku maksimum), jak pojedyncza charakterystyka 4nec2. Zapisywane w config.ini.
+circolare destra (RHCP)	kołowa prawoskrętna (RHCP)
+circolare sinistra (LHCP)	kołowa lewoskrętna (LHCP)
+piano verticale	płaszczyzna pionowa
+scala log, dBi assoluti (come 4nec2)	skala log, bezwzględne dBi (jak 4nec2)
+scala lineare, dBi assoluti ({0} dB)	skala liniowa, bezwzględne dBi ({0} dB)
+campo E/Emax, lineare in ampiezza	pole E/Emax, liniowo w amplitudzie
+potenza P/Pmax, lineare	moc P/Pmax, liniowo
