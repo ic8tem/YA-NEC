@@ -452,6 +452,11 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.5
+- 23/12/2026, IC8TEM («non consideri i lobi delle armoniche per antenne che possono essere multibanda» → «Correggi entrambe»):
+  - Esporta per YA-PROP: nella finestra del nome si scelgono le bande; EsportaYaProp.Calcola rifa' il modello su ciascuna (segmenti infittiti solo se oltre lambda/10), un file per banda con phi_nec e ros; azimut zero comune, dal massimo ad angoli bassi (AzimutZero);
+  - prova: dipolo dei 40 m con 11 segmenti contro 101 segmenti, massimo e direzione uguali entro 0,1 dB da 160 a 10 m; nessun risultato del motore cambia.
+
 ## 1.11.4
 - 22/12/2026, segnalazioni di Andrea IU4XCX (ex IK4WMG) girate da IC8TEM (ringraziamento nei Crediti, IC8TEM 22/12/2026 13:03):
   - terreno: con «GN 2 0 0 0 20 0.03» nel file, dopo aver scelto un terreno tipico la voce «Dal modello» non tornava piu' al terreno del file e lo rimetteva a GN 0. Ora NecModel.GroundDalFile tiene la scheda GN letta e «Dal modello» la rimette com'era (anche GN 2); (miglioria di Claude) se il file era a Sommerfeld anche i terreni tipici e il personalizzato restano a Sommerfeld, altrimenti vale Impostazioni > Terreno;
