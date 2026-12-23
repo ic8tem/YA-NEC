@@ -735,17 +735,17 @@ namespace YaNec
             cmbPol = new ComboBox { ItemsSource = new[] { "Totale", "Totale + verticale + orizzontale", "Totale + circolare destra + sinistra" }, Width = 260, Margin = new Thickness(4, 0) };
             cmbPol.SelectedIndex = Math.Max(0, Math.Min(2, (int)cfg.GetD("diagrammi_pol", 0)));
             ToolTip.SetTip(cmbPol, "Tracce dei diagrammi: il totale, oppure il totale con le componenti verticale e orizzontale, oppure con le componenti circolari destra (RHCP) e sinistra (LHCP), come nel NEC. Si salva in config.ini.");
-            cmbPol.SelectionChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_pol", cmbPol.SelectedIndex.ToString(CI)); cfg.Save(); ShowPatterns(); } };
+            cmbPol.SelectionChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_pol", cmbPol.SelectedIndex.ToString(CI)); ShowPatterns(); } };
             bar.Children.Add(cmbPol);
             bar.Children.Add(Lbl("Scala"));
             cmbScale = new ComboBox { ItemsSource = ScalaPolare.Voci, Width = 250, Margin = new Thickness(4, 0) };
             cmbScale.SelectedIndex = Math.Max(0, Math.Min(ScalaPolare.Voci.Length - 1, (int)cfg.GetD("diagrammi_scala", 0)));
             ToolTip.SetTip(cmbScale, "Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.");
-            cmbScale.SelectionChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_scala", cmbScale.SelectedIndex.ToString(CI)); cfg.Save(); ShowPatterns(); } };
+            cmbScale.SelectionChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_scala", cmbScale.SelectedIndex.ToString(CI)); ShowPatterns(); } };
             bar.Children.Add(cmbScale);
             chkSovrapponi = new CheckBox { Content = "Piani sovrapposti (come 4nec2)", IsChecked = cfg.Get("diagrammi_sovrapponi", "0") == "1", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
             ToolTip.SetTip(chkSovrapponi, "Nel diagramma dell'azimut si disegna anche il piano verticale (tratteggiato, con l'orizzonte avanti nella direzione del massimo), come il diagramma unico di 4nec2. Si salva in config.ini.");
-            chkSovrapponi.IsCheckedChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_sovrapponi", chkSovrapponi.IsChecked == true ? "1" : "0"); cfg.Save(); ShowPatterns(); } };
+            chkSovrapponi.IsCheckedChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_sovrapponi", chkSovrapponi.IsChecked == true ? "1" : "0"); ShowPatterns(); } };
             bar.Children.Add(chkSovrapponi);
             // 0.5.3 (IC8TEM 15/11/2026 20:12-20:13, "scala dei caratteri a scelta e possibilita' di girare il lobo azimut di 90 gradi",
             // sul bozzetto: "no slide 100-200% sui caratteri e tickbox per 90 gradi"): cursore della grandezza delle scritte dei due
