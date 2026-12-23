@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Flutn
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	kjör-TL-línur milli tveggja punkta; lengd 0 = fjarlægð; Krosslagt = neikvætt Z0
 Lingua	Tungumál
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Tungumál viðmótsins (36 tungumál). Textar sem ekki hafa enn verið þýddir birtast á ítölsku. Vistað í config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Tungumál viðmótsins (37 tungumál). Textar sem ekki hafa enn verið þýddir birtast á ítölsku. Vistað í config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Tungumál viðmótsins (38 tungumál). Textar sem ekki hafa enn verið þýddir birtast á ítölsku. Vistað í config.ini.
 Livello da raggiungere	Stig sem á að ná
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	ég bý það til núna, athuga það með kjarnanum og opna það í 3D-byggingunni, síðan opnast glugginn til að vista það.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Span sópsins verður að vera stærra en núll (kHz).

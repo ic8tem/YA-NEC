@@ -11,7 +11,7 @@ The engine is a C# translation of **nec2c** (the NEC-2 of Lawrence Livermore Nat
 
 Features: impedance, SWR, gain, 2D and 3D patterns, frequency sweep and Smith chart; Leeson correction for telescopic (stepped-diameter) tubing, as in EZNEC; grounds (perfect, reflection coefficient, Sommerfeld, radial screen); variables, formulas and optimizer; more than 40 calculators (DL6WU long Yagi, Quagi, LPDA, Moxon, hexbeam, multiband dipoles and Yagis, four-square, verticals, dishes and feeds, element brackets and more); receiving antennas and RDF; noise, G/T and stacking; coax chart, matching lines and baluns; input data checks. Every calculation choice and every checkbox is explained in the [manual](doc/Manuale_d_uso.pdf), also available inside the program (Manual tab). More in the [Wiki](https://github.com/ic8tem/YA-NEC/wiki).
 
-**Language:** the interface is available in 37 languages (Language menu, top right); the Wiki too. The manual is in Italian.
+**Language:** the interface is available in 38 languages (Language menu, top right), the Wiki in 37. The manual is in Italian.
 
 ## Screenshots
 

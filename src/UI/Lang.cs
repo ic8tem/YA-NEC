@@ -54,7 +54,8 @@ namespace YaNec
             new[] { "th", "ไทย" },
             new[] { "ja", "日本語" },
             new[] { "ko", "한국어" },
-            new[] { "sk", "Slovenčina" }   // 0.5.3: la 37a lingua, come YAEC
+            new[] { "sk", "Slovenčina" },   // 0.5.3: la 37a lingua, come YAEC
+            new[] { "sl", "Slovenščina" }   // IC8TEM 23/12/2026
         };
 
         // cultura per numeri e date di ogni lingua
@@ -96,7 +97,8 @@ namespace YaNec
             new[] { "th", "th-TH" },
             new[] { "ja", "ja-JP" },
             new[] { "ko", "ko-KR" },
-            new[] { "sk", "sk-SK" }
+            new[] { "sk", "sk-SK" },
+            new[] { "sl", "sl-SI" }
         };
 
         // il dizionario viene sostituito per intero (lettura sicura anche dai thread secondari)

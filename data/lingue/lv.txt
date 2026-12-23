@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Pārv
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ideālas TL līnijas starp diviem punktiem; garums 0 = attālums; Krustota = negatīvs Z0
 Lingua	Valoda
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Saskarnes valoda (36 valodas). Vēl netulkoti teksti tiek rādīti itāļu valodā. Saglabājas config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Saskarnes valoda (37 valodas). Vēl netulkoti teksti tiek rādīti itāļu valodā. Saglabājas config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Saskarnes valoda (38 valodas). Vēl netulkoti teksti tiek rādīti itāļu valodā. Saglabājas config.ini.
 Livello da raggiungere	Sasniedzamais līmenis
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	es to izveidoju tagad, pārbaudu ar kodolu un atveru 3D struktūrā, tad atveras saglabāšanas logs.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Skenēšanas diapazonam jābūt lielākam par nulli (kHz).

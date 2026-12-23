@@ -4,6 +4,7 @@
 
 **Novità della 1.11.6**:
 - **Cerca alimentazione e adattamento** (Ottimizzatore, per loop, delta, quad, dipoli e verticali): con le coordinate dei fili fisse prova l'alimentazione in ogni segmento, sulla banda scelta e con il balun scelto (1:1 … 9:1), e calcola la bobina o il condensatore in serie, o la rete L se non basta, che porta il ROS sotto il limite. Tabella ordinata per ROS, disegno con i punti buoni, guadagno ed elevazione della riga scelta; «Applica al modello» sposta la sorgente e scrive la bobina come variabile LBOB, che l'Ottimizzatore può rifinire (manuale 32.7).
+- **Lingua slovena** (Slovenščina): l'interfaccia è ora in 38 lingue.
 
 **Novità della 1.11.5**:
 - **Esporta per YA-PROP, più bande insieme**: nella finestra si scelgono le bande da 160 a 10 m e lo stesso modello si calcola su ciascuna, armoniche comprese, con un file per banda. I segmenti si infittiscono da soli dove serve (il modello aperto non cambia) e alla fine si legge il ROS di ogni banda (manuale 32.6).

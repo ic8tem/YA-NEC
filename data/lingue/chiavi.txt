@@ -5351,7 +5351,7 @@ Inserisce un filo diritto centrato sul boom: X, lunghezza totale, quota, raggio 
 La banda di cui il motore calcola impedenza e diagramma (il modello contiene tutte le bande scelte).
 La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.
 Lettura del modello
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.
 Loop: esito anticipato
 Luis Mansutti IV3PRK
 Manica aperta: elementi piu' vicini di 3 diametri (NEC poco affidabile)

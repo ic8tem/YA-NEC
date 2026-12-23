@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Ligne
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	lignes TL idéales entre deux points ; longueur 0 = distance ; Croisée = Z0 négative
 Lingua	Langue
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Langue de l'interface (36 langues). Les textes pas encore traduits restent en italien. Enregistré dans config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Langue de l'interface (37 langues). Les textes pas encore traduits restent en italien. Enregistré dans config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Langue de l'interface (38 langues). Les textes pas encore traduits restent en italien. Enregistré dans config.ini.
 Livello da raggiungere	Niveau à atteindre
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	je le crée maintenant, je le vérifie avec le moteur et je l'ouvre dans la Structure 3D, puis la fenêtre d'enregistrement s'ouvre.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Le span du balayage doit être supérieur à zéro (kHz).

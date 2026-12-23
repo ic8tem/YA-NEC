@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	2 点
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	2 点間の理想 TL 線路。長さ 0 = 距離、クロス = 負の Z0
 Lingua	言語
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	インターフェースの言語 (36 言語)。未翻訳の文字はイタリア語のままです。config.ini に保存されます。
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	インターフェースの言語 (37 言語)。未翻訳の文字はイタリア語のままです。config.ini に保存されます。
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	インターフェースの言語 (38 言語)。未翻訳の文字はイタリア語のままです。config.ini に保存されます。
 Livello da raggiungere	目標レベル
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	今作成してエンジンで確認し、3D 構造で開いてから保存ウィンドウを開きます。
 Lo span dello sweep deve essere maggiore di zero (kHz).	スイープ範囲はゼロより大きくなければなりません (kHz)。

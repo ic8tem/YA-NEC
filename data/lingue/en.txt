@@ -1616,7 +1616,7 @@ Linea in corto di AO (stub): il corto va modellato con il filo indicato nel file
 Linea: Z0 / VF	Line: Z0 / VF
 Linee di trasmissione (	Transmission lines (
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Interface language (36 languages). Texts not yet translated stay in Italian. Saved in config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Interface language (37 languages). Texts not yet translated stay in Italian. Saved in config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Interface language (38 languages). Texts not yet translated stay in Italian. Saved in config.ini.
 Livello da raggiungere	Target level
 Lo span dello sweep deve essere maggiore di zero (kHz).	The sweep span must be greater than zero (kHz).
 Lo span dello sweep viene impostato per restare dentro la banda.	The sweep span is set to stay within the band.

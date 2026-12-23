@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	দ�
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	দুই বিন্দুর মধ্যে আদর্শ TL লাইন; দৈর্ঘ্য 0 = দূরত্ব; ক্রস = ঋণাত্মক Z0
 Lingua	ভাষা
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	ইন্টারফেসের ভাষা (36টি ভাষা)। যে টেক্সট এখনও অনূদিত নয় তা ইতালীয়তে থাকে। config.ini-তে সংরক্ষিত।
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	ইন্টারফেসের ভাষা (37টি ভাষা)। যে টেক্সট এখনও অনূদিত নয় তা ইতালীয়তে থাকে। config.ini-তে সংরক্ষিত।
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	ইন্টারফেসের ভাষা (38টি ভাষা)। যে টেক্সট এখনও অনূদিত নয় তা ইতালীয়তে থাকে। config.ini-তে সংরক্ষিত।
 Livello da raggiungere	লক্ষ্য স্তর
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	আমি এখনই এটি তৈরি করি, ইঞ্জিন দিয়ে যাচাই করি এবং 3D কাঠামোতে খুলি, তারপর সংরক্ষণ উইন্ডো খোলে।
 Lo span dello sweep deve essere maggiore di zero (kHz).	সুইপের বিস্তার শূন্যের বেশি হতে হবে (kHz)।

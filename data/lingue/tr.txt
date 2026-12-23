@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	İki 
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	iki nokta arasında ideal TL hatları; uzunluk 0 = mesafe; Çapraz = negatif Z0
 Lingua	Dil
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Arayüz dili (36 dil). Henüz çevrilmemiş metinler İtalyanca kalır. config.ini'ye kaydedilir.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Arayüz dili (37 dil). Henüz çevrilmemiş metinler İtalyanca kalır. config.ini'ye kaydedilir.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Arayüz dili (38 dil). Henüz çevrilmemiş metinler İtalyanca kalır. config.ini'ye kaydedilir.
 Livello da raggiungere	Hedef seviye
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Şimdi oluşturuyorum, motorla kontrol ediyorum ve 3D yapıda açıyorum, sonra kaydetme penceresi açılır.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Tarama genişliği sıfırdan büyük olmalı (kHz).

@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Tápv
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ideális TL vonalak két pont között; hossz 0 = távolság; Keresztezett = negatív Z0
 Lingua	Nyelv
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	A felület nyelve (36 nyelv). A még le nem fordított szövegek olaszul maradnak. A config.ini-be mentve.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	A felület nyelve (37 nyelv). A még le nem fordított szövegek olaszul maradnak. A config.ini-be mentve.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	A felület nyelve (38 nyelv). A még le nem fordított szövegek olaszul maradnak. A config.ini-be mentve.
 Livello da raggiungere	Célszint
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Most létrehozom, ellenőrzöm a motorral és megnyitom a 3D szerkezetben, majd megnyílik a mentési ablak.
 Lo span dello sweep deve essere maggiore di zero (kHz).	A söprési tartománynak nullánál nagyobbnak kell lennie (kHz).

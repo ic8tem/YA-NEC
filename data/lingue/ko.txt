@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	두 �
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	두 점 사이 이상 TL 선로. 길이 0 = 거리, 교차 = 음의 Z0
 Lingua	언어
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	인터페이스 언어 (36개 언어). 아직 번역되지 않은 문구는 이탈리아어로 남습니다. config.ini에 저장됩니다.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	인터페이스 언어 (37개 언어). 아직 번역되지 않은 문구는 이탈리아어로 남습니다. config.ini에 저장됩니다.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	인터페이스 언어 (38개 언어). 아직 번역되지 않은 문구는 이탈리아어로 남습니다. config.ini에 저장됩니다.
 Livello da raggiungere	목표 레벨
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	지금 만들고 엔진으로 확인한 뒤 3D 구조에서 열고, 그다음 저장 창이 열립니다.
 Lo span dello sweep deve essere maggiore di zero (kHz).	스윕 범위는 0보다 커야 합니다 (kHz).

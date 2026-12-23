@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Salur
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	saluran TL ideal antara dua titik; panjang 0 = jarak; Silang = Z0 negatif
 Lingua	Bahasa
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Bahasa antarmuka (36 bahasa). Teks yang belum diterjemahkan tetap dalam bahasa Italia. Disimpan di config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Bahasa antarmuka (37 bahasa). Teks yang belum diterjemahkan tetap dalam bahasa Italia. Disimpan di config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Bahasa antarmuka (38 bahasa). Teks yang belum diterjemahkan tetap dalam bahasa Italia. Disimpan di config.ini.
 Livello da raggiungere	Level sasaran
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Saya membuatnya sekarang, memeriksanya dengan mesin dan membukanya di struktur 3D, lalu jendela simpan terbuka.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Rentang sapuan harus lebih dari nol (kHz).

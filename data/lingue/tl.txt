@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Mga t
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ideyal na TL line sa pagitan ng dalawang punto; haba 0 = layo; Crossed = negatibong Z0
 Lingua	Wika
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Wika ng interface (36 na wika). Nananatili sa Italyano ang mga tekstong hindi pa naisasalin. Nase-save sa config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Wika ng interface (37 na wika). Nananatili sa Italyano ang mga tekstong hindi pa naisasalin. Nase-save sa config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Wika ng interface (38 na wika). Nananatili sa Italyano ang mga tekstong hindi pa naisasalin. Nase-save sa config.ini.
 Livello da raggiungere	Target na antas
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Gagawin ko ito ngayon, susuriin gamit ang engine at bubuksan sa 3D na istruktura, saka bubukas ang window ng pag-save.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Dapat higit sa zero ang saklaw ng sweep (kHz).

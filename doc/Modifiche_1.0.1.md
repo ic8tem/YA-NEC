@@ -461,6 +461,8 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - prova a schermo (Linux, Xvfb) con la delta di IC8TEM: la finestra si apre dall'Ottimizzatore, 33 punti in 0,2 s, Applica porta il ROS a 1,00 su Z0 200; (miglioria di Claude) ordine: prima i punti entro il limite col solo elemento in serie, poi quelli con la rete L, poi gli altri; morsetto della rete L lungo al massimo lambda/200 e a 0,1 lambda dall'antenna (prima a una lambda: la vista 3D rimpiccioliva l'antenna); voci dell'adattamento a capo; Esc chiude la finestra;
   - autotest «Cerca alimentazione e adattamento» sulla delta di IC8TEM (solaio Perotoni): punto migliore sotto ROS 1,1, ROS del modello applicato uguale a quello della tabella, rete L allo spigolo in basso a sinistra, ricerca ripetuta sul file salvato pulita. Confronto fatto con nec2c: filo 2 seg. 3 ROS 1,27/1,02/1,26 con 7,89 uH; spigolo in basso a sinistra con rete L 5,95 + 3,70 uH ROS 1,69/1,02/1,70.
 
+- 23/12/2026, IC8TEM («abbiamo lo sloveno? penso di no» → «Aggiungi a YA-NEC»): lingua slovena (sl), la 38a: data/lingue/sl.txt con tutte le 8768 voci di en.txt e chiavi.txt, Lang.cs, collaudo dell'elenco delle lingue; manuale e wiki non tradotti.
+
 ## 1.11.5
 - 23/12/2026, IC8TEM («non consideri i lobi delle armoniche per antenne che possono essere multibanda» → «Correggi entrambe»):
   - Esporta per YA-PROP: nella finestra del nome si scelgono le bande; EsportaYaProp.Calcola rifa' il modello su ciascuna (segmenti infittiti solo se oltre lambda/10), un file per banda con phi_nec e ros; azimut zero comune, dal massimo ad angoli bassi (AzimutZero);

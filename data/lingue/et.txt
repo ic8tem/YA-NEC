@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Ülek
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ideaalsed TL-liinid kahe punkti vahel; pikkus 0 = kaugus; Ristatud = negatiivne Z0
 Lingua	Keel
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Kasutajaliidese keel (36 keelt). Veel tõlkimata tekstid kuvatakse itaalia keeles. Salvestatakse faili config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Kasutajaliidese keel (37 keelt). Veel tõlkimata tekstid kuvatakse itaalia keeles. Salvestatakse faili config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Kasutajaliidese keel (38 keelt). Veel tõlkimata tekstid kuvatakse itaalia keeles. Salvestatakse faili config.ini.
 Livello da raggiungere	Saavutatav nivoo
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	loon selle nüüd, kontrollin tuumaga ja avan 3D-struktuuris, seejärel avaneb salvestamise aken.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Pühkimise ulatus peab olema nullist suurem (kHz).

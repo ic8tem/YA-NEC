@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Perda
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	idealios TL linijos tarp dviejų taškų; ilgis 0 = atstumas; Sukryžiuota = neigiamas Z0
 Lingua	Kalba
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Sąsajos kalba (36 kalbos). Dar neišversti tekstai rodomi italų kalba. Išsaugoma config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Sąsajos kalba (37 kalbos). Dar neišversti tekstai rodomi italų kalba. Išsaugoma config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Sąsajos kalba (38 kalbos). Dar neišversti tekstai rodomi italų kalba. Išsaugoma config.ini.
 Livello da raggiungere	Pasiektinas lygis
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	sukuriu jį dabar, patikrinu branduoliu ir atidarau 3D struktūroje, tada atsidaro išsaugojimo langas.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Skenavimo intervalas turi būti didesnis už nulį (kHz).

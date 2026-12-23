@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Preno
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ideálne vedenie TL medzi dvoma bodmi; dĺžka 0 = vzdialenosť; Skrížené = záporné Z0
 Lingua	Jazyk
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Jazyk rozhrania (36 jazykov). Doteraz nepreložené texty zostávajú po taliansky. Ukladá sa do config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Jazyk rozhrania (37 jazykov). Doteraz nepreložené texty zostávajú po taliansky. Ukladá sa do config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Jazyk rozhrania (38 jazykov). Doteraz nepreložené texty zostávajú po taliansky. Ukladá sa do config.ini.
 Livello da raggiungere	Cieľová úroveň
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Vytvorím ho teraz, overím jadrom a otvorím v 3D štruktúre, potom sa otvorí okno na uloženie.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Rozsah rozmietania musí byť väčší ako nula (kHz).

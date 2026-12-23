@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	两�
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	两点间的理想 TL 传输线；长度 0 = 距离；交叉 = 负 Z0
 Lingua	语言
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	界面语言 (36 种)。尚未翻译的文字保留意大利语。保存在 config.ini 中。
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	界面语言 (37 种)。尚未翻译的文字保留意大利语。保存在 config.ini 中。
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	界面语言 (38 种)。尚未翻译的文字保留意大利语。保存在 config.ini 中。
 Livello da raggiungere	目标电平
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	现在创建，用引擎检查并在 3D 结构中打开，然后打开保存窗口。
 Lo span dello sweep deve essere maggiore di zero (kHz).	扫频范围必须大于零 (kHz)。

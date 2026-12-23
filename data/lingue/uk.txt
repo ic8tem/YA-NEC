@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Лі�
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ідеальні лінії TL між двома точками; довжина 0 = відстань; Перехрещена = від'ємний Z0
 Lingua	Мова
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Мова інтерфейсу (36 мов). Ще не перекладені тексти залишаються італійською. Зберігається в config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Мова інтерфейсу (37 мов). Ще не перекладені тексти залишаються італійською. Зберігається в config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Мова інтерфейсу (38 мов). Ще не перекладені тексти залишаються італійською. Зберігається в config.ini.
 Livello da raggiungere	Цільовий рівень
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Створюю її зараз, перевіряю рушієм і відкриваю в 3D-структурі, потім відкривається вікно збереження.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Ширина свіпу має бути більшою за нуль (кГц).

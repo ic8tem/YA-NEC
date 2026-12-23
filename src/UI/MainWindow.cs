@@ -233,7 +233,7 @@ namespace YaNec
             string[] nomiLingue = new string[Lang.Languages.Length];
             for (int i = 0; i < nomiLingue.Length; i++) nomiLingue[i] = Lang.Languages[i][1];
             cmbLingua = new ComboBox { ItemsSource = nomiLingue, SelectedIndex = Math.Max(0, Lang.IndexOf(Lang.Code)), Width = 150, Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, MaxDropDownHeight = 520 };
-            ToolTip.SetTip(cmbLingua, "Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.");
+            ToolTip.SetTip(cmbLingua, "Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.");
             cmbLingua.SelectionChanged += (s, e) =>
             {
                 if (building || cmbLingua.SelectedIndex < 0) return;

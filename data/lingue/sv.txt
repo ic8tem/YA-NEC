@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Trans
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ideala TL-ledningar mellan två punkter; längd 0 = avstånd; Korsad = negativ Z0
 Lingua	Språk
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Gränssnittets språk (36 språk). Texter som ännu inte översatts visas på italienska. Sparas i config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Gränssnittets språk (37 språk). Texter som ännu inte översatts visas på italienska. Sparas i config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Gränssnittets språk (38 språk). Texter som ännu inte översatts visas på italienska. Sparas i config.ini.
 Livello da raggiungere	Nivå att uppnå
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	jag skapar den nu, kontrollerar den med kärnan och öppnar den i 3D-strukturen, sedan öppnas fönstret för att spara den.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Svepets span måste vara större än noll (kHz).

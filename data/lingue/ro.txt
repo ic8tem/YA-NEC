@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Linii
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	linii TL ideale între două puncte; lungime 0 = distanța; Încrucișată = Z0 negativ
 Lingua	Limbă
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Limba interfeței (36 de limbi). Textele încă netraduse rămân în italiană. Salvat în config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Limba interfeței (37 de limbi). Textele încă netraduse rămân în italiană. Salvat în config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Limba interfeței (38 de limbi). Textele încă netraduse rămân în italiană. Salvat în config.ini.
 Livello da raggiungere	Nivel țintă
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Îl creez acum, îl verific cu motorul și îl deschid în structura 3D, apoi se deschide fereastra de salvare.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Intervalul de baleiaj trebuie să fie mai mare decât zero (kHz).

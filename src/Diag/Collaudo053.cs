@@ -86,7 +86,7 @@ namespace YaNec
                 string t1 = Lang.T("Calcola"), t2 = Lang.T("testo che non e' una chiave");
                 Lang.Load(prima);
                 Passo("traduzione inglese (data/lingue/en.txt)", "\"Calcola\" -> \"Calculate\"; un testo senza traduzione resta in italiano", t1 + " / " + t2, t1 == "Calculate" && t2 == "testo che non e' una chiave");
-                Passo("elenco delle lingue", "37 lingue (come YAEC: le 36 di YA-MS, E-LAYER ANALYZER, LIVETROPOVHF e lo slovacco)", Lang.Languages.Length + " lingue", Lang.Languages.Length == 37);
+                Passo("elenco delle lingue", "38 lingue (le 36 di YA-MS, E-LAYER ANALYZER, LIVETROPOVHF, lo slovacco e lo sloveno)", Lang.Languages.Length + " lingue", Lang.Languages.Length == 38);
                 int prev = Pal.Schema;
                 bool okT = true;
                 for (int i = 0; i < Pal.SchemaNames.Length; i++) { Pal.Load(i); okT &= Pal.Schema == i && Pal.Dark == (i == 1 || i == 2 || i == 11 || i >= 13); }

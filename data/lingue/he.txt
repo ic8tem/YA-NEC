@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	קו�
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	קווי TL אידיאליים בין שתי נקודות; אורך 0 = מרחק; מוצלב = Z0 שלילי
 Lingua	שפה
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	שפת הממשק (36 שפות). טקסטים שטרם תורגמו נשארים באיטלקית. נשמר ב-config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	שפת הממשק (37 שפות). טקסטים שטרם תורגמו נשארים באיטלקית. נשמר ב-config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	שפת הממשק (38 שפות). טקסטים שטרם תורגמו נשארים באיטלקית. נשמר ב-config.ini.
 Livello da raggiungere	רמת יעד
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	אני יוצר אותו עכשיו, בודק אותו במנוע ופותח אותו במבנה התלת-ממדי, ואז נפתח חלון השמירה.
 Lo span dello sweep deve essere maggiore di zero (kHz).	רוחב הסריקה חייב להיות גדול מאפס (kHz).

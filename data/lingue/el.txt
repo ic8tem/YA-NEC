@@ -1837,7 +1837,7 @@ Linee di trasmissione tra due punti (scheda TL del NEC), anche incrociate.	Γρ�
 linee ideali TL tra due punti; lunghezza 0 = distanza; Incrociata = Z0 negativa	ιδανικές γραμμές TL μεταξύ δύο σημείων· μήκος 0 = απόσταση· Διασταυρωμένη = αρνητικό Z0
 Lingua	Γλώσσα
 Lingua dell'interfaccia (36 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Γλώσσα του περιβάλλοντος (36 γλώσσες). Τα κείμενα που δεν έχουν μεταφραστεί ακόμη μένουν στα ιταλικά. Αποθηκεύεται στο config.ini.
-Lingua dell'interfaccia (37 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Γλώσσα του περιβάλλοντος (37 γλώσσες). Τα κείμενα που δεν έχουν μεταφραστεί ακόμη μένουν στα ιταλικά. Αποθηκεύεται στο config.ini.
+Lingua dell'interfaccia (38 lingue). Le scritte non ancora tradotte restano in italiano. Si salva in config.ini.	Γλώσσα του περιβάλλοντος (38 γλώσσες). Τα κείμενα που δεν έχουν μεταφραστεί ακόμη μένουν στα ιταλικά. Αποθηκεύεται στο config.ini.
 Livello da raggiungere	Στάθμη-στόχος
 lo creo adesso, lo verifico con il motore e lo apro nella Struttura 3D, poi si apre la finestra per salvarlo.	Το δημιουργώ τώρα, το ελέγχω με τη μηχανή και το ανοίγω στην τρισδιάστατη δομή, μετά ανοίγει το παράθυρο αποθήκευσης.
 Lo span dello sweep deve essere maggiore di zero (kHz).	Το εύρος σάρωσης πρέπει να είναι μεγαλύτερο από μηδέν (kHz).
