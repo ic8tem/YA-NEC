@@ -452,6 +452,13 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.7
+- 23/12/2026, segnalazione di Massimo I5MZY girata da IC8TEM (file 2x6EL_I5MZY_144MHz.NEC: seconda Yagi fatta con «GM 100 1 0 0 0 -0.52 0 2.5», sorgenti a 90 gradi; «se faccio specchio con YA NEC me raddoppia solo una e la mette sullo stesso piano»):
+  - TrasformaGeometria.EspandiSimmetrie: prima di specchio, copia, sposta, ruota e scala le copie delle schede GM (anche ITS, NRPT 0 = spostamento) e GX diventano fili GW, con la stessa matrice e gli stessi tag del motore (101-106 nell'esempio), se prima ci sono solo fili GW; prima Copia e Applica vedevano solo i GW scritti e lo specchio copiava la sola Yagi di base, mentre la GM restava in mezzo;
+  - (miglioria di Claude) nelle copie i carichi su tutto il filo (I3 = I4 = 0, es. LD 5 conducibilita') seguono il filo copiato;
+  - autotest «Stack con GM: espansione e specchio»: stessa geometria e stessa impedenza dopo l'espansione, specchio con l'originale = 24 fili (12 a 2,5 m), carichi 4;
+  - ringraziamento a Massimo I5MZY nei Crediti; i suoi modelli servono solo alle prove e non entrano negli esempi.
+
 ## 1.11.6
 - 23/12/2026, IC8TEM (delta loop per i 7 MHz a 20 cm dal solaio in calcestruzzo, balun 4:1, ROS 1,7 con le coordinate attuali → «come lo si riesce a fare con ya-nec in modo automatico?» → bozzetto approvato 15:09: «si, potresti farlo pure per le altre antenne semplici (dipoli e verticali). compila e pubblica»):
   - Engine/CercaAlimentazione.cs: per ogni segmento dei fili scelti e sotto la quota massima tre soluzioni NEC (inizio, centro e fine banda) con la sola sorgente spostata, stessi carichi e stesso terreno; bobina (X < 0) o condensatore (X > 0) in serie calcolati al centro, ROS sul cavo = ROS rispetto a Z0 cavo × rapporto del balun; righe ordinate per ROS al centro; nessun cambiamento al motore;

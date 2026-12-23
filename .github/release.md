@@ -2,6 +2,10 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.11.7**:
+- **Specchio e copia di uno stack fatto con la scheda GM** (per esempio due Yagi sfalsate di lambda/4 e alimentate a 90 gradi): ora si copiano tutte e due le antenne, ciascuna al suo posto. Le copie fatte da GM e GX diventano fili GW con gli stessi tag, quindi sorgenti e carichi restano dove sono; i carichi su tutto il filo (conducibilità LD 5) seguono anche i fili copiati.
+- Grazie a **Massimo I5MZY** per la segnalazione.
+
 **Novità della 1.11.6**:
 - **Cerca alimentazione e adattamento** (Ottimizzatore, per loop, delta, quad, dipoli e verticali): con le coordinate dei fili fisse prova l'alimentazione in ogni segmento, sulla banda scelta e con il balun scelto (1:1 … 9:1), e calcola la bobina o il condensatore in serie, o la rete L se non basta, che porta il ROS sotto il limite. Tabella ordinata per ROS, disegno con i punti buoni, guadagno ed elevazione della riga scelta; «Applica al modello» sposta la sorgente e scrive la bobina come variabile LBOB, che l'Ottimizzatore può rifinire (manuale 32.7).
 - **Lingua slovena** (Slovenščina): l'interfaccia è ora in 38 lingue.

@@ -120,6 +120,94 @@ namespace YaNec.Engine
             g.Src = s;
         }
 
+        /// <summary>1.11.7 (segnalazione di I5MZY girata da IC8TEM il 23/12/2026: «se faccio specchio ... raddoppia solo una e la mette sullo stesso
+        /// piano», stack 2x6 el. con la seconda Yagi fatta da una scheda GM sfalsata di lambda/4): le copie fatte dalle schede GM e GX diventano
+        /// fili GW veri, con gli stessi tag che il NEC darebbe, cosi' specchio, copia, sposta, ruota e scala le vedono come gli originali.
+        /// Si espande solo se prima della scheda ci sono soltanto fili GW (niente archi, eliche, superfici, GS o GR); altrimenti il modello resta com'e'.</summary>
+        public static NecModel EspandiSimmetrie(NecModel m0, out bool espanso)
+        {
+            espanso = false;
+            if (!m0.Geometry.Exists(g => g.Id == "GM" || g.Id == "GX")) return m0;
+            NecModel m = m0.Clone();
+            List<GeomCard> fuori = new List<GeomCard>();
+            List<GeomCard> coda = new List<GeomCard>();   // GE e schede dopo l'ultima trasformazione restano in fondo
+            foreach (GeomCard c in m.Geometry)
+            {
+                if (c.Id == "GW") { fuori.Add(c); continue; }
+                if (c.Id == "GE") { coda.Add(c); continue; }
+                if (c.Id == "GM")
+                {
+                    double ta = Math.PI / 180;
+                    double sps = Math.Sin(c.F1 * ta), cps = Math.Cos(c.F1 * ta), sth = Math.Sin(c.F2 * ta), cth = Math.Cos(c.F2 * ta), sph = Math.Sin(c.F3 * ta), cph = Math.Cos(c.F3 * ta);
+                    double[,] r = { { cph * cth, cph * sth * sps - sph * cps, cph * sth * cps + sph * sps },
+                                    { sph * cth, sph * sth * sps + cph * cps, sph * sth * cps - cph * sps },
+                                    { -sth, cth * sps, cth * cps } };
+                    double[] t = { c.F4, c.F5, c.F6 };
+                    int its = (int)(c.F7 + 0.5), nrpt = c.I2, itgi = c.I1;
+                    int i1 = its == 0 ? 0 : fuori.FindIndex(g => g.I1 == its);
+                    if (i1 < 0) i1 = 0;
+                    Func<GeomCard, int, GeomCard> muovi = (g, inc) =>
+                    {
+                        GeomCard q = g.Clone();
+                        double[] a = { g.F1, g.F2, g.F3 }, b = { g.F4, g.F5, g.F6 }, na = new double[3], nb = new double[3];
+                        for (int i = 0; i < 3; i++)
+                        {
+                            na[i] = r[i, 0] * a[0] + r[i, 1] * a[1] + r[i, 2] * a[2] + t[i];
+                            nb[i] = r[i, 0] * b[0] + r[i, 1] * b[1] + r[i, 2] * b[2] + t[i];
+                        }
+                        q.F1 = na[0]; q.F2 = na[1]; q.F3 = na[2]; q.F4 = nb[0]; q.F5 = nb[1]; q.F6 = nb[2];
+                        q.Src = null;
+                        if (q.I1 != 0) q.I1 += inc;
+                        return q;
+                    };
+                    if (nrpt == 0)
+                    {
+                        for (int i = i1; i < fuori.Count; i++) fuori[i] = muovi(fuori[i], 0);
+                    }
+                    else
+                    {
+                        int da = i1, a_ = fuori.Count;
+                        for (int k = 0; k < nrpt; k++)
+                        {
+                            for (int i = da; i < a_; i++) fuori.Add(muovi(fuori[i], itgi));
+                            da = a_; a_ = fuori.Count;
+                        }
+                    }
+                    continue;
+                }
+                if (c.Id == "GX")
+                {
+                    int ns = c.I2, iy = ns / 10, iz = ns - iy * 10, ix = iy / 10;
+                    iy -= ix * 10;
+                    int iti = c.I1;
+                    foreach (int asse in new[] { iz != 0 ? 2 : -1, iy != 0 ? 1 : -1, ix != 0 ? 0 : -1 })
+                    {
+                        if (asse < 0) continue;
+                        int n = fuori.Count;
+                        for (int i = 0; i < n; i++)
+                        {
+                            GeomCard q = fuori[i].Clone();
+                            q.Src = null;
+                            if (asse == 0) { q.F1 = -q.F1; q.F4 = -q.F4; } else if (asse == 1) { q.F2 = -q.F2; q.F5 = -q.F5; } else { q.F3 = -q.F3; q.F6 = -q.F6; }
+                            if (q.I1 != 0) q.I1 += iti;
+                            fuori.Add(q);
+                        }
+                        iti *= 2;
+                    }
+                    continue;
+                }
+                return m0;   // archi, eliche, GS, GR, superfici: non si espande
+            }
+            fuori.AddRange(coda);
+            m.Geometry = fuori;
+            List<string> err = m.Reevaluate();
+            if (err.Count > 0) return m0;
+            espanso = true;
+            return m;
+        }
+
+        static NecModel Espanso(NecModel m0) { bool e; return EspandiSimmetrie(m0, out e); }
+
         public static bool SoloFili(NecModel m)
         {
             foreach (GeomCard g in m.Geometry) if (g.Id != "GW" && g.Id != "GE") return false;
@@ -129,7 +217,7 @@ namespace YaNec.Engine
         /// <summary>Applica la trasformazione al modello (in un clone). tags = null: tutta l'antenna.</summary>
         public static NecModel Applica(NecModel m0, Affine a, HashSet<int> tags, bool scalaRaggi = false, double kScala = 1)
         {
-            NecModel m = m0.Clone();
+            NecModel m = Espanso(m0).Clone();   // 1.11.7: copie GM/GX come fili GW
             bool tutta = tags == null;
             if (tutta && !SoloFili(m))
             {
@@ -185,7 +273,7 @@ namespace YaNec.Engine
         /// <summary>Copie dei fili scelti: ogni copia applica di nuovo la trasformazione all'ultima. Tag nuovi dopo il massimo.</summary>
         public static NecModel Copia(NecModel m0, Affine a, HashSet<int> tags, int copie)
         {
-            NecModel m = m0.Clone();
+            NecModel m = Espanso(m0).Clone();   // 1.11.7: copie GM/GX come fili GW (stack fatti con GM)
             List<GeomCard> base_ = m.Geometry.FindAll(g => g.Id == "GW" && (tags == null || tags.Contains(g.I1)));
             if (base_.Count == 0) throw new NecException("Copia: nessun filo GW scelto.");
             int maxTag = 0;
@@ -202,6 +290,12 @@ namespace YaNec.Engine
                     q.Src[0] = (++maxTag).ToString(CI);
                     m.Geometry.Add(q);
                     nuove.Add(q);
+                    // (miglioria di Claude, 1.11.7) i carichi su tutto il filo (LD 5 conducibilita', LD 2/3 per metro...) seguono la copia:
+                    // prima i fili copiati restavano di conduttore perfetto
+                    foreach (LoadSpec l in m.Loads.FindAll(x => x.Tag == g.I1 && g.I1 != 0 && x.From == 0 && x.To == 0))
+                    {
+                        LoadSpec nl = l.Clone(); nl.Tag = maxTag; m.Loads.Add(nl);
+                    }
                 }
                 List<string> err = m.Reevaluate();
                 if (err.Count > 0) throw new NecException(err[0]);

@@ -253,6 +253,33 @@ namespace YaNec.Engine
                         b.Tag, b.Seg, b.ZaCentro.Real, b.LuH, b.RosInizio, b.RosCentro, b.RosFine, ra.Swr, entro, sp.RosInizio, sp.RosCentro, sp.RosFine, rlr.Swr, tolto ? "pulita" : "NON PULITA") });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Cerca alimentazione e adattamento", Pass = false, Detail = ex.Message }); }
+            // 1.11.7: stack 2x6 el. di I5MZY (seconda Yagi fatta con GM, sfalsata di lambda/4 e 2,5 m piu' alta, alimentazione a 90 gradi):
+            // espansa in fili GW deve dare la stessa geometria e la stessa impedenza; lo specchio con l'originale deve copiare tutte e due le Yagi
+            try
+            {
+                string nec = "CM 2x6 el. I5MZY\nCE\nGW 1 21 0 -0.5 0 0 0.5 0 0.0025\nGW 2 21 0.33 -0.459 0 0.33 0.459 0 0.006\nGW 3 19 0.965 -0.47 0 0.965 0.47 0 0.0025\n" +
+                    "GW 4 19 1.755 -0.46 0 1.755 0.46 0 0.0025\nGW 5 19 2.407 -0.456 0 2.407 0.456 0 0.0025\nGW 6 19 0.445 -0.47 0 0.445 0.47 0 0.0025\n" +
+                    "GM 100 1 0 0 0 -0.52 0 2.5\nGE 0\nLD 5 1 0 0 24900000\nLD 5 101 0 0 24900000\nEX 0 2 11 0 6.12e-17 -1\nEX 0 102 11 0 1 0\nFR 0 1 0 0 144.2 0\nEN\n";
+                NecModel m = NecModel.Parse(nec);
+                bool esp;
+                NecModel e = TrasformaGeometria.EspandiSimmetrie(m, out esp);
+                SegmentGeometry g0 = m.BuildGeometry(), g1 = e.BuildGeometry();
+                bool ugualeGeo = esp && g0.N == g1.N && e.Geometry.FindAll(q => q.Id == "GW").Count == 12 && !e.Geometry.Exists(q => q.Id == "GM");
+                double dmax = 0;
+                for (int i = 0; ugualeGeo && i < g0.N; i++)
+                    dmax = Math.Max(dmax, Math.Abs(g0.X1[i] - g1.X1[i]) + Math.Abs(g0.Y1[i] - g1.Y1[i]) + Math.Abs(g0.Z1[i] - g1.Z1[i]) + Math.Abs(g0.Z2[i] - g1.Z2[i]) + (g0.Tag[i] == g1.Tag[i] ? 0 : 1));
+                var tk = System.Threading.CancellationToken.None;
+                var r0 = Analysis.Run(m, g0, 144.2, 10.0, tk); var r1 = Analysis.Run(e, g1, 144.2, 10.0, tk);
+                bool ugualeZ = Complex.Abs(r0.Zin - r1.Zin) < 1e-6 * Math.Max(1, Complex.Abs(r0.Zin));
+                NecModel sp = TrasformaGeometria.CopiaSpeculare(m, TrasformaGeometria.Specchia(1, new[] { 0.0, 1.5, 0.0 }), null);
+                int fili = sp.Geometry.FindAll(q => q.Id == "GW").Count;
+                bool alte = sp.Geometry.FindAll(q => q.Id == "GW" && Math.Abs(q.F3 - 2.5) < 1e-9).Count == 12;
+                bool carichi = sp.Loads.Count == 4;
+                res.Add(new Line { Name = "Stack con GM: espansione e specchio", Pass = ugualeGeo && dmax < 1e-9 && ugualeZ && fili == 24 && alte && carichi,
+                    Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture, "espansa {0}, 12 fili GW e stessi segmenti {1} (scarto {2:0.0e0}); Z {3:0.00}{4:+0.00;-0.00}j uguale {5}; specchio con l'originale: {6} fili, {7} a 2,5 m (attesi 24 e 12), carichi {8} (attesi 4)",
+                        esp ? "si" : "NO", ugualeGeo ? "si" : "NO", dmax, r0.Zin.Real, r0.Zin.Imaginary, ugualeZ ? "si" : "NO", fili, sp.Geometry.FindAll(q => q.Id == "GW" && Math.Abs(q.F3 - 2.5) < 1e-9).Count, sp.Loads.Count) });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Stack con GM: espansione e specchio", Pass = false, Detail = ex.Message }); }
             // 1.10.4: ricerca nel manuale (sinonimi, radici, parole inglesi, manuale vero in data/manuale)
             try { foreach (var t in RicercaManuale.Prove(System.IO.Path.Combine(AppPaths.DataDir, "manuale"))) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Ricerca nel manuale", Pass = false, Detail = ex.Message }); }

@@ -30,6 +30,15 @@ namespace YaNec
                 Link = "",
                 License = "segnalazioni dell'autore, citate"
             },
+            // 1.11.7 (IC8TEM 23/12/2026): segnalazione di Massimo I5MZY sullo specchio degli stack fatti con la scheda GM
+            new CreditEntry
+            {
+                Title = "Ringraziamenti",
+                Who = "Massimo I5MZY",
+                What = "Per la segnalazione che ha portato alla correzione della 1.11.7: specchio e copia di uno stack fatto con la scheda GM (2x6 el. per i 144 MHz sfalsata di lambda/4 e alimentata a 90 gradi) ora copiano tutte e due le antenne; e per i suoi modelli provati sul campo, usati per le prove.",
+                Link = "",
+                License = "segnalazione e modelli dell'autore, usati solo per le prove e non distribuiti"
+            },
             // 1.0 (IC8TEM 16/11/2026 00:08): modelli MMANA aggiunti agli esempi
             new CreditEntry
             {
