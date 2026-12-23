@@ -2472,7 +2472,9 @@ Il pulsante **Esporta per YA-PROP**, in fondo alla fascia dei Diagrammi (si vede
 
 - chiede il **nome dell'antenna**: propone quello del file del modello; e' il nome che si vede in YA-PROP. Con lo stesso nome i file di piu' bande fanno un'antenna sola;
 - il file porta il campo delle correnti **in tutte le direzioni** (azimut ogni 5°, elevazione da -90° a 90° ogni 2°), con le due polarizzazioni, la fase e l'altezza del centro dell'antenna, **senza** il suolo: il suolo e il terreno li mette YA-PROP;
-- vale per la **frequenza calcolata**, da 160 a 10 m: per un'altra banda si cambia frequenza, si ricalcola e si esporta di nuovo;
+- nella stessa finestra si scelgono le **bande**, da 160 a 10 m: quella calcolata usa il risultato aperto, le altre si calcolano da sole con lo stesso modello, cosi' un'antenna usata sulle **armoniche** porta i suoi lobi veri. Con piu' bande si sceglie una cartella e si ottiene un file per banda. Se a una frequenza piu' alta i segmenti sarebbero piu' lunghi di lambda/10 si infittiscono per quel calcolo; il modello aperto non cambia;
+- alla fine la barra in basso riporta il **ROS** di ogni banda: YA-PROP suppone l'antenna accordata, quindi con un ROS alto le perdite di cavo e accordatore vanno contate a parte;
+- l'azimut zero e' lo stesso per tutte le bande: il massimo ad angoli bassi (5-40 gradi) sulla banda da cui si esporta;
 - se il modello e' in spazio libero, l'altezza e' quella scritta in YA-PROP.
 
 In YA-PROP: Impostazioni, Stazione, «Lobi di YA-NEC…». Il file di **Esporta CSV** del Terreno reale (capitolo 23.2) resta com'era, una direzione sola, e ora porta anche lui il nome dell'antenna.

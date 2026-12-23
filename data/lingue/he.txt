@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	אזימוט {0}° · הגבהה {1}°
 guadagno {0} dBi ({1} dB dal massimo)	הגבר {0} dBi ({1} dB מהמקסימום)
 Esporta per YA-PROP	ייצא עבור YA-PROP
 Esporta	ייצא
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	שומר את הדיאגרמה המלאה של האנטנה בתדר המחושב (כל הכיוונים, שני הקיטובים והגובה) בקובץ לייבוא ב-YA-PROP: התחנה שלי, אונות של YA-NEC. קובץ אחד לכל תחום: שנה את התדר, חשב מחדש וייצא שוב.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	שם האנטנה: זה שמופיע ב-YA-PROP. השתמש באותו שם לכל התחומים של אותה אנטנה.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	חשב תחילה את המודל: הדיאגרמה לייצוא מגיעה מ-NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP משתמש באונות מ-160 עד 10 מ': חשב את המודל באחד מהתחומים האלה.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	יוצא עבור YA-PROP: {0} ({1} MHz). ייבא אותו ב-YA-PROP דרך "אונות של YA-NEC…".
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	שומר את תרשים הקרינה המלא של האנטנה בקבצים לייבוא ל-YA-PROP, אחד לכל תחום. שאר התחומים, כולל הרמוניות, מחושבים באותו מודל.
+Bande da calcolare, armoniche comprese:	תחומים לחישוב, כולל הרמוניות:
+Tutte le bande	כל התחומים
+Cartella per i file di YA-PROP	תיקייה לקובצי YA-PROP
+Esporta per YA-PROP: calcolo {0}…	ייצוא ל-YA-PROP: מחשב {0}…
+File per YA-PROP pronti: {0}	הקבצים ל-YA-PROP מוכנים: {0}

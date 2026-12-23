@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	มุมทิศ {0}° · มุมเงย 
 guadagno {0} dBi ({1} dB dal massimo)	เกน {0} dBi ({1} dB จากค่าสูงสุด)
 Esporta per YA-PROP	ส่งออกสำหรับ YA-PROP
 Esporta	ส่งออก
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	บันทึกแพตเทิร์นทั้งหมดของเสาอากาศที่ความถี่ที่คำนวณ (ทุกทิศทาง ทั้งสองโพลาไรเซชัน และความสูง) ลงในไฟล์สำหรับนำเข้าใน YA-PROP: "สถานีของฉัน", "โลบจาก YA-NEC" หนึ่งไฟล์ต่อย่าน: เปลี่ยนความถี่ คำนวณใหม่ แล้วส่งออกอีกครั้ง
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	ชื่อเสาอากาศ: คือชื่อที่เห็นใน YA-PROP ใช้ชื่อเดียวกันสำหรับทุกย่านของเสาอากาศเดียวกัน
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	คำนวณแบบจำลองก่อน: แพตเทิร์นที่จะส่งออกมาจาก NEC
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP ใช้โลบตั้งแต่ 160 ถึง 10 m: คำนวณแบบจำลองในย่านใดย่านหนึ่งเหล่านั้น
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	ส่งออกสำหรับ YA-PROP แล้ว: {0} ({1} MHz) นำเข้าใน YA-PROP จาก "โลบจาก YA-NEC…"
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	บันทึกแพทเทิร์นทั้งหมดของสายอากาศเป็นไฟล์สำหรับนำเข้าใน YA-PROP แบนด์ละหนึ่งไฟล์ แบนด์อื่นรวมถึงฮาร์มอนิกคำนวณด้วยแบบจำลองเดียวกัน
+Bande da calcolare, armoniche comprese:	แบนด์ที่จะคำนวณ รวมฮาร์มอนิก:
+Tutte le bande	ทุกแบนด์
+Cartella per i file di YA-PROP	โฟลเดอร์สำหรับไฟล์ YA-PROP
+Esporta per YA-PROP: calcolo {0}…	ส่งออกสำหรับ YA-PROP: กำลังคำนวณ {0}…
+File per YA-PROP pronti: {0}	ไฟล์สำหรับ YA-PROP พร้อมแล้ว: {0}

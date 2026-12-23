@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimut {0}° · elevasi {1}°
 guadagno {0} dBi ({1} dB dal massimo)	gain {0} dBi ({1} dB dari maksimum)
 Esporta per YA-PROP	Ekspor untuk YA-PROP
 Esporta	Ekspor
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Menyimpan pola lengkap antena pada frekuensi yang dihitung (semua arah, kedua polarisasi, dan tinggi) ke file untuk diimpor di YA-PROP: "Stasiun saya", "Lobus YA-NEC". Satu file per band: ubah frekuensi, hitung ulang, lalu ekspor lagi.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Nama antena: nama inilah yang terlihat di YA-PROP. Gunakan nama yang sama untuk semua band dari antena yang sama.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Hitung model terlebih dahulu: pola yang diekspor berasal dari NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP memakai lobus dari 160 hingga 10 m: hitung model pada salah satu band itu.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Diekspor untuk YA-PROP: {0} ({1} MHz). Impor di YA-PROP lewat "Lobus YA-NEC…".
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Menyimpan seluruh pola antena ke berkas untuk diimpor ke YA-PROP, satu per band. Band lain, termasuk harmonik, dihitung dengan model yang sama.
+Bande da calcolare, armoniche comprese:	Band yang dihitung, termasuk harmonik:
+Tutte le bande	Semua band
+Cartella per i file di YA-PROP	Folder untuk berkas YA-PROP
+Esporta per YA-PROP: calcolo {0}…	Ekspor untuk YA-PROP: menghitung {0}…
+File per YA-PROP pronti: {0}	Berkas untuk YA-PROP siap: {0}

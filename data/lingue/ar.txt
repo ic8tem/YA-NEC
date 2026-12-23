@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	السمت {0}° · الارتفاع {1}°
 guadagno {0} dBi ({1} dB dal massimo)	الكسب {0} dBi ({1} dB من الحد الأقصى)
 Esporta per YA-PROP	تصدير إلى YA-PROP
 Esporta	تصدير
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	يحفظ المخطط الكامل للهوائي عند التردد المحسوب (كل الاتجاهات والاستقطابان والارتفاع) في ملف يُستورد في YA-PROP: محطتي، فصوص YA-NEC. ملف لكل نطاق: غيّر التردد وأعد الحساب وصدّر من جديد.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	اسم الهوائي: هو الذي يظهر في YA-PROP. استخدم الاسم نفسه لكل نطاقات الهوائي نفسه.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	احسب النموذج أولًا: المخطط المراد تصديره يأتي من NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	يستخدم YA-PROP الفصوص من 160 إلى 10 م: احسب النموذج على أحد هذه النطاقات.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	صُدّر إلى YA-PROP: {0} ({1} MHz). استورده في YA-PROP من «فصوص YA-NEC…».
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	يحفظ مخطط الإشعاع الكامل للهوائي في ملفات لاستيرادها في YA-PROP، ملف لكل نطاق. تُحسب النطاقات الأخرى، بما فيها التوافقيات، بالنموذج نفسه.
+Bande da calcolare, armoniche comprese:	النطاقات المطلوب حسابها، بما فيها التوافقيات:
+Tutte le bande	كل النطاقات
+Cartella per i file di YA-PROP	مجلد ملفات YA-PROP
+Esporta per YA-PROP: calcolo {0}…	تصدير إلى YA-PROP: حساب {0}…
+File per YA-PROP pronti: {0}	ملفات YA-PROP جاهزة: {0}

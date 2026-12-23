@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	αζιμούθιο {0}° · ανύψωση {1}�
 guadagno {0} dBi ({1} dB dal massimo)	κέρδος {0} dBi ({1} dB από το μέγιστο)
 Esporta per YA-PROP	Εξαγωγή για YA-PROP
 Esporta	Εξαγωγή
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Αποθηκεύει ολόκληρο το διάγραμμα της κεραίας στη συχνότητα υπολογισμού (όλες οι κατευθύνσεις, οι δύο πολώσεις και το ύψος) σε αρχείο για εισαγωγή στο YA-PROP: Ο σταθμός μου, Λοβοί του YA-NEC. Ένα αρχείο για κάθε ζώνη: αλλάξτε συχνότητα, υπολογίστε ξανά και κάντε νέα εξαγωγή.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Όνομα της κεραίας: αυτό που φαίνεται στο YA-PROP. Χρησιμοποιήστε το ίδιο όνομα για όλες τις ζώνες της ίδιας κεραίας.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Υπολογίστε πρώτα το μοντέλο: το διάγραμμα προς εξαγωγή προέρχεται από το NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	Το YA-PROP χρησιμοποιεί λοβούς από 160 έως 10 m: υπολογίστε το μοντέλο σε μία από αυτές τις ζώνες.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Εξαγωγή για YA-PROP: {0} ({1} MHz). Εισαγάγετέ το στο YA-PROP από «Λοβοί του YA-NEC…».
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Αποθηκεύει το πλήρες διάγραμμα της κεραίας σε αρχεία για εισαγωγή στο YA-PROP, ένα ανά μπάντα. Οι άλλες μπάντες, και οι αρμονικές, υπολογίζονται με το ίδιο μοντέλο.
+Bande da calcolare, armoniche comprese:	Μπάντες για υπολογισμό, και οι αρμονικές:
+Tutte le bande	Όλες οι μπάντες
+Cartella per i file di YA-PROP	Φάκελος για τα αρχεία του YA-PROP
+Esporta per YA-PROP: calcolo {0}…	Εξαγωγή για YA-PROP: υπολογισμός {0}…
+File per YA-PROP pronti: {0}	Τα αρχεία για το YA-PROP είναι έτοιμα: {0}

@@ -7594,8 +7594,11 @@ azimut {0}° · elevazione {1}°	Azimut {0}° · Elevation {1}°
 guadagno {0} dBi ({1} dB dal massimo)	Gewinn {0} dBi ({1} dB unter Maximum)
 Esporta per YA-PROP	Für YA-PROP exportieren
 Esporta	Exportieren
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Speichert das vollständige Antennendiagramm bei der berechneten Frequenz (alle Richtungen, beide Polarisationen und die Höhe) in eine Datei zum Importieren in YA-PROP: Meine Station, YA-NEC-Diagramme. Eine Datei pro Band: Frequenz ändern, neu berechnen und erneut exportieren.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Antennenname: Er wird in YA-PROP angezeigt. Für alle Bänder derselben Antenne denselben Namen verwenden.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Zuerst das Modell berechnen: Das zu exportierende Diagramm kommt vom NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP verwendet Diagramme von 160 bis 10 m: das Modell auf einem dieser Bänder berechnen.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Für YA-PROP exportiert: {0} ({1} MHz). In YA-PROP über „YA-NEC-Diagramme…“ importieren.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Speichert das vollständige Antennendiagramm in Dateien zum Import in YA-PROP, eine pro Band. Die anderen Bänder, auch die Oberwellen, werden mit demselben Modell berechnet.
+Bande da calcolare, armoniche comprese:	Zu berechnende Bänder, auch Oberwellen:
+Tutte le bande	Alle Bänder
+Cartella per i file di YA-PROP	Ordner für die YA-PROP-Dateien
+Esporta per YA-PROP: calcolo {0}…	Export für YA-PROP: {0} wird berechnet…
+File per YA-PROP pronti: {0}	Dateien für YA-PROP fertig: {0}

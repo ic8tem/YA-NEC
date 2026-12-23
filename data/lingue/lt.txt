@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimutas {0}° · elevacija {1}°
 guadagno {0} dBi ({1} dB dal massimo)	stiprinimas {0} dBi ({1} dB nuo maksimumo)
 Esporta per YA-PROP	Eksportuoti į YA-PROP
 Esporta	Eksportuoti
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Išsaugo visą antenos diagramą apskaičiuotu dažniu (visos kryptys, abi poliarizacijos ir aukštis) faile, kurį galima importuoti į YA-PROP: Mano stotis, YA-NEC lapeliai. Vienas failas kiekvienai juostai: pakeiskite dažnį, perskaičiuokite ir vėl eksportuokite.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Antenos pavadinimas: jis rodomas YA-PROP programoje. Visoms tos pačios antenos juostoms naudokite tą patį pavadinimą.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Pirmiausia apskaičiuokite modelį: eksportuojama diagrama gaunama iš NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP naudoja lapelius nuo 160 iki 10 m: apskaičiuokite modelį vienoje iš šių juostų.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Eksportuota į YA-PROP: {0} ({1} MHz). Importuokite YA-PROP programoje mygtuku „YA-NEC lapeliai…“.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Įrašo visą antenos diagramą į failus, importuojamus į YA-PROP, po vieną kiekvienai juostai. Kitos juostos, įskaitant harmonikas, skaičiuojamos tuo pačiu modeliu.
+Bande da calcolare, armoniche comprese:	Skaičiuojamos juostos, įskaitant harmonikas:
+Tutte le bande	Visos juostos
+Cartella per i file di YA-PROP	YA-PROP failų aplankas
+Esporta per YA-PROP: calcolo {0}…	Eksportas YA-PROP: skaičiuojama {0}…
+File per YA-PROP pronti: {0}	YA-PROP failai paruošti: {0}

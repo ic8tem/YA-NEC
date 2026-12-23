@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	दिगंश {0}° · उन्नयन {1}
 guadagno {0} dBi ({1} dB dal massimo)	गेन {0} dBi (अधिकतम से {1} dB)
 Esporta per YA-PROP	YA-PROP के लिए निर्यात करें
 Esporta	निर्यात करें
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	गणना की गई आवृत्ति पर एंटीना का पूरा पैटर्न (सभी दिशाएँ, दोनों ध्रुवण और ऊँचाई) YA-PROP में आयात करने की फ़ाइल में सहेजता है: "मेरा स्टेशन", "YA-NEC के लोब"। हर बैंड के लिए एक फ़ाइल: आवृत्ति बदलें, फिर से गणना करें और दोबारा निर्यात करें।
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	एंटीना का नाम: यही YA-PROP में दिखता है। एक ही एंटीना के सभी बैंड के लिए एक ही नाम रखें।
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	पहले मॉडल की गणना करें: निर्यात होने वाला पैटर्न NEC से आता है।
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP 160 से 10 m तक के लोब उपयोग करता है: उनमें से किसी बैंड पर मॉडल की गणना करें।
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	YA-PROP के लिए निर्यात किया गया: {0} ({1} MHz)। इसे YA-PROP में "YA-NEC के लोब…" से आयात करें।
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	एंटेना का पूरा विकिरण आरेख YA-PROP में आयात करने के लिए फ़ाइलों में सहेजता है, हर बैंड की एक फ़ाइल। हार्मोनिक सहित बाकी बैंड उसी मॉडल से गिने जाते हैं।
+Bande da calcolare, armoniche comprese:	गणना के बैंड, हार्मोनिक सहित:
+Tutte le bande	सभी बैंड
+Cartella per i file di YA-PROP	YA-PROP फ़ाइलों का फ़ोल्डर
+Esporta per YA-PROP: calcolo {0}…	YA-PROP के लिए निर्यात: {0} की गणना…
+File per YA-PROP pronti: {0}	YA-PROP की फ़ाइलें तैयार: {0}

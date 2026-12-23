@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimut {0}° · yükseliş {1}°
 guadagno {0} dBi ({1} dB dal massimo)	kazanç {0} dBi (maksimumdan {1} dB)
 Esporta per YA-PROP	YA-PROP için dışa aktar
 Esporta	Dışa aktar
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Antenin hesaplanan frekanstaki tam desenini (tüm yönler, iki polarizasyon ve yükseklik) YA-PROP'ta içe aktarılacak bir dosyaya kaydeder: İstasyonum, YA-NEC lobları. Her bant için bir dosya: frekansı değiştirin, yeniden hesaplayın ve tekrar dışa aktarın.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Antenin adı: YA-PROP'ta görünen addır. Aynı antenin tüm bantları için aynı adı kullanın.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Önce modeli hesaplayın: dışa aktarılacak desen NEC'ten gelir.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP 160 ile 10 m arasındaki lobları kullanır: modeli bu bantlardan birinde hesaplayın.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	YA-PROP için dışa aktarıldı: {0} ({1} MHz). YA-PROP'ta "YA-NEC lobları…" ile içe aktarın.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Antenin tüm ışıma diyagramını YA-PROP'a aktarılacak dosyalara kaydeder, bant başına bir dosya. Harmonikler dahil diğer bantlar aynı modelle hesaplanır.
+Bande da calcolare, armoniche comprese:	Harmonikler dahil hesaplanacak bantlar:
+Tutte le bande	Tüm bantlar
+Cartella per i file di YA-PROP	YA-PROP dosyaları için klasör
+Esporta per YA-PROP: calcolo {0}…	YA-PROP için dışa aktar: {0} hesaplanıyor…
+File per YA-PROP pronti: {0}	YA-PROP dosyaları hazır: {0}

@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimut {0}° · elevation {1}°
 guadagno {0} dBi ({1} dB dal massimo)	forstærkning {0} dBi ({1} dB fra maksimum)
 Esporta per YA-PROP	Eksportér til YA-PROP
 Esporta	Eksportér
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Gemmer antennens fulde diagram ved den beregnede frekvens (alle retninger, begge polarisationer og højden) i en fil til import i YA-PROP: Min station, YA-NEC-lapper. Én fil pr. bånd: skift frekvens, beregn igen, og eksportér på ny.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Antennens navn: det er det, der vises i YA-PROP. Brug samme navn for alle bånd på samme antenne.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Beregn først modellen: diagrammet, der skal eksporteres, kommer fra NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP bruger lapper fra 160 til 10 m: beregn modellen på et af de bånd.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Eksporteret til YA-PROP: {0} ({1} MHz). Importér den i YA-PROP via "YA-NEC-lapper…".
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Gemmer hele antennens diagram i filer til import i YA-PROP, én pr. bånd. De andre bånd, også de harmoniske, beregnes med samme model.
+Bande da calcolare, armoniche comprese:	Bånd der skal beregnes, også harmoniske:
+Tutte le bande	Alle bånd
+Cartella per i file di YA-PROP	Mappe til YA-PROP-filerne
+Esporta per YA-PROP: calcolo {0}…	Eksport til YA-PROP: beregner {0}…
+File per YA-PROP pronti: {0}	Filer til YA-PROP klar: {0}

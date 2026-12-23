@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimute {0}° · elevação {1}°
 guadagno {0} dBi ({1} dB dal massimo)	ganho {0} dBi ({1} dB do máximo)
 Esporta per YA-PROP	Exportar para YA-PROP
 Esporta	Exportar
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Guarda o diagrama completo da antena na frequência calculada (todas as direções, as duas polarizações e a altura) num ficheiro a importar no YA-PROP: A minha estação, Lóbulos do YA-NEC. Um ficheiro por banda: mude a frequência, recalcule e exporte de novo.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Nome da antena: é o que se vê no YA-PROP. Use o mesmo nome para todas as bandas da mesma antena.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Calcule primeiro o modelo: o diagrama a exportar vem do NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	O YA-PROP usa os lóbulos de 160 a 10 m: calcule o modelo numa dessas bandas.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Exportado para o YA-PROP: {0} ({1} MHz). Importe-o no YA-PROP em «Lóbulos do YA-NEC…».
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Guarda o diagrama completo da antena em ficheiros para importar no YA-PROP, um por banda. As outras bandas, harmónicas incluídas, são calculadas com o mesmo modelo.
+Bande da calcolare, armoniche comprese:	Bandas a calcular, harmónicas incluídas:
+Tutte le bande	Todas as bandas
+Cartella per i file di YA-PROP	Pasta para os ficheiros do YA-PROP
+Esporta per YA-PROP: calcolo {0}…	Exportar para YA-PROP: a calcular {0}…
+File per YA-PROP pronti: {0}	Ficheiros para YA-PROP prontos: {0}

@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	অ্যাজিমাথ {0}° · উচ্�
 guadagno {0} dBi ({1} dB dal massimo)	গেইন {0} dBi (সর্বোচ্চ থেকে {1} dB)
 Esporta per YA-PROP	YA-PROP-এর জন্য রপ্তানি করুন
 Esporta	রপ্তানি করুন
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	গণনা করা ফ্রিকোয়েন্সিতে অ্যান্টেনার সম্পূর্ণ প্যাটার্ন (সব দিক, দুই পোলারাইজেশন ও উচ্চতা) YA-PROP-এ আমদানির ফাইলে সংরক্ষণ করে: "আমার স্টেশন", "YA-NEC-এর লোব"। প্রতি ব্যান্ডে একটি ফাইল: ফ্রিকোয়েন্সি বদলান, আবার গণনা করুন ও আবার রপ্তানি করুন।
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	অ্যান্টেনার নাম: এটিই YA-PROP-এ দেখা যায়। একই অ্যান্টেনার সব ব্যান্ডে একই নাম ব্যবহার করুন।
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	প্রথমে মডেল গণনা করুন: রপ্তানির প্যাটার্নটি NEC থেকে আসে।
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP 160 থেকে 10 m-এর লোব ব্যবহার করে: ঐ ব্যান্ডগুলোর একটিতে মডেল গণনা করুন।
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	YA-PROP-এর জন্য রপ্তানি হয়েছে: {0} ({1} MHz)। YA-PROP-এ "YA-NEC-এর লোব…" থেকে আমদানি করুন।
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	অ্যান্টেনার সম্পূর্ণ প্যাটার্ন YA-PROP-এ আমদানির জন্য ফাইলে সংরক্ষণ করে, প্রতি ব্যান্ডে একটি। হারমোনিকসহ অন্য ব্যান্ডগুলি একই মডেলে গণনা করা হয়।
+Bande da calcolare, armoniche comprese:	গণনার ব্যান্ড, হারমোনিকসহ:
+Tutte le bande	সব ব্যান্ড
+Cartella per i file di YA-PROP	YA-PROP ফাইলের ফোল্ডার
+Esporta per YA-PROP: calcolo {0}…	YA-PROP-এর জন্য রপ্তানি: {0} গণনা হচ্ছে…
+File per YA-PROP pronti: {0}	YA-PROP-এর ফাইল প্রস্তুত: {0}

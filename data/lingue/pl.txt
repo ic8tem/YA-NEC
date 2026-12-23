@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azymut {0}° · elewacja {1}°
 guadagno {0} dBi ({1} dB dal massimo)	zysk {0} dBi ({1} dB od maksimum)
 Esporta per YA-PROP	Eksportuj dla YA-PROP
 Esporta	Eksportuj
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Zapisuje pełną charakterystykę anteny na obliczonej częstotliwości (wszystkie kierunki, obie polaryzacje i wysokość) w pliku do zaimportowania w YA-PROP: Moja stacja, Charakterystyki z YA-NEC. Jeden plik na każde pasmo: zmień częstotliwość, przelicz i eksportuj ponownie.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Nazwa anteny: ta, którą widać w YA-PROP. Używaj tej samej nazwy dla wszystkich pasm tej samej anteny.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Najpierw oblicz model: eksportowana charakterystyka pochodzi z NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP używa charakterystyk od 160 do 10 m: oblicz model na jednym z tych pasm.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Wyeksportowano dla YA-PROP: {0} ({1} MHz). Zaimportuj w YA-PROP przez „Charakterystyki z YA-NEC…”.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Zapisuje pełną charakterystykę anteny w plikach do importu w YA-PROP, po jednym na pasmo. Pozostałe pasma, także harmoniczne, są obliczane z tym samym modelem.
+Bande da calcolare, armoniche comprese:	Pasma do obliczenia, także harmoniczne:
+Tutte le bande	Wszystkie pasma
+Cartella per i file di YA-PROP	Folder na pliki YA-PROP
+Esporta per YA-PROP: calcolo {0}…	Eksport dla YA-PROP: obliczanie {0}…
+File per YA-PROP pronti: {0}	Pliki dla YA-PROP gotowe: {0}

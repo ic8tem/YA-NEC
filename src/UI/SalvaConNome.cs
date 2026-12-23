@@ -272,7 +272,7 @@ namespace YaNec
         }
 
         /// <summary>1.11.4: finestra Si'/No prima di sovrascrivere un file che esiste gia'.</summary>
-        async Task<bool> ChiediSovrascrivi(string path)
+        internal static async Task<bool> ChiediSovrascrivi(Window padre, string path)
         {
             Window w = new Window
             {
@@ -294,7 +294,7 @@ namespace YaNec
             w.Content = new StackPanel { Children = { new StackPanel { Margin = new Thickness(20, 18, 20, 16), Children = { q, p } }, barra } };
             // Invio = No: la scelta prudente e' quella che non cancella niente
             w.KeyDown += (s, e) => { if (e.Key == Avalonia.Input.Key.Escape || e.Key == Avalonia.Input.Key.Enter) w.Close(); };
-            await w.ShowDialog(this);
+            await w.ShowDialog(padre);
             Registro.Scrivi("AZIONE", "sovrascrivere " + path + ": " + (si ? "si'" : "no"));
             return si;
         }
@@ -311,7 +311,7 @@ namespace YaNec
                 // 1.11.4 (segnalazione di Andrea IU4XCX, 22/12/2026; scelta dell'autore: finestra Si'/No): un file che esiste gia'
                 // (e non e' quello aperto) non si sovrascrive senza chiedere
                 bool stesso = !string.IsNullOrEmpty(model.FileName) && string.Equals(Path.GetFullPath(model.FileName), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase);
-                if (File.Exists(path) && !stesso && !await ChiediSovrascrivi(path)) return;
+                if (File.Exists(path) && !stesso && !await ChiediSovrascrivi(this, path)) return;
                 string testo;
                 List<string> perso = new List<string>();
                 if (formato == 4)

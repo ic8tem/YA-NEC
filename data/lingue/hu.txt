@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimut {0}° · eleváció {1}°
 guadagno {0} dBi ({1} dB dal massimo)	nyereség {0} dBi ({1} dB a maximumtól)
 Esporta per YA-PROP	Exportálás a YA-PROP-ba
 Esporta	Exportálás
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Az antenna teljes iránykarakterisztikáját a számított frekvencián (minden irány, mindkét polarizáció és a magasság) a YA-PROP-ba importálható fájlba menti: Saját állomás, YA-NEC-nyalábok. Sávonként egy fájl: módosítsa a frekvenciát, számolja újra, és exportáljon ismét.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Az antenna neve: ez látszik a YA-PROP-ban. Ugyanazon antenna minden sávjához ugyanazt a nevet használja.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Először számolja ki a modellt: az exportálandó iránykarakterisztika a NEC-ből jön.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	A YA-PROP a 160 és 10 m közötti nyalábokat használja: számolja ki a modellt e sávok egyikén.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Exportálva a YA-PROP-ba: {0} ({1} MHz). Importálja a YA-PROP-ban a „YA-NEC-nyalábok…” gombbal.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Az antenna teljes iránykarakterisztikáját YA-PROP-ba importálható fájlokba menti, sávonként egybe. A többi sávot, a felharmonikusokat is, ugyanazzal a modellel számítja.
+Bande da calcolare, armoniche comprese:	Számítandó sávok, a felharmonikusok is:
+Tutte le bande	Minden sáv
+Cartella per i file di YA-PROP	Mappa a YA-PROP fájljainak
+Esporta per YA-PROP: calcolo {0}…	Exportálás YA-PROP-hoz: {0} számítása…
+File per YA-PROP pronti: {0}	A YA-PROP fájljai készen vannak: {0}

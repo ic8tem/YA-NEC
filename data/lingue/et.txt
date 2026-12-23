@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	asimuut {0}° · kõrgus {1}°
 guadagno {0} dBi ({1} dB dal massimo)	võimendus {0} dBi ({1} dB maksimumist)
 Esporta per YA-PROP	Ekspordi YA-PROP-i jaoks
 Esporta	Ekspordi
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Salvestab antenni kogu diagrammi arvutatud sagedusel (kõik suunad, mõlemad polarisatsioonid ja kõrgus) faili, mille saab importida YA-PROP-i: Minu jaam, YA-NEC-i kiirguskeeled. Üks fail bändi kohta: muuda sagedust, arvuta uuesti ja ekspordi jälle.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Antenni nimi: seda näidatakse YA-PROP-is. Kasuta sama antenni kõigi bändide jaoks sama nime.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Arvuta esmalt mudel: eksporditav diagramm tuleb NEC-ist.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP kasutab kiirguskeeli 160–10 m bändidel: arvuta mudel ühel neist bändidest.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Eksporditud YA-PROP-i jaoks: {0} ({1} MHz). Impordi see YA-PROP-is nupuga „YA-NEC-i kiirguskeeled…“.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Salvestab antenni täieliku kiirgusdiagrammi YA-PROP-i imporditavatesse failidesse, üks laineala kohta. Teised lainealad, ka harmoonilised, arvutatakse sama mudeliga.
+Bande da calcolare, armoniche comprese:	Arvutatavad lainealad, ka harmoonilised:
+Tutte le bande	Kõik lainealad
+Cartella per i file di YA-PROP	YA-PROP-i failide kaust
+Esporta per YA-PROP: calcolo {0}…	Eksport YA-PROP-i jaoks: arvutan {0}…
+File per YA-PROP pronti: {0}	YA-PROP-i failid valmis: {0}

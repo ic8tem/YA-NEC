@@ -7593,8 +7593,11 @@ azimut {0}° · elevazione {1}°	azimut {0}° · elevácia {1}°
 guadagno {0} dBi ({1} dB dal massimo)	zisk {0} dBi ({1} dB od maxima)
 Esporta per YA-PROP	Exportovať pre YA-PROP
 Esporta	Exportovať
-Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Uloží celý diagram antény na vypočítanom kmitočte (všetky smery, obe polarizácie a výšku) do súboru na import do YA-PROP: Moja stanica, Diagramy z YA-NEC. Jeden súbor na každé pásmo: zmeňte kmitočet, prepočítajte a exportujte znova.
 Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Názov antény: ten, ktorý vidno v YA-PROP. Pre všetky pásma tej istej antény použite rovnaký názov.
 Calcola prima il modello: il diagramma da esportare viene dal NEC.	Najprv vypočítajte model: exportovaný diagram pochádza z NEC.
-YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP používa diagramy od 160 do 10 m: vypočítajte model na niektorom z týchto pásem.
-Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Exportované pre YA-PROP: {0} ({1} MHz). Importujte ho v YA-PROP cez „Diagramy z YA-NEC…“.
+Salva il diagramma intero dell'antenna in file da importare in YA-PROP, uno per banda. Le altre bande, armoniche comprese, si calcolano con lo stesso modello.	Uloží celý diagram antény do súborov na import do YA-PROP, jeden na pásmo. Ostatné pásma vrátane harmonických sa počítajú s rovnakým modelom.
+Bande da calcolare, armoniche comprese:	Pásma na výpočet vrátane harmonických:
+Tutte le bande	Všetky pásma
+Cartella per i file di YA-PROP	Priečinok pre súbory YA-PROP
+Esporta per YA-PROP: calcolo {0}…	Export pre YA-PROP: počíta sa {0}…
+File per YA-PROP pronti: {0}	Súbory pre YA-PROP hotové: {0}
