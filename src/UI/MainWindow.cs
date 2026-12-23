@@ -738,7 +738,7 @@ namespace YaNec
             cmbPol.SelectionChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_pol", cmbPol.SelectedIndex.ToString(CI)); ShowPatterns(); } };
             bar.Children.Add(cmbPol);
             bar.Children.Add(Lbl("Scala"));
-            cmbScale = new ComboBox { ItemsSource = ScalaPolare.Voci, Width = 250, Margin = new Thickness(4, 0) };
+            cmbScale = new ComboBox { ItemsSource = ScalaPolare.Voci, Width = 310, Margin = new Thickness(4, 0) };
             cmbScale.SelectedIndex = Math.Max(0, Math.Min(ScalaPolare.Voci.Length - 1, (int)cfg.GetD("diagrammi_scala", 0)));
             ToolTip.SetTip(cmbScale, "Scala dei diagrammi: logaritmica ARRL o lineare in dB rispetto al massimo (40, 30 o 20 dB), dBi assoluti in scala logaritmica (come 4nec2) o lineare, campo E/Emax o potenza P/Pmax. Vale anche per la Scheda PDF. Si salva in config.ini.");
             cmbScale.SelectionChanged += (s, e) => { if (!building) { cfg.Set("diagrammi_scala", cmbScale.SelectedIndex.ToString(CI)); ShowPatterns(); } };
