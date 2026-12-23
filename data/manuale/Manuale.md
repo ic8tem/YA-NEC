@@ -2466,7 +2466,7 @@ Il carico si puo' anche scegliere come **coniugato** (R − jX: un ricevitore ad
 
 Le impostazioni (lingua, colori, scelte delle linguette) stanno in **config.ini** nella cartella data. Dalla 1.11.3 il file si scrive prima a parte e poi prende il posto del vecchio in un solo passo, e l'ultima versione buona resta in **config.ini.bak**. Se config.ini si rovina, per esempio per un crash o una mancanza di corrente proprio durante il salvataggio, al riavvio YA-NEC riparte dalla copia; il file rovinato resta in config.ini.rovinato e il registro lo segnala con un AVVISO. Per tornare alle impostazioni di base basta cancellare config.ini: un file mancante non si riprende dalla copia.
 
-### 32.6 Esporta per YA-PROP
+### 32.6 Esporta per YA-PROP (1.11.4)
 
 Il pulsante **Esporta per YA-PROP**, in fondo alla fascia dei Diagrammi (si vede da Lobi, Terreno reale e tutte le altre voci), salva in un file l'antenna calcolata, da usare nelle previsioni di propagazione di YA-PROP:
 

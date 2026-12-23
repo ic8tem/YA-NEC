@@ -8,6 +8,7 @@
 - **Quota dell'antenna**: le frecce cambiano di 1 cm o di 1 m, a scelta con «cm | m» accanto alla quota (per le prove in HF).
 - **Doppio clic su un file .nec** associato a YA-NEC: ora il modello si apre (prima partiva solo il programma).
 - **Salva con nome**: dopo il salvataggio il modello aperto prende il nome nuovo; un file che esiste già non si sovrascrive senza avviso.
+- **Esporta per YA-PROP** (nuovo pulsante nella fascia dei Diagrammi): salva in un file l'antenna calcolata, con il suo nome, in tutte le direzioni e con le due polarizzazioni, da usare nelle previsioni di propagazione di [YA-PROP](https://github.com/ic8tem/YA-PROP) dalla 1.2.0; un file per ogni banda, da 160 a 10 m (manuale 32.6). Anche «Esporta CSV» del Terreno reale ora porta il nome dell'antenna.
 - Grazie ad **Andrea IU4XCX** (ex IK4WMG) per le segnalazioni.
 
 **Novità della 1.11.3**:
