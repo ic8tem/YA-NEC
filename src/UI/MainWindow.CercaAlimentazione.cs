@@ -95,10 +95,10 @@ namespace YaNec
             double zMax = 0;
             for (int i = 0; i < g0.N; i++) zMax = Math.Max(zMax, Math.Max(g0.Z1[i], g0.Z2[i]));
             TextBox tQuota = Tb(Fmt(Math.Ceiling(zMax * 100) / 100, 2), 60);
-            RadioButton rAuto = new RadioButton { Content = "Automatico (bobina, condensatore o rete L)", IsChecked = true, GroupName = "cercaAd", Margin = new Thickness(3, 0) };
-            RadioButton rBob = new RadioButton { Content = "Solo bobina", GroupName = "cercaAd", Margin = new Thickness(3, 0) };
-            RadioButton rNo = new RadioButton { Content = "Nessuno", GroupName = "cercaAd", Margin = new Thickness(3, 0) };
-            CheckBox cDivisa = new CheckBox { Content = "Bobina divisa sui due rami", IsChecked = true, Margin = new Thickness(3, 0) };
+            RadioButton rAuto = new RadioButton { Content = new TextBlock { Text = "Automatico (bobina, condensatore o rete L)", TextWrapping = TextWrapping.Wrap }, IsChecked = true, GroupName = "cercaAd", Margin = new Thickness(3, 0) };
+            RadioButton rBob = new RadioButton { Content = new TextBlock { Text = "Solo bobina", TextWrapping = TextWrapping.Wrap }, GroupName = "cercaAd", Margin = new Thickness(3, 0) };
+            RadioButton rNo = new RadioButton { Content = new TextBlock { Text = "Nessuno", TextWrapping = TextWrapping.Wrap }, GroupName = "cercaAd", Margin = new Thickness(3, 0) };
+            CheckBox cDivisa = new CheckBox { Content = new TextBlock { Text = "Bobina divisa sui due rami", TextWrapping = TextWrapping.Wrap }, IsChecked = true, Margin = new Thickness(3, 0) };
             ToolTip.SetTip(cDivisa, "Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.");
             Button bCerca = Btn(Lang.F("Cerca ({0} segmenti)", g0.N), true);
             bCerca.HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -174,7 +174,7 @@ namespace YaNec
             // ---------------- stato
             List<CercaAlimRiga> righe = null;
             CercaAlimRiga scelta = null;
-            double rf1 = 0, rf2 = 0, rzt = 50, rosMax = 1.7;
+            double rf1 = ParseNum(tF1.Text, fm), rf2 = ParseNum(tF2.Text, fm), rzt = 50, rosMax = 1.7;
             List<Border> righeUi = new List<Border>();
             CancellationTokenSource cts = null, ctsG = null;
 
@@ -393,6 +393,7 @@ namespace YaNec
                 Status("Cerca alimentazione annullata: il modello e' quello di prima.");
                 Calculate(true);
             };
+            w.KeyDown += (s, e) => { if (e.Key == Avalonia.Input.Key.Escape) w.Close(); };   // (miglioria di Claude) Esc chiude la finestra
             w.Closed += (s, e) => { if (cts != null) cts.Cancel(); if (ctsG != null) ctsG.Cancel(); };
             w.Show(this);
         }

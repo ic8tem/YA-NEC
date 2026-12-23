@@ -223,7 +223,11 @@ namespace YaNec.Engine
                 int d = Interlocked.Increment(ref fatti);
                 if (prog != null) prog.Report(d);
             });
-            cand.Sort((a, b) => { int c = a.RosCentro.CompareTo(b.RosCentro); return c != 0 ? c : a.Peggiore.CompareTo(b.Peggiore); });
+            // (miglioria di Claude, vista nella prova a schermo del 23/12/2026) prima i punti entro il limite con il solo elemento in serie, poi quelli
+            // che chiedono la rete L, poi gli altri; in ogni gruppo per ROS al centro. Prima la rete L (ROS 1,00 al centro) passava davanti a
+            // punti piu' semplici e migliori ai bordi della banda
+            Func<CercaAlimRiga, int> gruppo = x => x.Errore != null ? 3 : x.Peggiore > rosMax ? 2 : x.Elemento == 3 ? 1 : 0;
+            cand.Sort((a, b) => { int c = gruppo(a).CompareTo(gruppo(b)); if (c != 0) return c; c = a.RosCentro.CompareTo(b.RosCentro); return c != 0 ? c : a.Peggiore.CompareTo(b.Peggiore); });
             return cand;
         }
 
@@ -258,9 +262,11 @@ namespace YaNec.Engine
                     xmax = Math.Max(xmax, Math.Max(g.F1, g.F4)); xmin = Math.Min(xmin, Math.Min(g.F1, g.F4)); zmin = Math.Min(zmin, Math.Min(g.F3, g.F6));
                 }
                 if (double.IsInfinity(xmax)) { xmax = 0; xmin = 0; zmin = 0; }
+                // morsetto corto rispetto a lambda (al massimo lambda/200) e a 0,1 lambda dall'antenna: accoppiamento trascurabile, vista 3D raccolta
                 double lam = 299.792458 / Math.Max(1e-6, r.FcRete);
-                double xm = xmax + Math.Max(lam, 2 * (xmax - xmin)), zm = Math.Max(1.0, zmin + 1.0);
-                n.Geometry.Add(new GeomCard { Id = "GW", I1 = tg, I2 = 1, F1 = xm, F2 = 0, F3 = zm, F4 = xm, F5 = 0, F6 = zm + 0.1, F7 = 0.001 });
+                double lm = Math.Min(0.1, lam / 200), rm = Math.Min(0.001, lm / 20);
+                double xm = xmax + Math.Max(0.5, 0.1 * lam), zm = Math.Max(1.0, zmin + 1.0);
+                n.Geometry.Add(new GeomCard { Id = "GW", I1 = tg, I2 = 1, F1 = xm, F2 = 0, F3 = zm, F4 = xm, F5 = 0, F6 = zm + lm, F7 = rm });
                 double w = 2 * Math.PI * r.FcRete * 1e6;
                 ReteL q = new ReteL { Tag1 = tg, Seg1 = 1, Tag2 = r.Tag, Seg2 = r.Seg, LatoParallelo = r.LatoParallelo };
                 if (r.XsRete > 0) q.Ls = r.XsRete / w; else if (r.XsRete < 0) q.Cs = -1 / (w * r.XsRete);
