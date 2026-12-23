@@ -7591,3 +7591,10 @@ fase {0}°	fază {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · segment {1} mm
 azimut {0}° · elevazione {1}°	azimut {0}° · elevație {1}°
 guadagno {0} dBi ({1} dB dal massimo)	câștig {0} dBi ({1} dB față de maxim)
+Esporta per YA-PROP	Exportă pentru YA-PROP
+Esporta	Exportă
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Salvează diagrama completă a antenei la frecvența calculată (toate direcțiile, ambele polarizări și înălțimea) într-un fișier de importat în YA-PROP: Stația mea, Lobii YA-NEC. Câte un fișier pentru fiecare bandă: schimbați frecvența, recalculați și exportați din nou.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Numele antenei: este cel care se vede în YA-PROP. Folosiți același nume pentru toate benzile aceleiași antene.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	Mai întâi calculați modelul: diagrama de exportat provine din NEC.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP folosește lobii de la 160 la 10 m: calculați modelul pe una dintre aceste benzi.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Exportat pentru YA-PROP: {0} ({1} MHz). Importați-l în YA-PROP din „Lobii YA-NEC…”.

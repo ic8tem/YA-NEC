@@ -8269,3 +8269,10 @@ isolamento	isolation
 perdita max	max loss
 il modello e' cambiato: ricalcola	the model has changed: calculate again
 boom e isolatore non possono essere negativi	boom and insulator cannot be negative
+Esporta per YA-PROP	Export for YA-PROP
+Esporta	Export
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Saves the whole antenna pattern at the calculated frequency (all directions, both polarizations and the height) to a file to import into YA-PROP: My station, YA-NEC patterns. One file per band: change frequency, recalculate and export again.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Antenna name: this is what you see in YA-PROP. Use the same name for all the bands of the same antenna.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	Calculate the model first: the pattern to export comes from the NEC.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP uses patterns from 160 to 10 m: calculate the model on one of those bands.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Exported for YA-PROP: {0} ({1} MHz). Import it in YA-PROP from "YA-NEC patterns…".

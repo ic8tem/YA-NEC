@@ -7823,3 +7823,10 @@ isolamento
 perdita max
 il modello e' cambiato: ricalcola
 boom e isolatore non possono essere negativi
+Esporta per YA-PROP
+Esporta
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».

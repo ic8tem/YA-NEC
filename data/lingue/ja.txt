@@ -7591,3 +7591,10 @@ fase {0}°	位相 {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · セグメント {1} mm
 azimut {0}° · elevazione {1}°	方位角 {0}° · 仰角 {1}°
 guadagno {0} dBi ({1} dB dal massimo)	利得 {0} dBi（最大値から {1} dB）
+Esporta per YA-PROP	YA-PROP 用にエクスポート
+Esporta	エクスポート
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	計算した周波数でのアンテナの全パターン (全方向、両偏波、高さ) を、YA-PROP にインポートするファイルに保存します: 「自分の局」、「YA-NEC のローブ」。バンドごとに 1 ファイル: 周波数を変え、再計算して、もう一度エクスポートしてください。
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	アンテナ名: YA-PROP に表示される名前です。同じアンテナのすべてのバンドで同じ名前を使ってください。
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	まずモデルを計算してください: エクスポートするパターンは NEC から取ります。
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP は 160～10 m のローブを使います: そのいずれかのバンドでモデルを計算してください。
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	YA-PROP 用にエクスポートしました: {0} ({1} MHz)。YA-PROP の「YA-NEC のローブ…」からインポートしてください。

@@ -2465,3 +2465,14 @@ Il carico si puo' anche scegliere come **coniugato** (R − jX: un ricevitore ad
 ### 32.5 Impostazioni con copia di sicurezza (1.11.3)
 
 Le impostazioni (lingua, colori, scelte delle linguette) stanno in **config.ini** nella cartella data. Dalla 1.11.3 il file si scrive prima a parte e poi prende il posto del vecchio in un solo passo, e l'ultima versione buona resta in **config.ini.bak**. Se config.ini si rovina, per esempio per un crash o una mancanza di corrente proprio durante il salvataggio, al riavvio YA-NEC riparte dalla copia; il file rovinato resta in config.ini.rovinato e il registro lo segnala con un AVVISO. Per tornare alle impostazioni di base basta cancellare config.ini: un file mancante non si riprende dalla copia.
+
+### 32.6 Esporta per YA-PROP
+
+Il pulsante **Esporta per YA-PROP**, in fondo alla fascia dei Diagrammi (si vede da Lobi, Terreno reale e tutte le altre voci), salva in un file l'antenna calcolata, da usare nelle previsioni di propagazione di YA-PROP:
+
+- chiede il **nome dell'antenna**: propone quello del file del modello; e' il nome che si vede in YA-PROP. Con lo stesso nome i file di piu' bande fanno un'antenna sola;
+- il file porta il campo delle correnti **in tutte le direzioni** (azimut ogni 5°, elevazione da -90° a 90° ogni 2°), con le due polarizzazioni, la fase e l'altezza del centro dell'antenna, **senza** il suolo: il suolo e il terreno li mette YA-PROP;
+- vale per la **frequenza calcolata**, da 160 a 10 m: per un'altra banda si cambia frequenza, si ricalcola e si esporta di nuovo;
+- se il modello e' in spazio libero, l'altezza e' quella scritta in YA-PROP.
+
+In YA-PROP: Impostazioni, Stazione, «Lobi di YA-NEC…». Il file di **Esporta CSV** del Terreno reale (capitolo 23.2) resta com'era, una direzione sola, e ora porta anche lui il nome dell'antenna.

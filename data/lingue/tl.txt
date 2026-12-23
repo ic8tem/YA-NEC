@@ -7591,3 +7591,10 @@ fase {0}°	phase {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · segment {1} mm
 azimut {0}° · elevazione {1}°	azimuth {0}° · elevation {1}°
 guadagno {0} dBi ({1} dB dal massimo)	gain {0} dBi ({1} dB mula sa maximum)
+Esporta per YA-PROP	I-export para sa YA-PROP
+Esporta	I-export
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Sine-save ang buong pattern ng antenna sa kinalkulang frequency (lahat ng direksyon, ang dalawang polarisasyon at ang taas) sa isang file na ii-import sa YA-PROP: Aking istasyon, Mga lobe ng YA-NEC. Isang file bawat banda: palitan ang frequency, kalkulahing muli at i-export ulit.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Pangalan ng antenna: ito ang makikita sa YA-PROP. Gamitin ang parehong pangalan para sa lahat ng banda ng iisang antenna.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	Kalkulahin muna ang modelo: galing sa NEC ang pattern na ie-export.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	Ginagamit ng YA-PROP ang mga lobe mula 160 hanggang 10 m: kalkulahin ang modelo sa isa sa mga bandang iyon.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Na-export para sa YA-PROP: {0} ({1} MHz). I-import ito sa YA-PROP mula sa "Mga lobe ng YA-NEC…".

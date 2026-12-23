@@ -7591,3 +7591,10 @@ fase {0}°	فیز {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · سیگمنٹ {1} mm
 azimut {0}° · elevazione {1}°	سمتیہ {0}° · بلندی {1}°
 guadagno {0} dBi ({1} dB dal massimo)	گین {0} dBi (زیادہ سے زیادہ سے {1} dB)
+Esporta per YA-PROP	YA-PROP کے لیے برآمد کریں
+Esporta	برآمد کریں
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	حساب کی گئی فریکوئنسی پر اینٹینا کا مکمل پیٹرن (تمام سمتیں، دونوں پولرائزیشن اور اونچائی) YA-PROP میں درآمد کرنے کی فائل میں محفوظ کرتا ہے: "میرا اسٹیشن"، "YA-NEC کے لوب"۔ ہر بینڈ کے لیے ایک فائل: فریکوئنسی بدلیں، دوبارہ حساب کریں اور پھر برآمد کریں۔
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	اینٹینا کا نام: یہی YA-PROP میں نظر آتا ہے۔ ایک ہی اینٹینا کے تمام بینڈز کے لیے ایک ہی نام رکھیں۔
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	پہلے ماڈل کا حساب کریں: برآمد ہونے والا پیٹرن NEC سے آتا ہے۔
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP، 160 سے 10 m تک کے لوب استعمال کرتا ہے: ان میں سے کسی بینڈ پر ماڈل کا حساب کریں۔
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	YA-PROP کے لیے برآمد ہو گیا: {0} ({1} MHz)۔ اسے YA-PROP میں "YA-NEC کے لوب…" سے درآمد کریں۔

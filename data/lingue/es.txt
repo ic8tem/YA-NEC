@@ -7591,3 +7591,10 @@ fase {0}°	fase {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · segmento {1} mm
 azimut {0}° · elevazione {1}°	azimut {0}° · elevación {1}°
 guadagno {0} dBi ({1} dB dal massimo)	ganancia {0} dBi ({1} dB respecto al máximo)
+Esporta per YA-PROP	Exportar para YA-PROP
+Esporta	Exportar
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Guarda el diagrama completo de la antena a la frecuencia calculada (todas las direcciones, las dos polarizaciones y la altura) en un archivo para importar en YA-PROP: Mi estación, Lóbulos de YA-NEC. Un archivo por banda: cambia la frecuencia, recalcula y exporta de nuevo.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Nombre de la antena: es el que se ve en YA-PROP. Usa el mismo nombre para todas las bandas de la misma antena.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	Calcula primero el modelo: el diagrama que se exporta viene del NEC.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP usa los lóbulos de 160 a 10 m: calcula el modelo en una de esas bandas.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Exportado para YA-PROP: {0} ({1} MHz). Impórtalo en YA-PROP desde «Lóbulos de YA-NEC…».

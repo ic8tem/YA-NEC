@@ -7591,3 +7591,10 @@ fase {0}°	fasi {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · bútur {1} mm
 azimut {0}° · elevazione {1}°	áttarhorn {0}° · hæðarhorn {1}°
 guadagno {0} dBi ({1} dB dal massimo)	ávinningur {0} dBi ({1} dB frá hámarki)
+Esporta per YA-PROP	Flytja út fyrir YA-PROP
+Esporta	Flytja út
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Vistar allt stefnurit loftnetsins á reiknuðu tíðninni (allar áttir, báðar skautanir og hæðina) í skrá til innflutnings í YA-PROP: Stöðin mín, YA-NEC-geislar. Ein skrá fyrir hvert band: skiptu um tíðni, reiknaðu aftur og fluttu út á ný.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Nafn loftnetsins: það sem sést í YA-PROP. Notaðu sama nafn fyrir öll bönd sama loftnets.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	Reiknaðu fyrst líkanið: stefnuritið sem flytja á út kemur frá NEC.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP notar geisla frá 160 til 10 m: reiknaðu líkanið á einu af þeim böndum.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Flutt út fyrir YA-PROP: {0} ({1} MHz). Flyttu skrána inn í YA-PROP með „YA-NEC-geislar…“.

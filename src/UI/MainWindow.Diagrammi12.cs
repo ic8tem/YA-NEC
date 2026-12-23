@@ -35,6 +35,7 @@ namespace YaNec
                 diagBtn[nome] = b;
                 fp.Children.Add(b);
             }
+            fp.Children.Add(BottoneYaProp());
             Border fascia = new Border { Background = new SolidColorBrush(Color.Parse("#2F4A66")), BorderBrush = Pal.B(Pal.Accent), BorderThickness = new Thickness(0, 2, 0, 0), Padding = new Thickness(8, 4), Child = fp };
             diagCorpo = new ContentControl { Margin = new Thickness(0, 6, 0, 0) };
             DockPanel d = new DockPanel();

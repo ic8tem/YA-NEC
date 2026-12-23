@@ -944,7 +944,7 @@ namespace YaNec
                     if (fl == null) return;
                     System.Text.StringBuilder sb = new System.Text.StringBuilder();
                     sb.AppendLine("# YA-NEC terreno reale; " + titDir + "; " + ultimaF.ToString("0.000", CI) + " MHz; antenna " + ultimaH.ToString("0.0", CI) + " m" +
-                        (prof != "file" && !double.IsNaN(quotaMano) ? "; quota sito a mano " + quotaMano.ToString("0", CI) + " m" + (double.IsNaN(quotaSito) ? "" : " (DEM " + quotaSito.ToString("0", CI) + " m)") : ""));
+                        (prof != "file" && !double.IsNaN(quotaMano) ? "; quota sito a mano " + quotaMano.ToString("0", CI) + " m" + (double.IsNaN(quotaSito) ? "" : " (DEM " + quotaSito.ToString("0", CI) + " m)") : "") + "; nome: " + NomeAntenna(run));
                     sb.AppendLine("elevazione_gradi;reale_dBi;piatto_dBi;spazio_libero_dBi");
                     for (int i = 0; i < ultimo.El.Length; i++)
                         sb.AppendLine(ultimo.El[i].ToString("0.00", CI) + ";" + ultimo.Reale[i].ToString("0.00", CI) + ";" + ultimo.Piatto[i].ToString("0.00", CI) + ";" + ultimo.Libero[i].ToString("0.00", CI));

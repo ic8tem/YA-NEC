@@ -7591,3 +7591,10 @@ fase {0}°	相位 {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · 分段 {1} mm
 azimut {0}° · elevazione {1}°	方位角 {0}° · 仰角 {1}°
 guadagno {0} dBi ({1} dB dal massimo)	增益 {0} dBi（距最大值 {1} dB）
+Esporta per YA-PROP	匯出到 YA-PROP
+Esporta	匯出
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	將天線在所計算頻率上的完整方向圖 (所有方向、兩種極化和高度) 儲存為可匯入 YA-PROP 的檔案: 「我的電台」，「YA-NEC 波瓣」。每個波段一個檔案: 變更頻率，重新計算並再次匯出。
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	天線名稱: 即 YA-PROP 中顯示的名稱。同一天線的所有波段請使用相同名稱。
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	請先計算模型: 要匯出的方向圖來自 NEC。
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP 使用 160 至 10 m 的波瓣: 請在其中一個波段上計算模型。
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	已匯出到 YA-PROP: {0} ({1} MHz)。請在 YA-PROP 中透過「YA-NEC 波瓣…」匯入。

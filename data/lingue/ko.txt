@@ -7591,3 +7591,10 @@ fase {0}°	위상 {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · 세그먼트 {1} mm
 azimut {0}° · elevazione {1}°	방위각 {0}° · 앙각 {1}°
 guadagno {0} dBi ({1} dB dal massimo)	이득 {0} dBi (최대값 대비 {1} dB)
+Esporta per YA-PROP	YA-PROP용 내보내기
+Esporta	내보내기
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	계산한 주파수에서 안테나의 전체 패턴(모든 방향, 두 편파, 높이)을 YA-PROP으로 가져올 파일에 저장합니다: "내 국", "YA-NEC 로브". 밴드마다 파일 하나: 주파수를 바꾸고 다시 계산한 뒤 다시 내보내십시오.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	안테나 이름: YA-PROP에 표시되는 이름입니다. 같은 안테나의 모든 밴드에 같은 이름을 쓰십시오.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	먼저 모델을 계산하십시오: 내보낼 패턴은 NEC에서 가져옵니다.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP은 160~10 m 로브를 사용합니다: 그 밴드 중 하나에서 모델을 계산하십시오.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	YA-PROP용으로 내보냄: {0} ({1} MHz). YA-PROP의 "YA-NEC 로브…"에서 가져오십시오.

@@ -7591,3 +7591,10 @@ fase {0}°	фаза {0}°
 ø {0} mm · segmento {1} mm	ø {0} mm · сегмент {1} mm
 azimut {0}° · elevazione {1}°	азимут {0}° · кут місця {1}°
 guadagno {0} dBi ({1} dB dal massimo)	підсилення {0} dBi ({1} dB від максимуму)
+Esporta per YA-PROP	Експорт для YA-PROP
+Esporta	Експорт
+Salva il diagramma intero dell'antenna alla frequenza calcolata (tutte le direzioni, le due polarizzazioni e l'altezza) in un file da importare in YA-PROP: La mia stazione, Lobi di YA-NEC. Un file per ogni banda: cambia frequenza, ricalcola ed esporta di nuovo.	Зберігає повну діаграму антени на розрахованій частоті (усі напрямки, обидві поляризації та висоту) у файл для імпорту в YA-PROP: Моя станція, Діаграми з YA-NEC. Один файл на кожен діапазон: змініть частоту, перерахуйте й експортуйте знову.
+Nome dell'antenna: e' quello che si vede in YA-PROP. Usa lo stesso nome per tutte le bande della stessa antenna.	Ім'я антени: те, яке видно в YA-PROP. Використовуйте одне ім'я для всіх діапазонів тієї самої антени.
+Calcola prima il modello: il diagramma da esportare viene dal NEC.	Спершу розрахуйте модель: діаграма для експорту береться з NEC.
+YA-PROP usa i lobi da 160 a 10 m: calcola il modello su una di quelle bande.	YA-PROP використовує діаграми від 160 до 10 м: розрахуйте модель на одному з цих діапазонів.
+Esportato per YA-PROP: {0} ({1} MHz). Importalo in YA-PROP da «Lobi di YA-NEC…».	Експортовано для YA-PROP: {0} ({1} МГц). Імпортуйте в YA-PROP через «Діаграми з YA-NEC…».
