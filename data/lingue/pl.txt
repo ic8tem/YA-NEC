@@ -7601,3 +7601,49 @@ Tutte le bande	Wszystkie pasma
 Cartella per i file di YA-PROP	Folder na pliki YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Eksport dla YA-PROP: obliczanie {0}…
 File per YA-PROP pronti: {0}	Pliki dla YA-PROP gotowe: {0}
+Cerca alimentazione e adattamento	Szukaj punktu zasilania i dopasowania
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Dla pętli, delt, quadów, dipoli i pionowych: próbuje zasilania w każdym segmencie i oblicza cewkę, kondensator lub układ L, który z wybranym balunem sprowadza WFS poniżej limitu. Współrzędne drutów się nie zmieniają.
+Cerca alimentazione e adattamento…	Szukaj punktu zasilania i dopasowania…
+Centro {0} MHz	Środek {0} MHz
+antenna da adattare a {0} Ω	antena do dopasowania do {0} Ω
+Filo {0} ({1} segmenti)	Drut {0} ({1} segmentów)
+Automatico (bobina, condensatore o rete L)	Automatycznie (cewka, kondensator lub układ L)
+Solo bobina	Tylko cewka
+Bobina divisa sui due rami	Cewka podzielona na oba ramiona
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Tylko do wskazówek: cewka dzieli się na dwie równe połowy, po jednej na ramię, aby antena pozostała symetryczna. Obliczenie jest takie samo.
+Cerca ({0} segmenti)	Szukaj ({0} segmentów)
+Dove cercare	Gdzie szukać
+Adattamento	Dopasowanie
+Da	Od
+a	do
+Quota massima	Maksymalna wysokość
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Próbowane są tylko segmenty ze środkiem poniżej tej wysokości (na przykład, by zasilać z dachu bez wspinania się).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Naciśnij Szukaj: punkty są sortowane według WFS w środku pasma.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Przenosi źródło (karta EX) na wybrany punkt i zapisuje cewkę lub kondensator jako kartę LD ze zmienną LBOB lub CBOB; z układem L dodaje zacisk i układ. Z0 staje się impedancją po stronie anteny balunu.
+Applica al modello e apre i Diagrammi.	Stosuje do modelu i otwiera Charakterystyki.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Stosuje do modelu i wykonuje przemiatanie w paśmie wyszukiwania.
+Rimette il modello di prima.	Przywraca poprzedni model.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Zastosuj zapisuje karty EX i LD; cewka staje się zmienną SY LBOB (µH), kondensator CBOB (pF), które Optymalizator może potem dopracować. Cofnij przywraca poprzedni model.
+Riga scelta: filo {0}, segmento {1}	Wybrany wiersz: drut {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z przy {0} MHz {1} (sama antena {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Cewka {0} µH, czyli 2 × {1} µH na obu ramionach
+Bobina {0} µH in serie	Cewka {0} µH szeregowo
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondensator {0} pF, czyli 2 × {1} pF na obu ramionach
+Condensatore {0} pF in serie	Kondensator {0} pF szeregowo
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Układ L: {0} szeregowo w stronę anteny, {1} równolegle {2}
+sul balun	na balunie
+sull'antenna	na antenie
+Guadagno: calcolo…	Zysk: obliczanie…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Zysk {0} dBi przy elewacji {1}°, azymut {2}°
+Punto	Punkt
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Nieprawidłowe częstotliwości.
+Impedenza del cavo non valida.	Nieprawidłowa impedancja kabla.
+Scegli almeno un filo.	Wybierz co najmniej jeden drut.
+Calcolo di {0} punti…	Obliczanie {0} punktów…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Wyniki: {0} z {1} punktów mieści się w całym paśmie w WFS {2} — posortowane według WFS w środku ({3} s)
+Ricerca fermata.	Wyszukiwanie zatrzymane.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Zasilanie przeniesione na drut {0}, segment {1}: WFS {2} w środku. Plik na dysku się nie zmienił: zapisz go, jeśli chcesz go zachować.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Szukaj punktu zasilania: model się zmienił, powtórz wyszukiwanie.
+Cerca alimentazione annullata: il modello e' quello di prima.	Szukaj punktu zasilania cofnięte: model jest poprzedni.

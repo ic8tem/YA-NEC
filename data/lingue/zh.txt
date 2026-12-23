@@ -7601,3 +7601,49 @@ Tutte le bande	所有波段
 Cartella per i file di YA-PROP	YA-PROP 文件的文件夹
 Esporta per YA-PROP: calcolo {0}…	为 YA-PROP 导出：正在计算 {0}…
 File per YA-PROP pronti: {0}	YA-PROP 文件已就绪：{0}
+Cerca alimentazione e adattamento	查找馈电点与匹配
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	用于环形、三角形、方框、偶极和垂直天线:在每个分段尝试馈电,并计算用所选巴伦把驻波比降到上限以下的线圈、电容或 L 型网络。导线坐标不变。
+Cerca alimentazione e adattamento…	查找馈电点与匹配…
+Centro {0} MHz	中心 {0} MHz
+antenna da adattare a {0} Ω	天线侧需匹配到 {0} Ω
+Filo {0} ({1} segmenti)	导线 {0}({1} 段)
+Automatico (bobina, condensatore o rete L)	自动(线圈、电容或 L 型网络)
+Solo bobina	仅线圈
+Bobina divisa sui due rami	线圈分在两臂上
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	仅用于说明:线圈分成相等的两半,每臂一半,使天线保持平衡。计算相同。
+Cerca ({0} segmenti)	查找({0} 段)
+Dove cercare	查找位置
+Adattamento	匹配
+Da	从
+a	到
+Quota massima	最大高度
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	只尝试中心低于此高度的分段(例如不爬上去而从屋顶馈电)。
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	按“查找”:各点按频段中心的驻波比排序。
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	把馈源(EX 卡)移到所选点,并把线圈或电容写成带变量 LBOB 或 CBOB 的 LD 卡;用 L 型网络时增加一个端子和网络。Z0 变为巴伦天线侧的阻抗。
+Applica al modello e apre i Diagrammi.	应用到模型并打开方向图。
+Applica al modello e fa lo sweep sulla banda della ricerca.	应用到模型并在查找频段内扫频。
+Rimette il modello di prima.	恢复之前的模型。
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	“应用”写入 EX 和 LD 卡;线圈成为 SY 变量 LBOB(µH),电容成为 CBOB(pF),之后可由优化器微调。“撤销”恢复之前的模型。
+Riga scelta: filo {0}, segmento {1}	所选行:导线 {0},分段 {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz 时 Z {1}(仅天线 {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	线圈 {0} µH,即两臂各 {1} µH
+Bobina {0} µH in serie	串联线圈 {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	电容 {0} pF,即两臂各 {1} pF
+Condensatore {0} pF in serie	串联电容 {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L 型网络:朝天线串联 {0},{2}并联 {1}
+sul balun	在巴伦上
+sull'antenna	在天线上
+Guadagno: calcolo…	增益:计算中…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	增益 {0} dBi,仰角 {1}°,方位 {2}°
+Punto	点
+R Ω	R Ω
+Pol.	极化
+Frequenze non valide.	频率无效。
+Impedenza del cavo non valida.	电缆阻抗无效。
+Scegli almeno un filo.	请至少选择一根导线。
+Calcolo di {0} punti…	正在计算 {0} 个点…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	结果:{1} 个点中有 {0} 个在整个频段内驻波比不超过 {2} — 按中心驻波比排序({3} 秒)
+Ricerca fermata.	查找已停止。
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	馈电已移到导线 {0} 分段 {1}:中心驻波比 {2}。磁盘上的文件未改变:如需保留请保存。
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	查找馈电点:模型已改变,请重新查找。
+Cerca alimentazione annullata: il modello e' quello di prima.	查找馈电点已撤销:模型为之前的模型。

@@ -7601,3 +7601,49 @@ Tutte le bande	Tüm bantlar
 Cartella per i file di YA-PROP	YA-PROP dosyaları için klasör
 Esporta per YA-PROP: calcolo {0}…	YA-PROP için dışa aktar: {0} hesaplanıyor…
 File per YA-PROP pronti: {0}	YA-PROP dosyaları hazır: {0}
+Cerca alimentazione e adattamento	Besleme noktası ve uyumlama ara
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Loop, delta, quad, dipol ve dikey antenler için: beslemeyi her segmentte dener ve seçilen balunla DDO'yu sınırın altına indiren bobini, kondansatörü veya L devresini hesaplar. Tel koordinatları değişmez.
+Cerca alimentazione e adattamento…	Besleme noktası ve uyumlama ara…
+Centro {0} MHz	Merkez {0} MHz
+antenna da adattare a {0} Ω	{0} Ω'a uyumlanacak anten
+Filo {0} ({1} segmenti)	Tel {0} ({1} segment)
+Automatico (bobina, condensatore o rete L)	Otomatik (bobin, kondansatör veya L devresi)
+Solo bobina	Yalnız bobin
+Bobina divisa sui due rami	Bobin iki kola bölünmüş
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Yalnızca talimatlar için: bobin, anten dengeli kalsın diye her kola bir tane olmak üzere iki eşit yarıya bölünür. Hesap aynıdır.
+Cerca ({0} segmenti)	Ara ({0} segment)
+Dove cercare	Nerede aranacak
+Adattamento	Uyumlama
+Da	Başlangıç
+a	bitiş
+Quota massima	Azami yükseklik
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Yalnızca merkezi bu yüksekliğin altında olan segmentler denenir (örneğin tırmanmadan çatıdan beslemek için).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Ara'ya basın: noktalar bant ortasındaki DDO'ya göre sıralanır.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Kaynağı (EX kartı) seçilen noktaya taşır ve bobini veya kondansatörü LBOB ya da CBOB değişkeniyle LD kartı olarak yazar; L devresiyle bir uç ve devre ekler. Z0, balunun anten tarafı empedansı olur.
+Applica al modello e apre i Diagrammi.	Modele uygular ve Diyagramları açar.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Modele uygular ve arama bandında tarama yapar.
+Rimette il modello di prima.	Önceki modeli geri getirir.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Uygula, EX ve LD kartlarını yazar; bobin SY değişkeni LBOB (µH), kondansatör CBOB (pF) olur ve Optimizasyon bunları sonra inceltebilir. Geri al önceki modeli getirir.
+Riga scelta: filo {0}, segmento {1}	Seçilen satır: tel {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz'de Z {1} (yalnız anten {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Bobin {0} µH, yani iki kolda 2 × {1} µH
+Bobina {0} µH in serie	Seri {0} µH bobin
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondansatör {0} pF, yani iki kolda 2 × {1} pF
+Condensatore {0} pF in serie	Seri {0} pF kondansatör
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L devresi: antene doğru seri {0}, paralel {1} {2}
+sul balun	balunda
+sull'antenna	antende
+Guadagno: calcolo…	Kazanç: hesaplanıyor…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Kazanç {0} dBi, {1}° yükselişte, azimut {2}°
+Punto	Nokta
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Geçersiz frekanslar.
+Impedenza del cavo non valida.	Geçersiz kablo empedansı.
+Scegli almeno un filo.	En az bir tel seçin.
+Calcolo di {0} punti…	{0} nokta hesaplanıyor…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Sonuçlar: {1} noktadan {0} tanesi tüm bantta DDO {2} içinde kalıyor — ortadaki DDO'ya göre sıralı ({3} sn)
+Ricerca fermata.	Arama durduruldu.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Besleme tel {0}, segment {1}'e taşındı: ortada DDO {2}. Diskteki dosya değişmedi: saklamak istiyorsanız kaydedin.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Besleme noktası ara: model değişti, aramayı tekrarlayın.
+Cerca alimentazione annullata: il modello e' quello di prima.	Besleme noktası ara geri alındı: model öncekidir.

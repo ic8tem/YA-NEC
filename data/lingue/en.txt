@@ -8279,3 +8279,49 @@ Tutte le bande	All bands
 Cartella per i file di YA-PROP	Folder for the YA-PROP files
 Esporta per YA-PROP: calcolo {0}…	Export for YA-PROP: calculating {0}…
 File per YA-PROP pronti: {0}	Files for YA-PROP ready: {0}
+Cerca alimentazione e adattamento	Find feed point and matching
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	For loops, deltas, quads, dipoles and verticals: tries the feed in every segment and computes the coil, capacitor or L network that brings the SWR under the limit with the chosen balun. The wire coordinates do not change.
+Cerca alimentazione e adattamento…	Find feed point and matching…
+Centro {0} MHz	Centre {0} MHz
+antenna da adattare a {0} Ω	antenna to be matched to {0} Ω
+Filo {0} ({1} segmenti)	Wire {0} ({1} segments)
+Automatico (bobina, condensatore o rete L)	Automatic (coil, capacitor or L network)
+Solo bobina	Coil only
+Bobina divisa sui due rami	Coil split between the two legs
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	For the instructions only: the coil is split into two equal halves, one per leg, so the antenna stays balanced. The calculation is the same.
+Cerca ({0} segmenti)	Search ({0} segments)
+Dove cercare	Where to search
+Adattamento	Matching
+Da	From
+a	to
+Quota massima	Maximum height
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Only the segments whose centre is below this height are tried (for example to feed from the roof without climbing).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Press Search: the points are sorted by SWR at the band centre.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Moves the source (EX card) to the chosen point and writes the coil or capacitor as an LD card with the variable LBOB or CBOB; with the L network it adds a terminal and the network. Z0 becomes the impedance on the antenna side of the balun.
+Applica al modello e apre i Diagrammi.	Applies to the model and opens the Patterns.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Applies to the model and runs the sweep over the search band.
+Rimette il modello di prima.	Restores the previous model.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Apply writes the EX and LD cards; the coil becomes the SY variable LBOB (µH), the capacitor CBOB (pF), which the Optimizer can then refine. Undo restores the previous model.
+Riga scelta: filo {0}, segmento {1}	Chosen row: wire {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z at {0} MHz {1} (antenna alone {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Coil {0} µH, i.e. 2 × {1} µH on the two legs
+Bobina {0} µH in serie	Coil {0} µH in series
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Capacitor {0} pF, i.e. 2 × {1} pF on the two legs
+Condensatore {0} pF in serie	Capacitor {0} pF in series
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L network: {0} in series towards the antenna, {1} in parallel {2}
+sul balun	across the balun
+sull'antenna	across the antenna
+Guadagno: calcolo…	Gain: computing…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Gain {0} dBi at {1}° elevation, azimuth {2}°
+Punto	Point
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Invalid frequencies.
+Impedenza del cavo non valida.	Invalid cable impedance.
+Scegli almeno un filo.	Choose at least one wire.
+Calcolo di {0} punti…	Computing {0} points…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Results: {0} points out of {1} stay within SWR {2} over the whole band — sorted by SWR at the centre ({3} s)
+Ricerca fermata.	Search stopped.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Feed moved to wire {0}, segment {1}: SWR {2} at the centre. The file on disk has not changed: save it if you want to keep it.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Find feed point: the model has changed, repeat the search.
+Cerca alimentazione annullata: il modello e' quello di prima.	Find feed point undone: the model is the previous one.

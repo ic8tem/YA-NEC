@@ -7601,3 +7601,49 @@ Tutte le bande	تمام بینڈ
 Cartella per i file di YA-PROP	YA-PROP فائلوں کا فولڈر
 Esporta per YA-PROP: calcolo {0}…	YA-PROP کے لیے برآمد: {0} کا حساب…
 File per YA-PROP pronti: {0}	YA-PROP کی فائلیں تیار: {0}
+Cerca alimentazione e adattamento	فیڈ پوائنٹ اور میچنگ تلاش کریں
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	لوپ، ڈیلٹا، کواڈ، ڈائپول اور ورٹیکل کے لیے: ہر سیگمنٹ میں فیڈ آزماتا ہے اور وہ کوائل، کپیسٹر یا L نیٹ ورک حساب کرتا ہے جو منتخب بالن کے ساتھ SWR کو حد سے نیچے لائے۔ تاروں کے کوآرڈینیٹ نہیں بدلتے۔
+Cerca alimentazione e adattamento…	فیڈ پوائنٹ اور میچنگ تلاش کریں…
+Centro {0} MHz	مرکز {0} MHz
+antenna da adattare a {0} Ω	اینٹینا جسے {0} Ω سے میچ کرنا ہے
+Filo {0} ({1} segmenti)	تار {0} ({1} سیگمنٹ)
+Automatico (bobina, condensatore o rete L)	خودکار (کوائل، کپیسٹر یا L نیٹ ورک)
+Solo bobina	صرف کوائل
+Bobina divisa sui due rami	کوائل دونوں بازوؤں میں تقسیم
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	صرف ہدایات کے لیے: کوائل دو برابر حصوں میں تقسیم ہوتی ہے، ہر بازو پر ایک، تاکہ اینٹینا متوازن رہے۔ حساب وہی ہے۔
+Cerca ({0} segmenti)	تلاش ({0} سیگمنٹ)
+Dove cercare	کہاں تلاش کریں
+Adattamento	میچنگ
+Da	سے
+a	تک
+Quota massima	زیادہ سے زیادہ اونچائی
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	صرف وہ سیگمنٹ آزمائے جاتے ہیں جن کا مرکز اس اونچائی سے نیچے ہو (مثلاً چڑھے بغیر چھت سے فیڈ کرنے کے لیے)۔
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	تلاش دبائیں: پوائنٹس بینڈ کے مرکز کے SWR کے مطابق ترتیب پاتے ہیں۔
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	سورس (EX کارڈ) کو منتخب پوائنٹ پر لے جاتا ہے اور کوائل یا کپیسٹر کو LBOB یا CBOB متغیر کے ساتھ LD کارڈ کے طور پر لکھتا ہے؛ L نیٹ ورک کے ساتھ ایک ٹرمینل اور نیٹ ورک شامل کرتا ہے۔ Z0 بالن کی اینٹینا والی طرف کی امپیڈنس بن جاتا ہے۔
+Applica al modello e apre i Diagrammi.	ماڈل پر لاگو کریں اور ڈایاگرام کھولیں۔
+Applica al modello e fa lo sweep sulla banda della ricerca.	ماڈل پر لاگو کریں اور تلاش کے بینڈ پر سویپ کریں۔
+Rimette il modello di prima.	پچھلا ماڈل واپس لاتا ہے۔
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	لاگو کریں EX اور LD کارڈ لکھتا ہے؛ کوائل SY متغیر LBOB (µH) اور کپیسٹر CBOB (pF) بنتا ہے، جنہیں بعد میں آپٹیمائزر بہتر کر سکتا ہے۔ واپس کریں پچھلا ماڈل لاتا ہے۔
+Riga scelta: filo {0}, segmento {1}	منتخب قطار: تار {0}، سیگمنٹ {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz پر Z {1} (صرف اینٹینا {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	کوائل {0} µH، یعنی دونوں بازوؤں پر 2 × {1} µH
+Bobina {0} µH in serie	سلسلہ وار کوائل {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	کپیسٹر {0} pF، یعنی دونوں بازوؤں پر 2 × {1} pF
+Condensatore {0} pF in serie	سلسلہ وار کپیسٹر {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L نیٹ ورک: اینٹینا کی طرف سلسلہ وار {0}، متوازی {1} {2}
+sul balun	بالن پر
+sull'antenna	اینٹینا پر
+Guadagno: calcolo…	گین: حساب جاری…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	گین {0} dBi، بلندی {1}°، سمت {2}°
+Punto	پوائنٹ
+R Ω	R Ω
+Pol.	پول.
+Frequenze non valide.	غلط فریکوئنسیاں۔
+Impedenza del cavo non valida.	کیبل کی امپیڈنس غلط ہے۔
+Scegli almeno un filo.	کم از کم ایک تار منتخب کریں۔
+Calcolo di {0} punti…	{0} پوائنٹس کا حساب…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	نتائج: {1} میں سے {0} پوائنٹس پورے بینڈ میں SWR {2} کے اندر رہتے ہیں — مرکز کے SWR کے مطابق ترتیب ({3} سیکنڈ)
+Ricerca fermata.	تلاش روک دی گئی۔
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	فیڈ تار {0}، سیگمنٹ {1} پر منتقل: مرکز پر SWR {2}۔ ڈسک پر فائل نہیں بدلی: رکھنا ہو تو محفوظ کریں۔
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	فیڈ پوائنٹ تلاش: ماڈل بدل گیا ہے، تلاش دہرائیں۔
+Cerca alimentazione annullata: il modello e' quello di prima.	فیڈ پوائنٹ تلاش واپس لی گئی: ماڈل پچھلا ہے۔

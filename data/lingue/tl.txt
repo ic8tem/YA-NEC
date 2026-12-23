@@ -7601,3 +7601,49 @@ Tutte le bande	Lahat ng band
 Cartella per i file di YA-PROP	Folder para sa mga file ng YA-PROP
 Esporta per YA-PROP: calcolo {0}…	I-export para sa YA-PROP: kinakalkula ang {0}…
 File per YA-PROP pronti: {0}	Handa na ang mga file para sa YA-PROP: {0}
+Cerca alimentazione e adattamento	Hanapin ang feed point at pagtutugma
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Para sa loop, delta, quad, dipole at vertical: sinusubukan ang feed sa bawat segment at kinukuwenta ang coil, capacitor o L network na magpapababa ng SWR sa ilalim ng hangganan gamit ang napiling balun. Hindi nagbabago ang mga koordinado ng mga wire.
+Cerca alimentazione e adattamento…	Hanapin ang feed point at pagtutugma…
+Centro {0} MHz	Gitna {0} MHz
+antenna da adattare a {0} Ω	antenang itutugma sa {0} Ω
+Filo {0} ({1} segmenti)	Wire {0} ({1} segment)
+Automatico (bobina, condensatore o rete L)	Awtomatiko (coil, capacitor o L network)
+Solo bobina	Coil lamang
+Bobina divisa sui due rami	Coil na hinati sa dalawang sanga
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Para sa mga tagubilin lamang: hinahati ang coil sa dalawang pantay na kalahati, isa sa bawat sanga, para manatiling balanse ang antena. Pareho ang kuwenta.
+Cerca ({0} segmenti)	Hanapin ({0} segment)
+Dove cercare	Saan hahanap
+Adattamento	Pagtutugma
+Da	Mula
+a	hanggang
+Quota massima	Pinakamataas na taas
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Sinusubukan lamang ang mga segment na ang gitna ay mas mababa sa taas na ito (halimbawa para mag-feed mula sa bubong nang hindi umaakyat).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Pindutin ang Hanapin: inaayos ang mga punto ayon sa SWR sa gitna ng banda.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Inililipat ang source (EX card) sa napiling punto at isinusulat ang coil o capacitor bilang LD card na may variable na LBOB o CBOB; sa L network nagdaragdag ng terminal at ng network. Ang Z0 ay nagiging impedance sa panig ng antena ng balun.
+Applica al modello e apre i Diagrammi.	Ilapat sa modelo at buksan ang mga Diagram.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Ilapat sa modelo at gawin ang sweep sa banda ng paghahanap.
+Rimette il modello di prima.	Ibinabalik ang naunang modelo.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Isinusulat ng Ilapat ang mga EX at LD card; ang coil ay nagiging SY variable na LBOB (µH), ang capacitor ay CBOB (pF), na maaari pang pinuhin ng Optimizer. Ibinabalik ng I-undo ang naunang modelo.
+Riga scelta: filo {0}, segmento {1}	Napiling hilera: wire {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z sa {0} MHz {1} (antena lamang {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Coil {0} µH, ibig sabihin 2 × {1} µH sa dalawang sanga
+Bobina {0} µH in serie	Coil {0} µH na serye
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Capacitor {0} pF, ibig sabihin 2 × {1} pF sa dalawang sanga
+Condensatore {0} pF in serie	Capacitor {0} pF na serye
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L network: {0} serye papunta sa antena, {1} parallel {2}
+sul balun	sa balun
+sull'antenna	sa antena
+Guadagno: calcolo…	Gain: kinukuwenta…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Gain {0} dBi sa {1}° elevation, azimuth {2}°
+Punto	Punto
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Hindi wastong mga frequency.
+Impedenza del cavo non valida.	Hindi wastong impedance ng kable.
+Scegli almeno un filo.	Pumili ng kahit isang wire.
+Calcolo di {0} punti…	Kinukuwenta ang {0} punto…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Resulta: {0} sa {1} punto ang nananatili sa loob ng SWR {2} sa buong banda — inayos ayon sa SWR sa gitna ({3} s)
+Ricerca fermata.	Itinigil ang paghahanap.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Inilipat ang feed sa wire {0}, segment {1}: SWR {2} sa gitna. Hindi nagbago ang file sa disk: i-save ito kung gusto mong itago.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Hanapin ang feed point: nagbago ang modelo, ulitin ang paghahanap.
+Cerca alimentazione annullata: il modello e' quello di prima.	Hanapin ang feed point na-undo: ang modelo ay ang nauna.

@@ -452,6 +452,14 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.11.6
+- 23/12/2026, IC8TEM (delta loop per i 7 MHz a 20 cm dal solaio in calcestruzzo, balun 4:1, ROS 1,7 con le coordinate attuali → «come lo si riesce a fare con ya-nec in modo automatico?» → bozzetto approvato 15:09: «si, potresti farlo pure per le altre antenne semplici (dipoli e verticali). compila e pubblica»):
+  - Engine/CercaAlimentazione.cs: per ogni segmento dei fili scelti e sotto la quota massima tre soluzioni NEC (inizio, centro e fine banda) con la sola sorgente spostata, stessi carichi e stesso terreno; bobina (X < 0) o condensatore (X > 0) in serie calcolati al centro, ROS sul cavo = ROS rispetto a Z0 cavo × rapporto del balun; righe ordinate per ROS al centro; nessun cambiamento al motore;
+  - (miglioria di Claude) rete L quando l'elemento in serie non basta (spigolo in basso della delta: R 82 ohm col 4:1): le quattro soluzioni della rete L al centro, scelta la migliore sulla banda; applicata con un morsetto di 10 cm lontano dall'antenna e una riga RETEL (come le reti L di EZNEC);
+  - Applica: scheda EX sul segmento scelto, LD 0 con la variabile SY LBOB (µH) o CBOB (pF), Z0 = impedenza lato antenna del balun; una nuova ricerca toglie bobina, condensatore, morsetto e rete della ricerca precedente;
+  - MainWindow.CercaAlimentazione.cs: riquadro nell'Ottimizzatore (quando il modello non e' una Yagi riconosciuta) e finestra del bozzetto (banda, collegamento, dove cercare, adattamento; tabella, disegno, riga scelta con guadagno ed elevazione; Diagramma, Sweep, Applica al modello, Annulla); 46 voci nuove in 36 lingue;
+  - autotest «Cerca alimentazione e adattamento» sulla delta di IC8TEM (solaio Perotoni): punto migliore sotto ROS 1,1, ROS del modello applicato uguale a quello della tabella, rete L allo spigolo in basso a sinistra, ricerca ripetuta sul file salvato pulita. Confronto fatto con nec2c: filo 2 seg. 3 ROS 1,27/1,02/1,26 con 7,89 uH; spigolo in basso a sinistra con rete L 5,95 + 3,70 uH ROS 1,69/1,02/1,70.
+
 ## 1.11.5
 - 23/12/2026, IC8TEM («non consideri i lobi delle armoniche per antenne che possono essere multibanda» → «Correggi entrambe»):
   - Esporta per YA-PROP: nella finestra del nome si scelgono le bande; EsportaYaProp.Calcola rifa' il modello su ciascuna (segmenti infittiti solo se oltre lambda/10), un file per banda con phi_nec e ros; azimut zero comune, dal massimo ad angoli bassi (AzimutZero);

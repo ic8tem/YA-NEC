@@ -7601,3 +7601,49 @@ Tutte le bande	सभी बैंड
 Cartella per i file di YA-PROP	YA-PROP फ़ाइलों का फ़ोल्डर
 Esporta per YA-PROP: calcolo {0}…	YA-PROP के लिए निर्यात: {0} की गणना…
 File per YA-PROP pronti: {0}	YA-PROP की फ़ाइलें तैयार: {0}
+Cerca alimentazione e adattamento	फ़ीड पॉइंट और मिलान खोजें
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	लूप, डेल्टा, क्वाड, द्विध्रुव और वर्टिकल के लिए: हर सेगमेंट में फ़ीड आज़माता है और वह कॉइल, संधारित्र या L नेटवर्क गणना करता है जो चुने गए बालून के साथ SWR को सीमा से नीचे लाए। तारों के निर्देशांक नहीं बदलते।
+Cerca alimentazione e adattamento…	फ़ीड पॉइंट और मिलान खोजें…
+Centro {0} MHz	केंद्र {0} MHz
+antenna da adattare a {0} Ω	एंटीना जिसे {0} Ω से मिलाना है
+Filo {0} ({1} segmenti)	तार {0} ({1} सेगमेंट)
+Automatico (bobina, condensatore o rete L)	स्वचालित (कॉइल, संधारित्र या L नेटवर्क)
+Solo bobina	केवल कॉइल
+Bobina divisa sui due rami	कॉइल दोनों भुजाओं में बँटी
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	केवल निर्देशों के लिए: कॉइल दो बराबर हिस्सों में बँटती है, हर भुजा पर एक, ताकि एंटीना संतुलित रहे। गणना वही है।
+Cerca ({0} segmenti)	खोजें ({0} सेगमेंट)
+Dove cercare	कहाँ खोजें
+Adattamento	मिलान
+Da	से
+a	तक
+Quota massima	अधिकतम ऊँचाई
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	केवल वे सेगमेंट आज़माए जाते हैं जिनका केंद्र इस ऊँचाई से नीचे हो (जैसे बिना चढ़े छत से फ़ीड करने के लिए)।
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	खोजें दबाएँ: बिंदु बैंड के केंद्र के SWR के अनुसार क्रमित होते हैं।
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	स्रोत (EX कार्ड) को चुने गए बिंदु पर ले जाता है और कॉइल या संधारित्र को LBOB या CBOB चर के साथ LD कार्ड के रूप में लिखता है; L नेटवर्क में एक टर्मिनल और नेटवर्क जोड़ता है। Z0 बालून के एंटीना पक्ष की प्रतिबाधा बन जाता है।
+Applica al modello e apre i Diagrammi.	मॉडल पर लागू करें और आरेख खोलें।
+Applica al modello e fa lo sweep sulla banda della ricerca.	मॉडल पर लागू करें और खोज बैंड पर स्वीप करें।
+Rimette il modello di prima.	पिछला मॉडल वापस लाता है।
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	लागू करें EX और LD कार्ड लिखता है; कॉइल SY चर LBOB (µH) और संधारित्र CBOB (pF) बनता है, जिन्हें बाद में ऑप्टिमाइज़र परिष्कृत कर सकता है। पूर्ववत पिछला मॉडल वापस लाता है।
+Riga scelta: filo {0}, segmento {1}	चुनी पंक्ति: तार {0}, सेगमेंट {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz पर Z {1} (केवल एंटीना {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	कॉइल {0} µH, यानी दोनों भुजाओं पर 2 × {1} µH
+Bobina {0} µH in serie	श्रेणी में कॉइल {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	संधारित्र {0} pF, यानी दोनों भुजाओं पर 2 × {1} pF
+Condensatore {0} pF in serie	श्रेणी में संधारित्र {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L नेटवर्क: एंटीना की ओर श्रेणी में {0}, समानांतर {1} {2}
+sul balun	बालून पर
+sull'antenna	एंटीना पर
+Guadagno: calcolo…	लाभ: गणना हो रही है…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	लाभ {0} dBi, उन्नयन {1}°, दिगंश {2}°
+Punto	बिंदु
+R Ω	R Ω
+Pol.	ध्रु.
+Frequenze non valide.	अमान्य आवृत्तियाँ।
+Impedenza del cavo non valida.	केबल की प्रतिबाधा अमान्य।
+Scegli almeno un filo.	कम से कम एक तार चुनें।
+Calcolo di {0} punti…	{0} बिंदुओं की गणना…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	परिणाम: {1} में से {0} बिंदु पूरे बैंड में SWR {2} के भीतर रहते हैं — केंद्र के SWR के अनुसार क्रमित ({3} से)
+Ricerca fermata.	खोज रोकी गई।
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	फ़ीड तार {0}, सेगमेंट {1} पर ले जाया गया: केंद्र पर SWR {2}। डिस्क पर फ़ाइल नहीं बदली: रखना हो तो सहेजें।
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	फ़ीड पॉइंट खोज: मॉडल बदल गया है, खोज दोहराएँ।
+Cerca alimentazione annullata: il modello e' quello di prima.	फ़ीड पॉइंट खोज पूर्ववत: मॉडल पिछला है।

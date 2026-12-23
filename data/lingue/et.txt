@@ -7601,3 +7601,49 @@ Tutte le bande	Kõik lainealad
 Cartella per i file di YA-PROP	YA-PROP-i failide kaust
 Esporta per YA-PROP: calcolo {0}…	Eksport YA-PROP-i jaoks: arvutan {0}…
 File per YA-PROP pronti: {0}	YA-PROP-i failid valmis: {0}
+Cerca alimentazione e adattamento	Otsi toitepunkt ja sobitus
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Silmuste, deltade, quadide, dipoolide ja vertikaalide jaoks: proovib toidet igas segmendis ja arvutab pooli, kondensaatori või L-lüli, mis viib valitud baluniga SWR alla piiri. Juhtmete koordinaadid ei muutu.
+Cerca alimentazione e adattamento…	Otsi toitepunkt ja sobitus…
+Centro {0} MHz	Keskkoht {0} MHz
+antenna da adattare a {0} Ω	antenn sobitada {0} Ω peale
+Filo {0} ({1} segmenti)	Juhe {0} ({1} segmenti)
+Automatico (bobina, condensatore o rete L)	Automaatne (pool, kondensaator või L-lüli)
+Solo bobina	Ainult pool
+Bobina divisa sui due rami	Pool jagatud kahele harule
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Ainult juhiste jaoks: pool jagatakse kaheks võrdseks pooleks, üks kummalegi harule, et antenn jääks sümmeetriliseks. Arvutus on sama.
+Cerca ({0} segmenti)	Otsi ({0} segmenti)
+Dove cercare	Kust otsida
+Adattamento	Sobitus
+Da	Alates
+a	kuni
+Quota massima	Suurim kõrgus
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Proovitakse ainult segmente, mille keskkoht on sellest kõrgusest madalamal (näiteks katuselt toitmiseks ilma ronimata).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Vajuta Otsi: punktid järjestatakse SWR järgi riba keskel.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Viib allika (EX-kaart) valitud punkti ja kirjutab pooli või kondensaatori LD-kaardina muutujaga LBOB või CBOB; L-lüliga lisandub klemm ja lüli. Z0 saab baluni antennipoolseks takistuseks.
+Applica al modello e apre i Diagrammi.	Rakendab mudelile ja avab Diagrammid.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Rakendab mudelile ja teeb pühkimise otsinguribal.
+Rimette il modello di prima.	Taastab eelmise mudeli.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Rakenda kirjutab EX- ja LD-kaardid; poolist saab SY-muutuja LBOB (µH), kondensaatorist CBOB (pF), mida Optimeerija saab seejärel täpsustada. Võta tagasi taastab eelmise mudeli.
+Riga scelta: filo {0}, segmento {1}	Valitud rida: juhe {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z sagedusel {0} MHz {1} (ainult antenn {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Pool {0} µH, st 2 × {1} µH kahel harul
+Bobina {0} µH in serie	Pool {0} µH jadamisi
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondensaator {0} pF, st 2 × {1} pF kahel harul
+Condensatore {0} pF in serie	Kondensaator {0} pF jadamisi
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L-lüli: {0} jadamisi antenni poole, {1} rööbiti {2}
+sul balun	balunil
+sull'antenna	antennil
+Guadagno: calcolo…	Võimendus: arvutamine…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Võimendus {0} dBi {1}° tõusunurgal, asimuut {2}°
+Punto	Punkt
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Vigased sagedused.
+Impedenza del cavo non valida.	Vigane kaabli takistus.
+Scegli almeno un filo.	Vali vähemalt üks juhe.
+Calcolo di {0} punti…	{0} punkti arvutamine…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Tulemused: {1} punktist {0} jääb kogu ribal SWR {2} piiresse — järjestatud SWR järgi keskel ({3} s)
+Ricerca fermata.	Otsing peatatud.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Toide viidud juhtmele {0}, segment {1}: SWR {2} keskel. Kettal olev fail ei muutunud: salvesta see, kui tahad seda alles hoida.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Otsi toitepunkt: mudel on muutunud, korda otsingut.
+Cerca alimentazione annullata: il modello e' quello di prima.	Otsi toitepunkt tagasi võetud: mudel on eelmine.

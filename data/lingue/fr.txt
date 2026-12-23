@@ -7601,3 +7601,49 @@ Tutte le bande	Toutes les bandes
 Cartella per i file di YA-PROP	Dossier pour les fichiers de YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Export pour YA-PROP : calcul de {0}…
 File per YA-PROP pronti: {0}	Fichiers pour YA-PROP prêts : {0}
+Cerca alimentazione e adattamento	Chercher l'alimentation et l'adaptation
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Pour boucles, deltas, quads, dipôles et verticales : essaie l'alimentation sur chaque segment et calcule la bobine, le condensateur ou le réseau en L qui ramène le ROS sous la limite avec le balun choisi. Les coordonnées des fils ne changent pas.
+Cerca alimentazione e adattamento…	Chercher l'alimentation et l'adaptation…
+Centro {0} MHz	Centre {0} MHz
+antenna da adattare a {0} Ω	antenne à adapter à {0} Ω
+Filo {0} ({1} segmenti)	Fil {0} ({1} segments)
+Automatico (bobina, condensatore o rete L)	Automatique (bobine, condensateur ou réseau en L)
+Solo bobina	Bobine seule
+Bobina divisa sui due rami	Bobine répartie sur les deux branches
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Pour les indications seulement : la bobine est divisée en deux moitiés égales, une par branche, pour que l'antenne reste symétrique. Le calcul est le même.
+Cerca ({0} segmenti)	Chercher ({0} segments)
+Dove cercare	Où chercher
+Adattamento	Adaptation
+Da	De
+a	à
+Quota massima	Hauteur maximale
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	On essaie seulement les segments dont le centre est sous cette hauteur (par exemple pour alimenter depuis le toit sans monter).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Appuyez sur Chercher : les points sont triés par ROS au centre de la bande.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Déplace la source (carte EX) sur le point choisi et écrit la bobine ou le condensateur en carte LD avec la variable LBOB ou CBOB ; avec le réseau en L, ajoute une borne et le réseau. Z0 devient l'impédance côté antenne du balun.
+Applica al modello e apre i Diagrammi.	Applique au modèle et ouvre les Diagrammes.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Applique au modèle et fait le balayage sur la bande de recherche.
+Rimette il modello di prima.	Remet le modèle précédent.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Appliquer écrit les cartes EX et LD ; la bobine devient la variable SY LBOB (µH), le condensateur CBOB (pF), que l'Optimiseur peut ensuite affiner. Annuler remet le modèle précédent.
+Riga scelta: filo {0}, segmento {1}	Ligne choisie : fil {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z à {0} MHz {1} (antenne seule {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Bobine {0} µH, soit 2 × {1} µH sur les deux branches
+Bobina {0} µH in serie	Bobine {0} µH en série
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Condensateur {0} pF, soit 2 × {1} pF sur les deux branches
+Condensatore {0} pF in serie	Condensateur {0} pF en série
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Réseau en L : {0} en série vers l'antenne, {1} en parallèle {2}
+sul balun	sur le balun
+sull'antenna	sur l'antenne
+Guadagno: calcolo…	Gain : calcul…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Gain {0} dBi à {1}° d'élévation, azimut {2}°
+Punto	Point
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Fréquences non valides.
+Impedenza del cavo non valida.	Impédance du câble non valide.
+Scegli almeno un filo.	Choisissez au moins un fil.
+Calcolo di {0} punti…	Calcul de {0} points…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Résultats : {0} points sur {1} restent sous ROS {2} sur toute la bande — triés par ROS au centre ({3} s)
+Ricerca fermata.	Recherche arrêtée.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Alimentation déplacée sur le fil {0}, segment {1} : ROS {2} au centre. Le fichier sur le disque n'a pas changé : enregistrez-le pour le garder.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Chercher l'alimentation : le modèle a changé, refaites la recherche.
+Cerca alimentazione annullata: il modello e' quello di prima.	Chercher l'alimentation annulé : le modèle est le précédent.

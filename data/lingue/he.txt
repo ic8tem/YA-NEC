@@ -7601,3 +7601,49 @@ Tutte le bande	כל התחומים
 Cartella per i file di YA-PROP	תיקייה לקובצי YA-PROP
 Esporta per YA-PROP: calcolo {0}…	ייצוא ל-YA-PROP: מחשב {0}…
 File per YA-PROP pronti: {0}	הקבצים ל-YA-PROP מוכנים: {0}
+Cerca alimentazione e adattamento	חיפוש נקודת הזנה ותיאום
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	ללולאות, דלתות, קוואדים, דיפולים ואנטנות אנכיות: מנסה את ההזנה בכל מקטע ומחשב את הסליל, הקבל או רשת ה-L שמורידים את יחס הגלים העומדים מתחת לגבול עם הבאלון שנבחר. קואורדינטות החוטים אינן משתנות.
+Cerca alimentazione e adattamento…	חיפוש נקודת הזנה ותיאום…
+Centro {0} MHz	מרכז {0} MHz
+antenna da adattare a {0} Ω	אנטנה לתיאום ל-{0} Ω
+Filo {0} ({1} segmenti)	חוט {0} ({1} מקטעים)
+Automatico (bobina, condensatore o rete L)	אוטומטי (סליל, קבל או רשת L)
+Solo bobina	סליל בלבד
+Bobina divisa sui due rami	סליל מחולק לשתי הזרועות
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	להנחיות בלבד: הסליל מחולק לשני חצאים שווים, אחד לכל זרוע, כדי שהאנטנה תישאר מאוזנת. החישוב זהה.
+Cerca ({0} segmenti)	חיפוש ({0} מקטעים)
+Dove cercare	היכן לחפש
+Adattamento	תיאום
+Da	מ-
+a	עד
+Quota massima	גובה מרבי
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	נבדקים רק מקטעים שמרכזם מתחת לגובה זה (למשל כדי להזין מהגג בלי לטפס).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	לחצו חיפוש: הנקודות ממוינות לפי יחס הגלים העומדים במרכז התחום.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	מעביר את המקור (כרטיס EX) לנקודה שנבחרה וכותב את הסליל או הקבל ככרטיס LD עם המשתנה LBOB או CBOB; עם רשת L מוסיף מסוף ואת הרשת. Z0 הופך לעכבה בצד האנטנה של הבאלון.
+Applica al modello e apre i Diagrammi.	מחיל על המודל ופותח את הדיאגרמות.
+Applica al modello e fa lo sweep sulla banda della ricerca.	מחיל על המודל ומבצע סריקה בתחום החיפוש.
+Rimette il modello di prima.	מחזיר את המודל הקודם.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	«החל» כותב את כרטיסי EX ו-LD; הסליל הופך למשתנה SY ‏LBOB (µH), הקבל ל-CBOB (pF), שהמייעל יכול לכוונן אחר כך. «בטל» מחזיר את המודל הקודם.
+Riga scelta: filo {0}, segmento {1}	השורה שנבחרה: חוט {0}, מקטע {1}
+Z a {0} MHz {1} (antenna sola {2})	Z ב-{0} MHz {1} (אנטנה בלבד {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	סליל {0} µH, כלומר 2 × {1} µH על שתי הזרועות
+Bobina {0} µH in serie	סליל {0} µH בטור
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	קבל {0} pF, כלומר 2 × {1} pF על שתי הזרועות
+Condensatore {0} pF in serie	קבל {0} pF בטור
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	רשת L: {0} בטור לכיוון האנטנה, {1} במקביל {2}
+sul balun	על הבאלון
+sull'antenna	על האנטנה
+Guadagno: calcolo…	שבח: מחשב…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	שבח {0} dBi בזווית הגבהה {1}°, אזימוט {2}°
+Punto	נקודה
+R Ω	R Ω
+Pol.	קיטוב
+Frequenze non valide.	תדרים לא תקינים.
+Impedenza del cavo non valida.	עכבת כבל לא תקינה.
+Scegli almeno un filo.	בחרו לפחות חוט אחד.
+Calcolo di {0} punti…	מחשב {0} נקודות…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	תוצאות: {0} נקודות מתוך {1} נשארות בתוך יחס {2} בכל התחום — ממוינות לפי היחס במרכז ({3} ש׳)
+Ricerca fermata.	החיפוש נעצר.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	ההזנה הועברה לחוט {0}, מקטע {1}: יחס {2} במרכז. הקובץ בדיסק לא השתנה: שמרו אותו אם תרצו לשמור.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	חיפוש הזנה: המודל השתנה, חזרו על החיפוש.
+Cerca alimentazione annullata: il modello e' quello di prima.	חיפוש ההזנה בוטל: המודל הוא הקודם.

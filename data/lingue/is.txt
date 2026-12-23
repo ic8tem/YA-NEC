@@ -7601,3 +7601,49 @@ Tutte le bande	Öll bönd
 Cartella per i file di YA-PROP	Mappa fyrir YA-PROP-skrárnar
 Esporta per YA-PROP: calcolo {0}…	Flytja út fyrir YA-PROP: reikna {0}…
 File per YA-PROP pronti: {0}	Skrár fyrir YA-PROP tilbúnar: {0}
+Cerca alimentazione e adattamento	Finna fæðipunkt og aðlögun
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Fyrir lykkjur, deltur, quad, tvípóla og lóðrétt loftnet: prófar fæðingu í hverjum búti og reiknar spóluna, þéttinn eða L-netið sem kemur SWR undir mörkin með völdum balun. Hnit víranna breytast ekki.
+Cerca alimentazione e adattamento…	Finna fæðipunkt og aðlögun…
+Centro {0} MHz	Miðja {0} MHz
+antenna da adattare a {0} Ω	loftnet sem á að aðlaga að {0} Ω
+Filo {0} ({1} segmenti)	Vír {0} ({1} bútar)
+Automatico (bobina, condensatore o rete L)	Sjálfvirkt (spóla, þéttir eða L-net)
+Solo bobina	Aðeins spóla
+Bobina divisa sui due rami	Spóla skipt á báða leggi
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Aðeins fyrir leiðbeiningarnar: spólunni er skipt í tvo jafna helminga, einn á hvorn legg, svo loftnetið haldist jafnvægt. Útreikningurinn er sá sami.
+Cerca ({0} segmenti)	Leita ({0} bútar)
+Dove cercare	Hvar á að leita
+Adattamento	Aðlögun
+Da	Frá
+a	til
+Quota massima	Hámarkshæð
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Aðeins bútar með miðju undir þessari hæð eru prófaðir (til dæmis til að fæða frá þakinu án þess að klifra).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Ýttu á Leita: punktunum er raðað eftir SWR í miðju bandsins.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Færir gjafann (EX-spjald) á valinn punkt og skrifar spóluna eða þéttinn sem LD-spjald með breytunni LBOB eða CBOB; með L-netinu bætist við tengi og netið. Z0 verður viðnámið loftnetsmegin á balun.
+Applica al modello e apre i Diagrammi.	Beitir á líkanið og opnar Gröfin.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Beitir á líkanið og gerir sóp yfir leitarbandið.
+Rimette il modello di prima.	Setur fyrra líkan aftur.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Beita skrifar EX- og LD-spjöldin; spólan verður SY-breytan LBOB (µH), þéttirinn CBOB (pF), sem Bestunin getur síðan fínstillt. Afturkalla setur fyrra líkan aftur.
+Riga scelta: filo {0}, segmento {1}	Valin röð: vír {0}, bútur {1}
+Z a {0} MHz {1} (antenna sola {2})	Z við {0} MHz {1} (loftnet eitt {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Spóla {0} µH, þ.e. 2 × {1} µH á báðum leggjum
+Bobina {0} µH in serie	Spóla {0} µH í röð
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Þéttir {0} pF, þ.e. 2 × {1} pF á báðum leggjum
+Condensatore {0} pF in serie	Þéttir {0} pF í röð
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L-net: {0} í röð að loftnetinu, {1} samsíða {2}
+sul balun	yfir balun
+sull'antenna	yfir loftnetið
+Guadagno: calcolo…	Mögnun: reiknar…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Mögnun {0} dBi við {1}° hæðarhorn, stefnu {2}°
+Punto	Punktur
+R Ω	R Ω
+Pol.	Pól.
+Frequenze non valide.	Ógildar tíðnir.
+Impedenza del cavo non valida.	Ógilt viðnám kapals.
+Scegli almeno un filo.	Veldu að minnsta kosti einn vír.
+Calcolo di {0} punti…	Reikna {0} punkta…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Niðurstöður: {0} af {1} punktum haldast innan SWR {2} yfir allt bandið — raðað eftir SWR í miðju ({3} s)
+Ricerca fermata.	Leit stöðvuð.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Fæðing færð á vír {0}, bút {1}: SWR {2} í miðju. Skráin á diskinum hefur ekki breyst: vistaðu hana ef þú vilt halda henni.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Finna fæðipunkt: líkanið hefur breyst, endurtaktu leitina.
+Cerca alimentazione annullata: il modello e' quello di prima.	Finna fæðipunkt afturkallað: líkanið er það fyrra.

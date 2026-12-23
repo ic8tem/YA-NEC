@@ -7601,3 +7601,49 @@ Tutte le bande	Všetky pásma
 Cartella per i file di YA-PROP	Priečinok pre súbory YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Export pre YA-PROP: počíta sa {0}…
 File per YA-PROP pronti: {0}	Súbory pre YA-PROP hotové: {0}
+Cerca alimentazione e adattamento	Hľadať napájací bod a prispôsobenie
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Pre slučky, delty, quady, dipóly a vertikály: skúša napájanie v každom segmente a počíta cievku, kondenzátor alebo článok L, ktorý so zvoleným balunom dostane PSV pod limit. Súradnice drôtov sa nemenia.
+Cerca alimentazione e adattamento…	Hľadať napájací bod a prispôsobenie…
+Centro {0} MHz	Stred {0} MHz
+antenna da adattare a {0} Ω	anténa na prispôsobenie na {0} Ω
+Filo {0} ({1} segmenti)	Drôt {0} ({1} segmentov)
+Automatico (bobina, condensatore o rete L)	Automaticky (cievka, kondenzátor alebo článok L)
+Solo bobina	Len cievka
+Bobina divisa sui due rami	Cievka rozdelená na obe ramená
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Len pre pokyny: cievka sa rozdelí na dve rovnaké polovice, jednu na každé rameno, aby anténa zostala symetrická. Výpočet je rovnaký.
+Cerca ({0} segmenti)	Hľadať ({0} segmentov)
+Dove cercare	Kde hľadať
+Adattamento	Prispôsobenie
+Da	Od
+a	do
+Quota massima	Maximálna výška
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Skúšajú sa len segmenty so stredom pod touto výškou (napríklad na napájanie zo strechy bez lezenia).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Stlačte Hľadať: body sa zoradia podľa PSV v strede pásma.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Presunie zdroj (karta EX) na zvolený bod a zapíše cievku alebo kondenzátor ako kartu LD s premennou LBOB alebo CBOB; s článkom L pridá svorku a článok. Z0 sa stane impedanciou na strane antény balunu.
+Applica al modello e apre i Diagrammi.	Použije na model a otvorí Diagramy.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Použije na model a vykoná rozmietanie v pásme hľadania.
+Rimette il modello di prima.	Vráti predchádzajúci model.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Použiť zapíše karty EX a LD; cievka sa stane premennou SY LBOB (µH), kondenzátor CBOB (pF), ktoré potom môže Optimalizátor doladiť. Späť vráti predchádzajúci model.
+Riga scelta: filo {0}, segmento {1}	Zvolený riadok: drôt {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z na {0} MHz {1} (samotná anténa {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Cievka {0} µH, teda 2 × {1} µH na oboch ramenách
+Bobina {0} µH in serie	Cievka {0} µH v sérii
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondenzátor {0} pF, teda 2 × {1} pF na oboch ramenách
+Condensatore {0} pF in serie	Kondenzátor {0} pF v sérii
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Článok L: {0} v sérii k anténe, {1} paralelne {2}
+sul balun	na balune
+sull'antenna	na anténe
+Guadagno: calcolo…	Zisk: počíta sa…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Zisk {0} dBi pri elevácii {1}°, azimut {2}°
+Punto	Bod
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Neplatné frekvencie.
+Impedenza del cavo non valida.	Neplatná impedancia kábla.
+Scegli almeno un filo.	Zvoľte aspoň jeden drôt.
+Calcolo di {0} punti…	Výpočet {0} bodov…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Výsledky: {0} z {1} bodov zostáva v celom pásme do PSV {2} — zoradené podľa PSV v strede ({3} s)
+Ricerca fermata.	Hľadanie zastavené.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Napájanie presunuté na drôt {0}, segment {1}: PSV {2} v strede. Súbor na disku sa nezmenil: uložte ho, ak ho chcete zachovať.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Hľadať napájací bod: model sa zmenil, zopakujte hľadanie.
+Cerca alimentazione annullata: il modello e' quello di prima.	Hľadať napájací bod vrátené: model je predchádzajúci.

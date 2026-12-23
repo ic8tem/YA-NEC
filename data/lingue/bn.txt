@@ -7601,3 +7601,49 @@ Tutte le bande	সব ব্যান্ড
 Cartella per i file di YA-PROP	YA-PROP ফাইলের ফোল্ডার
 Esporta per YA-PROP: calcolo {0}…	YA-PROP-এর জন্য রপ্তানি: {0} গণনা হচ্ছে…
 File per YA-PROP pronti: {0}	YA-PROP-এর ফাইল প্রস্তুত: {0}
+Cerca alimentazione e adattamento	ফিড পয়েন্ট ও ম্যাচিং খুঁজুন
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	লুপ, ডেল্টা, কোয়াড, ডাইপোল ও ভার্টিক্যালের জন্য: প্রতিটি সেগমেন্টে ফিড চেষ্টা করে এবং সেই কয়েল, ক্যাপাসিটর বা L নেটওয়ার্ক গণনা করে যা বাছাই করা বালুন দিয়ে SWR সীমার নিচে আনে। তারের স্থানাঙ্ক বদলায় না।
+Cerca alimentazione e adattamento…	ফিড পয়েন্ট ও ম্যাচিং খুঁজুন…
+Centro {0} MHz	কেন্দ্র {0} MHz
+antenna da adattare a {0} Ω	যে অ্যান্টেনাকে {0} Ω-এ মেলাতে হবে
+Filo {0} ({1} segmenti)	তার {0} ({1} সেগমেন্ট)
+Automatico (bobina, condensatore o rete L)	স্বয়ংক্রিয় (কয়েল, ক্যাপাসিটর বা L নেটওয়ার্ক)
+Solo bobina	শুধু কয়েল
+Bobina divisa sui due rami	কয়েল দুই বাহুতে ভাগ করা
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	শুধু নির্দেশনার জন্য: অ্যান্টেনা ভারসাম্যপূর্ণ রাখতে কয়েল দুটি সমান অর্ধেকে ভাগ হয়, প্রতি বাহুতে একটি। গণনা একই।
+Cerca ({0} segmenti)	খুঁজুন ({0} সেগমেন্ট)
+Dove cercare	কোথায় খুঁজবে
+Adattamento	ম্যাচিং
+Da	থেকে
+a	পর্যন্ত
+Quota massima	সর্বোচ্চ উচ্চতা
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	শুধু সেই সেগমেন্টগুলো চেষ্টা করা হয় যাদের কেন্দ্র এই উচ্চতার নিচে (যেমন না উঠে ছাদ থেকে ফিড করতে)।
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	খুঁজুন চাপুন: বিন্দুগুলো ব্যান্ডের কেন্দ্রের SWR অনুযায়ী সাজানো হয়।
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	উৎস (EX কার্ড) বাছাই করা বিন্দুতে সরায় এবং কয়েল বা ক্যাপাসিটরকে LBOB বা CBOB চলক সহ LD কার্ড হিসেবে লেখে; L নেটওয়ার্কে একটি টার্মিনাল ও নেটওয়ার্ক যোগ করে। Z0 বালুনের অ্যান্টেনা দিকের প্রতিবন্ধকতা হয়।
+Applica al modello e apre i Diagrammi.	মডেলে প্রয়োগ করে ডায়াগ্রাম খোলে।
+Applica al modello e fa lo sweep sulla banda della ricerca.	মডেলে প্রয়োগ করে খোঁজার ব্যান্ডে সুইপ করে।
+Rimette il modello di prima.	আগের মডেল ফিরিয়ে আনে।
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	প্রয়োগ EX ও LD কার্ড লেখে; কয়েল হয় SY চলক LBOB (µH), ক্যাপাসিটর CBOB (pF), যা পরে অপটিমাইজার সূক্ষ্ম করতে পারে। পূর্বাবস্থা আগের মডেল ফিরিয়ে আনে।
+Riga scelta: filo {0}, segmento {1}	বাছাই করা সারি: তার {0}, সেগমেন্ট {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz-এ Z {1} (শুধু অ্যান্টেনা {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	কয়েল {0} µH, অর্থাৎ দুই বাহুতে 2 × {1} µH
+Bobina {0} µH in serie	সিরিজে কয়েল {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	ক্যাপাসিটর {0} pF, অর্থাৎ দুই বাহুতে 2 × {1} pF
+Condensatore {0} pF in serie	সিরিজে ক্যাপাসিটর {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L নেটওয়ার্ক: অ্যান্টেনার দিকে সিরিজে {0}, সমান্তরালে {1} {2}
+sul balun	বালুনে
+sull'antenna	অ্যান্টেনায়
+Guadagno: calcolo…	গেইন: গণনা চলছে…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	গেইন {0} dBi, উচ্চতা-কোণ {1}°, দিগংশ {2}°
+Punto	বিন্দু
+R Ω	R Ω
+Pol.	পোল.
+Frequenze non valide.	অবৈধ কম্পাঙ্ক।
+Impedenza del cavo non valida.	কেবলের প্রতিবন্ধকতা অবৈধ।
+Scegli almeno un filo.	অন্তত একটি তার বাছুন।
+Calcolo di {0} punti…	{0}টি বিন্দু গণনা…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	ফলাফল: {1}টির মধ্যে {0}টি বিন্দু পুরো ব্যান্ডে SWR {2}-এর মধ্যে থাকে — কেন্দ্রের SWR অনুযায়ী সাজানো ({3} সে)
+Ricerca fermata.	খোঁজা থামানো হয়েছে।
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	ফিড তার {0}, সেগমেন্ট {1}-এ সরানো হয়েছে: কেন্দ্রে SWR {2}। ডিস্কের ফাইল বদলায়নি: রাখতে চাইলে সংরক্ষণ করুন।
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	ফিড পয়েন্ট খোঁজা: মডেল বদলে গেছে, আবার খুঁজুন।
+Cerca alimentazione annullata: il modello e' quello di prima.	ফিড পয়েন্ট খোঁজা পূর্বাবস্থায়: মডেল আগেরটি।

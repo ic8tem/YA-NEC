@@ -7601,3 +7601,49 @@ Tutte le bande	Visos juostos
 Cartella per i file di YA-PROP	YA-PROP failų aplankas
 Esporta per YA-PROP: calcolo {0}…	Eksportas YA-PROP: skaičiuojama {0}…
 File per YA-PROP pronti: {0}	YA-PROP failai paruošti: {0}
+Cerca alimentazione e adattamento	Ieškoti maitinimo taško ir suderinimo
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Kilpoms, deltoms, kvadratams, dipoliams ir vertikaliems: bando maitinimą kiekviename segmente ir apskaičiuoja ritę, kondensatorių ar L grandinę, kuri su pasirinktu balunu nuleidžia SWR žemiau ribos. Laidų koordinatės nesikeičia.
+Cerca alimentazione e adattamento…	Ieškoti maitinimo taško ir suderinimo…
+Centro {0} MHz	Vidurys {0} MHz
+antenna da adattare a {0} Ω	antena suderinti su {0} Ω
+Filo {0} ({1} segmenti)	Laidas {0} ({1} segmentai)
+Automatico (bobina, condensatore o rete L)	Automatiškai (ritė, kondensatorius ar L grandinė)
+Solo bobina	Tik ritė
+Bobina divisa sui due rami	Ritė padalyta į dvi šakas
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Tik nurodymams: ritė padalijama į dvi lygias puses, po vieną kiekvienai šakai, kad antena liktų simetriška. Skaičiavimas tas pats.
+Cerca ({0} segmenti)	Ieškoti ({0} segmentai)
+Dove cercare	Kur ieškoti
+Adattamento	Suderinimas
+Da	Nuo
+a	iki
+Quota massima	Didžiausias aukštis
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Bandomi tik segmentai, kurių vidurys žemiau šio aukščio (pavyzdžiui, maitinti nuo stogo nelipant).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Spauskite Ieškoti: taškai rikiuojami pagal SWR juostos viduryje.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Perkelia šaltinį (EX kortelė) į pasirinktą tašką ir įrašo ritę ar kondensatorių kaip LD kortelę su kintamuoju LBOB ar CBOB; su L grandine prideda gnybtą ir grandinę. Z0 tampa baluno antenos pusės varža.
+Applica al modello e apre i Diagrammi.	Pritaiko modeliui ir atveria Diagramas.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Pritaiko modeliui ir atlieka skenavimą paieškos juostoje.
+Rimette il modello di prima.	Atkuria ankstesnį modelį.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Pritaikyti įrašo EX ir LD korteles; ritė tampa SY kintamuoju LBOB (µH), kondensatorius CBOB (pF), kuriuos Optimizatorius vėliau gali patikslinti. Atšaukti atkuria ankstesnį modelį.
+Riga scelta: filo {0}, segmento {1}	Pasirinkta eilutė: laidas {0}, segmentas {1}
+Z a {0} MHz {1} (antenna sola {2})	Z ties {0} MHz {1} (tik antena {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Ritė {0} µH, t. y. 2 × {1} µH abiejose šakose
+Bobina {0} µH in serie	Ritė {0} µH nuosekliai
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondensatorius {0} pF, t. y. 2 × {1} pF abiejose šakose
+Condensatore {0} pF in serie	Kondensatorius {0} pF nuosekliai
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L grandinė: {0} nuosekliai antenos link, {1} lygiagrečiai {2}
+sul balun	ant baluno
+sull'antenna	ant antenos
+Guadagno: calcolo…	Stiprinimas: skaičiuojama…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Stiprinimas {0} dBi ties {1}° pakilimu, azimutas {2}°
+Punto	Taškas
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Netinkami dažniai.
+Impedenza del cavo non valida.	Netinkama kabelio varža.
+Scegli almeno un filo.	Pasirinkite bent vieną laidą.
+Calcolo di {0} punti…	Skaičiuojama {0} taškų…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Rezultatai: {0} iš {1} taškų visoje juostoje neviršija SWR {2} — surikiuota pagal SWR viduryje ({3} s)
+Ricerca fermata.	Paieška sustabdyta.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Maitinimas perkeltas į laidą {0}, segmentą {1}: SWR {2} viduryje. Failas diske nepasikeitė: išsaugokite, jei norite jį išlaikyti.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Ieškoti maitinimo taško: modelis pasikeitė, pakartokite paiešką.
+Cerca alimentazione annullata: il modello e' quello di prima.	Ieškoti maitinimo taško atšaukta: modelis ankstesnis.

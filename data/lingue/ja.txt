@@ -7601,3 +7601,49 @@ Tutte le bande	すべてのバンド
 Cartella per i file di YA-PROP	YA-PROP ファイルのフォルダー
 Esporta per YA-PROP: calcolo {0}…	YA-PROP 用エクスポート：{0} を計算中…
 File per YA-PROP pronti: {0}	YA-PROP 用ファイル完了：{0}
+Cerca alimentazione e adattamento	給電点と整合を探す
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	ループ、デルタ、キュービカルクワッド、ダイポール、バーチカル用:すべてのセグメントで給電を試し、選んだバランで SWR を上限以下にするコイル、コンデンサまたは L 型回路を計算します。ワイヤの座標は変わりません。
+Cerca alimentazione e adattamento…	給電点と整合を探す…
+Centro {0} MHz	中心 {0} MHz
+antenna da adattare a {0} Ω	整合先のアンテナ側インピーダンス {0} Ω
+Filo {0} ({1} segmenti)	ワイヤ {0} ({1} セグメント)
+Automatico (bobina, condensatore o rete L)	自動(コイル、コンデンサまたは L 型回路)
+Solo bobina	コイルのみ
+Bobina divisa sui due rami	コイルを両側に分割
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	説明用のみ:アンテナのバランスを保つため、コイルを各側に1つずつ等しい2つに分けます。計算は同じです。
+Cerca ({0} segmenti)	検索 ({0} セグメント)
+Dove cercare	検索する場所
+Adattamento	整合
+Da	開始
+a	終了
+Quota massima	最大高さ
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	中心がこの高さより低いセグメントだけを試します(例:登らずに屋上から給電するため)。
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	「検索」を押すと、点はバンド中心の SWR 順に並びます。
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	選んだ点に給電(EX カード)を移し、コイルまたはコンデンサを変数 LBOB または CBOB 付きの LD カードとして書きます。L 型回路では端子と回路を追加します。Z0 はバランのアンテナ側インピーダンスになります。
+Applica al modello e apre i Diagrammi.	モデルに適用してダイアグラムを開きます。
+Applica al modello e fa lo sweep sulla banda della ricerca.	モデルに適用して検索バンドでスイープします。
+Rimette il modello di prima.	以前のモデルに戻します。
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	「適用」は EX と LD カードを書きます。コイルは SY 変数 LBOB (µH)、コンデンサは CBOB (pF) になり、後でオプティマイザで微調整できます。「元に戻す」は以前のモデルに戻します。
+Riga scelta: filo {0}, segmento {1}	選択した行:ワイヤ {0}、セグメント {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz の Z {1}(アンテナのみ {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	コイル {0} µH、つまり両側に 2 × {1} µH
+Bobina {0} µH in serie	直列コイル {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	コンデンサ {0} pF、つまり両側に 2 × {1} pF
+Condensatore {0} pF in serie	直列コンデンサ {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L 型回路:アンテナ側に直列 {0}、{2} 並列 {1}
+sul balun	バラン側に
+sull'antenna	アンテナ側に
+Guadagno: calcolo…	利得:計算中…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	利得 {0} dBi、仰角 {1}°、方位 {2}°
+Punto	点
+R Ω	R Ω
+Pol.	偏波
+Frequenze non valide.	周波数が無効です。
+Impedenza del cavo non valida.	ケーブルのインピーダンスが無効です。
+Scegli almeno un filo.	ワイヤを少なくとも1本選んでください。
+Calcolo di {0} punti…	{0} 点を計算中…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	結果:{1} 点中 {0} 点がバンド全体で SWR {2} 以内 — 中心の SWR 順({3} 秒)
+Ricerca fermata.	検索を停止しました。
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	給電をワイヤ {0}、セグメント {1} に移しました:中心で SWR {2}。ディスク上のファイルは変わっていません。残したい場合は保存してください。
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	給電点の検索:モデルが変わりました。検索をやり直してください。
+Cerca alimentazione annullata: il modello e' quello di prima.	給電点の検索を取り消しました:モデルは以前のものです。

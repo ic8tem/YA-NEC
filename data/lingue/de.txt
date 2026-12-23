@@ -7602,3 +7602,49 @@ Tutte le bande	Alle Bänder
 Cartella per i file di YA-PROP	Ordner für die YA-PROP-Dateien
 Esporta per YA-PROP: calcolo {0}…	Export für YA-PROP: {0} wird berechnet…
 File per YA-PROP pronti: {0}	Dateien für YA-PROP fertig: {0}
+Cerca alimentazione e adattamento	Speisepunkt und Anpassung suchen
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Für Loops, Deltas, Quads, Dipole und Vertikale: probiert die Speisung in jedem Segment und berechnet die Spule, den Kondensator oder das L-Glied, das das SWR mit dem gewählten Balun unter die Grenze bringt. Die Drahtkoordinaten ändern sich nicht.
+Cerca alimentazione e adattamento…	Speisepunkt und Anpassung suchen…
+Centro {0} MHz	Mitte {0} MHz
+antenna da adattare a {0} Ω	Antenne anzupassen an {0} Ω
+Filo {0} ({1} segmenti)	Draht {0} ({1} Segmente)
+Automatico (bobina, condensatore o rete L)	Automatisch (Spule, Kondensator oder L-Glied)
+Solo bobina	Nur Spule
+Bobina divisa sui due rami	Spule auf beide Zweige aufgeteilt
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Nur für die Hinweise: die Spule wird in zwei gleiche Hälften geteilt, eine je Zweig, damit die Antenne symmetrisch bleibt. Die Berechnung ist dieselbe.
+Cerca ({0} segmenti)	Suchen ({0} Segmente)
+Dove cercare	Wo suchen
+Adattamento	Anpassung
+Da	Von
+a	bis
+Quota massima	Maximale Höhe
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Es werden nur Segmente mit der Mitte unter dieser Höhe probiert (zum Beispiel, um vom Dach aus zu speisen, ohne hinaufzusteigen).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Suchen drücken: die Punkte werden nach dem SWR in Bandmitte sortiert.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Verschiebt die Quelle (EX-Karte) auf den gewählten Punkt und schreibt Spule oder Kondensator als LD-Karte mit der Variablen LBOB oder CBOB; mit dem L-Glied kommen eine Klemme und das Netzwerk hinzu. Z0 wird die Impedanz auf der Antennenseite des Baluns.
+Applica al modello e apre i Diagrammi.	Auf das Modell anwenden und die Diagramme öffnen.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Auf das Modell anwenden und den Sweep über das Suchband ausführen.
+Rimette il modello di prima.	Stellt das vorherige Modell wieder her.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Anwenden schreibt die EX- und LD-Karten; die Spule wird die SY-Variable LBOB (µH), der Kondensator CBOB (pF), die der Optimierer danach verfeinern kann. Rückgängig stellt das vorherige Modell wieder her.
+Riga scelta: filo {0}, segmento {1}	Gewählte Zeile: Draht {0}, Segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z bei {0} MHz {1} (Antenne allein {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Spule {0} µH, also 2 × {1} µH auf den beiden Zweigen
+Bobina {0} µH in serie	Spule {0} µH in Reihe
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondensator {0} pF, also 2 × {1} pF auf den beiden Zweigen
+Condensatore {0} pF in serie	Kondensator {0} pF in Reihe
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L-Glied: {0} in Reihe zur Antenne, {1} parallel {2}
+sul balun	am Balun
+sull'antenna	an der Antenne
+Guadagno: calcolo…	Gewinn: wird berechnet…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Gewinn {0} dBi bei {1}° Elevation, Azimut {2}°
+Punto	Punkt
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Ungültige Frequenzen.
+Impedenza del cavo non valida.	Ungültige Kabelimpedanz.
+Scegli almeno un filo.	Mindestens einen Draht wählen.
+Calcolo di {0} punti…	Berechnung von {0} Punkten…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Ergebnisse: {0} von {1} Punkten bleiben im ganzen Band innerhalb SWR {2} — sortiert nach SWR in der Mitte ({3} s)
+Ricerca fermata.	Suche gestoppt.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Speisung auf Draht {0}, Segment {1} verschoben: SWR {2} in der Mitte. Die Datei auf der Festplatte ist unverändert: speichern, um sie zu behalten.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Speisepunkt suchen: das Modell hat sich geändert, die Suche wiederholen.
+Cerca alimentazione annullata: il modello e' quello di prima.	Speisepunkt suchen rückgängig: das Modell ist das vorherige.

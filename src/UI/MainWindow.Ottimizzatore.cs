@@ -139,6 +139,7 @@ namespace YaNec
                                   "Clic su una frequenza: diventa la principale (in grassetto, quella delle schede in alto); clic destro: la toglie."));
             StackPanel c1s = new StackPanel();
             c1s.Children.Add(PannelloAdattaZ0());   // 1.6.0: solo con una Yagi riconosciuta
+            c1s.Children.Add(PannelloCercaAlimentazione());   // 1.11.6: loop, delta, dipoli, verticali (non Yagi)
             c1s.Children.Add(Pannello("1. Obiettivi e pesi", ob));
             c1s.Children.Add(OttGtPannello());   // 1.5.8
             Control c1 = new ScrollViewer { Content = c1s, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
@@ -329,6 +330,7 @@ namespace YaNec
                 OttRegistro();
                 OttGrafici();
                 AdattaZ0Visibile();   // 1.6.0
+                CercaAlimVisibile();   // 1.11.6
             }
             OttStatoSchede();
         }

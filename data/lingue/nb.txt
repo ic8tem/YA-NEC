@@ -7601,3 +7601,49 @@ Tutte le bande	Alle bånd
 Cartella per i file di YA-PROP	Mappe for YA-PROP-filene
 Esporta per YA-PROP: calcolo {0}…	Eksport for YA-PROP: beregner {0}…
 File per YA-PROP pronti: {0}	Filer for YA-PROP klare: {0}
+Cerca alimentazione e adattamento	Finn matepunkt og tilpasning
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	For looper, deltaer, quader, dipoler og vertikaler: prøver matingen i hvert segment og beregner spolen, kondensatoren eller L-leddet som bringer SWR under grensen med valgt balun. Trådkoordinatene endres ikke.
+Cerca alimentazione e adattamento…	Finn matepunkt og tilpasning…
+Centro {0} MHz	Midt {0} MHz
+antenna da adattare a {0} Ω	antenne som skal tilpasses til {0} Ω
+Filo {0} ({1} segmenti)	Tråd {0} ({1} segmenter)
+Automatico (bobina, condensatore o rete L)	Automatisk (spole, kondensator eller L-ledd)
+Solo bobina	Bare spole
+Bobina divisa sui due rami	Spole delt på de to beina
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Bare for veiledningen: spolen deles i to like halvdeler, én per bein, slik at antennen forblir balansert. Beregningen er den samme.
+Cerca ({0} segmenti)	Søk ({0} segmenter)
+Dove cercare	Hvor det søkes
+Adattamento	Tilpasning
+Da	Fra
+a	til
+Quota massima	Maksimal høyde
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Bare segmenter med midten under denne høyden prøves (for eksempel for å mate fra taket uten å klatre).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Trykk Søk: punktene sorteres etter SWR midt i båndet.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Flytter kilden (EX-kort) til valgt punkt og skriver spolen eller kondensatoren som LD-kort med variabelen LBOB eller CBOB; med L-leddet legges til en klemme og leddet. Z0 blir impedansen på balunens antenneside.
+Applica al modello e apre i Diagrammi.	Bruker på modellen og åpner Diagrammene.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Bruker på modellen og kjører sweep over søkebåndet.
+Rimette il modello di prima.	Gjenoppretter forrige modell.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Bruk skriver EX- og LD-kortene; spolen blir SY-variabelen LBOB (µH), kondensatoren CBOB (pF), som Optimalisereren deretter kan finjustere. Angre gjenoppretter forrige modell.
+Riga scelta: filo {0}, segmento {1}	Valgt rad: tråd {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z ved {0} MHz {1} (antenne alene {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Spole {0} µH, dvs. 2 × {1} µH på de to beina
+Bobina {0} µH in serie	Spole {0} µH i serie
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondensator {0} pF, dvs. 2 × {1} pF på de to beina
+Condensatore {0} pF in serie	Kondensator {0} pF i serie
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L-ledd: {0} i serie mot antennen, {1} parallelt {2}
+sul balun	over balunen
+sull'antenna	over antennen
+Guadagno: calcolo…	Forsterkning: beregner…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Forsterkning {0} dBi ved {1}° elevasjon, asimut {2}°
+Punto	Punkt
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Ugyldige frekvenser.
+Impedenza del cavo non valida.	Ugyldig kabelimpedans.
+Scegli almeno un filo.	Velg minst én tråd.
+Calcolo di {0} punti…	Beregning av {0} punkter…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Resultater: {0} av {1} punkter holder seg innenfor SWR {2} i hele båndet — sortert etter SWR i midten ({3} s)
+Ricerca fermata.	Søk stoppet.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Mating flyttet til tråd {0}, segment {1}: SWR {2} i midten. Filen på disken er ikke endret: lagre den hvis du vil beholde den.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Finn matepunkt: modellen er endret, gjenta søket.
+Cerca alimentazione annullata: il modello e' quello di prima.	Finn matepunkt angret: modellen er den forrige.

@@ -2478,3 +2478,20 @@ Il pulsante **Esporta per YA-PROP**, in fondo alla fascia dei Diagrammi (si vede
 - se il modello e' in spazio libero, l'altezza e' quella scritta in YA-PROP.
 
 In YA-PROP: Impostazioni, Stazione, «Lobi di YA-NEC…». Il file di **Esporta CSV** del Terreno reale (capitolo 23.2) resta com'era, una direzione sola, e ora porta anche lui il nome dell'antenna.
+
+### 32.7 Cerca alimentazione e adattamento (1.11.6)
+
+Nell'**Ottimizzatore**, quando il modello non e' una Yagi (loop, delta, quad, dipoli, verticali, filari), in alto c'e' il riquadro **Cerca alimentazione e adattamento**. Serve quando le misure dei fili sono fisse (per esempio la delta gia' tesa sul tetto) e si vuole sapere dove alimentare e con che cosa.
+
+Nella finestra, a sinistra:
+
+1. **Banda**: inizio e fine (la frequenza del modello ±1,4 % di partenza);
+2. **Collegamento**: balun da 1:1 a 9:1 e impedenza del cavo; YA-NEC adatta l'antenna a cavo × rapporto (4:1 su 50 ohm = 200 ohm) e il **ROS massimo** voluto;
+3. **Dove cercare**: i fili da provare e la **quota massima** (solo i segmenti piu' bassi, per alimentare senza salire);
+4. **Adattamento**: automatico (bobina se l'antenna e' corta, condensatore se e' lunga, **rete L** se il solo elemento in serie non basta), solo bobina o nessuno.
+
+**Cerca** prova l'alimentazione in ogni segmento con tre calcoli NEC (inizio, centro e fine banda), con lo stesso terreno e gli stessi carichi. La tabella e' ordinata per ROS al centro; in verde i ROS entro il limite. Il disegno mostra l'antenna con i punti buoni (verdi) e quello scelto (blu); sotto la riga scelta si leggono l'impedenza, la bobina (divisa sui due rami, se chiesto), la rete L e il guadagno con l'elevazione.
+
+**Applica al modello** sposta la sorgente e scrive la bobina come scheda LD con la variabile **LBOB** (µH) o il condensatore con **CBOB** (pF): l'Ottimizzatore puo' rifinirle. Con la rete L YA-NEC aggiunge un morsetto (un filo di 10 cm lontano dall'antenna) e la rete tra morsetto e segmento scelto. Z0 diventa l'impedenza lato antenna del balun, cosi' il ROS mostrato e' quello sul cavo. **Diagramma** e **Sweep** applicano e aprono i Diagrammi o fanno lo sweep sulla banda; **Annulla** rimette il modello di prima. Il file su disco cambia solo quando lo salvi.
+
+In NEC non si alimenta esattamente in uno spigolo: il segmento accanto allo spigolo corrisponde all'isolatore d'angolo. Il balun e' considerato ideale.

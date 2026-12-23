@@ -7601,3 +7601,49 @@ Tutte le bande	ทุกแบนด์
 Cartella per i file di YA-PROP	โฟลเดอร์สำหรับไฟล์ YA-PROP
 Esporta per YA-PROP: calcolo {0}…	ส่งออกสำหรับ YA-PROP: กำลังคำนวณ {0}…
 File per YA-PROP pronti: {0}	ไฟล์สำหรับ YA-PROP พร้อมแล้ว: {0}
+Cerca alimentazione e adattamento	ค้นหาจุดป้อนและการแมตช์
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	สำหรับลูป เดลต้า ควอด ไดโพล และเวอร์ติคอล: ลองป้อนที่ทุกเซกเมนต์และคำนวณขดลวด ตัวเก็บประจุ หรือวงจร L ที่ทำให้ SWR ต่ำกว่าขีดจำกัดด้วยบาลันที่เลือก พิกัดของสายไม่เปลี่ยน
+Cerca alimentazione e adattamento…	ค้นหาจุดป้อนและการแมตช์…
+Centro {0} MHz	กึ่งกลาง {0} MHz
+antenna da adattare a {0} Ω	สายอากาศที่ต้องแมตช์ไปที่ {0} Ω
+Filo {0} ({1} segmenti)	สาย {0} ({1} เซกเมนต์)
+Automatico (bobina, condensatore o rete L)	อัตโนมัติ (ขดลวด ตัวเก็บประจุ หรือวงจร L)
+Solo bobina	ขดลวดเท่านั้น
+Bobina divisa sui due rami	ขดลวดแบ่งสองแขน
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	สำหรับคำแนะนำเท่านั้น: แบ่งขดลวดเป็นสองครึ่งเท่ากัน แขนละหนึ่ง เพื่อให้สายอากาศสมดุล การคำนวณเหมือนเดิม
+Cerca ({0} segmenti)	ค้นหา ({0} เซกเมนต์)
+Dove cercare	ค้นหาที่ใด
+Adattamento	การแมตช์
+Da	จาก
+a	ถึง
+Quota massima	ความสูงสูงสุด
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	ลองเฉพาะเซกเมนต์ที่จุดกึ่งกลางต่ำกว่าความสูงนี้ (เช่น เพื่อป้อนจากหลังคาโดยไม่ต้องปีน)
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	กดค้นหา: จุดจะเรียงตาม SWR ที่กึ่งกลางย่าน
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	ย้ายแหล่งจ่าย (การ์ด EX) ไปยังจุดที่เลือกและเขียนขดลวดหรือตัวเก็บประจุเป็นการ์ด LD พร้อมตัวแปร LBOB หรือ CBOB; กับวงจร L จะเพิ่มขั้วต่อและวงจร Z0 จะเป็นอิมพีแดนซ์ด้านสายอากาศของบาลัน
+Applica al modello e apre i Diagrammi.	ใช้กับโมเดลและเปิดแผนภาพ
+Applica al modello e fa lo sweep sulla banda della ricerca.	ใช้กับโมเดลและสวีปในย่านที่ค้นหา
+Rimette il modello di prima.	คืนโมเดลก่อนหน้า
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	ใช้ จะเขียนการ์ด EX และ LD; ขดลวดเป็นตัวแปร SY LBOB (µH) ตัวเก็บประจุเป็น CBOB (pF) ซึ่งตัวปรับให้เหมาะสมปรับละเอียดได้ภายหลัง เลิกทำ จะคืนโมเดลก่อนหน้า
+Riga scelta: filo {0}, segmento {1}	แถวที่เลือก: สาย {0} เซกเมนต์ {1}
+Z a {0} MHz {1} (antenna sola {2})	Z ที่ {0} MHz {1} (สายอากาศอย่างเดียว {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	ขดลวด {0} µH คือ 2 × {1} µH บนสองแขน
+Bobina {0} µH in serie	ขดลวดอนุกรม {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	ตัวเก็บประจุ {0} pF คือ 2 × {1} pF บนสองแขน
+Condensatore {0} pF in serie	ตัวเก็บประจุอนุกรม {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	วงจร L: อนุกรม {0} ทางสายอากาศ ขนาน {1} {2}
+sul balun	ที่บาลัน
+sull'antenna	ที่สายอากาศ
+Guadagno: calcolo…	อัตราขยาย: กำลังคำนวณ…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	อัตราขยาย {0} dBi ที่มุมเงย {1}° แอซิมัท {2}°
+Punto	จุด
+R Ω	R Ω
+Pol.	โพล.
+Frequenze non valide.	ความถี่ไม่ถูกต้อง
+Impedenza del cavo non valida.	อิมพีแดนซ์สายไม่ถูกต้อง
+Scegli almeno un filo.	เลือกอย่างน้อยหนึ่งสาย
+Calcolo di {0} punti…	กำลังคำนวณ {0} จุด…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	ผลลัพธ์: {0} จาก {1} จุดอยู่ใน SWR {2} ตลอดทั้งย่าน — เรียงตาม SWR ที่กึ่งกลาง ({3} วินาที)
+Ricerca fermata.	หยุดการค้นหาแล้ว
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	ย้ายจุดป้อนไปที่สาย {0} เซกเมนต์ {1}: SWR {2} ที่กึ่งกลาง ไฟล์บนดิสก์ไม่เปลี่ยน: บันทึกหากต้องการเก็บไว้
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	ค้นหาจุดป้อน: โมเดลเปลี่ยนแล้ว ค้นหาใหม่
+Cerca alimentazione annullata: il modello e' quello di prima.	ยกเลิกการค้นหาจุดป้อนแล้ว: โมเดลเป็นแบบก่อนหน้า

@@ -7601,3 +7601,49 @@ Tutte le bande	Alle banden
 Cartella per i file di YA-PROP	Map voor de YA-PROP-bestanden
 Esporta per YA-PROP: calcolo {0}…	Export voor YA-PROP: {0} berekenen…
 File per YA-PROP pronti: {0}	Bestanden voor YA-PROP klaar: {0}
+Cerca alimentazione e adattamento	Voedingspunt en aanpassing zoeken
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Voor loops, delta's, quads, dipolen en verticalen: probeert de voeding in elk segment en berekent de spoel, condensator of het L-netwerk dat de SWR met de gekozen balun onder de grens brengt. De draadcoördinaten veranderen niet.
+Cerca alimentazione e adattamento…	Voedingspunt en aanpassing zoeken…
+Centro {0} MHz	Midden {0} MHz
+antenna da adattare a {0} Ω	antenne aan te passen aan {0} Ω
+Filo {0} ({1} segmenti)	Draad {0} ({1} segmenten)
+Automatico (bobina, condensatore o rete L)	Automatisch (spoel, condensator of L-netwerk)
+Solo bobina	Alleen spoel
+Bobina divisa sui due rami	Spoel verdeeld over beide takken
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Alleen voor de aanwijzingen: de spoel wordt in twee gelijke helften verdeeld, één per tak, zodat de antenne symmetrisch blijft. De berekening is dezelfde.
+Cerca ({0} segmenti)	Zoeken ({0} segmenten)
+Dove cercare	Waar zoeken
+Adattamento	Aanpassing
+Da	Van
+a	tot
+Quota massima	Maximale hoogte
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Alleen segmenten met het midden onder deze hoogte worden geprobeerd (bijvoorbeeld om vanaf het dak te voeden zonder te klimmen).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Druk op Zoeken: de punten worden gesorteerd op SWR in het midden van de band.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Verplaatst de bron (EX-kaart) naar het gekozen punt en schrijft de spoel of condensator als LD-kaart met de variabele LBOB of CBOB; met het L-netwerk komen er een klem en het netwerk bij. Z0 wordt de impedantie aan de antennezijde van de balun.
+Applica al modello e apre i Diagrammi.	Toepassen op het model en de Diagrammen openen.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Toepassen op het model en de sweep over de zoekband uitvoeren.
+Rimette il modello di prima.	Zet het vorige model terug.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Toepassen schrijft de EX- en LD-kaarten; de spoel wordt de SY-variabele LBOB (µH), de condensator CBOB (pF), die de Optimalisator daarna kan verfijnen. Ongedaan maken zet het vorige model terug.
+Riga scelta: filo {0}, segmento {1}	Gekozen rij: draad {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z bij {0} MHz {1} (antenne alleen {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Spoel {0} µH, dus 2 × {1} µH op de twee takken
+Bobina {0} µH in serie	Spoel {0} µH in serie
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Condensator {0} pF, dus 2 × {1} pF op de twee takken
+Condensatore {0} pF in serie	Condensator {0} pF in serie
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L-netwerk: {0} in serie naar de antenne, {1} parallel {2}
+sul balun	over de balun
+sull'antenna	over de antenne
+Guadagno: calcolo…	Winst: berekenen…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Winst {0} dBi bij {1}° elevatie, azimut {2}°
+Punto	Punt
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Ongeldige frequenties.
+Impedenza del cavo non valida.	Ongeldige kabelimpedantie.
+Scegli almeno un filo.	Kies minstens één draad.
+Calcolo di {0} punti…	Berekening van {0} punten…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Resultaten: {0} van {1} punten blijven over de hele band binnen SWR {2} — gesorteerd op SWR in het midden ({3} s)
+Ricerca fermata.	Zoeken gestopt.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Voeding verplaatst naar draad {0}, segment {1}: SWR {2} in het midden. Het bestand op schijf is niet veranderd: sla het op als u het wilt houden.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Voedingspunt zoeken: het model is veranderd, herhaal het zoeken.
+Cerca alimentazione annullata: il modello e' quello di prima.	Voedingspunt zoeken ongedaan gemaakt: het model is het vorige.

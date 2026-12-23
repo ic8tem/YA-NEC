@@ -7601,3 +7601,49 @@ Tutte le bande	Όλες οι μπάντες
 Cartella per i file di YA-PROP	Φάκελος για τα αρχεία του YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Εξαγωγή για YA-PROP: υπολογισμός {0}…
 File per YA-PROP pronti: {0}	Τα αρχεία για το YA-PROP είναι έτοιμα: {0}
+Cerca alimentazione e adattamento	Αναζήτηση σημείου τροφοδοσίας και προσαρμογής
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Για βρόχους, δέλτα, quad, δίπολα και κατακόρυφες: δοκιμάζει την τροφοδοσία σε κάθε τμήμα και υπολογίζει το πηνίο, τον πυκνωτή ή το κύκλωμα L που φέρνει το SWR κάτω από το όριο με το επιλεγμένο balun. Οι συντεταγμένες των συρμάτων δεν αλλάζουν.
+Cerca alimentazione e adattamento…	Αναζήτηση σημείου τροφοδοσίας και προσαρμογής…
+Centro {0} MHz	Κέντρο {0} MHz
+antenna da adattare a {0} Ω	κεραία προς προσαρμογή στα {0} Ω
+Filo {0} ({1} segmenti)	Σύρμα {0} ({1} τμήματα)
+Automatico (bobina, condensatore o rete L)	Αυτόματα (πηνίο, πυκνωτής ή κύκλωμα L)
+Solo bobina	Μόνο πηνίο
+Bobina divisa sui due rami	Πηνίο μοιρασμένο στα δύο σκέλη
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Μόνο για τις οδηγίες: το πηνίο χωρίζεται σε δύο ίσα μισά, ένα ανά σκέλος, ώστε η κεραία να μένει συμμετρική. Ο υπολογισμός είναι ίδιος.
+Cerca ({0} segmenti)	Αναζήτηση ({0} τμήματα)
+Dove cercare	Πού να ψάξει
+Adattamento	Προσαρμογή
+Da	Από
+a	έως
+Quota massima	Μέγιστο ύψος
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Δοκιμάζονται μόνο τμήματα με το κέντρο κάτω από αυτό το ύψος (π.χ. για τροφοδοσία από τη στέγη χωρίς ανάβαση).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Πατήστε Αναζήτηση: τα σημεία ταξινομούνται κατά SWR στο κέντρο της ζώνης.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Μετακινεί την πηγή (κάρτα EX) στο επιλεγμένο σημείο και γράφει το πηνίο ή τον πυκνωτή ως κάρτα LD με τη μεταβλητή LBOB ή CBOB· με το κύκλωμα L προσθέτει ακροδέκτη και κύκλωμα. Το Z0 γίνεται η σύνθετη αντίσταση στην πλευρά της κεραίας του balun.
+Applica al modello e apre i Diagrammi.	Εφαρμόζει στο μοντέλο και ανοίγει τα Διαγράμματα.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Εφαρμόζει στο μοντέλο και κάνει σάρωση στη ζώνη αναζήτησης.
+Rimette il modello di prima.	Επαναφέρει το προηγούμενο μοντέλο.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Η Εφαρμογή γράφει τις κάρτες EX και LD· το πηνίο γίνεται η μεταβλητή SY LBOB (µH), ο πυκνωτής CBOB (pF), που ο Βελτιστοποιητής μπορεί μετά να ρυθμίσει. Η Αναίρεση επαναφέρει το προηγούμενο μοντέλο.
+Riga scelta: filo {0}, segmento {1}	Επιλεγμένη γραμμή: σύρμα {0}, τμήμα {1}
+Z a {0} MHz {1} (antenna sola {2})	Z στα {0} MHz {1} (μόνο κεραία {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Πηνίο {0} µH, δηλαδή 2 × {1} µH στα δύο σκέλη
+Bobina {0} µH in serie	Πηνίο {0} µH σε σειρά
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Πυκνωτής {0} pF, δηλαδή 2 × {1} pF στα δύο σκέλη
+Condensatore {0} pF in serie	Πυκνωτής {0} pF σε σειρά
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Κύκλωμα L: {0} σε σειρά προς την κεραία, {1} παράλληλα {2}
+sul balun	στο balun
+sull'antenna	στην κεραία
+Guadagno: calcolo…	Κέρδος: υπολογισμός…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Κέρδος {0} dBi σε ανύψωση {1}°, αζιμούθιο {2}°
+Punto	Σημείο
+R Ω	R Ω
+Pol.	Πόλ.
+Frequenze non valide.	Μη έγκυρες συχνότητες.
+Impedenza del cavo non valida.	Μη έγκυρη σύνθετη αντίσταση καλωδίου.
+Scegli almeno un filo.	Επιλέξτε τουλάχιστον ένα σύρμα.
+Calcolo di {0} punti…	Υπολογισμός {0} σημείων…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Αποτελέσματα: {0} από {1} σημεία μένουν εντός SWR {2} σε όλη τη ζώνη — ταξινόμηση κατά SWR στο κέντρο ({3} s)
+Ricerca fermata.	Η αναζήτηση σταμάτησε.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Η τροφοδοσία μετακινήθηκε στο σύρμα {0}, τμήμα {1}: SWR {2} στο κέντρο. Το αρχείο στον δίσκο δεν άλλαξε: αποθηκεύστε το αν θέλετε να το κρατήσετε.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Αναζήτηση τροφοδοσίας: το μοντέλο άλλαξε, επαναλάβετε την αναζήτηση.
+Cerca alimentazione annullata: il modello e' quello di prima.	Αναζήτηση τροφοδοσίας αναιρέθηκε: το μοντέλο είναι το προηγούμενο.

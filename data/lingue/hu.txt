@@ -7601,3 +7601,49 @@ Tutte le bande	Minden sáv
 Cartella per i file di YA-PROP	Mappa a YA-PROP fájljainak
 Esporta per YA-PROP: calcolo {0}…	Exportálás YA-PROP-hoz: {0} számítása…
 File per YA-PROP pronti: {0}	A YA-PROP fájljai készen vannak: {0}
+Cerca alimentazione e adattamento	Táppont és illesztés keresése
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Hurkokhoz, deltákhoz, quadokhoz, dipólokhoz és vertikálokhoz: minden szegmensben kipróbálja a táplálást, és kiszámítja a tekercset, kondenzátort vagy L-tagot, amely a választott balunnal az állóhullámarányt a határ alá viszi. A huzalok koordinátái nem változnak.
+Cerca alimentazione e adattamento…	Táppont és illesztés keresése…
+Centro {0} MHz	Közép {0} MHz
+antenna da adattare a {0} Ω	illesztendő antenna: {0} Ω
+Filo {0} ({1} segmenti)	{0}. huzal ({1} szegmens)
+Automatico (bobina, condensatore o rete L)	Automatikus (tekercs, kondenzátor vagy L-tag)
+Solo bobina	Csak tekercs
+Bobina divisa sui due rami	Tekercs a két ágra osztva
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Csak az útmutatáshoz: a tekercs két egyenlő félre oszlik, ágakként egy, hogy az antenna szimmetrikus maradjon. A számítás ugyanaz.
+Cerca ({0} segmenti)	Keresés ({0} szegmens)
+Dove cercare	Hol keressen
+Adattamento	Illesztés
+Da	Ettől
+a	eddig
+Quota massima	Legnagyobb magasság
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Csak azokat a szegmenseket próbálja, amelyek közepe e magasság alatt van (például hogy a tetőről lehessen táplálni mászás nélkül).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Nyomja meg a Keresést: a pontok a sáv közepén mért állóhullámarány szerint rendeződnek.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Áthelyezi a forrást (EX kártya) a választott pontra, és a tekercset vagy kondenzátort LD kártyaként írja az LBOB vagy CBOB változóval; L-taggal kapcsot és hálózatot ad hozzá. A Z0 a balun antennaoldali impedanciája lesz.
+Applica al modello e apre i Diagrammi.	Alkalmazza a modellre és megnyitja a Diagramokat.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Alkalmazza a modellre és végigsöpri a keresési sávot.
+Rimette il modello di prima.	Visszaállítja az előző modellt.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Az Alkalmaz megírja az EX és LD kártyákat; a tekercs az LBOB SY-változó (µH), a kondenzátor a CBOB (pF) lesz, amelyeket az Optimalizáló utána finomíthat. A Visszavonás visszaállítja az előző modellt.
+Riga scelta: filo {0}, segmento {1}	Választott sor: {0}. huzal, {1}. szegmens
+Z a {0} MHz {1} (antenna sola {2})	Z {0} MHz-en {1} (csak az antenna {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Tekercs {0} µH, vagyis 2 × {1} µH a két ágon
+Bobina {0} µH in serie	Tekercs {0} µH sorosan
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondenzátor {0} pF, vagyis 2 × {1} pF a két ágon
+Condensatore {0} pF in serie	Kondenzátor {0} pF sorosan
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L-tag: {0} sorosan az antenna felé, {1} párhuzamosan {2}
+sul balun	a balunon
+sull'antenna	az antennán
+Guadagno: calcolo…	Nyereség: számítás…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Nyereség {0} dBi {1}° elevációnál, azimut {2}°
+Punto	Pont
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Érvénytelen frekvenciák.
+Impedenza del cavo non valida.	Érvénytelen kábelimpedancia.
+Scegli almeno un filo.	Válasszon legalább egy huzalt.
+Calcolo di {0} punti…	{0} pont számítása…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Eredmények: {1} pontból {0} az egész sávban {2} állóhullámarányon belül marad — a közepén mért érték szerint rendezve ({3} s)
+Ricerca fermata.	Keresés leállítva.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Táplálás áthelyezve: {0}. huzal, {1}. szegmens, állóhullámarány a közepén {2}. A lemezen lévő fájl nem változott: mentse, ha meg akarja tartani.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Táppont keresése: a modell megváltozott, ismételje meg a keresést.
+Cerca alimentazione annullata: il modello e' quello di prima.	Táppont keresése visszavonva: a modell az előző.

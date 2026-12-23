@@ -227,6 +227,32 @@ namespace YaNec.Engine
                         rv.Zin.Real, rv.Zin.Imaginary, rn.Zin.Real, rn.Zin.Imaginary, usate ? "si" : "NO", salvata ? "si" : "NO", ricalc ? "si" : "NO", terreno ? "si" : "NO") });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Variabili SY nelle schede TL e terreno del file", Pass = false, Detail = ex.Message }); }
+            // 1.11.6: Cerca alimentazione e adattamento sulla delta loop di IC8TEM (7,0-7,2 MHz, 20 cm dal solaio Perotoni, balun 4:1 = 200 ohm):
+            // il punto migliore deve stare sotto ROS 1,1 (nec2c: filo 2 segmento 3, 1,02), il modello applicato deve dare con il NEC lo stesso ROS
+            // della tabella (bobina come LD con LBOB) e allo spigolo in basso a sinistra la rete L applicata (morsetto + RETEL) idem
+            try
+            {
+                NecModel md = NecModel.Parse("CM delta IC8TEM\nCE\nGW 1 11 0 0 8 -5 -8.19 .2 0.001\nGW 2 11 0 0 8 4.2 3.89 .2 0.001\nGW 3 11 4.2 3.89 .2 -5 -8.19 .2 0.001\nGE 1\n" +
+                    "GN 2 0 0 0 20 9.35E-5\nEX 0 1 11 0 1 0\nFR 0 1 0 0 7.1 0\nEN\n");
+                var tk = System.Threading.CancellationToken.None;
+                List<CercaAlimRiga> rr = CercaAlimentazione.Cerca(md, 7.0, 7.2, 200, 1, null, 100, 1.7, null, tk);
+                CercaAlimRiga b = rr[0];
+                NecModel ma = CercaAlimentazione.Applica(md, b, 200);
+                var ra = Analysis.Run(ma, ma.BuildGeometry(), 7.1, 10.0, tk);
+                bool okB = b.RosCentro < 1.1 && b.Elemento == 1 && Math.Abs(ra.Swr - b.RosCentro) < 0.03 && ma.ToNec().Contains("LBOB");
+                int entro = rr.FindAll(x => x.Errore == null && x.Peggiore <= 1.7).Count;
+                List<CercaAlimRiga> rl = CercaAlimentazione.Cerca(md, 7.0, 7.2, 200, 0, new List<int> { 1 }, 100, 1.0, null, tk);
+                CercaAlimRiga sp = rl.Find(x => x.Tag == 1 && x.Seg == 11);
+                NecModel ml = CercaAlimentazione.Applica(md, sp, 200);
+                var rlr = Analysis.Run(ml, ml.BuildGeometry(), 7.1, 10.0, tk);
+                bool okL = sp.Elemento == 3 && Math.Abs(rlr.Swr - sp.RosCentro) < 0.03 && sp.Peggiore < 1.8;
+                NecModel mt = CercaAlimentazione.SenzaAdattamento(NecModel.Parse(ml.ToNec()));
+                bool tolto = mt.RetiL.Count == 0 && mt.Sources[0].Tag == 1 && mt.Sources[0].Seg == 11 && mt.Geometry.Count == 3;
+                res.Add(new Line { Name = "Cerca alimentazione e adattamento", Pass = okB && okL && tolto && entro >= 10,
+                    Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture, "migliore filo {0} seg. {1}: R {2:0} ohm, bobina {3:0.00} uH, ROS {4:0.00}/{5:0.00}/{6:0.00}, col NEC {7:0.00}; {8} punti entro 1,7; spigolo in basso a sinistra con rete L: ROS {9:0.00}/{10:0.00}/{11:0.00}, col NEC {12:0.00}; ricerca ripetuta sul file salvato {13}",
+                        b.Tag, b.Seg, b.ZaCentro.Real, b.LuH, b.RosInizio, b.RosCentro, b.RosFine, ra.Swr, entro, sp.RosInizio, sp.RosCentro, sp.RosFine, rlr.Swr, tolto ? "pulita" : "NON PULITA") });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Cerca alimentazione e adattamento", Pass = false, Detail = ex.Message }); }
             // 1.10.4: ricerca nel manuale (sinonimi, radici, parole inglesi, manuale vero in data/manuale)
             try { foreach (var t in RicercaManuale.Prove(System.IO.Path.Combine(AppPaths.DataDir, "manuale"))) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Ricerca nel manuale", Pass = false, Detail = ex.Message }); }

@@ -7601,3 +7601,49 @@ Tutte le bande	Усі діапазони
 Cartella per i file di YA-PROP	Тека для файлів YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Експорт для YA-PROP: обчислення {0}…
 File per YA-PROP pronti: {0}	Файли для YA-PROP готові: {0}
+Cerca alimentazione e adattamento	Пошук точки живлення та узгодження
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Для рамок, дельт, квадратів, диполів і вертикалів: пробує живлення в кожному сегменті й розраховує котушку, конденсатор або Г-ланку, що з вибраним балуном знижують КСХ нижче межі. Координати дротів не змінюються.
+Cerca alimentazione e adattamento…	Пошук точки живлення та узгодження…
+Centro {0} MHz	Центр {0} МГц
+antenna da adattare a {0} Ω	антену узгодити на {0} Ом
+Filo {0} ({1} segmenti)	Дріт {0} ({1} сегм.)
+Automatico (bobina, condensatore o rete L)	Автоматично (котушка, конденсатор або Г-ланка)
+Solo bobina	Лише котушка
+Bobina divisa sui due rami	Котушка поділена на два плечі
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Лише для вказівок: котушка ділиться на дві рівні половини, по одній на плече, щоб антена лишалася симетричною. Розрахунок той самий.
+Cerca ({0} segmenti)	Шукати ({0} сегм.)
+Dove cercare	Де шукати
+Adattamento	Узгодження
+Da	Від
+a	до
+Quota massima	Максимальна висота
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Пробуються лише сегменти з центром нижче цієї висоти (наприклад, щоб живити з даху, не вилазячи нагору).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Натисніть «Шукати»: точки сортуються за КСХ у центрі діапазону.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Переносить джерело (карта EX) у вибрану точку й записує котушку або конденсатор як карту LD зі змінною LBOB або CBOB; з Г-ланкою додає клему й ланку. Z0 стає імпедансом з боку антени балуна.
+Applica al modello e apre i Diagrammi.	Застосовує до моделі й відкриває Діаграми.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Застосовує до моделі й виконує розгортку діапазоном пошуку.
+Rimette il modello di prima.	Повертає попередню модель.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	«Застосувати» записує карти EX і LD; котушка стає змінною SY LBOB (мкГн), конденсатор — CBOB (пФ), які Оптимізатор потім може уточнити. «Скасувати» повертає попередню модель.
+Riga scelta: filo {0}, segmento {1}	Вибраний рядок: дріт {0}, сегмент {1}
+Z a {0} MHz {1} (antenna sola {2})	Z на {0} МГц {1} (лише антена {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Котушка {0} мкГн, тобто 2 × {1} мкГн на двох плечах
+Bobina {0} µH in serie	Котушка {0} мкГн послідовно
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Конденсатор {0} пФ, тобто 2 × {1} пФ на двох плечах
+Condensatore {0} pF in serie	Конденсатор {0} пФ послідовно
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Г-ланка: {0} послідовно до антени, {1} паралельно {2}
+sul balun	на балуні
+sull'antenna	на антені
+Guadagno: calcolo…	Підсилення: розрахунок…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Підсилення {0} дБі при куті місця {1}°, азимут {2}°
+Punto	Точка
+R Ω	R Ом
+Pol.	Пол.
+Frequenze non valide.	Неправильні частоти.
+Impedenza del cavo non valida.	Неправильний імпеданс кабелю.
+Scegli almeno un filo.	Виберіть хоча б один дріт.
+Calcolo di {0} punti…	Розрахунок {0} точок…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Результати: {0} точок із {1} вкладаються в КСХ {2} у всьому діапазоні — сортування за КСХ у центрі ({3} с)
+Ricerca fermata.	Пошук зупинено.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Живлення перенесено на дріт {0}, сегмент {1}: КСХ {2} у центрі. Файл на диску не змінився: збережіть його, якщо хочете залишити.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Пошук точки живлення: модель змінилася, повторіть пошук.
+Cerca alimentazione annullata: il modello e' quello di prima.	Пошук точки живлення скасовано: модель попередня.

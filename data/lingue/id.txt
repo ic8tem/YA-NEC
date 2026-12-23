@@ -7601,3 +7601,49 @@ Tutte le bande	Semua band
 Cartella per i file di YA-PROP	Folder untuk berkas YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Ekspor untuk YA-PROP: menghitung {0}…
 File per YA-PROP pronti: {0}	Berkas untuk YA-PROP siap: {0}
+Cerca alimentazione e adattamento	Cari titik catu dan penyesuaian
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Untuk loop, delta, quad, dipol dan vertikal: mencoba catuan di setiap segmen dan menghitung kumparan, kapasitor atau jaringan L yang membawa SWR di bawah batas dengan balun yang dipilih. Koordinat kawat tidak berubah.
+Cerca alimentazione e adattamento…	Cari titik catu dan penyesuaian…
+Centro {0} MHz	Tengah {0} MHz
+antenna da adattare a {0} Ω	antena disesuaikan ke {0} Ω
+Filo {0} ({1} segmenti)	Kawat {0} ({1} segmen)
+Automatico (bobina, condensatore o rete L)	Otomatis (kumparan, kapasitor atau jaringan L)
+Solo bobina	Hanya kumparan
+Bobina divisa sui due rami	Kumparan dibagi pada kedua lengan
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Hanya untuk petunjuk: kumparan dibagi menjadi dua bagian sama, satu per lengan, agar antena tetap seimbang. Perhitungannya sama.
+Cerca ({0} segmenti)	Cari ({0} segmen)
+Dove cercare	Tempat mencari
+Adattamento	Penyesuaian
+Da	Dari
+a	sampai
+Quota massima	Ketinggian maksimum
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Hanya segmen dengan pusat di bawah ketinggian ini yang dicoba (misalnya untuk mencatu dari atap tanpa memanjat).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Tekan Cari: titik diurutkan menurut SWR di tengah pita.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Memindahkan sumber (kartu EX) ke titik terpilih dan menulis kumparan atau kapasitor sebagai kartu LD dengan variabel LBOB atau CBOB; dengan jaringan L menambahkan terminal dan jaringannya. Z0 menjadi impedansi sisi antena balun.
+Applica al modello e apre i Diagrammi.	Terapkan ke model dan buka Diagram.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Terapkan ke model dan lakukan sapuan pada pita pencarian.
+Rimette il modello di prima.	Mengembalikan model sebelumnya.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Terapkan menulis kartu EX dan LD; kumparan menjadi variabel SY LBOB (µH), kapasitor CBOB (pF), yang kemudian dapat diperhalus Pengoptimal. Batalkan mengembalikan model sebelumnya.
+Riga scelta: filo {0}, segmento {1}	Baris terpilih: kawat {0}, segmen {1}
+Z a {0} MHz {1} (antenna sola {2})	Z pada {0} MHz {1} (antena saja {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Kumparan {0} µH, yaitu 2 × {1} µH pada kedua lengan
+Bobina {0} µH in serie	Kumparan {0} µH seri
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kapasitor {0} pF, yaitu 2 × {1} pF pada kedua lengan
+Condensatore {0} pF in serie	Kapasitor {0} pF seri
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Jaringan L: {0} seri ke arah antena, {1} paralel {2}
+sul balun	di balun
+sull'antenna	di antena
+Guadagno: calcolo…	Penguatan: menghitung…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Penguatan {0} dBi pada elevasi {1}°, azimut {2}°
+Punto	Titik
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Frekuensi tidak valid.
+Impedenza del cavo non valida.	Impedansi kabel tidak valid.
+Scegli almeno un filo.	Pilih paling sedikit satu kawat.
+Calcolo di {0} punti…	Menghitung {0} titik…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Hasil: {0} dari {1} titik tetap dalam SWR {2} di seluruh pita — diurutkan menurut SWR di tengah ({3} dtk)
+Ricerca fermata.	Pencarian dihentikan.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Catuan dipindah ke kawat {0}, segmen {1}: SWR {2} di tengah. Berkas di disk tidak berubah: simpan jika ingin menyimpannya.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Cari titik catu: model telah berubah, ulangi pencarian.
+Cerca alimentazione annullata: il modello e' quello di prima.	Cari titik catu dibatalkan: model adalah yang sebelumnya.

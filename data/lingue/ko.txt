@@ -7601,3 +7601,49 @@ Tutte le bande	모든 밴드
 Cartella per i file di YA-PROP	YA-PROP 파일 폴더
 Esporta per YA-PROP: calcolo {0}…	YA-PROP용 내보내기: {0} 계산 중…
 File per YA-PROP pronti: {0}	YA-PROP용 파일 준비됨: {0}
+Cerca alimentazione e adattamento	급전점과 정합 찾기
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	루프, 델타, 쿼드, 다이폴, 버티컬용: 모든 세그먼트에서 급전을 시험하고, 선택한 발룬으로 SWR을 한계 아래로 낮추는 코일, 커패시터 또는 L 회로를 계산합니다. 와이어 좌표는 바뀌지 않습니다.
+Cerca alimentazione e adattamento…	급전점과 정합 찾기…
+Centro {0} MHz	중심 {0} MHz
+antenna da adattare a {0} Ω	정합할 안테나 쪽 임피던스 {0} Ω
+Filo {0} ({1} segmenti)	와이어 {0} ({1} 세그먼트)
+Automatico (bobina, condensatore o rete L)	자동 (코일, 커패시터 또는 L 회로)
+Solo bobina	코일만
+Bobina divisa sui due rami	코일을 양쪽에 나눔
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	안내용일 뿐: 안테나 균형을 유지하도록 코일을 양쪽에 하나씩 같은 두 개로 나눕니다. 계산은 같습니다.
+Cerca ({0} segmenti)	찾기 ({0} 세그먼트)
+Dove cercare	찾을 곳
+Adattamento	정합
+Da	시작
+a	끝
+Quota massima	최대 높이
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	중심이 이 높이보다 낮은 세그먼트만 시험합니다 (예: 올라가지 않고 지붕에서 급전하기 위해).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	찾기를 누르세요: 점들은 밴드 중심의 SWR 순으로 정렬됩니다.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	급전원(EX 카드)을 선택한 점으로 옮기고 코일이나 커패시터를 변수 LBOB 또는 CBOB가 있는 LD 카드로 씁니다. L 회로는 단자와 회로를 추가합니다. Z0는 발룬의 안테나 쪽 임피던스가 됩니다.
+Applica al modello e apre i Diagrammi.	모델에 적용하고 다이어그램을 엽니다.
+Applica al modello e fa lo sweep sulla banda della ricerca.	모델에 적용하고 찾기 밴드에서 스윕합니다.
+Rimette il modello di prima.	이전 모델로 되돌립니다.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	적용은 EX와 LD 카드를 씁니다. 코일은 SY 변수 LBOB (µH), 커패시터는 CBOB (pF)가 되며 나중에 최적화기로 다듬을 수 있습니다. 되돌리기는 이전 모델로 돌아갑니다.
+Riga scelta: filo {0}, segmento {1}	선택한 행: 와이어 {0}, 세그먼트 {1}
+Z a {0} MHz {1} (antenna sola {2})	{0} MHz의 Z {1} (안테나만 {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	코일 {0} µH, 즉 양쪽에 2 × {1} µH
+Bobina {0} µH in serie	직렬 코일 {0} µH
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	커패시터 {0} pF, 즉 양쪽에 2 × {1} pF
+Condensatore {0} pF in serie	직렬 커패시터 {0} pF
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L 회로: 안테나 쪽 직렬 {0}, {2} 병렬 {1}
+sul balun	발룬에
+sull'antenna	안테나에
+Guadagno: calcolo…	이득: 계산 중…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	이득 {0} dBi, 앙각 {1}°, 방위 {2}°
+Punto	점
+R Ω	R Ω
+Pol.	편파
+Frequenze non valide.	주파수가 올바르지 않습니다.
+Impedenza del cavo non valida.	케이블 임피던스가 올바르지 않습니다.
+Scegli almeno un filo.	와이어를 하나 이상 선택하세요.
+Calcolo di {0} punti…	{0}개 점 계산 중…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	결과: {1}개 점 중 {0}개가 밴드 전체에서 SWR {2} 이내 — 중심 SWR 순 ({3}초)
+Ricerca fermata.	찾기를 멈췄습니다.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	급전을 와이어 {0}, 세그먼트 {1}로 옮겼습니다: 중심 SWR {2}. 디스크의 파일은 바뀌지 않았습니다. 유지하려면 저장하세요.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	급전점 찾기: 모델이 바뀌었습니다. 다시 찾으세요.
+Cerca alimentazione annullata: il modello e' quello di prima.	급전점 찾기를 되돌렸습니다: 모델은 이전 것입니다.

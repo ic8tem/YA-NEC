@@ -7601,3 +7601,49 @@ Tutte le bande	كل النطاقات
 Cartella per i file di YA-PROP	مجلد ملفات YA-PROP
 Esporta per YA-PROP: calcolo {0}…	تصدير إلى YA-PROP: حساب {0}…
 File per YA-PROP pronti: {0}	ملفات YA-PROP جاهزة: {0}
+Cerca alimentazione e adattamento	البحث عن نقطة التغذية والمواءمة
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	للحلقات والدلتا والكواد وثنائيات القطب والهوائيات العمودية: يجرّب التغذية في كل مقطع ويحسب الملف أو المكثف أو شبكة L التي تنزل نسبة الموجة الواقفة تحت الحد مع البالون المختار. لا تتغير إحداثيات الأسلاك.
+Cerca alimentazione e adattamento…	البحث عن نقطة التغذية والمواءمة…
+Centro {0} MHz	المركز {0} MHz
+antenna da adattare a {0} Ω	الهوائي المطلوب مواءمته إلى {0} Ω
+Filo {0} ({1} segmenti)	السلك {0} ({1} مقاطع)
+Automatico (bobina, condensatore o rete L)	تلقائي (ملف أو مكثف أو شبكة L)
+Solo bobina	ملف فقط
+Bobina divisa sui due rami	ملف مقسوم على الفرعين
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	للإرشادات فقط: يُقسم الملف إلى نصفين متساويين، واحد لكل فرع، ليبقى الهوائي متوازنًا. الحساب نفسه.
+Cerca ({0} segmenti)	بحث ({0} مقاطع)
+Dove cercare	أين يُبحث
+Adattamento	المواءمة
+Da	من
+a	إلى
+Quota massima	أقصى ارتفاع
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	تُجرَّب فقط المقاطع التي يقع مركزها تحت هذا الارتفاع (مثلًا للتغذية من السطح دون الصعود).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	اضغط بحث: تُرتَّب النقاط حسب نسبة الموجة الواقفة في منتصف النطاق.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	ينقل المصدر (بطاقة EX) إلى النقطة المختارة ويكتب الملف أو المكثف كبطاقة LD بالمتغير LBOB أو CBOB؛ ومع شبكة L يضيف طرفًا والشبكة. يصبح Z0 معاوقة جانب الهوائي من البالون.
+Applica al modello e apre i Diagrammi.	يطبّق على النموذج ويفتح المخططات.
+Applica al modello e fa lo sweep sulla banda della ricerca.	يطبّق على النموذج ويجري المسح على نطاق البحث.
+Rimette il modello di prima.	يعيد النموذج السابق.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	«تطبيق» يكتب بطاقتي EX وLD؛ يصبح الملف المتغير SY ‏LBOB (µH) والمكثف CBOB (pF)، ويمكن للمحسِّن تنقيحهما لاحقًا. «تراجع» يعيد النموذج السابق.
+Riga scelta: filo {0}, segmento {1}	الصف المختار: السلك {0}، المقطع {1}
+Z a {0} MHz {1} (antenna sola {2})	Z عند {0} MHz {1} (الهوائي وحده {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	ملف {0} µH، أي 2 × {1} µH على الفرعين
+Bobina {0} µH in serie	ملف {0} µH على التوالي
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	مكثف {0} pF، أي 2 × {1} pF على الفرعين
+Condensatore {0} pF in serie	مكثف {0} pF على التوالي
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	شبكة L: {0} على التوالي نحو الهوائي، {1} على التوازي {2}
+sul balun	على البالون
+sull'antenna	على الهوائي
+Guadagno: calcolo…	الكسب: جارٍ الحساب…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	الكسب {0} dBi عند ارتفاع {1}°، السمت {2}°
+Punto	النقطة
+R Ω	R Ω
+Pol.	الاستقطاب
+Frequenze non valide.	ترددات غير صالحة.
+Impedenza del cavo non valida.	معاوقة الكابل غير صالحة.
+Scegli almeno un filo.	اختر سلكًا واحدًا على الأقل.
+Calcolo di {0} punti…	حساب {0} نقطة…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	النتائج: {0} نقطة من {1} تبقى ضمن نسبة {2} على النطاق كله — مرتبة حسب النسبة في المنتصف ({3} ث)
+Ricerca fermata.	توقف البحث.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	نُقلت التغذية إلى السلك {0}، المقطع {1}: النسبة {2} في المنتصف. الملف على القرص لم يتغير: احفظه إذا أردت الإبقاء عليه.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	البحث عن التغذية: تغيّر النموذج، أعد البحث.
+Cerca alimentazione annullata: il modello e' quello di prima.	تم التراجع عن البحث عن التغذية: النموذج هو السابق.

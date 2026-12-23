@@ -7833,3 +7833,49 @@ Tutte le bande
 Cartella per i file di YA-PROP
 Esporta per YA-PROP: calcolo {0}…
 File per YA-PROP pronti: {0}
+Cerca alimentazione e adattamento
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.
+Cerca alimentazione e adattamento…
+Centro {0} MHz
+antenna da adattare a {0} Ω
+Filo {0} ({1} segmenti)
+Automatico (bobina, condensatore o rete L)
+Solo bobina
+Bobina divisa sui due rami
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.
+Cerca ({0} segmenti)
+Dove cercare
+Adattamento
+Da
+a
+Quota massima
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.
+Applica al modello e apre i Diagrammi.
+Applica al modello e fa lo sweep sulla banda della ricerca.
+Rimette il modello di prima.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.
+Riga scelta: filo {0}, segmento {1}
+Z a {0} MHz {1} (antenna sola {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami
+Bobina {0} µH in serie
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami
+Condensatore {0} pF in serie
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}
+sul balun
+sull'antenna
+Guadagno: calcolo…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°
+Punto
+R Ω
+Pol.
+Frequenze non valide.
+Impedenza del cavo non valida.
+Scegli almeno un filo.
+Calcolo di {0} punti…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)
+Ricerca fermata.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.
+Cerca alimentazione annullata: il modello e' quello di prima.

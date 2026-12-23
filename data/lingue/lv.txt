@@ -7601,3 +7601,49 @@ Tutte le bande	Visas joslas
 Cartella per i file di YA-PROP	Mape YA-PROP failiem
 Esporta per YA-PROP: calcolo {0}…	Eksports YA-PROP: aprēķina {0}…
 File per YA-PROP pronti: {0}	Faili YA-PROP gatavi: {0}
+Cerca alimentazione e adattamento	Meklēt barošanas punktu un saskaņošanu
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Cilpām, deltām, kvadrātiem, dipoliem un vertikālajām: izmēģina barošanu katrā segmentā un aprēķina spoli, kondensatoru vai L ķēdi, kas ar izvēlēto balunu nolaiž SWR zem robežas. Vadu koordinātas nemainās.
+Cerca alimentazione e adattamento…	Meklēt barošanas punktu un saskaņošanu…
+Centro {0} MHz	Centrs {0} MHz
+antenna da adattare a {0} Ω	antena jāsaskaņo ar {0} Ω
+Filo {0} ({1} segmenti)	Vads {0} ({1} segmenti)
+Automatico (bobina, condensatore o rete L)	Automātiski (spole, kondensators vai L ķēde)
+Solo bobina	Tikai spole
+Bobina divisa sui due rami	Spole sadalīta abos zaros
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Tikai norādēm: spoli sadala divās vienādās pusēs, pa vienai katrā zarā, lai antena paliktu simetriska. Aprēķins ir tas pats.
+Cerca ({0} segmenti)	Meklēt ({0} segmenti)
+Dove cercare	Kur meklēt
+Adattamento	Saskaņošana
+Da	No
+a	līdz
+Quota massima	Maksimālais augstums
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Izmēģina tikai segmentus, kuru centrs ir zem šī augstuma (piemēram, lai barotu no jumta, nekāpjot augšā).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Nospiediet Meklēt: punkti tiek kārtoti pēc SWR joslas vidū.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Pārvieto avotu (EX karte) uz izvēlēto punktu un ieraksta spoli vai kondensatoru kā LD karti ar mainīgo LBOB vai CBOB; ar L ķēdi pievieno spaili un ķēdi. Z0 kļūst par baluna antenas puses pretestību.
+Applica al modello e apre i Diagrammi.	Piemēro modelim un atver Diagrammas.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Piemēro modelim un veic skenēšanu meklēšanas joslā.
+Rimette il modello di prima.	Atjauno iepriekšējo modeli.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Piemērot ieraksta EX un LD kartes; spole kļūst par SY mainīgo LBOB (µH), kondensators par CBOB (pF), ko Optimizētājs pēc tam var precizēt. Atsaukt atjauno iepriekšējo modeli.
+Riga scelta: filo {0}, segmento {1}	Izvēlētā rinda: vads {0}, segments {1}
+Z a {0} MHz {1} (antenna sola {2})	Z pie {0} MHz {1} (tikai antena {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Spole {0} µH, t. i., 2 × {1} µH abos zaros
+Bobina {0} µH in serie	Spole {0} µH virknē
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Kondensators {0} pF, t. i., 2 × {1} pF abos zaros
+Condensatore {0} pF in serie	Kondensators {0} pF virknē
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	L ķēde: {0} virknē antenas virzienā, {1} paralēli {2}
+sul balun	uz baluna
+sull'antenna	uz antenas
+Guadagno: calcolo…	Pastiprinājums: aprēķina…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Pastiprinājums {0} dBi pie {1}° pacēluma, azimuts {2}°
+Punto	Punkts
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Nederīgas frekvences.
+Impedenza del cavo non valida.	Nederīga kabeļa pretestība.
+Scegli almeno un filo.	Izvēlieties vismaz vienu vadu.
+Calcolo di {0} punti…	Aprēķina {0} punktus…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Rezultāti: {0} no {1} punktiem visā joslā paliek SWR {2} robežās — kārtoti pēc SWR vidū ({3} s)
+Ricerca fermata.	Meklēšana apturēta.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Barošana pārvietota uz vadu {0}, segmentu {1}: SWR {2} vidū. Fails diskā nav mainījies: saglabājiet to, ja vēlaties to paturēt.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Meklēt barošanas punktu: modelis ir mainījies, atkārtojiet meklēšanu.
+Cerca alimentazione annullata: il modello e' quello di prima.	Meklēt barošanas punktu atsaukts: modelis ir iepriekšējais.

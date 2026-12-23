@@ -7601,3 +7601,49 @@ Tutte le bande	Toate benzile
 Cartella per i file di YA-PROP	Dosar pentru fișierele YA-PROP
 Esporta per YA-PROP: calcolo {0}…	Export pentru YA-PROP: se calculează {0}…
 File per YA-PROP pronti: {0}	Fișierele pentru YA-PROP sunt gata: {0}
+Cerca alimentazione e adattamento	Caută punctul de alimentare și adaptarea
+Per loop, delta, quad, dipoli e verticali: prova l'alimentazione in ogni segmento e calcola la bobina, il condensatore o la rete L che porta il ROS sotto il limite con il balun scelto. Le coordinate dei fili non cambiano.	Pentru bucle, delte, quaduri, dipoli și verticale: încearcă alimentarea în fiecare segment și calculează bobina, condensatorul sau rețeaua L care aduce SWR sub limită cu balunul ales. Coordonatele firelor nu se schimbă.
+Cerca alimentazione e adattamento…	Caută punctul de alimentare și adaptarea…
+Centro {0} MHz	Centru {0} MHz
+antenna da adattare a {0} Ω	antenă de adaptat la {0} Ω
+Filo {0} ({1} segmenti)	Fir {0} ({1} segmente)
+Automatico (bobina, condensatore o rete L)	Automat (bobină, condensator sau rețea L)
+Solo bobina	Doar bobină
+Bobina divisa sui due rami	Bobină împărțită pe cele două brațe
+Solo per le indicazioni: la bobina si divide in due meta' uguali, una per ramo, cosi' l'antenna resta bilanciata. Il calcolo e' lo stesso.	Doar pentru indicații: bobina se împarte în două jumătăți egale, câte una pe braț, ca antena să rămână simetrică. Calculul este același.
+Cerca ({0} segmenti)	Caută ({0} segmente)
+Dove cercare	Unde se caută
+Adattamento	Adaptare
+Da	De la
+a	la
+Quota massima	Înălțime maximă
+Si provano solo i segmenti con il centro sotto questa quota (per esempio per alimentare dal tetto senza salire).	Se încearcă doar segmentele cu centrul sub această înălțime (de exemplu pentru a alimenta de pe acoperiș fără a urca).
+Premi Cerca: i punti si ordinano per ROS al centro della banda.	Apăsați Caută: punctele se ordonează după SWR în centrul benzii.
+Sposta la sorgente (scheda EX) sul punto scelto e scrive la bobina o il condensatore come scheda LD con la variabile LBOB o CBOB; con la rete L aggiunge un morsetto e la rete. Z0 diventa l'impedenza lato antenna del balun.	Mută sursa (cartela EX) în punctul ales și scrie bobina sau condensatorul ca o cartelă LD cu variabila LBOB sau CBOB; cu rețeaua L adaugă o bornă și rețeaua. Z0 devine impedanța pe partea antenei a balunului.
+Applica al modello e apre i Diagrammi.	Aplică modelului și deschide Diagramele.
+Applica al modello e fa lo sweep sulla banda della ricerca.	Aplică modelului și face baleierea pe banda căutării.
+Rimette il modello di prima.	Readuce modelul anterior.
+Applica scrive le schede EX e LD; la bobina diventa la variabile SY LBOB (µH), il condensatore CBOB (pF), che l'Ottimizzatore può poi rifinire. Annulla rimette il modello di prima.	Aplică scrie cartelele EX și LD; bobina devine variabila SY LBOB (µH), condensatorul CBOB (pF), pe care Optimizatorul le poate apoi rafina. Anulează readuce modelul anterior.
+Riga scelta: filo {0}, segmento {1}	Rândul ales: fir {0}, segment {1}
+Z a {0} MHz {1} (antenna sola {2})	Z la {0} MHz {1} (antena singură {2})
+Bobina {0} µH, cioè 2 × {1} µH sui due rami	Bobină {0} µH, adică 2 × {1} µH pe cele două brațe
+Bobina {0} µH in serie	Bobină {0} µH în serie
+Condensatore {0} pF, cioè 2 × {1} pF sui due rami	Condensator {0} pF, adică 2 × {1} pF pe cele două brațe
+Condensatore {0} pF in serie	Condensator {0} pF în serie
+Rete L: {0} in serie verso l'antenna, {1} in parallelo {2}	Rețea L: {0} în serie spre antenă, {1} în paralel {2}
+sul balun	pe balun
+sull'antenna	pe antenă
+Guadagno: calcolo…	Câștig: se calculează…
+Guadagno {0} dBi a {1}° di elevazione, azimut {2}°	Câștig {0} dBi la {1}° elevație, azimut {2}°
+Punto	Punct
+R Ω	R Ω
+Pol.	Pol.
+Frequenze non valide.	Frecvențe nevalide.
+Impedenza del cavo non valida.	Impedanța cablului nevalidă.
+Scegli almeno un filo.	Alegeți cel puțin un fir.
+Calcolo di {0} punti…	Calculul a {0} puncte…
+Risultati: {0} punti su {1} restano entro ROS {2} su tutta la banda — ordinati per ROS al centro ({3} s)	Rezultate: {0} puncte din {1} rămân sub SWR {2} pe toată banda — ordonate după SWR în centru ({3} s)
+Ricerca fermata.	Căutare oprită.
+Alimentazione spostata sul filo {0}, segmento {1}: ROS {2} al centro. Il file su disco non è cambiato: salvalo se vuoi tenerlo.	Alimentare mutată pe firul {0}, segmentul {1}: SWR {2} în centru. Fișierul de pe disc nu s-a schimbat: salvați-l dacă vreți să-l păstrați.
+Cerca alimentazione: il modello e' cambiato, ripeti la ricerca.	Caută alimentarea: modelul s-a schimbat, repetați căutarea.
+Cerca alimentazione annullata: il modello e' quello di prima.	Caută alimentarea anulat: modelul este cel anterior.
