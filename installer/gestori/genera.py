@@ -105,7 +105,9 @@ CASK = '''cask "ya-nec" do
   EOS
 end
 '''
-open(os.path.join(h, 'ya-nec.rb'), 'w').write(CASK.replace('@VER@', ver).replace('@SHAARM@', sha(dmg['arm']).lower()).replace('@SHAINTEL@', sha(dmg['intel']).lower()))
+# senza tutti e due i .dmg (Mac non assegnati da GitHub) il cask non si scrive: resta quello della versione precedente
+if not all(os.path.exists(os.path.join(dist, n)) for n in dmg.values()): print('Homebrew saltato: mancano i .dmg')
+else: open(os.path.join(h, 'ya-nec.rb'), 'w').write(CASK.replace('@VER@', ver).replace('@SHAARM@', sha(dmg['arm']).lower()).replace('@SHAINTEL@', sha(dmg['intel']).lower()))
 
 # --- Flatpak / Flathub: compilato dai sorgenti, file preparati dal workflow flathub-files (packaging/flathub/make-flathub.sh)
 print('descrizioni scritte in', out)
