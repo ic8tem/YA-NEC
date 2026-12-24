@@ -452,6 +452,9 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.12.1
+- 24/12/2026, IC8TEM: pulsanti GitHub e Ko-fi nella finestra principale.
+
 ## 1.12.0
 - 23/12/2026 23:15, IC8TEM («si procedi con 1.12»), bozzetto delle scale approvato il 22/12/2026 («le varie tipologie di diagramma devono essere utilizzabili tutte, quindi vanno nelle opzioni, ed aggiunte» → «bozzetto approvato»):
   - Engine/ScalaPolare.cs: una sola regola per raggio, anelli e scritta delle scale (ARRL, lineare 40/30/20 dB, dBi assoluti log e lineare, campo E/Emax, potenza P/Pmax), con prove nell'autotest;

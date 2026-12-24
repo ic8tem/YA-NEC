@@ -2,6 +2,9 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.12.1**:
+- Pulsanti **GitHub** (la pagina del programma) e **Ko-fi** nella finestra principale.
+
 **Novità della 1.12.0**:
 - **Scale dei diagrammi**: oltre alla logaritmica ARRL, lineare in dB (40, 30 o 20 dB), **dBi assoluti** in scala logaritmica come 4nec2 o lineare, **campo E/Emax** e **potenza P/Pmax**; la Scheda PDF usa la stessa scala (manuale 33.1).
 - **Polarizzazione circolare**: tracce della componente circolare destra (RHCP) e sinistra (LHCP) nei diagrammi, utili per eliche, antenne incrociate e satelliti.
