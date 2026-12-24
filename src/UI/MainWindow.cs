@@ -486,6 +486,15 @@ namespace YaNec
                 tabs.Add(t);
                 tabP.Children.Add(t);
             }
+            // pulsanti GitHub e Ko-fi, in coda alle linguette
+            foreach (string[] lk in new[] { new[] { "GitHub", "https://github.com/ic8tem/YA-NEC" }, new[] { "♥ Ko-fi", "https://ko-fi.com/ic8tem" } })
+            {
+                Button bLink = Btn(lk[0], false);
+                string url = lk[1];
+                ToolTip.SetTip(bLink, url);
+                bLink.Click += (s, e) => AboutWindow.OpenUrl(url);
+                tabP.Children.Add(bLink);
+            }
             tabB.Child = tabP;
             Grid.SetRow(tabB, 3);
             root.Children.Add(tabB);
