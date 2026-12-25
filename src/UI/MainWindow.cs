@@ -16,6 +16,7 @@ namespace YaNec
     public partial class MainWindow : Window
     {
         readonly Config cfg;
+        FinestraMemorizzata placement;
 
         // stato
         NecModel model;
@@ -126,10 +127,10 @@ namespace YaNec
             // 1.0.5: icona della finestra (bozzetto C approvato da IC8TEM il 16/11/2026 16:02)
             try { Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://YA-NEC/assets/ya-nec-256.png"))); }
             catch (Exception ex) { Registro.Scrivi("ERRORE", "icona della finestra: " + ex.Message); }
-            Width = 1320;
-            Height = 900;
             MinWidth = 900;
             MinHeight = 560;
+            // dimensione, posizione, stato massimizzato e monitor ricordati, sempre dentro lo schermo (richiesta di IC8TEM del 20-25/12/2026)
+            placement = new FinestraMemorizzata(this, k => cfg.Get(k, null), 1320, 900);
             AvviaPassoAngoli();   // 1.5.3: prima di BuildUi (le pillole delle Impostazioni leggono la scelta)
             BuildUi();
             // 1.0.2: stato del tasto del mouse, per non ridisegnare le tabelle degli Oggetti a meta' di un clic (RidisegnaTabelle)
@@ -181,6 +182,7 @@ namespace YaNec
                     if (await ChiediChiusura()) { chiusuraConfermata = true; Close(); }
                     return;
                 }
+                try { placement?.Save(cfg.Set); } catch { }
                 Aggiornamento.Ferma();
             };
         }
