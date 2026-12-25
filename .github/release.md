@@ -2,6 +2,9 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.12.2**:
+- La **finestra** ricorda dimensione, posizione, stato massimizzato e monitor; se non entra più nello schermo (desktop remoto, monitor staccato, risoluzione diversa) si riduce e torna dentro, con la barra del titolo sempre visibile.
+
 **Novità della 1.12.1**:
 - Pulsanti **GitHub** (la pagina del programma) e **Ko-fi** nella finestra principale.
 

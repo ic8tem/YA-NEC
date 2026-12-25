@@ -452,6 +452,9 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest (modello di prova a doppia polarizzazione con un foro a 12 mm) e prova dell'interfaccia (PDF scritto davvero); manuale 32.2; voci in chiavi.txt ed en.txt.
   - prova a schermo con il modello 11 el. IZ7NLJ doppia polarizzazione: piu' spazio per le quote ruotate sotto il titolo del disegno, riga dell'apertura sotto i diagrammi non piu' tagliata, «V (come nel file)».
 
+## 1.12.2
+- 25/12/2026, IC8TEM: la finestra ricorda dimensione, posizione, stato massimizzato e monitor e resta sempre dentro lo schermo (UI/FinestraMemorizzata.cs).
+
 ## 1.12.1
 - 24/12/2026, IC8TEM: pulsanti GitHub e Ko-fi nella finestra principale.
 
