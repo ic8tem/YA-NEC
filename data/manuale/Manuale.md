@@ -2511,3 +2511,7 @@ Nella barra dei **Diagrammi**:
 - **Piani sovrapposti (come 4nec2)**: nel diagramma dell'azimut si disegna anche il piano verticale, tratteggiato, con l'orizzonte avanti nella direzione del massimo.
 
 Le scelte si salvano in config.ini e la **Scheda PDF** usa la stessa scala. Di partenza resta tutto come prima (ARRL, solo il totale): nessun risultato del calcolo cambia.
+
+### 33.2 Finestra che torna al suo posto (1.12.2)
+
+YA-NEC ricorda dimensione, posizione, stato massimizzato e monitor della finestra. Se la finestra non entra piu' nello schermo (desktop remoto, monitor staccato, risoluzione diversa) si riduce e torna dentro, con la barra del titolo sempre visibile. Dalla 1.12.1 nella finestra principale ci sono i pulsanti **GitHub** (la pagina del programma) e **Ko-fi**.
