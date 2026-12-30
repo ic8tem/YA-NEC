@@ -1,4 +1,4 @@
-// YA-NEC 1.12.3 - segnalazioni di Andrea IU4XCX girate da IC8TEM il 30/12/2026:
+// YA-NEC 1.13.0 - segnalazioni di Andrea IU4XCX girate da IC8TEM il 30/12/2026:
 //  - «sarebbe carino avere un dettagliato changelog quando il sw effettua l'autoaggiornamento»: al primo avvio di una versione nuova
 //    si mostrano le note delle versioni installate (le stesse della pagina delle versioni su GitHub). Le note vengono da
 //    data/aggiornamenti/novita.md, scritto dall'aggiornamento automatico prima del riavvio; se manca (aggiornamento da winget, Homebrew,

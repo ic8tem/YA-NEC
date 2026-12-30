@@ -163,7 +163,7 @@ namespace YaNec
                     Aggiornamento.Pronta += (v, inst) => Avalonia.Threading.Dispatcher.UIThread.Post(() => AvvisoAggiornamento(v, inst));
                     Aggiornamento.Avvia(cfg);
                     RiapriDopoRiavvio();
-                    MostraNovitaSeAggiornato(agg);   // 1.12.3 (IU4XCX): le note della versione dopo l'aggiornamento
+                    MostraNovitaSeAggiornato(agg);   // 1.13.0 (IU4XCX): le note della versione dopo l'aggiornamento
                     if (agg != null) Status(agg.Substring(0, 1).ToUpperInvariant() + agg.Substring(1) + ".");
                 }
             };
@@ -307,7 +307,7 @@ namespace YaNec
                 else await SaveModelDialog();
             };
             cmd.Children.Add(bOpen);
-            cmd.Children.Add(PulsanteRecenti());   // 1.12.3 (IU4XCX): ultimi file aperti o salvati
+            cmd.Children.Add(PulsanteRecenti());   // 1.13.0 (IU4XCX): ultimi file aperti o salvati
             cmd.Children.Add(bSave);
             // 1.9.0: Importa tabella da immagine (OCR), bozzetto approvato da IC8TEM il 18/11/2026 21:30
             Button bImpTab = Btn("Importa tabella...", false);

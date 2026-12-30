@@ -99,13 +99,13 @@ namespace YaNec.Engine
             string s = string.Join("+", t).Replace("+-", "-");
             if (Math.Abs(cost) > 1e-12) s = N(cost) + (s.StartsWith("-") ? "" : "+") + s;
             if (s.Length == 0) s = "0";
-            // 1.12.3 (segnalazione di Andrea IU4XCX girata da IC8TEM il 30/12/2026: cambiando la quota «ha fatto il disastro» nel file):
+            // 1.13.0 (segnalazione di Andrea IU4XCX girata da IC8TEM il 30/12/2026: cambiando la quota «ha fatto il disastro» nel file):
             // ogni spostamento avvolgeva la formula in altre parentesi (-0.4+(0.7+(-0.05+(HB)))) e anche le coordinate ferme ((((-D/2))));
             // ora i numeri della somma si sommano e le parentesi inutili spariscono: HB+0.25, -D/2.
             return Semplifica(s);
         }
 
-        /// <summary>1.12.3: semplifica una formula sommando i numeri della somma piu' esterna e togliendo le parentesi che racchiudono
+        /// <summary>1.13.0: semplifica una formula sommando i numeri della somma piu' esterna e togliendo le parentesi che racchiudono
         /// soltanto una somma (anche annidate): "-0.4+(0.7+(-0.05+(HB)))" diventa "HB+0.25", "(((-D/2)))" diventa "-D/2".
         /// Prodotti, potenze, funzioni e confronti restano come sono; il valore della formula non cambia mai.</summary>
         public static string Semplifica(string formula)

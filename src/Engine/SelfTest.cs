@@ -280,7 +280,7 @@ namespace YaNec.Engine
                         esp ? "si" : "NO", ugualeGeo ? "si" : "NO", dmax, r0.Zin.Real, r0.Zin.Imaginary, ugualeZ ? "si" : "NO", fili, sp.Geometry.FindAll(q => q.Id == "GW" && Math.Abs(q.F3 - 2.5) < 1e-9).Count, sp.Loads.Count) });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Stack con GM: espansione e specchio", Pass = false, Detail = ex.Message }); }
-            // 1.12.3 (segnalazione di Andrea IU4XCX, 30/12/2026): spostare in verticale non deve piu' avvolgere le formule nelle parentesi.
+            // 1.13.0 (segnalazione di Andrea IU4XCX, 30/12/2026): spostare in verticale non deve piu' avvolgere le formule nelle parentesi.
             // File di Andrea gia' rovinato da tre spostamenti: tre spostamenti ancora di 0,3 m devono dare HB+1.15 e lasciare -D/2.
             try
             {

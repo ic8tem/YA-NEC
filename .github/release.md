@@ -2,8 +2,8 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
-**Novità della 1.12.3**:
-- **Quota dell'antenna**: cambiandola, le formule del file non si riempiono più di parentesi (prima `-0.4+(0.7+(-0.05+(HB)))`, ora `HB+0.25`); un file già rovinato torna pulito al primo cambio di quota. Vale anche per Sposta, Ruota e Scala (manuale 33.3).
+**Novità della 1.13.0**:
+- **Quota dell'antenna**: cambiandola, le formule del file non si riempiono più di parentesi (prima `-0.4+(0.7+(-0.05+(HB)))`, ora `HB+0.25`); un file già rovinato torna pulito al primo cambio di quota. Vale anche per Sposta, Ruota e Scala (manuale 34.1).
 - **Recenti ▾** accanto ad «Apri modello...»: gli ultimi 10 file aperti o salvati.
 - **Novità dopo l'aggiornamento**: al primo avvio di una versione nuova una finestra mostra che cosa cambia.
 - **Finestra di chiusura** con i pulsanti GitHub e Ko-fi; dal 21 dicembre al 5 gennaio anche gli auguri di buon anno, in tutte le lingue.

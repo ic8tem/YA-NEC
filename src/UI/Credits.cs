@@ -22,13 +22,13 @@ namespace YaNec
                 License = "pubblicazioni gratuite dell'autore, citate"
             },
             // 1.11.4 (IC8TEM 22/12/2026 13:03): ringraziamento ad Andrea IU4XCX per le segnalazioni su terreno e variabili
-            // 1.12.3 (IC8TEM 30/12/2026: «nei ringraziamenti inserisci anche IU4XCX (IK4WMG) Andrea»)
+            // 1.13.0 (IC8TEM 30/12/2026: «nei ringraziamenti inserisci anche IU4XCX (IK4WMG) Andrea»)
             new CreditEntry
             {
                 Title = "Ringraziamenti",
                 Who = "IU4XCX (IK4WMG) Andrea",
                 What = "Per le segnalazioni che hanno portato alle correzioni della 1.11.4: il terreno «Dal modello» che torna alla scheda GN del file (anche GN 2, Sommerfeld), le variabili SY nelle schede TL e LD (TL 1 1 5 1 75 LCAVO/VF, come in 4nec2), l'apertura dei .nec con il doppio clic e il salvataggio con nome nuovo; per le idee delle scale in dBi assoluti nei diagrammi e dello sweep da-a; " +
-                       "e per quelle della 1.12.3: la quota dell'antenna che non rovina piu' le formule del file, l'elenco dei file recenti e le novita' mostrate dopo l'aggiornamento automatico.",
+                       "e per quelle della 1.13.0: la quota dell'antenna che non rovina piu' le formule del file, l'elenco dei file recenti e le novita' mostrate dopo l'aggiornamento automatico.",
                 Link = "",
                 License = "segnalazioni dell'autore, citate"
             },

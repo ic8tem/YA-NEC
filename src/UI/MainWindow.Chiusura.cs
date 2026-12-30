@@ -1,5 +1,5 @@
 // YA-NEC 1.4 - finestra di chiusura come in LIVETROPOVHF (richiesta di IC8TEM del 18/11/2026 14:47, "inseriamo anche questo"):
-// icona, domanda, barra grigia con Si' e No. Invio = Si', Esc = No. Dalla 1.12.3 al posto del ringraziamento i pulsanti GitHub e Ko-fi.
+// icona, domanda, barra grigia con Si' e No. Invio = Si', Esc = No. Dalla 1.13.0 al posto del ringraziamento i pulsanti GitHub e Ko-fi.
 using System;
 using System.Diagnostics;
 using Avalonia.Threading;
@@ -32,7 +32,7 @@ namespace YaNec
             }
             catch { }
             TextBlock q = new TextBlock { Text = "Vuoi chiudere YA-NEC?", FontSize = 17, FontWeight = FontWeight.Bold, Foreground = Pal.B(Pal.Fore), TextWrapping = TextWrapping.Wrap };
-            // 1.12.3 (IC8TEM 30/12/2026): «sul popup finale togli la frase di ringraziamento e metti i bottoni per github e ko-fi;
+            // 1.13.0 (IC8TEM 30/12/2026): «sul popup finale togli la frase di ringraziamento e metti i bottoni per github e ko-fi;
             // dal 21 dicembre al 5 gennaio nella finestra popup di chiusura scrivi anche "buon anno" (in tutte le lingue)»
             StackPanel testi = new StackPanel { Children = { q }, VerticalAlignment = VerticalAlignment.Center };
             if (PeriodoBuonAnno(DateTime.Now))
@@ -64,7 +64,7 @@ namespace YaNec
             return si;
         }
 
-        /// <summary>1.12.3: vero dal 21 dicembre al 5 gennaio compresi (auguri di buon anno nella finestra di chiusura).</summary>
+        /// <summary>1.13.0: vero dal 21 dicembre al 5 gennaio compresi (auguri di buon anno nella finestra di chiusura).</summary>
         public static bool PeriodoBuonAnno(DateTime d)
         {
             return (d.Month == 12 && d.Day >= 21) || (d.Month == 1 && d.Day <= 5);

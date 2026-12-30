@@ -81,7 +81,7 @@ Questo manuale e' anche dentro il programma, nella linguetta **Documenti tecnici
 |---|---|
 | Nuovo | comincia un modello vuoto (nessun filo, spazio libero, frequenza della barra, nome "nuovo.nec"); i fili si aggiungono nella tabella dei Fili o con la barra Geometria. Se il modello aperto ha modifiche non salvate (il suo testo NEC e' diverso da quello dell'apertura o dell'ultimo salvataggio; i modelli creati dai calcolatori non sono mai salvati) chiede: "Salva e poi nuovo", "Nuovo senza salvare" o "Annulla". Lo stesso avviso compare con Apri modello, Esempi e alla chiusura del programma ("Salva e poi apri / chiudi", "Apri / Chiudi senza salvare", "Annulla"); la frequenza scritta nella barra non conta, perche' non cambia il file |
 | Apri modello... | apre un file .nec, .maa, .weq o .ez |
-| Recenti ▾ | gli ultimi 10 file aperti o salvati (dalla 1.12.3): un clic riapre il file; i file spostati o cancellati sono grigi; «Svuota l'elenco» lo cancella. Gli esempi del programma non entrano nell'elenco |
+| Recenti ▾ | gli ultimi 10 file aperti o salvati (dalla 1.13.0): un clic riapre il file; i file spostati o cancellati sono grigi; «Svuota l'elenco» lo cancella. Gli esempi del programma non entrano nell'elenco |
 | Salva .nec... | salva il modello in formato NEC2 (con variabili SY e descrizioni) |
 | Esempi | apre uno dei modelli della cartella data/modelli |
 | Calcola / Sweep | calcolo alla frequenza e sweep impostati nel riquadro "Frequenza e sweep" (capitolo 5); gli stessi pulsanti sono anche nel riquadro |
@@ -2517,7 +2517,9 @@ Le scelte si salvano in config.ini e la **Scheda PDF** usa la stessa scala. Di p
 
 YA-NEC ricorda dimensione, posizione, stato massimizzato e monitor della finestra. Se la finestra non entra piu' nello schermo (desktop remoto, monitor staccato, risoluzione diversa) si riduce e torna dentro, con la barra del titolo sempre visibile. Dalla 1.12.1 nella finestra principale ci sono i pulsanti **GitHub** (la pagina del programma) e **Ko-fi**.
 
-### 33.3 Quota, file recenti, novita' e finestra di chiusura (1.12.3)
+## 34. Novita' della 1.13
+
+### 34.1 Quota, file recenti, novita' e finestra di chiusura (1.13.0)
 
 **Quota che non rovina le formule.** Cambiando la **Quota** accanto al Terreno, in un modello con le variabili, YA-NEC cambia la variabile dell'altezza (per esempio HB) se tutte le quote Z dei fili cominciano con lei; altrimenti sposta le coordinate come Geometria > Sposta. Fino alla 1.12.2 lo spostamento avvolgeva ogni volta la formula in altre parentesi (`-0.4+(0.7+(-0.05+(HB)))`) e metteva tra parentesi anche le coordinate ferme (`(((-D/2)))`): il calcolo era giusto ma il file diventava illeggibile. Ora i numeri della somma si sommano (`HB+0.25`), le parentesi inutili spariscono e un file gia' rovinato torna pulito al primo cambio di quota. Lo stesso vale per Sposta, Ruota e Scala. Grazie a IU4XCX (IK4WMG) Andrea per la segnalazione.
 

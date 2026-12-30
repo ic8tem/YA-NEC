@@ -182,7 +182,7 @@ namespace YaNec
                 if (c.Src == null || c.Src.Length < 8) return null;
                 foreach (int k in new[] { 4, 7 })
                 {
-                    // 1.12.3 (IU4XCX via IC8TEM 30/12/2026): si guarda la formula semplificata, cosi' anche (HB), 0+HB o un file gia' rovinato
+                    // 1.13.0 (IU4XCX via IC8TEM 30/12/2026): si guarda la formula semplificata, cosi' anche (HB), 0+HB o un file gia' rovinato
                     // dai vecchi spostamenti (-0.4+(0.7+(-0.05+(HB)))) cambiano la variabile invece di avvolgere la formula
                     string s = TrasformaGeometria.Semplifica((c.Src[k] ?? "").Trim());
                     int i = 0;
@@ -203,7 +203,7 @@ namespace YaNec
             NecModel m = model.Clone();
             SyVar mv = m.Variables.Find(x => string.Equals(x.Name, v, StringComparison.OrdinalIgnoreCase));
             mv.Expr = (val + dz).ToString("0.####", CultureInfo.InvariantCulture);
-            // 1.12.3: le coordinate dei fili si riscrivono semplificate (stesso valore): un file rovinato torna leggibile
+            // 1.13.0: le coordinate dei fili si riscrivono semplificate (stesso valore): un file rovinato torna leggibile
             foreach (GeomCard c in m.Geometry)
                 if (c.Id == "GW" && c.Src != null && c.Src.Length >= 8)
                 {

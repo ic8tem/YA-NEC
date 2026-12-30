@@ -6,7 +6,7 @@ Un ringraziamento sentito a ciascuno di loro.
 RINGRAZIAMENTI
   Luis Mansutti IV3PRK (iv3prk.it), per le pubblicazioni gratuite sul suo sito: antenne riceventi, misure e modelli che YA-NEC
   usa nella linguetta Antenne riceventi e nei confronti di RDF.
-  IU4XCX (IK4WMG) Andrea, per le segnalazioni e le idee delle versioni 1.11.4 e 1.12.3: terreno «Dal modello», variabili nelle
+  IU4XCX (IK4WMG) Andrea, per le segnalazioni e le idee delle versioni 1.11.4 e 1.13.0: terreno «Dal modello», variabili nelle
   linee e nei carichi, apertura con il doppio clic, salvataggio con nome nuovo, scale in dBi assoluti, sweep da-a, quota che non
   rovina le formule, file recenti, novita' dopo l'aggiornamento.
   Massimo I5MZY, per la segnalazione sullo specchio degli stack fatti con la scheda GM (1.11.7) e per i suoi modelli provati sul
