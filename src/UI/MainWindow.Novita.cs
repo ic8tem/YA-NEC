@@ -51,37 +51,41 @@ namespace YaNec
             catch (Exception ex) { Registro.Scrivi("ERRORE", "file recenti: " + ex.Message); }
         }
 
+        void RiempiRecenti(MenuFlyout fl)
+        {
+            fl.Items.Clear();
+            List<string> l = Recenti();
+            if (l.Count == 0) { fl.Items.Add(new MenuItem { Header = Lang.T("Nessun file recente"), IsEnabled = false }); return; }
+            int n = 0;
+            foreach (string p in l)
+            {
+                string path = p;
+                bool c = File.Exists(path);
+                n++;
+                MenuItem mi = new MenuItem { Header = (n < 10 ? n + "  " : "") + Path.GetFileName(path) + (c ? "" : "  (" + Lang.T("non trovato") + ")"), IsEnabled = c };
+                ToolTip.SetTip(mi, path);
+                mi.Click += async (s2, e2) =>
+                {
+                    if (!await ChiediSeNonSalvato("Cosa faccio prima di aprire il file?", "apri")) return;
+                    EsempiVuoto();
+                    LoadModelFile(path);
+                };
+                fl.Items.Add(mi);
+            }
+            fl.Items.Add(new Separator());
+            MenuItem sv = new MenuItem { Header = Lang.T("Svuota l'elenco") };
+            sv.Click += (s2, e2) => { cfg.Set("recenti", ""); Registro.Scrivi("AZIONE", "file recenti: elenco svuotato"); };
+            fl.Items.Add(sv);
+        }
+
         Button PulsanteRecenti()
         {
             Button b = Btn("Recenti ▾", false);
             ToolTip.SetTip(b, "Gli ultimi file aperti o salvati: un clic riapre il file.");
             MenuFlyout fl = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
-            fl.Opening += (s, e) =>
-            {
-                fl.Items.Clear();
-                List<string> l = Recenti();
-                if (l.Count == 0) { fl.Items.Add(new MenuItem { Header = Lang.T("Nessun file recente"), IsEnabled = false }); return; }
-                int n = 0;
-                foreach (string p in l)
-                {
-                    string path = p;
-                    bool c = File.Exists(path);
-                    n++;
-                    MenuItem mi = new MenuItem { Header = (n < 10 ? n + "  " : "") + Path.GetFileName(path) + (c ? "" : "  (" + Lang.T("non trovato") + ")"), IsEnabled = c };
-                    ToolTip.SetTip(mi, path);
-                    mi.Click += async (s2, e2) =>
-                    {
-                        if (!await ChiediSeNonSalvato("Cosa faccio prima di aprire il file?", "apri")) return;
-                        EsempiVuoto();
-                        LoadModelFile(path);
-                    };
-                    fl.Items.Add(mi);
-                }
-                fl.Items.Add(new Separator());
-                MenuItem sv = new MenuItem { Header = Lang.T("Svuota l'elenco") };
-                sv.Click += (s2, e2) => { cfg.Set("recenti", ""); Registro.Scrivi("AZIONE", "file recenti: elenco svuotato"); };
-                fl.Items.Add(sv);
-            };
+            // il menu si riempie subito e a ogni clic: un MenuFlyout vuoto non si apre (prova del 30/12/2026 sull'anteprima)
+            RiempiRecenti(fl);
+            b.Click += (s, e) => RiempiRecenti(fl);
             b.Flyout = fl;
             return b;
         }
