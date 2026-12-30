@@ -109,6 +109,7 @@ namespace YaNec
         public MainWindow(Config c)
         {
             cfg = c;
+            Analysis.SommerfeldSottoDecimo = true;   // 1.14.0: Sommerfeld automatico sotto 0,1 lambda (risposta di IC8TEM sulle delta)
             // 0.4.30: velocita' della luce del motore (Impostazioni > Motore); 0 = 299,792458 come EZNEC (normale), 1 = 299,8 come nec2c
             LineChart.ColoreBande = (int)Math.Round(c.GetD("colore_bande", 0));   // 1.5.2: bande nei grafici di frequenza
             if (!Engine.Nec2Engine.CvelBloccata) Engine.Nec2Engine.Cvel = c.GetD("cvel_nec2c", 0) > 0.5 ? Engine.Nec2Engine.CVEL_NEC2 : Engine.Nec2Engine.CVEL_FISICA;
@@ -454,7 +455,7 @@ namespace YaNec
             WrapPanel res = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 4) };
             foreach (string[] k in new[] {
                 new[] { "z", "Impedenza (ohm)" }, new[] { "swr", "ROS" }, new[] { "g", "Guadagno massimo" }, new[] { "dir", "Direzione del massimo" },
-                new[] { "fb", "F/B" }, new[] { "fr", "F/R" }, new[] { "bw", "Apertura a -3 dB" } })
+                new[] { "fb", "F/B" }, new[] { "fr", "F/R" }, new[] { "fs", "F/S" }, new[] { "bw", "Apertura a -3 dB" } })   // 1.14.0: F/S (bozzetto approvato)
                 res.Children.Add(Card(k[0], k[1]));
             // 0.5.0 (bozzetto approvato da IC8TEM il 15/11/2026 14:44): Z0 al posto dell'AGT, frequenza e sweep in un quadro a scomparsa,
             // AGT tra gli altri dati con efficienza e segmenti; Calcola e Sweep restano anche nella barra (IC8TEM 14:45)
@@ -786,6 +787,9 @@ namespace YaNec
             Control barF = BarraFissati();   // 1.6.0
             DockPanel.SetDock(barF, Dock.Top);
             d.Children.Add(barF);
+            Control barB = BarraModelloB();   // 1.14.0: due modelli insieme (bozzetto B approvato da IC8TEM il 30/12/2026)
+            DockPanel.SetDock(barB, Dock.Top);
+            d.Children.Add(barB);
             Grid g = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
             polAz = new PolarPlot { Title = "Azimut", TextScale = carV / 100.0, Rotate = cRuota.IsChecked == true ? 90 : 0 };
             polEl = new PolarPlot { Title = "Elevazione", Elevation = true, TextScale = carV / 100.0 };

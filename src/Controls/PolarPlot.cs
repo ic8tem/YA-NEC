@@ -31,6 +31,11 @@ namespace YaNec
         public List<PolarTrace> Traces = new List<PolarTrace>();
         public string[] Notes = new string[0];
         public double MarkAngle = double.NaN;   // direzione del massimo
+        // 1.14.0 (correzione): la traccia delle misure (-3 dB, nulli, cursori, F/S) e' la prima a linea piena; prima era la prima della lista,
+        // e con un risultato fissato (tratteggiato, aggiunto prima) le misure si facevano sulla curva fissata
+        PolarTrace Principale { get { foreach (PolarTrace t in Traces) if (!t.Dashed && t.Db != null) return t; return Traces.Count > 0 ? Traces[0] : null; } }
+        // 1.14.0 (bozzetto fronte/lato approvato da IC8TEM il 30/12/2026): pallini verdi sui due lati confrontati dal F/S (+90° e -90° dal massimo)
+        public double[] LatiFs;
         public double Rotate;                   // gradi aggiunti a tutti gli angoli (90 = avanti in alto, per i calcolatori)
         public bool ShowHalfPower = true;
         public double TextScale = 1;            // 0.5.3: grandezza di tutte le scritte del diagramma (cursore "Caratteri" dei Diagrammi, 100-200 %)       // apertura a -3 dB: due raggi tratteggiati, arco e valore (il "triangolo")
@@ -117,17 +122,17 @@ namespace YaNec
             ctx.DrawRectangle(Pal.B(Pal.ChartBg), null, new Rect(0, 0, W, H));
             double ks = Math.Max(0.5, TextScale);
             List<string> righe = new List<string>(Notes);
-            if (Traces.Count > 0 && Traces[0].Db != null && Traces[0].Db.Length >= 36)
+            if (Principale != null && Principale.Db != null && Principale.Db.Length >= 36)
             {
-                Misure(Traces[0]);
+                Misure(Principale);
                 if (!double.IsNaN(Fnbw)) righe.Add(Lang.F("Apertura al primo nullo (FNBW): {0}°;  lobo laterale piu' alto: {1}", Draw.N(Fnbw, 0), double.IsNaN(Sll) ? Lang.T("nessuno") : Lang.F("{0} dB a {1}", Draw.N(Sll, 1), Etichetta(SllAng))));
                 if (!double.IsNaN(C1) || !double.IsNaN(C2))
                 {
                     double g0 = ScalaPolare.Assoluta(Tipo) ? 0 : RefDb;   // 1.12.0: con i dBi assoluti i cursori leggono dBi
-                    string t1 = double.IsNaN(C1) ? "" : "C1 " + Etichetta(C1) + ": " + Draw.N(ValoreA(Traces[0], C1) - g0, 1) + " dB";
-                    string t2 = double.IsNaN(C2) ? "" : "  C2 " + Etichetta(C2) + ": " + Draw.N(ValoreA(Traces[0], C2) - g0, 1) + " dB";
+                    string t1 = double.IsNaN(C1) ? "" : "C1 " + Etichetta(C1) + ": " + Draw.N(ValoreA(Principale, C1) - g0, 1) + " dB";
+                    string t2 = double.IsNaN(C2) ? "" : "  C2 " + Etichetta(C2) + ": " + Draw.N(ValoreA(Principale, C2) - g0, 1) + " dB";
                     string t3 = "";
-                    if (!double.IsNaN(C1) && !double.IsNaN(C2)) { double da = Math.Abs(((C2 - C1) % 360 + 540) % 360 - 180); t3 = ";  tra i due " + Draw.N(da, 0) + "° e " + Draw.N(Math.Abs(ValoreA(Traces[0], C2) - ValoreA(Traces[0], C1)), 1) + " dB"; }
+                    if (!double.IsNaN(C1) && !double.IsNaN(C2)) { double da = Math.Abs(((C2 - C1) % 360 + 540) % 360 - 180); t3 = ";  tra i due " + Draw.N(da, 0) + "° e " + Draw.N(Math.Abs(ValoreA(Principale, C2) - ValoreA(Principale, C1)), 1) + " dB"; }
                     righe.Add(t1 + t2 + t3);
                 }
             }
@@ -201,13 +206,28 @@ namespace YaNec
                 ctx.DrawGeometry(null, pen, sg);
             }
             // apertura a -3 dB sulla prima traccia
-            if (ShowHalfPower && Traces.Count > 0 && Traces[0].Db != null && Traces[0].Db.Length >= 36)
-                DrawHalfPower(ctx, c, R, Traces[0]);
+            if (ShowHalfPower && Principale != null && Principale.Db != null && Principale.Db.Length >= 36)
+                DrawHalfPower(ctx, c, R, Principale);
             // direzione del massimo
             if (!double.IsNaN(MarkAngle))
             {
                 double t = (MarkAngle + Rotate) * Math.PI / 180;
                 ctx.DrawLine(Pal.P(Pal.A(180, Pal.Red), 1, Pal.Dash), c, new Point(cx + R * Math.Cos(t), cy - R * Math.Sin(t)));
+            }
+            // 1.14.0: lati del rapporto fronte/lato, sulla prima traccia
+            if (LatiFs != null && Principale != null && Principale.Db != null && Principale.Db.Length >= 36)
+            {
+                Color verde = Color.Parse("#008C46");
+                foreach (double k in LatiFs)
+                {
+                    double v = ValoreA(Principale, k);
+                    double rr = v < -900 ? 0 : Radius(v, R);
+                    double t = (k + Rotate) * Math.PI / 180;
+                    Point p = new Point(cx + rr * Math.Cos(t), cy - rr * Math.Sin(t));
+                    ctx.DrawEllipse(null, Pal.P(verde, 2.4), p, 6, 6);
+                    double dk = ((k - MarkAngle) % 360 + 360) % 360;
+                    Draw.TextC(ctx, dk < 180 ? "+90°" : "−90°", p.X + 26 * ks, p.Y - 2 * ks, 11 * ks, verde, FontWeight.SemiBold);
+                }
             }
             // 1.1.0: primi nulli (viola tratteggiato) e cursori (arancio)
             if (ShowNulls && !double.IsNaN(NullA))

@@ -8800,3 +8800,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC je posodobljen: z {0} na {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Tole se spremeni (opombe s strani različic na GitHubu, v italijanščini):
 Mostra le novità dopo ogni aggiornamento	Pokaži novosti po vsaki posodobitvi
 Tutte le versioni su GitHub	Vse različice na GitHubu
+lati: +90° {0} · −90° {1} dB	strani: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Glavna polarizacija navpična: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Glavna polarizacija vodoravna: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	nobeden ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Drugi model, narisan oranžno čez snope odprtega modela. En klik izbere B med nedavnimi datotekami.
+Apri B...	Odpri B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Odpre datoteko kot model B, ne da bi spremenil odprti model (A).
+Quota B	Višina B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Najnižja točka modela B nad tlemi, v metrih. Spremeni spremenljivko višine, če jo datoteka ima, sicer premakne vso anteno; nato se A in B znova izračunata.
+stesso terreno di A	ista tla kot A
+alla frequenza di A	na frekvenci A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B se izračuna nad tlemi, izbranimi za A (priporočeno za primerjavo snopov). Izklopljeno: tla iz datoteke B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B se izračuna na frekvenci A in z istim preletom. Izklopljeno: frekvenca iz datoteke B (takrat brez preleta B).
+⇄ Scambia A e B	⇄ Zamenjaj A in B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B postane odprti model za urejanje s tabelami, Geometrijo in Optimizatorjem; A gre v vrstico kot B.
+Togli B	Odstrani B
+B: da calcolare	B: za izračun
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SWR {2}
+Apri il modello B	Odpri model B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. Izračuna se z A in nariše oranžno v diagramih.
+Cosa faccio prima di scambiare A e B?	Kaj naj storim pred zamenjavo A in B?
+Scambiati: ora A e' {0} e B e' {1}.	Zamenjano: zdaj je A {0} in B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevacija {4}°
+ (quota {0} m)	 (višina {0} m)
+B: errore nel calcolo	B: napaka v izračunu
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR se izračuna na kablu 50 Ω po prilagoditvi: idealni balun (tipična izguba napisana posebej) ali četrtvalovni vod 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	vod λ/4 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Prilagoditev na kabel 50 Ω
+Perdita dell'adattamento	Izguba prilagoditve

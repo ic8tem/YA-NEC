@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	A YA-NEC frissült: {0} → {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Ez változik (megjegyzések a GitHub verzióoldaláról, olaszul):
 Mostra le novità dopo ogni aggiornamento	Újdonságok mutatása minden frissítés után
 Tutte le versioni su GitHub	Minden verzió a GitHubon
+lati: +90° {0} · −90° {1} dB	oldalak: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Fő polarizáció függőleges: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Fő polarizáció vízszintes: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	B modell:
+nessuno ▾	nincs ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	A második modell, narancssárgán rajzolva a nyitott modell nyalábjai fölé. Egy kattintás kiválasztja B-t a legutóbbi fájlok közül.
+Apri B...	B megnyitása...
+Apre un file come modello B, senza toccare il modello aperto (A).	Megnyit egy fájlt B modellként, a nyitott modell (A) érintése nélkül.
+Quota B	B magassága
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	A B modell legalacsonyabb pontja a talaj felett, méterben. Megváltoztatja a magasság változóját, ha a fájlban van ilyen, különben az egész antennát elmozdítja; utána A és B újraszámolódik.
+stesso terreno di A	ugyanaz a talaj, mint A
+alla frequenza di A	A frekvenciáján
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B az A-hoz választott talaj felett számolódik (ajánlott a nyalábok összehasonlításához). Kikapcsolva: a B fájl talaja.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B az A frekvenciáján és ugyanazzal a sweeppel számolódik. Kikapcsolva: a B fájl frekvenciája (akkor nincs B sweep).
+⇄ Scambia A e B	⇄ A és B cseréje
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B lesz a nyitott modell, táblázatokkal, Geometriával és Optimalizálóval szerkeszthető; A a sávba kerül B-ként.
+Togli B	B eltávolítása
+B: da calcolare	B: számolandó
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · emelk. {1}° · ÁHA {2}
+Apri il modello B	B modell megnyitása
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	B modell: {0}. A-val együtt számolódik, és narancssárgán rajzolódik a diagramokon.
+Cosa faccio prima di scambiare A e B?	Mit tegyek A és B cseréje előtt?
+Scambiati: ora A e' {0} e B e' {1}.	Megcserélve: most A {0}, B pedig {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, emelkedés {4}°
+ (quota {0} m)	 (magasság {0} m)
+B: errore nel calcolo	B: hiba a számításban
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	Az ÁHA a 50 Ω-os kábelen számolódik az illesztés után: ideális balun (tipikus veszteség külön feltüntetve) vagy negyedhullámú 75 Ω-os vonal.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 75 Ω-os vonal
+4 · Adattamento al cavo da 50 Ω	4 · Illesztés a 50 Ω-os kábelhez
+Perdita dell'adattamento	Az illesztés vesztesége

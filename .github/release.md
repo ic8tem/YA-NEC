@@ -2,6 +2,15 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.14.0**:
+- **Due modelli insieme**: nella linguetta Diagrammi la barra «Modello B» apre un secondo modello, disegnato in arancio sopra il primo nei lobi, nello sweep e nella carta di Smith. Con «Quota B» si alza e si abbassa B, e ogni calcolo ricalcola tutti e due: i lobi si confrontano subito. «⇄ Scambia A e B» fa di B il modello da modificare (manuale 34.2).
+- **Rapporto fronte/lato (F/S)** verso i due lati, nella scheda F/S, sotto il diagramma dell'azimut e con due pallini sui lati; anche F/B, F/R e F/S sulla polarizzazione principale.
+- **Calcolatore delta**: adattamento al cavo da 50 Ω (balun 1:1, 2:1, 4:1 o linea λ/4 da 75 Ω), ROS in banda e sulle bande più alte, alimentazione e adattamento migliori proposti dal NEC, perimetro di risonanza se nessun adattamento basta. All'angolo la sorgente sta su un filo corto e gli spigoli hanno segmenti più fitti.
+- **Terreno di Sommerfeld automatico** quando l'antenna è sotto 0,1 λ dal suolo, dove il coefficiente di riflessione sbaglia.
+- **Attenzione**: per le antenne basse su terreno reale e per i modelli del calcolatore delta i risultati cambiano un po' rispetto alle versioni precedenti.
+- Le misure dei diagrammi (−3 dB, nulli, cursori) si fanno sempre sulla curva del modello aperto, anche con un risultato fissato.
+- Grazie a **IU4XCX (IK4WMG) Andrea** per le idee.
+
 **Novità della 1.13.0**:
 - **Quota dell'antenna**: cambiandola, le formule del file non si riempiono più di parentesi (prima `-0.4+(0.7+(-0.05+(HB)))`, ora `HB+0.25`); un file già rovinato torna pulito al primo cambio di quota. Vale anche per Sposta, Ruota e Scala (manuale 34.1).
 - **Recenti ▾** accanto ad «Apri modello...»: gli ultimi 10 file aperti o salvati.

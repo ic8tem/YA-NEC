@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC byl aktualizován: z {0} na {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Co se mění (poznámky ze stránky verzí na GitHubu, v italštině):
 Mostra le novità dopo ogni aggiornamento	Zobrazit novinky po každé aktualizaci
 Tutte le versioni su GitHub	Všechny verze na GitHubu
+lati: +90° {0} · −90° {1} dB	strany: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Hlavní polarizace svislá: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Hlavní polarizace vodorovná: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	žádný ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Druhý model, kreslený oranžově přes laloky otevřeného modelu. Jedním kliknutím se B vybere z nedávných souborů.
+Apri B...	Otevřít B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Otevře soubor jako model B, aniž by změnil otevřený model (A).
+Quota B	Výška B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Nejnižší bod modelu B nad zemí, v metrech. Změní proměnnou výšky, pokud ji soubor má, jinak posune celou anténu; potom se A i B přepočítají.
+stesso terreno di A	stejná zem jako A
+alla frequenza di A	na kmitočtu A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B se počítá nad zemí zvolenou pro A (doporučeno pro porovnání laloků). Vypnuto: zem ze souboru B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B se počítá na kmitočtu A a se stejným rozmítáním. Vypnuto: kmitočet ze souboru B (pak bez rozmítání B).
+⇄ Scambia A e B	⇄ Prohodit A a B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B se stane otevřeným modelem, upravovaným tabulkami, Geometrií a Optimalizátorem; A přejde do lišty jako B.
+Togli B	Odebrat B
+B: da calcolare	B: k výpočtu
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · PSV {2}
+Apri il modello B	Otevřít model B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. Počítá se s A a kreslí se oranžově v diagramech.
+Cosa faccio prima di scambiare A e B?	Co mám udělat před prohozením A a B?
+Scambiati: ora A e' {0} e B e' {1}.	Prohozeno: nyní je A {0} a B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevace {4}°
+ (quota {0} m)	 (výška {0} m)
+B: errore nel calcolo	B: chyba ve výpočtu
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	PSV se počítá na kabelu 50 Ω po přizpůsobení: ideální balun (typická ztráta uvedena zvlášť) nebo čtvrtvlnné vedení 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	vedení λ/4 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Přizpůsobení ke kabelu 50 Ω
+Perdita dell'adattamento	Ztráta přizpůsobení

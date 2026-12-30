@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC hefur verið uppfært: úr {0} �
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Þetta breytist (athugasemdir af útgáfusíðunni á GitHub, á ítölsku):
 Mostra le novità dopo ogni aggiornamento	Sýna nýjungar eftir hverja uppfærslu
 Tutte le versioni su GitHub	Allar útgáfur á GitHub
+lati: +90° {0} · −90° {1} dB	hliðar: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Aðalskautun lóðrétt: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Aðalskautun lárétt: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Líkan B:
+nessuno ▾	ekkert ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Seinna líkanið, teiknað appelsínugult yfir geisla opna líkansins. Einn smellur velur B úr nýlegum skrám.
+Apri B...	Opna B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Opnar skrá sem líkan B án þess að snerta opna líkanið (A).
+Quota B	Hæð B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Lægsti punktur líkans B yfir jörðu, í metrum. Breytir hæðarbreytunni ef skráin hefur hana, annars er öllu loftnetinu hliðrað; síðan eru A og B reiknuð aftur.
+stesso terreno di A	sama jörð og A
+alla frequenza di A	á tíðni A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B er reiknað yfir jörðinni sem valin er fyrir A (mælt með til að bera saman geislana). Slökkt: jörðin úr skrá B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B er reiknað á tíðni A og með sama sópi. Slökkt: tíðnin úr skrá B (þá ekkert sóp fyrir B).
+⇄ Scambia A e B	⇄ Víxla A og B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B verður opna líkanið, til að breyta með töflum, Rúmfræði og Bestun; A fer á stikuna sem B.
+Togli B	Fjarlægja B
+B: da calcolare	B: á eftir að reikna
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · hæðarh. {1}° · SWR {2}
+Apri il modello B	Opna líkan B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Líkan B: {0}. Það er reiknað með A og teiknað appelsínugult í ritunum.
+Cosa faccio prima di scambiare A e B?	Hvað á ég að gera áður en A og B er víxlað?
+Scambiati: ora A e' {0} e B e' {1}.	Víxlað: nú er A {0} og B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, hæðarhorn {4}°
+ (quota {0} m)	 (hæð {0} m)
+B: errore nel calcolo	B: villa í útreikningi
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR er reiknað á 50 Ω kaplinum eftir samhæfinguna: fullkominn balun (dæmigert tap skrifað sér) eða fjórðungsbylgjulína 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 lína 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Samhæfing við 50 Ω kapalinn
+Perdita dell'adattamento	Tap samhæfingar

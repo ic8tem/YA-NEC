@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC został zaktualizowany: z {0} do
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Oto co się zmienia (notatki ze strony wersji na GitHubie, po włosku):
 Mostra le novità dopo ogni aggiornamento	Pokazuj nowości po każdej aktualizacji
 Tutte le versioni su GitHub	Wszystkie wersje na GitHubie
+lati: +90° {0} · −90° {1} dB	boki: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polaryzacja główna pionowa: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polaryzacja główna pozioma: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	brak ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Drugi model, rysowany na pomarańczowo na listkach otwartego modelu. Jedno kliknięcie wybiera B z ostatnich plików.
+Apri B...	Otwórz B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Otwiera plik jako model B, bez zmiany otwartego modelu (A).
+Quota B	Wysokość B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Najniższy punkt modelu B nad ziemią, w metrach. Zmienia zmienną wysokości, jeśli plik ją ma, w przeciwnym razie przesuwa całą antenę; potem A i B są przeliczane.
+stesso terreno di A	ta sama ziemia co A
+alla frequenza di A	na częstotliwości A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B jest liczony nad ziemią wybraną dla A (zalecane do porównania listków). Wyłączone: ziemia z pliku B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B jest liczony na częstotliwości A i z tym samym przemiataniem. Wyłączone: częstotliwość z pliku B (wtedy bez przemiatania B).
+⇄ Scambia A e B	⇄ Zamień A i B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B staje się otwartym modelem do edycji tabelami, Geometrią i Optymalizatorem; A przechodzi na pasek jako B.
+Togli B	Usuń B
+B: da calcolare	B: do obliczenia
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · WFS {2}
+Apri il modello B	Otwórz model B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. Jest liczony razem z A i rysowany na pomarańczowo na wykresach.
+Cosa faccio prima di scambiare A e B?	Co zrobić przed zamianą A i B?
+Scambiati: ora A e' {0} e B e' {1}.	Zamienione: teraz A to {0}, a B to {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elewacja {4}°
+ (quota {0} m)	 (wysokość {0} m)
+B: errore nel calcolo	B: błąd obliczeń
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	WFS jest liczony na kablu 50 Ω po dopasowaniu: idealny balun (typowa strata podana osobno) lub ćwierćfalowa linia 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	linia λ/4 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Dopasowanie do kabla 50 Ω
+Perdita dell'adattamento	Strata dopasowania

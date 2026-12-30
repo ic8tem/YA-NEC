@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC আপডেট হয়েছ�
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	যা বদলেছে (GitHub-এর সংস্করণ পৃষ্ঠার নোট, ইতালীয় ভাষায়):
 Mostra le novità dopo ogni aggiornamento	প্রতিটি আপডেটের পরে নতুন কী দেখান
 Tutte le versioni su GitHub	GitHub-এ সব সংস্করণ
+lati: +90° {0} · −90° {1} dB	পাশ: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	প্রধান পোলারাইজেশন উল্লম্ব: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	প্রধান পোলারাইজেশন অনুভূমিক: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	মডেল B:
+nessuno ▾	কোনোটি নয় ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	দ্বিতীয় মডেল, খোলা মডেলের লোবের উপর কমলা রঙে আঁকা। একটি ক্লিকে সাম্প্রতিক ফাইল থেকে B বেছে নেয়।
+Apri B...	B খুলুন...
+Apre un file come modello B, senza toccare il modello aperto (A).	খোলা মডেল (A) না বদলে একটি ফাইলকে মডেল B হিসেবে খোলে।
+Quota B	B-এর উচ্চতা
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	মাটির উপরে মডেল B-এর সবচেয়ে নিচু বিন্দু, মিটারে। ফাইলে উচ্চতার চলক থাকলে সেটি বদলায়, না হলে পুরো অ্যান্টেনা সরায়; তারপর A ও B আবার গণনা হয়।
+stesso terreno di A	A-এর মতো একই মাটি
+alla frequenza di A	A-এর কম্পাঙ্কে
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B গণনা হয় A-এর জন্য বেছে নেওয়া মাটির উপরে (লোব তুলনার জন্য সুপারিশকৃত)। বন্ধ: B-এর ফাইলের মাটি।
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B গণনা হয় A-এর কম্পাঙ্কে ও একই সুইপে। বন্ধ: B-এর ফাইলের কম্পাঙ্ক (তখন B-এর সুইপ নেই)।
+⇄ Scambia A e B	⇄ A ও B বদলান
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B খোলা মডেল হয়, টেবিল, জ্যামিতি ও অপটিমাইজার দিয়ে বদলানোর জন্য; A বারে B হিসেবে যায়।
+Togli B	B সরান
+B: da calcolare	B: গণনা বাকি
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · উন্নতি {1}° · SWR {2}
+Apri il modello B	মডেল B খুলুন
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	মডেল B: {0}। এটি A-এর সাথে গণনা হয় এবং চিত্রে কমলা রঙে আঁকা হয়।
+Cosa faccio prima di scambiare A e B?	A ও B বদলানোর আগে কী করব?
+Scambiati: ora A e' {0} e B e' {1}.	বদলানো হয়েছে: এখন A হল {0} এবং B হল {1}।
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, উন্নতি {4}°
+ (quota {0} m)	 (উচ্চতা {0} m)
+B: errore nel calcolo	B: গণনায় ত্রুটি
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	ম্যাচিংয়ের পরে 50 Ω কেবলে SWR গণনা হয়: আদর্শ বালুন (সাধারণ ক্ষতি আলাদা লেখা) বা চতুর্থাংশ তরঙ্গের 75 Ω লাইন।
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 লাইন 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · 50 Ω কেবলে ম্যাচিং
+Perdita dell'adattamento	ম্যাচিংয়ের ক্ষতি

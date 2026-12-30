@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC a fost actualizat: de la {0} la 
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Iată ce se schimbă (note de pe pagina versiunilor de pe GitHub, în italiană):
 Mostra le novità dopo ogni aggiornamento	Arată noutățile după fiecare actualizare
 Tutte le versioni su GitHub	Toate versiunile pe GitHub
+lati: +90° {0} · −90° {1} dB	laturi: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polarizare principală verticală: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polarizare principală orizontală: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Modelul B:
+nessuno ▾	niciunul ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Al doilea model, desenat cu portocaliu peste lobii modelului deschis. Un clic alege B dintre fișierele recente.
+Apri B...	Deschide B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Deschide un fișier ca model B, fără să atingă modelul deschis (A).
+Quota B	Înălțime B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Punctul cel mai de jos al modelului B deasupra solului, în metri. Schimbă variabila înălțimii dacă fișierul are una, altfel mută toată antena; apoi A și B se recalculează.
+stesso terreno di A	același sol ca A
+alla frequenza di A	la frecvența lui A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B se calculează peste solul ales pentru A (recomandat pentru compararea lobilor). Oprit: solul din fișierul lui B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B se calculează la frecvența lui A și cu același baleiaj. Oprit: frecvența din fișierul lui B (atunci fără baleiaj pentru B).
+⇄ Scambia A e B	⇄ Schimbă A și B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B devine modelul deschis, de modificat cu tabele, Geometrie și Optimizator; A trece în bară ca B.
+Togli B	Elimină B
+B: da calcolare	B: de calculat
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · RUS {2}
+Apri il modello B	Deschide modelul B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Modelul B: {0}. Se calculează cu A și se desenează cu portocaliu în diagrame.
+Cosa faccio prima di scambiare A e B?	Ce fac înainte de a schimba A și B?
+Scambiati: ora A e' {0} e B e' {1}.	Schimbate: acum A este {0} și B este {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevație {4}°
+ (quota {0} m)	 (înălțime {0} m)
+B: errore nel calcolo	B: eroare de calcul
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	RUS se calculează pe cablul de 50 Ω după adaptare: balun ideal (pierdere tipică scrisă separat) sau linie de un sfert de undă de 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	linie λ/4 de 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Adaptare la cablul de 50 Ω
+Perdita dell'adattamento	Pierderea adaptării

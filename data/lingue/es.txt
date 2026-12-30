@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC se ha actualizado: de la {0} a l
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Esto es lo que cambia (notas de la página de versiones en GitHub, en italiano):
 Mostra le novità dopo ogni aggiornamento	Mostrar las novedades tras cada actualización
 Tutte le versioni su GitHub	Todas las versiones en GitHub
+lati: +90° {0} · −90° {1} dB	lados: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polarización principal vertical: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polarización principal horizontal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Modelo B:
+nessuno ▾	ninguno ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	El segundo modelo, dibujado en naranja sobre los lóbulos del modelo abierto. Un clic elige B entre los archivos recientes.
+Apri B...	Abrir B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Abre un archivo como modelo B, sin tocar el modelo abierto (A).
+Quota B	Altura B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Punto más bajo del modelo B sobre el suelo, en metros. Cambia la variable de altura si el archivo tiene una; si no, mueve toda la antena; después se recalculan A y B.
+stesso terreno di A	mismo suelo que A
+alla frequenza di A	a la frecuencia de A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B se calcula sobre el suelo elegido para A (recomendado para comparar los lóbulos). Apagado: el suelo del archivo de B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B se calcula a la frecuencia de A y con el mismo barrido. Apagado: la frecuencia del archivo de B (entonces sin barrido de B).
+⇄ Scambia A e B	⇄ Intercambiar A y B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B pasa a ser el modelo abierto, para modificar con tablas, Geometría y Optimizador; A pasa a la barra como B.
+Togli B	Quitar B
+B: da calcolare	B: por calcular
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · ROE {2}
+Apri il modello B	Abrir el modelo B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Modelo B: {0}. Se calcula con A y se dibuja en naranja en los diagramas.
+Cosa faccio prima di scambiare A e B?	¿Qué hago antes de intercambiar A y B?
+Scambiati: ora A e' {0} e B e' {1}.	Intercambiados: ahora A es {0} y B es {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevación {4}°
+ (quota {0} m)	 (altura {0} m)
+B: errore nel calcolo	B: error en el cálculo
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	La ROE se calcula en el cable de 50 Ω después de la adaptación: balun ideal (pérdida típica indicada aparte) o línea de cuarto de onda de 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	línea λ/4 de 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Adaptación al cable de 50 Ω
+Perdita dell'adattamento	Pérdida de la adaptación

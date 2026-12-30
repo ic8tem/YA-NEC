@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	Na-update ang YA-NEC: mula {0} hanggang
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Narito ang nagbabago (mga tala mula sa pahina ng mga bersyon sa GitHub, sa Italyano):
 Mostra le novità dopo ogni aggiornamento	Ipakita ang bago pagkatapos ng bawat update
 Tutte le versioni su GitHub	Lahat ng bersyon sa GitHub
+lati: +90° {0} · −90° {1} dB	mga gilid: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Pangunahing polarisasyon patayo: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Pangunahing polarisasyon pahalang: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	wala ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Ang ikalawang model, iginuhit na kahel sa ibabaw ng mga lobe ng nakabukas na model. Isang click ang pumipili ng B mula sa mga kamakailang file.
+Apri B...	Buksan ang B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Binubuksan ang file bilang model B nang hindi ginagalaw ang nakabukas na model (A).
+Quota B	Taas ng B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Pinakamababang punto ng model B sa ibabaw ng lupa, sa metro. Binabago ang variable ng taas kung mayroon ang file, kung wala ay inililipat ang buong antenna; pagkatapos ay muling kinakalkula ang A at B.
+stesso terreno di A	parehong lupa ng A
+alla frequenza di A	sa frequency ng A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	Kinakalkula ang B sa ibabaw ng lupang pinili para sa A (inirerekomenda para ihambing ang mga lobe). Patay: ang lupa ng file ng B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	Kinakalkula ang B sa frequency ng A at sa parehong sweep. Patay: ang frequency ng file ng B (kaya walang sweep ng B).
+⇄ Scambia A e B	⇄ Pagpalitin ang A at B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	Ang B ang nagiging nakabukas na model, na babaguhin gamit ang mga talahanayan, Geometry at Optimizer; lilipat ang A sa bar bilang B.
+Togli B	Alisin ang B
+B: da calcolare	B: kakalkulahin pa
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SWR {2}
+Apri il modello B	Buksan ang model B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. Kinakalkula kasama ng A at iginuguhit na kahel sa mga diagram.
+Cosa faccio prima di scambiare A e B?	Ano ang gagawin ko bago pagpalitin ang A at B?
+Scambiati: ora A e' {0} e B e' {1}.	Pinagpalit: ngayon ang A ay {0} at ang B ay {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevation {4}°
+ (quota {0} m)	 (taas {0} m)
+B: errore nel calcolo	B: error sa kalkulasyon
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	Kinakalkula ang SWR sa 50 Ω na kable pagkatapos ng matching: ideal na balun (karaniwang loss nakasulat nang hiwalay) o quarter-wave na linya na 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 na linya 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Matching sa 50 Ω na kable
+Perdita dell'adattamento	Loss ng matching

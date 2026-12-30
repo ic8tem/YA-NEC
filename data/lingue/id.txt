@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC telah diperbarui: dari {0} ke {1
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Inilah yang berubah (catatan dari halaman versi di GitHub, dalam bahasa Italia):
 Mostra le novità dopo ogni aggiornamento	Tampilkan yang baru setelah setiap pembaruan
 Tutte le versioni su GitHub	Semua versi di GitHub
+lati: +90° {0} · −90° {1} dB	sisi: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polarisasi utama vertikal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Polarisasi utama horizontal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	tidak ada ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Model kedua, digambar oranye di atas lobus model yang terbuka. Satu klik memilih B dari file terbaru.
+Apri B...	Buka B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Membuka file sebagai model B tanpa mengubah model yang terbuka (A).
+Quota B	Tinggi B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Titik terendah model B di atas tanah, dalam meter. Mengubah variabel tinggi jika file memilikinya, jika tidak menggeser seluruh antena; lalu A dan B dihitung ulang.
+stesso terreno di A	tanah yang sama dengan A
+alla frequenza di A	pada frekuensi A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B dihitung di atas tanah yang dipilih untuk A (disarankan untuk membandingkan lobus). Mati: tanah dari file B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B dihitung pada frekuensi A dan dengan sapuan yang sama. Mati: frekuensi dari file B (maka tanpa sapuan B).
+⇄ Scambia A e B	⇄ Tukar A dan B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B menjadi model yang terbuka, untuk diubah dengan tabel, Geometri, dan Pengoptimal; A pindah ke bilah sebagai B.
+Togli B	Hapus B
+B: da calcolare	B: belum dihitung
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SWR {2}
+Apri il modello B	Buka model B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. Dihitung bersama A dan digambar oranye di diagram.
+Cosa faccio prima di scambiare A e B?	Apa yang harus saya lakukan sebelum menukar A dan B?
+Scambiati: ora A e' {0} e B e' {1}.	Ditukar: sekarang A adalah {0} dan B adalah {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevasi {4}°
+ (quota {0} m)	 (tinggi {0} m)
+B: errore nel calcolo	B: kesalahan perhitungan
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR dihitung pada kabel 50 Ω setelah penyesuaian: balun ideal (rugi khas ditulis terpisah) atau saluran seperempat gelombang 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	saluran λ/4 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Penyesuaian ke kabel 50 Ω
+Perdita dell'adattamento	Rugi penyesuaian

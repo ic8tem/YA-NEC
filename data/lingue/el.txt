@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	Το YA-NEC ενημερώθηκε: α�
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Δείτε τι αλλάζει (σημειώσεις από τη σελίδα εκδόσεων στο GitHub, στα ιταλικά):
 Mostra le novità dopo ogni aggiornamento	Εμφάνιση νέων μετά από κάθε ενημέρωση
 Tutte le versioni su GitHub	Όλες οι εκδόσεις στο GitHub
+lati: +90° {0} · −90° {1} dB	πλευρές: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Κύρια πόλωση κατακόρυφη: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Κύρια πόλωση οριζόντια: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Μοντέλο B:
+nessuno ▾	κανένα ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Το δεύτερο μοντέλο, σχεδιασμένο πορτοκαλί πάνω στους λοβούς του ανοιχτού μοντέλου. Ένα κλικ επιλέγει το B από τα πρόσφατα αρχεία.
+Apri B...	Άνοιγμα B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Ανοίγει ένα αρχείο ως μοντέλο B, χωρίς να αλλάξει το ανοιχτό μοντέλο (A).
+Quota B	Ύψος B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Το χαμηλότερο σημείο του μοντέλου B πάνω από το έδαφος, σε μέτρα. Αλλάζει τη μεταβλητή ύψους αν το αρχείο έχει, αλλιώς μετακινεί όλη την κεραία· μετά επανυπολογίζονται τα A και B.
+stesso terreno di A	ίδιο έδαφος με το A
+alla frequenza di A	στη συχνότητα του A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	Το B υπολογίζεται πάνω από το έδαφος που επιλέχθηκε για το A (συνιστάται για σύγκριση λοβών). Ανενεργό: το έδαφος του αρχείου του B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	Το B υπολογίζεται στη συχνότητα του A και με την ίδια σάρωση. Ανενεργό: η συχνότητα του αρχείου του B (τότε χωρίς σάρωση του B).
+⇄ Scambia A e B	⇄ Εναλλαγή A και B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	Το B γίνεται το ανοιχτό μοντέλο, για επεξεργασία με πίνακες, Γεωμετρία και Βελτιστοποιητή· το A πηγαίνει στη μπάρα ως B.
+Togli B	Αφαίρεση B
+B: da calcolare	B: προς υπολογισμό
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · ανύψ. {1}° · ΣΣΚ {2}
+Apri il modello B	Άνοιγμα μοντέλου B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Μοντέλο B: {0}. Υπολογίζεται μαζί με το A και σχεδιάζεται πορτοκαλί στα διαγράμματα.
+Cosa faccio prima di scambiare A e B?	Τι να κάνω πριν την εναλλαγή A και B;
+Scambiati: ora A e' {0} e B e' {1}.	Έγινε εναλλαγή: τώρα το A είναι {0} και το B είναι {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, ανύψωση {4}°
+ (quota {0} m)	 (ύψος {0} m)
+B: errore nel calcolo	B: σφάλμα υπολογισμού
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	Ο ΣΣΚ υπολογίζεται στο καλώδιο 50 Ω μετά την προσαρμογή: ιδανικό balun (τυπική απώλεια γραμμένη χωριστά) ή γραμμή τετάρτου κύματος 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	γραμμή λ/4 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Προσαρμογή στο καλώδιο 50 Ω
+Perdita dell'adattamento	Απώλεια προσαρμογής

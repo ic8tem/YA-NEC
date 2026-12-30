@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC अपडेट हो गया
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	यह बदला है (GitHub के संस्करण पृष्ठ के नोट्स, इतालवी में):
 Mostra le novità dopo ogni aggiornamento	हर अपडेट के बाद नया दिखाएँ
 Tutte le versioni su GitHub	GitHub पर सभी संस्करण
+lati: +90° {0} · −90° {1} dB	पक्ष: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	मुख्य ध्रुवण ऊर्ध्वाधर: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	मुख्य ध्रुवण क्षैतिज: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	मॉडल B:
+nessuno ▾	कोई नहीं ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	दूसरा मॉडल, खुले मॉडल के लोब के ऊपर नारंगी रंग में। एक क्लिक हाल की फ़ाइलों में से B चुनता है।
+Apri B...	B खोलें...
+Apre un file come modello B, senza toccare il modello aperto (A).	खुले मॉडल (A) को छुए बिना फ़ाइल को मॉडल B के रूप में खोलता है।
+Quota B	B की ऊँचाई
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	मॉडल B का ज़मीन से सबसे निचला बिंदु, मीटर में। फ़ाइल में ऊँचाई का चर हो तो उसे बदलता है, वरना पूरा एंटीना खिसकाता है; फिर A और B दोबारा गणना होते हैं।
+stesso terreno di A	A जैसी ज़मीन
+alla frequenza di A	A की आवृत्ति पर
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B की गणना A के लिए चुनी ज़मीन के ऊपर होती है (लोब की तुलना के लिए सुझाया गया)। बंद: B की फ़ाइल की ज़मीन।
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B की गणना A की आवृत्ति और उसी स्वीप से होती है। बंद: B की फ़ाइल की आवृत्ति (तब B का स्वीप नहीं)।
+⇄ Scambia A e B	⇄ A और B बदलें
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B खुला मॉडल बन जाता है, तालिकाओं, ज्यामिति और ऑप्टिमाइज़र से बदलने के लिए; A पट्टी में B बनकर चला जाता है।
+Togli B	B हटाएँ
+B: da calcolare	B: गणना बाकी
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · उन्नयन {1}° · SWR {2}
+Apri il modello B	मॉडल B खोलें
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	मॉडल B: {0}। इसकी गणना A के साथ होती है और आरेखों में नारंगी बनता है।
+Cosa faccio prima di scambiare A e B?	A और B बदलने से पहले क्या करूँ?
+Scambiati: ora A e' {0} e B e' {1}.	बदल दिए: अब A {0} है और B {1} है।
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, उन्नयन {4}°
+ (quota {0} m)	 (ऊँचाई {0} m)
+B: errore nel calcolo	B: गणना में त्रुटि
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR की गणना मिलान के बाद 50 Ω केबल पर होती है: आदर्श बालुन (सामान्य हानि अलग लिखी) या चौथाई तरंग की 75 Ω लाइन।
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 लाइन 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · 50 Ω केबल से मिलान
+Perdita dell'adattamento	मिलान की हानि

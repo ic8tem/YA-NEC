@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC ir atjaunināts: no {0} uz {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Lūk, kas mainās (piezīmes no GitHub versiju lapas, itāliski):
 Mostra le novità dopo ogni aggiornamento	Rādīt jaunumus pēc katras atjaunināšanas
 Tutte le versioni su GitHub	Visas versijas GitHub
+lati: +90° {0} · −90° {1} dB	malas: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Galvenā polarizācija vertikāla: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Galvenā polarizācija horizontāla: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Modelis B:
+nessuno ▾	nav ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Otrais modelis, zīmēts oranžā virs atvērtā modeļa daivām. Viens klikšķis izvēlas B no nesenajiem failiem.
+Apri B...	Atvērt B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Atver failu kā modeli B, nemainot atvērto modeli (A).
+Quota B	Augstums B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Modeļa B zemākais punkts virs zemes, metros. Maina augstuma mainīgo, ja failā tāds ir, citādi pārvieto visu antenu; pēc tam A un B tiek pārrēķināti.
+stesso terreno di A	tā pati zeme kā A
+alla frequenza di A	A frekvencē
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B tiek rēķināts virs zemes, kas izvēlēta A (ieteicams daivu salīdzināšanai). Izslēgts: zeme no B faila.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B tiek rēķināts A frekvencē un ar to pašu svīpu. Izslēgts: frekvence no B faila (tad bez B svīpa).
+⇄ Scambia A e B	⇄ Samainīt A un B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B kļūst par atvērto modeli, labojamu ar tabulām, Ģeometriju un Optimizētāju; A pāriet joslā kā B.
+Togli B	Noņemt B
+B: da calcolare	B: jāaprēķina
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SVR {2}
+Apri il modello B	Atvērt modeli B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Modelis B: {0}. To rēķina kopā ar A un zīmē oranžā diagrammās.
+Cosa faccio prima di scambiare A e B?	Ko darīt pirms A un B samainīšanas?
+Scambiati: ora A e' {0} e B e' {1}.	Samainīti: tagad A ir {0} un B ir {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevācija {4}°
+ (quota {0} m)	 (augstums {0} m)
+B: errore nel calcolo	B: aprēķina kļūda
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SVR tiek rēķināts uz 50 Ω kabeļa pēc saskaņošanas: ideāls balūns (tipiskais zudums norādīts atsevišķi) vai ceturtdaļviļņa 75 Ω līnija.
+balun 1:1	balūns 1:1
+balun 4:1	balūns 4:1
+linea λ/4 da 75 Ω	λ/4 līnija 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Saskaņošana ar 50 Ω kabeli
+Perdita dell'adattamento	Saskaņošanas zudums

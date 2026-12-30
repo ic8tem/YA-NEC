@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC обновлён: с {0} до {1
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Вот что изменилось (заметки со страницы версий на GitHub, на итальянском):
 Mostra le novità dopo ogni aggiornamento	Показывать новое после каждого обновления
 Tutte le versioni su GitHub	Все версии на GitHub
+lati: +90° {0} · −90° {1} dB	стороны: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Основная поляризация вертикальная: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Основная поляризация горизонтальная: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Модель B:
+nessuno ▾	нет ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Вторая модель, нарисованная оранжевым поверх лепестков открытой модели. Один щелчок выбирает B из недавних файлов.
+Apri B...	Открыть B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Открывает файл как модель B, не трогая открытую модель (A).
+Quota B	Высота B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Самая низкая точка модели B над землёй, в метрах. Меняет переменную высоты, если она есть в файле, иначе сдвигает всю антенну; затем A и B пересчитываются.
+stesso terreno di A	та же земля, что у A
+alla frequenza di A	на частоте A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B считается над землёй, выбранной для A (рекомендуется для сравнения лепестков). Выкл.: земля из файла B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B считается на частоте A и с той же разверткой. Выкл.: частота из файла B (тогда без развертки B).
+⇄ Scambia A e B	⇄ Поменять A и B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B становится открытой моделью для правки таблицами, Геометрией и Оптимизатором; A переходит на панель как B.
+Togli B	Убрать B
+B: da calcolare	B: ещё не рассчитана
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · угол {1}° · КСВ {2}
+Apri il modello B	Открыть модель B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Модель B: {0}. Считается вместе с A и рисуется оранжевым на диаграммах.
+Cosa faccio prima di scambiare A e B?	Что сделать перед обменом A и B?
+Scambiati: ora A e' {0} e B e' {1}.	Поменяны: теперь A — {0}, B — {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, угол места {4}°
+ (quota {0} m)	 (высота {0} м)
+B: errore nel calcolo	B: ошибка расчёта
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	КСВ считается на кабеле 50 Ом после согласования: идеальный балун (типичные потери указаны отдельно) или четвертьволновая линия 75 Ом.
+balun 1:1	балун 1:1
+balun 4:1	балун 4:1
+linea λ/4 da 75 Ω	линия λ/4 75 Ом
+4 · Adattamento al cavo da 50 Ω	4 · Согласование с кабелем 50 Ом
+Perdita dell'adattamento	Потери согласования

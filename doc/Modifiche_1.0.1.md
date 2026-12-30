@@ -540,3 +540,16 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - autotest «Quota: formule semplificate negli spostamenti» (14 formule e il file di Andrea spostato tre volte di 0,3 m: Y «-D/2», Z «HB+1.15», quota 5,65 m);
   - 12 testi nuovi dell'interfaccia tradotti nelle 37 lingue.
 
+## 1.14.0
+- 30/12/2026, idee e segnalazioni di IU4XCX (IK4WMG) Andrea girate da IC8TEM; bozzetti approvati da IC8TEM («bozzetto B approvato» 22:29, fronte/lato «approvato» 22:32, alimentazione delle delta «ok bene compila e pubblica» 23:18) e risposte alle domande sulle delta:
+  - Analysis: FrontSideP/FrontSideM (lati a +90° e -90° dall'azimut del massimo), FrontSide (il piu' basso), polarizzazione principale (H o V al massimo) con FrontBackPol, FrontRearPol, FrontSidePPol, FrontSideMPol;
+  - scheda F/S, riga F/S sotto l'azimut e riga dei rapporti sulla polarizzazione principale; pallini verdi dei lati (PolarPlot.LatiFs); (miglioria di Claude) niente piu' "-0.00 dB";
+  - PolarPlot: le misure (-3 dB, nulli, cursori, F/S) sulla prima traccia a linea piena (correzione: con un fissato, aggiunto prima e tratteggiato, si misurava la curva fissata);
+  - MainWindow.ModelloB.cs: modello B (barra arancione nei Diagrammi, Apri B / recenti, Quota B con QuotaConVariabile reso statico, stesso terreno e frequenza di A, Scambia, Togli); tracce di B nei polari, nello sweep e nella carta di Smith; B ricalcolato a ogni calcolo e sweep di A;
+  - CalcDelta: sezione «4 · Adattamento al cavo da 50 Ω» (balun 1:1, 2:1, 4:1, linea λ/4 da 75 Ω; Z0Rif = 50 x rapporto o 112,5 ohm), perdita tipica a parte, choke consigliato, bande piu' alte nella tabella ROS per banda; CalcOutput.DopoNec: prove in sottofondo dopo la verifica (ROS agli estremi della banda, adattamento e alimentazione migliori, perimetro di risonanza se nessun adattamento basta);
+  - CalcDelta.Mazzo: spigoli infittiti (tre fili per lato, estremi a segmenti di un terzo), all'angolo sorgente su un filo corto di 10 cm nello spigolo;
+  - Analysis.TerrenoPerIlCalcolo: Sommerfeld automatico sotto 0,1 lambda con terreno reale GN 0 (acceso dalla finestra; spento nell'autotest); avviso per le linee TL ideali;
+  - autotest: «Rapporto fronte/lato (F/S)», «Calcolatore delta: alimentazione all'angolo e adattamento», «Terreno: Sommerfeld automatico sotto 0,1 lambda»;
+  - 32 testi nuovi tradotti nelle 37 lingue; manuale 34.2.
+  - Cambiano i risultati con le impostazioni di partenza: antenne sotto 0,1 lambda su terreno reale GN 0 (Sommerfeld automatico) e modelli creati dal calcolatore delta (spigoli e filo di alimentazione). Avvisato IC8TEM prima della pubblicazione.
+

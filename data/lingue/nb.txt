@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC er oppdatert: fra {0} til {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Dette endres (notater fra versjonssiden på GitHub, på italiensk):
 Mostra le novità dopo ogni aggiornamento	Vis nyheter etter hver oppdatering
 Tutte le versioni su GitHub	Alle versjoner på GitHub
+lati: +90° {0} · −90° {1} dB	sider: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Hovedpolarisasjon vertikal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Hovedpolarisasjon horisontal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Modell B:
+nessuno ▾	ingen ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Den andre modellen, tegnet i oransje over lobene til den åpne modellen. Ett klikk velger B blant de nylige filene.
+Apri B...	Åpne B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Åpner en fil som modell B uten å røre den åpne modellen (A).
+Quota B	Høyde B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Laveste punkt på modell B over bakken, i meter. Endrer høydevariabelen hvis filen har en, ellers flyttes hele antennen; deretter beregnes A og B på nytt.
+stesso terreno di A	samme jord som A
+alla frequenza di A	på frekvensen til A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B beregnes over jorden som er valgt for A (anbefalt for å sammenligne lobene). Av: jorden fra filen til B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B beregnes på frekvensen til A og med samme sweep. Av: frekvensen fra filen til B (da ingen sweep av B).
+⇄ Scambia A e B	⇄ Bytt A og B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B blir den åpne modellen, som kan endres med tabeller, Geometri og Optimalisering; A flyttes til linjen som B.
+Togli B	Fjern B
+B: da calcolare	B: skal beregnes
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SWR {2}
+Apri il modello B	Åpne modell B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Modell B: {0}. Den beregnes sammen med A og tegnes i oransje i diagrammene.
+Cosa faccio prima di scambiare A e B?	Hva skal jeg gjøre før A og B byttes?
+Scambiati: ora A e' {0} e B e' {1}.	Byttet: nå er A {0} og B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevasjon {4}°
+ (quota {0} m)	 (høyde {0} m)
+B: errore nel calcolo	B: feil i beregningen
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR beregnes på 50 Ω-kabelen etter tilpasningen: ideell balun (typisk tap skrevet for seg) eller en kvartbølgelinje på 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4-linje på 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Tilpasning til 50 Ω-kabelen
+Perdita dell'adattamento	Tap i tilpasningen

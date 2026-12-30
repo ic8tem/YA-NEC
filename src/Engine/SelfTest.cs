@@ -177,8 +177,10 @@ namespace YaNec.Engine
             // 0.4.30: i valori attesi sono di nec2c (c = 299,8): l'autotest usa sempre la sua velocita' della luce
             double cPrima = Nec2Engine.Cvel;
             Nec2Engine.Cvel = Nec2Engine.CVEL_NEC2;
+            bool sPrima = Analysis.SommerfeldSottoDecimo;   // 1.14.0: l'autotest confronta con nec2c sugli stessi file: niente Sommerfeld automatico
+            Analysis.SommerfeldSottoDecimo = false;
             try { return RunNec2c(); }
-            finally { Nec2Engine.Cvel = cPrima; }
+            finally { Nec2Engine.Cvel = cPrima; Analysis.SommerfeldSottoDecimo = sPrima; }
         }
 
         static List<Line> RunNec2c()
@@ -302,6 +304,53 @@ namespace YaNec.Engine
                         g1.F3.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " m (attesa 5,65)" });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Quota: formule semplificate negli spostamenti", Pass = false, Detail = ex.Message }); }
+            // 1.13.1 (IU4XCX, 30/12/2026): rapporto fronte/lato. Dipolo lungo Y in spazio libero: F/B 0 (bidirezionale), F/S alto (nullo sull'asse)
+            try
+            {
+                NecModel m = NecModel.Parse("CE\nGW 1 21 0 -0.5 0 0 0.5 0 0.002\nGE 0\nEX 0 1 11 0 1 0\nFR 0 1 0 0 144 0\nEN\n");
+                var r = Analysis.Run(m, m.BuildGeometry(), 144, 10.0, System.Threading.CancellationToken.None);
+                bool ok = Math.Abs(r.FrontBack) < 0.05 && r.FrontSide > 20;
+                res.Add(new Line { Name = "Rapporto fronte/lato (F/S)", Pass = ok, Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture, "dipolo: F/B {0:0.00} dB (atteso 0), F/S {1:0.0} dB (atteso oltre 20)", r.FrontBack, r.FrontSide) });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Rapporto fronte/lato (F/S)", Pass = false, Detail = ex.Message }); }
+            // 1.14.0: calcolatore delta (risposte di IC8TEM del 30/12/2026): all'angolo filo corto di alimentazione, spigoli infittiti (3 fili per lato),
+            // adattamento al cavo da 50 ohm (Z0Rif) e prove in piu' dopo il NEC
+            try
+            {
+                CalcDelta cd = new CalcDelta();
+                cd.Par("f").Value = 14.2; cd.Par("h").Value = 8; cd.Par("ali").Value = 2; cd.Par("adatt").Value = 1;
+                CalcOutput o = cd.Run();
+                NecModel m = NecModel.Parse(o.Nec);
+                int gw = m.Geometry.FindAll(q => q.Id == "GW").Count;
+                SourceSpec src = m.Sources[0];
+                GeomCard fw = m.Geometry.Find(q => q.Id == "GW" && q.I1 == src.Tag);
+                double lfw = fw == null ? 0 : Math.Sqrt(Math.Pow(fw.F4 - fw.F1, 2) + Math.Pow(fw.F5 - fw.F2, 2) + Math.Pow(fw.F6 - fw.F3, 2));
+                var r = Analysis.Run(m, m.BuildGeometry(), 14.2, 10.0, System.Threading.CancellationToken.None);
+                List<string> extra = o.DopoNec != null ? o.DopoNec() : new List<string>();
+                bool ok = gw == 10 && fw != null && fw.I2 == 1 && Math.Abs(lfw - 0.10) < 0.005 && Math.Abs(o.Z0Rif - 100) < 1e-9 && r.Zin.Real > 20 && r.Zin.Real < 400 && extra.Count >= 1;
+                res.Add(new Line { Name = "Calcolatore delta: alimentazione all'angolo e adattamento", Pass = ok, Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "{0} fili (attesi 10), filo di alimentazione {1:0.000} m e {2} segmento, Z {3:0.0}{4:+0.0;-0.0}j ohm, riferimento {5:0} ohm (balun 2:1); prove in piu': {6}",
+                    gw, lfw, fw != null ? fw.I2 : 0, r.Zin.Real, r.Zin.Imaginary, o.Z0Rif, extra.Count > 0 ? extra[0] : "nessuna") });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Calcolatore delta: alimentazione all'angolo e adattamento", Pass = false, Detail = ex.Message }); }
+            // 1.14.0: Sommerfeld automatico sotto 0,1 lambda (acceso solo nella finestra; qui si accende per la prova e poi si spegne)
+            try
+            {
+                NecModel m = NecModel.Parse("CE\nGW 1 21 0 -5.2 1.0 0 5.2 1.0 0.001\nGE 1\nGN 0 0 0 0 13 0.005\nEX 0 1 11 0 1 0\nFR 0 1 0 0 14.2 0\nEN\n");
+                var r0 = Analysis.Run(m, m.BuildGeometry(), 14.2, 10.0, System.Threading.CancellationToken.None);
+                bool prima = Analysis.SommerfeldSottoDecimo;
+                Analysis.SommerfeldSottoDecimo = false;
+                r0 = Analysis.Run(m, m.BuildGeometry(), 14.2, 10.0, System.Threading.CancellationToken.None);
+                Analysis.SommerfeldSottoDecimo = true;
+                RunResult r1;
+                try { r1 = Analysis.Run(m, m.BuildGeometry(), 14.2, 10.0, System.Threading.CancellationToken.None); }
+                finally { Analysis.SommerfeldSottoDecimo = prima; }
+                bool avv = r1.Warnings.Exists(w => w.Contains("Sommerfeld (GN 2) automatico"));
+                bool diversa = Complex.Abs(r1.Zin - r0.Zin) > 0.5;
+                res.Add(new Line { Name = "Terreno: Sommerfeld automatico sotto 0,1 lambda", Pass = avv && diversa && !r0.Warnings.Exists(w => w.Contains("automatico")), Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "dipolo a 1 m sui 20 m: GN 0 Z {0:0.0}{1:+0.0;-0.0}j, automatico Z {2:0.0}{3:+0.0;-0.0}j, avviso {4}", r0.Zin.Real, r0.Zin.Imaginary, r1.Zin.Real, r1.Zin.Imaginary, avv ? "si" : "NO") });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Terreno: Sommerfeld automatico sotto 0,1 lambda", Pass = false, Detail = ex.Message }); }
             // 1.12.0: scale dei diagrammi e polarizzazione circolare (turnstile: due dipoli incrociati alimentati a -90 gradi danno la destra verso +Z)
             try { foreach (var t in ScalaPolare.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Scale dei diagrammi", Pass = false, Detail = ex.Message }); }

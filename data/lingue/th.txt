@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC อัปเดตแล้ว: 
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	สิ่งที่เปลี่ยนแปลง (บันทึกจากหน้ารุ่นบน GitHub เป็นภาษาอิตาลี):
 Mostra le novità dopo ogni aggiornamento	แสดงสิ่งใหม่หลังการอัปเดตทุกครั้ง
 Tutte le versioni su GitHub	ทุกรุ่นบน GitHub
+lati: +90° {0} · −90° {1} dB	ด้านข้าง: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	โพลาไรเซชันหลักแนวตั้ง: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	โพลาไรเซชันหลักแนวนอน: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	แบบจำลอง B:
+nessuno ▾	ไม่มี ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	แบบจำลองที่สอง วาดด้วยสีส้มทับกลีบของแบบจำลองที่เปิดอยู่ คลิกเดียวเลือก B จากไฟล์ล่าสุด
+Apri B...	เปิด B...
+Apre un file come modello B, senza toccare il modello aperto (A).	เปิดไฟล์เป็นแบบจำลอง B โดยไม่แตะแบบจำลองที่เปิดอยู่ (A)
+Quota B	ความสูง B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	จุดต่ำสุดของแบบจำลอง B เหนือพื้น หน่วยเมตร จะเปลี่ยนตัวแปรความสูงถ้าไฟล์มี มิฉะนั้นเลื่อนทั้งสายอากาศ แล้วคำนวณ A และ B ใหม่
+stesso terreno di A	พื้นเดียวกับ A
+alla frequenza di A	ที่ความถี่ของ A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	คำนวณ B เหนือพื้นที่เลือกให้ A (แนะนำสำหรับเปรียบเทียบกลีบ) ปิด: พื้นจากไฟล์ของ B
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	คำนวณ B ที่ความถี่ของ A และการกวาดเดียวกัน ปิด: ความถี่จากไฟล์ของ B (จึงไม่มีการกวาดของ B)
+⇄ Scambia A e B	⇄ สลับ A และ B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B กลายเป็นแบบจำลองที่เปิดอยู่ แก้ไขด้วยตาราง เรขาคณิต และตัวปรับค่าที่เหมาะสม A ย้ายไปที่แถบเป็น B
+Togli B	เอา B ออก
+B: da calcolare	B: ยังไม่ได้คำนวณ
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · มุมเงย {1}° · SWR {2}
+Apri il modello B	เปิดแบบจำลอง B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	แบบจำลอง B: {0} คำนวณพร้อม A และวาดเป็นสีส้มในแผนภาพ
+Cosa faccio prima di scambiare A e B?	ควรทำอะไรก่อนสลับ A และ B?
+Scambiati: ora A e' {0} e B e' {1}.	สลับแล้ว: ตอนนี้ A คือ {0} และ B คือ {1}
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, มุมเงย {4}°
+ (quota {0} m)	 (ความสูง {0} m)
+B: errore nel calcolo	B: คำนวณผิดพลาด
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	คำนวณ SWR บนสาย 50 Ω หลังการแมตช์: บาลันอุดมคติ (การสูญเสียโดยทั่วไปเขียนแยก) หรือสายหนึ่งในสี่คลื่น 75 Ω
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	สาย λ/4 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · การแมตช์กับสาย 50 Ω
+Perdita dell'adattamento	การสูญเสียของการแมตช์

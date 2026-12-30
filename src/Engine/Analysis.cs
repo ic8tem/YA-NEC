@@ -30,6 +30,11 @@ namespace YaNec.Engine
         // direzione e valore del massimo (elevazione = 90 - theta)
         public double GmaxDbi, ThetaMax, PhiMax;
         public double FrontBack, FrontRear;
+        // 1.14.0 (IU4XCX 30/12/2026 «non indica il fronte lato»; bozzetto e domande approvati da IC8TEM): F/S verso il lato a +90° e a -90°
+        // dall'azimut del massimo (FrontSide = il piu' basso dei due), e F/B, F/R, F/S anche sulla polarizzazione principale (H o V al massimo)
+        public double FrontSide = double.NaN, FrontSideP = double.NaN, FrontSideM = double.NaN;
+        public bool PolPrincipaleV;
+        public double FrontBackPol = double.NaN, FrontRearPol = double.NaN, FrontSidePPol = double.NaN, FrontSideMPol = double.NaN;
         public double FrontRearMedio = double.NaN;   // 1.2.0: F/R medio sull'emisfero posteriore (azimut 90-270, elevazioni sopra 0)
         public double HpbwAz, HpbwEl;
         public double AgtDb;   // Average Gain Test (0 dB = modello corretto, senza perdite e spazio libero)
@@ -123,6 +128,27 @@ namespace YaNec.Engine
             return model.BuildGeometry();
         }
 
+        /// <summary>1.14.0 (domande sulle delta, risposta di IC8TEM del 30/12/2026: «Sempre Sommerfeld sotto 0,1 λ»): con un terreno reale a
+        /// coefficiente di riflessione (GN 0) e il punto piu' basso dell'antenna sotto 0,1 lambda dal suolo, il calcolo usa Sommerfeld (GN 2),
+        /// perche' vicino al suolo il coefficiente di riflessione sbaglia. Acceso dalla finestra del programma; spento nell'autotest, che
+        /// confronta il motore con nec2c sugli stessi file.</summary>
+        public static bool SommerfeldSottoDecimo;
+
+        public static GroundSpec TerrenoPerIlCalcolo(GroundSpec g, SegmentGeometry geo, double fmhz, double fScelta, List<string> avvisi)
+        {
+            GroundSpec t = TerreniEdifici.Alla(g, fmhz);
+            if (!SommerfeldSottoDecimo || t == null || t.Kind != GroundKind.Real || t.Sommerfeld || t.MiniNec || geo == null || geo.N == 0) return t;
+            double zmin = double.MaxValue;
+            for (int i = 0; i < geo.N; i++) zmin = Math.Min(zmin, Math.Min(geo.Z1[i], geo.Z2[i]));
+            double lam = 299.792458 / Math.Max(1e-6, fScelta);
+            if (zmin >= 0.1 * lam) return t;
+            GroundSpec s = t.Clone();
+            s.Sommerfeld = true;
+            if (avvisi != null) avvisi.Add(string.Format(System.Globalization.CultureInfo.CurrentCulture,
+                "Terreno a Sommerfeld (GN 2) automatico: il punto piu' basso e' a {0:0.00} m, sotto 0,1 lambda ({1:0.00} m), dove il coefficiente di riflessione sbaglia.", zmin, 0.1 * lam));
+            return s;
+        }
+
         public static RunResult Run(NecModel model, SegmentGeometry geo, double fmhz, double gridStep = 2.0, CancellationToken ct = default(CancellationToken))
         {
             using Prestazioni.Scopo misura = Prestazioni.Misura("Calcolo NEC", geo.N + " segmenti, " + fmhz.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " MHz, diagramma a " + gridStep.ToString(System.Globalization.CultureInfo.InvariantCulture) + " gradi");
@@ -142,8 +168,11 @@ namespace YaNec.Engine
             r.Z0 = model.Z0;
             // 0.4.18: limiti del NEC-2 per i fili vicini al terreno e per le giunzioni affollate (Butternut con 64 radiali, BOG)
             try { r.Warnings.AddRange(TerrenoVicino.Controlla(geo, model.Ground, fmhz)); } catch { }
+            // 1.14.0 (risposta di IC8TEM sulle delta: «Tengo la TL e avviso»)
+            if (model.Networks != null && model.Networks.Exists(n => n.IsTl))
+                r.Warnings.Add("Linea TL del modello: per il NEC-2 e' ideale, senza perdite e senza correnti sulla calza (modo comune). Le perdite del cavo si leggono in Calcolatori > Cavo e balun.");
             Nec2Engine e = new Nec2Engine(geo) { GiunzioniNec4 = model.GiunzioniNec4 };
-            e.Solve(fmhz, EffectiveSources(model, geo, fmhz), model.EffectiveLoads(), TerreniEdifici.Alla(model.Ground, fmhz), model.ExtendedKernel, model.Rkh, model.EffectiveNetworks(fmhz));
+            e.Solve(fmhz, EffectiveSources(model, geo, fmhz), model.EffectiveLoads(), TerrenoPerIlCalcolo(model.Ground, geo, fmhz, fmhz, r.Warnings), model.ExtendedKernel, model.Rkh, model.EffectiveNetworks(fmhz));
             if (e.PivotWarning != null) r.Warnings.Add(e.PivotWarning);
             if (e.SommerfeldNonConvergenze > 0) r.Warnings.Add("Terreno di Sommerfeld: " + e.SommerfeldNonConvergenze + " integrali non sono andati a convergenza in 20 passi; come il NEC-2 si usa l'ultima stima (fili molto vicini al terreno o terreno molto conduttivo: verifica con il coefficiente di riflessione).");
             r.Engine = e;
@@ -249,6 +278,21 @@ namespace YaNec.Engine
                 if (v > worst) worst = v;
             }
             r.FrontRear = best - worst;
+            // 1.14.0: rapporto fronte/lato all'elevazione del massimo, verso +90° e -90° dall'azimut del massimo
+            FarFieldPoint pMax = e.Gain(bt, bp), pP = e.Gain(bt, Norm360(bp + 90)), pM = e.Gain(bt, Norm360(bp - 90)), pB = e.Gain(bt, Norm360(bp + 180));
+            r.FrontSideP = best - pP.GainTotal;
+            r.FrontSideM = best - pM.GainTotal;
+            r.FrontSide = Math.Min(r.FrontSideP, r.FrontSideM);
+            // polarizzazione principale: la componente piu' forte nella direzione del massimo
+            r.PolPrincipaleV = pMax.GainVert > pMax.GainHor;
+            Func<FarFieldPoint, double> comp = q => r.PolPrincipaleV ? q.GainVert : q.GainHor;
+            double bestPol = comp(pMax);
+            r.FrontBackPol = bestPol - comp(pB);
+            double worstPol = -1e9;
+            for (int k = 90; k <= 270; k++) worstPol = Math.Max(worstPol, comp(e.Gain(bt, Norm360(bp + k))));
+            r.FrontRearPol = bestPol - worstPol;
+            r.FrontSidePPol = bestPol - comp(pP);
+            r.FrontSideMPol = bestPol - comp(pM);
             r.FrontRearMedio = best - MediaPosteriore(e, bp);
             r.HpbwAz = Beamwidth(a2 => e.Gain(bt, Norm360(bp + a2)).GainTotal, best);
             r.HpbwEl = Beamwidth(a2 =>
@@ -443,6 +487,7 @@ namespace YaNec.Engine
             SweepPoint[] res = new SweepPoint[freqs.Count];
             int done = 0;
             ParallelOptions po = new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = ParallelismoPerMemoria(geo.N) };
+            double fMinSweep = double.MaxValue; foreach (double ff in freqs) fMinSweep = Math.Min(fMinSweep, ff); if (freqs.Count == 0) fMinSweep = 1;   // 1.14.0: la scelta del Sommerfeld automatico vale per tutto lo sweep
             // calcolo completo di un punto (soluzione NEC e guadagni nelle direzioni di riferimento)
             Func<int, SweepPoint> Punto = i =>
             {
@@ -457,7 +502,7 @@ namespace YaNec.Engine
                         if (!ReferenceEquals(ml, model)) gf = ml.BuildGeometry();
                     }
                     Nec2Engine e = new Nec2Engine(gf) { GiunzioniNec4 = model.GiunzioniNec4 };
-                    e.Solve(freqs[i], EffectiveSources(model, gf, freqs[i]), model.EffectiveLoads(), TerreniEdifici.Alla(model.Ground, freqs[i]), model.ExtendedKernel, model.Rkh, model.EffectiveNetworks(freqs[i]));
+                    e.Solve(freqs[i], EffectiveSources(model, gf, freqs[i]), model.EffectiveLoads(), TerrenoPerIlCalcolo(model.Ground, gf, freqs[i], fMinSweep, null), model.ExtendedKernel, model.Rkh, model.EffectiveNetworks(freqs[i]));
                     sp.Z = e.Sources[0].Z;
                     sp.Swr = Swr(sp.Z, model.Z0);
                     sp.Efficiency = e.InputPower > 0 ? 100.0 * (e.InputPower - e.StructureLoss) / e.InputPower : 0;

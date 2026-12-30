@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC가 업데이트되었습니다: 
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	변경 사항 (GitHub 릴리스 페이지의 메모, 이탈리아어):
 Mostra le novità dopo ogni aggiornamento	업데이트할 때마다 새로운 기능 보기
 Tutte le versioni su GitHub	GitHub의 모든 버전
+lati: +90° {0} · −90° {1} dB	측면: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	주 편파 수직: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	주 편파 수평: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	모델 B:
+nessuno ▾	없음 ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	두 번째 모델로, 열린 모델의 로브 위에 주황색으로 그립니다. 클릭하면 최근 파일에서 B를 고릅니다.
+Apri B...	B 열기...
+Apre un file come modello B, senza toccare il modello aperto (A).	열린 모델(A)을 건드리지 않고 파일을 모델 B로 엽니다.
+Quota B	B 높이
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	지면 위 모델 B의 가장 낮은 점(m). 파일에 높이 변수가 있으면 그것을 바꾸고, 없으면 안테나 전체를 옮깁니다. 그런 다음 A와 B를 다시 계산합니다.
+stesso terreno di A	A와 같은 대지
+alla frequenza di A	A의 주파수에서
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B를 A에 선택한 대지 위에서 계산합니다(로브 비교에 권장). 끔: B 파일의 대지.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B를 A의 주파수와 같은 스윕으로 계산합니다. 끔: B 파일의 주파수(그러면 B 스윕 없음).
+⇄ Scambia A e B	⇄ A와 B 바꾸기
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B가 열린 모델이 되어 표, 형상, 최적화로 편집합니다. A는 바에 B로 옮겨집니다.
+Togli B	B 제거
+B: da calcolare	B: 계산 전
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · 앙각 {1}° · SWR {2}
+Apri il modello B	모델 B 열기
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	모델 B: {0}. A와 함께 계산하고 다이어그램에 주황색으로 그립니다.
+Cosa faccio prima di scambiare A e B?	A와 B를 바꾸기 전에 어떻게 할까요?
+Scambiati: ora A e' {0} e B e' {1}.	바꿨습니다: 이제 A는 {0}, B는 {1}입니다.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, 앙각 {4}°
+ (quota {0} m)	 (높이 {0} m)
+B: errore nel calcolo	B: 계산 오류
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR은 정합 후 50 Ω 케이블에서 계산합니다: 이상적인 발룬(일반 손실은 따로 표기) 또는 75 Ω 1/4 파장 선로.
+balun 1:1	발룬 1:1
+balun 4:1	발룬 4:1
+linea λ/4 da 75 Ω	λ/4 선로 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · 50 Ω 케이블 정합
+Perdita dell'adattamento	정합 손실

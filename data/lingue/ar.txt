@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	تم تحديث YA-NEC: من {0} إلى
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	إليك ما تغيّر (ملاحظات من صفحة الإصدارات على GitHub، بالإيطالية):
 Mostra le novità dopo ogni aggiornamento	إظهار الجديد بعد كل تحديث
 Tutte le versioni su GitHub	كل الإصدارات على GitHub
+lati: +90° {0} · −90° {1} dB	الجانبان: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	الاستقطاب الرئيسي عمودي: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	الاستقطاب الرئيسي أفقي: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	النموذج B:
+nessuno ▾	لا شيء ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	النموذج الثاني، مرسوم بالبرتقالي فوق فصوص النموذج المفتوح. نقرة واحدة تختار B من الملفات الأخيرة.
+Apri B...	فتح B...
+Apre un file come modello B, senza toccare il modello aperto (A).	يفتح ملفًا كنموذج B دون تغيير النموذج المفتوح (A).
+Quota B	ارتفاع B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	أدنى نقطة في النموذج B فوق الأرض بالمتر. يغيّر متغير الارتفاع إن وُجد في الملف، وإلا يزيح الهوائي كله؛ ثم يُعاد حساب A وB.
+stesso terreno di A	نفس أرض A
+alla frequenza di A	على تردد A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	يُحسب B فوق الأرض المختارة لـ A (موصى به لمقارنة الفصوص). عند الإيقاف: أرض ملف B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	يُحسب B على تردد A وبنفس المسح. عند الإيقاف: تردد ملف B (وحينها بلا مسح لـ B).
+⇄ Scambia A e B	⇄ تبديل A وB
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	يصبح B النموذج المفتوح للتعديل بالجداول والهندسة والمحسّن؛ وينتقل A إلى الشريط بصفته B.
+Togli B	إزالة B
+B: da calcolare	B: لم يُحسب بعد
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · ارتفاع {1}° · SWR {2}
+Apri il modello B	فتح النموذج B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	النموذج B: {0}. يُحسب مع A ويُرسم بالبرتقالي في المخططات.
+Cosa faccio prima di scambiare A e B?	ماذا أفعل قبل تبديل A وB؟
+Scambiati: ora A e' {0} e B e' {1}.	تم التبديل: الآن A هو {0} وB هو {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi، F/B {2} dB، F/S {3} dB، زاوية الارتفاع {4}°
+ (quota {0} m)	 (الارتفاع {0} م)
+B: errore nel calcolo	B: خطأ في الحساب
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	يُحسب SWR على كابل 50 Ω بعد المواءمة: balun مثالي (الفقد النموذجي مكتوب على حدة) أو خط ربع موجة 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	خط λ/4 بمقاومة 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · المواءمة مع كابل 50 Ω
+Perdita dell'adattamento	فقد المواءمة

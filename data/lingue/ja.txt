@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC が更新されました：{0} �
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	変更点（GitHub のリリースページのメモ、イタリア語）：
 Mostra le novità dopo ogni aggiornamento	更新のたびに新機能を表示
 Tutte le versioni su GitHub	GitHub のすべてのバージョン
+lati: +90° {0} · −90° {1} dB	側方: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	主偏波 垂直: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	主偏波 水平: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	モデル B:
+nessuno ▾	なし ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	2つ目のモデル。開いているモデルのローブの上にオレンジで描きます。クリックで最近使ったファイルから B を選びます。
+Apri B...	B を開く...
+Apre un file come modello B, senza toccare il modello aperto (A).	開いているモデル (A) を変えずに、ファイルをモデル B として開きます。
+Quota B	B の高さ
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	地面からのモデル B の最も低い点 (m)。ファイルに高さの変数があればそれを変え、なければアンテナ全体を移動します。その後 A と B を再計算します。
+stesso terreno di A	A と同じ大地
+alla frequenza di A	A の周波数で
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B を A で選んだ大地の上で計算します (ローブの比較に推奨)。オフ: B のファイルの大地。
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B を A の周波数と同じスイープで計算します。オフ: B のファイルの周波数 (B のスイープなし)。
+⇄ Scambia A e B	⇄ A と B を入れ替え
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B が開いているモデルになり、表・ジオメトリ・オプティマイザで編集できます。A は B としてバーに移ります。
+Togli B	B を外す
+B: da calcolare	B: 未計算
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · 仰角 {1}° · SWR {2}
+Apri il modello B	モデル B を開く
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	モデル B: {0}。A と一緒に計算し、ダイアグラムにオレンジで描きます。
+Cosa faccio prima di scambiare A e B?	A と B を入れ替える前にどうしますか？
+Scambiati: ora A e' {0} e B e' {1}.	入れ替えました: 現在 A は {0}、B は {1} です。
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, 仰角 {4}°
+ (quota {0} m)	 (高さ {0} m)
+B: errore nel calcolo	B: 計算エラー
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR は整合後の 50 Ω ケーブルで計算します: 理想バラン (代表的な損失は別記) または 75 Ω の 1/4 波長線路。
+balun 1:1	バラン 1:1
+balun 4:1	バラン 4:1
+linea λ/4 da 75 Ω	λ/4 線路 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · 50 Ω ケーブルへの整合
+Perdita dell'adattamento	整合の損失

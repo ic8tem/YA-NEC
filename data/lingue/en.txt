@@ -8356,3 +8356,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC has been updated: from {0} to {1
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Here is what changes (notes from the GitHub releases page, in Italian):
 Mostra le novità dopo ogni aggiornamento	Show what's new after every update
 Tutte le versioni su GitHub	All versions on GitHub
+lati: +90° {0} · −90° {1} dB	sides: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Main polarization vertical: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Main polarization horizontal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	none ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	The second model, drawn in orange over the lobes of the open model. One click picks B from the recent files.
+Apri B...	Open B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Opens a file as model B, without touching the open model (A).
+Quota B	Height B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Lowest point of model B above ground, in metres. It changes the height variable if the file has one, otherwise it moves the whole antenna; then A and B are recalculated.
+stesso terreno di A	same ground as A
+alla frequenza di A	at A's frequency
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B is calculated over the ground chosen for A (recommended to compare the lobes). Off: the ground of B's file.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B is calculated at A's frequency and with the same sweep. Off: the frequency of B's file (then no sweep of B).
+⇄ Scambia A e B	⇄ Swap A and B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B becomes the open model, to edit with tables, Geometry and Optimizer; A moves to the bar as B.
+Togli B	Remove B
+B: da calcolare	B: to be calculated
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SWR {2}
+Apri il modello B	Open model B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. It is calculated with A and drawn in orange in the diagrams.
+Cosa faccio prima di scambiare A e B?	What should I do before swapping A and B?
+Scambiati: ora A e' {0} e B e' {1}.	Swapped: now A is {0} and B is {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevation {4}°
+ (quota {0} m)	 (height {0} m)
+B: errore nel calcolo	B: calculation error
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR is calculated on the 50 Ω cable after the matching: ideal balun (typical loss written apart) or a quarter-wave 75 Ω line.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 75 Ω line
+4 · Adattamento al cavo da 50 Ω	4 · Matching to the 50 Ω cable
+Perdita dell'adattamento	Matching loss

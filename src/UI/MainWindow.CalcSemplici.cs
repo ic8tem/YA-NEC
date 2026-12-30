@@ -862,12 +862,22 @@ namespace YaNec
                     using (Prestazioni.Misura("Calcolatore: verifica NEC (" + sc.Title + ")"))
                     {
                         NecModel m = NecModel.Parse(o.Nec);
-                        return SimpleCalc.Solve(o, m.FreqMHz, !double.IsNaN(o.Z0Rif) ? o.Z0Rif : (model != null ? model.Z0 : 50));   // 1.5.6: Filari, ROS riferito a 50 x rapporto
+                        RunResult rr0 = SimpleCalc.Solve(o, m.FreqMHz, !double.IsNaN(o.Z0Rif) ? o.Z0Rif : (model != null ? model.Z0 : 50));   // 1.5.6: Filari, ROS riferito a 50 x rapporto
+                        // 1.14.0: prove NEC in piu' del calcolatore (delta: ROS in banda, alimentazione e adattamento migliori, perimetro)
+                        List<string> extra = null;
+                        if (o.DopoNec != null) { try { extra = o.DopoNec(); } catch (Exception exx) { extra = new List<string> { "Prove in piu' non riuscite: " + exx.Message }; } }
+                        return Tuple.Create(rr0, extra);
                     }
                 }).ContinueWith(t => Dispatcher.UIThread.Post(() =>
                 {
                     if (t.IsFaulted) { setNec("errore", t.Exception.GetBaseException().Message); return; }
-                    RunResult r = t.Result;
+                    RunResult r = t.Result.Item1;
+                    if (t.Result.Item2 != null && last == o)
+                    {
+                        if (avv.Children.Count == 1 && avv.Children[0] is TextBlock tb0 && (tb0.Text == "nessun avviso" || tb0.Text == Lang.T("nessun avviso"))) avv.Children.Clear();
+                        int ins = 0;
+                        foreach (string w in t.Result.Item2) avv.Children.Insert(ins++, new TextBlock { Text = "✓ NEC: " + Lang.T(w), TextWrapping = TextWrapping.Wrap, Foreground = Pal.B(Pal.Green), FontSize = 13.5, FontWeight = FontWeight.SemiBold });
+                    }
                     string pol = "";
                     try
                     {

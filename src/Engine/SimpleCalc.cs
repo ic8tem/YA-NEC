@@ -89,6 +89,7 @@ namespace YaNec.Engine
         // impedenza di riferimento del ROS (trasformatore ideale: 50 x rapporto) e bande verificate dal calcolo in tempo reale
         public List<CalcRimando> Rimandi = new List<CalcRimando>();
         public double Z0Rif = double.NaN;
+        public Func<List<string>> DopoNec;                     // 1.14.0: prove NEC in piu' dopo la verifica (in sottofondo), righe con la spunta
         public double[] Bande;
         // 1.5.9 (bozzetto Verticale 43 piedi approvato da IC8TEM il 22/11/2026 21:22): tabella sotto i riquadri, prima riga = intestazioni;
         // le celle che iniziano con "✓" sono verdi, con "⚠" arancio
@@ -401,6 +402,152 @@ namespace YaNec.Engine
             pa.Figure = new[] { fig(0.5, 0.9), fig(0.5, 0.1), fig(0.1, 0.9), fig(0.72, 0.52) };
             pa.Sotto = new[] { "orizzontale", "orizzontale", "mista", "verticale" };
             Params.Add(pa);
+            // 1.14.0 (bozzetto approvato da IC8TEM il 30/12/2026 23:18, risposte sulle delta): adattamento al cavo da 50 ohm
+            Params.Add(CalcParam.Scelta("adatt", "Adattamento", 1, "Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.",
+                "balun 1:1", "balun 2:1", "balun 4:1", "linea λ/4 da 75 Ω").ConSezione("4 · Adattamento al cavo da 50 Ω"));
+        }
+
+        public static readonly double[] RappAdatt = { 1, 2, 4 };
+        public static readonly string[] NomiAli = { "al centro del lato orizzontale", "al vertice", "all'angolo", "sul lato a λ/4" };
+        public static readonly string[] NomiAdatt = { "balun 1:1", "balun 2:1", "balun 4:1", "linea λ/4 da 75 Ω" };
+        static readonly double[] PerditaAdatt = { 0.1, 0.2, 0.3, 0.05 };
+        // bande radioamatoriali (inizio, fine) per il ROS in banda e per le altre bande
+        static readonly double[][] BandeRa = { new[] { 1.81, 2.0 }, new[] { 3.5, 3.8 }, new[] { 5.3515, 5.3665 }, new[] { 7.0, 7.2 }, new[] { 10.1, 10.15 }, new[] { 14.0, 14.35 },
+            new[] { 18.068, 18.168 }, new[] { 21.0, 21.45 }, new[] { 24.89, 24.99 }, new[] { 28.0, 29.7 }, new[] { 50.0, 52.0 }, new[] { 70.0, 70.5 }, new[] { 144.0, 146.0 }, new[] { 430.0, 440.0 } };
+
+        /// <summary>Impedenza di riferimento per il ROS sul cavo da 50 ohm: balun 50 x rapporto; linea lambda/4 da 75 ohm: 75^2/50 = 112,5 ohm
+        /// (esatto alla frequenza di progetto, dove la linea e' lunga un quarto d'onda).</summary>
+        static Complex ZDelta(string nec, double f)
+        {
+            NecModel m = NecModel.Parse(nec);
+            return Analysis.Run(m, m.BuildGeometry(), f, 15.0).Zin;
+        }
+
+        /// <summary>1.14.0: prove NEC in piu' dopo «Crea il modello NEC e verificalo» (in sottofondo): ROS in banda, alimentazione e adattamento
+        /// migliori, perimetro che porta in risonanza se nessun adattamento basta (risposte di IC8TEM: «Tutte e due», «Allungare o accorciare»).</summary>
+        public static List<string> AltreProve(string tit, double f, double a, double h, double b, double sl, double ht, bool giu, int ali, int adatt)
+        {
+            List<string> r = new List<string>();
+            string[] polNome = { "orizzontale", "orizzontale", "mista", "verticale" };
+            Complex[] z = new Complex[4];
+            for (int k = 0; k < 4; k++)
+                try { z[k] = ZDelta(Mazzo(tit, f, a, h, b, sl, ht, giu, k, 50), f); } catch { z[k] = Complex.NaN; }
+            Func<Complex, int, double> ros = (zz, ad) => double.IsNaN(zz.Real) ? double.PositiveInfinity : Analysis.Swr(zz, Z0Adatt(ad));
+            double mio = ros(z[ali], adatt);
+            // ROS in banda con l'alimentazione e l'adattamento scelti
+            foreach (double[] bd in BandeRa)
+                if (f >= bd[0] && f <= bd[1])
+                {
+                    try
+                    {
+                        string nec = Mazzo(tit, f, a, h, b, sl, ht, giu, ali, 50);
+                        double r1 = ros(ZDelta(nec, bd[0]), adatt), r2 = ros(ZDelta(nec, bd[1]), adatt);
+                        r.Add("ROS in banda (" + NomiAdatt[adatt] + "): " + Calcolatori.N(r1, 2) + " a " + Calcolatori.N(bd[0], 3) + " MHz, " + Calcolatori.N(mio, 2) + " a " + Calcolatori.N(f, 3) +
+                              " MHz, " + Calcolatori.N(r2, 2) + " a " + Calcolatori.N(bd[1], 3) + " MHz.");
+                    }
+                    catch { }
+                    break;
+                }
+            // migliore combinazione alimentazione + adattamento
+            int bAli = ali, bAd = adatt; double bRos = mio;
+            for (int k = 0; k < 4; k++) for (int ad = 0; ad < 4; ad++) { double v = ros(z[k], ad); if (v < bRos - 1e-9) { bRos = v; bAli = k; bAd = ad; } }
+            int mAd = adatt; double mRos = mio;
+            for (int ad = 0; ad < 4; ad++) { double v = ros(z[ali], ad); if (v < mRos - 1e-9) { mRos = v; mAd = ad; } }
+            if (mAd != adatt && mRos < mio - 0.1)
+                r.Add("Con questa alimentazione va meglio " + NomiAdatt[mAd] + ": ROS " + Calcolatori.N(mRos, 2) + " invece di " + Calcolatori.N(mio, 2) + " (Z " + Calcolatori.N(z[ali].Real, 0) + (z[ali].Imaginary >= 0 ? " +j" : " −j") + Calcolatori.N(Math.Abs(z[ali].Imaginary), 0) + " Ω).");
+            if (bAli != ali && bRos < Math.Min(mio, mRos) - 0.1)
+                r.Add("Alternativa migliore: alimentazione " + NomiAli[bAli] + " con " + NomiAdatt[bAd] + ": ROS " + Calcolatori.N(bRos, 2) + ", polarizzazione " + polNome[bAli] + ". Si sceglie con le tessere qui sopra.");
+            if (r.Count == 0 || (bAli == ali && mAd == adatt)) r.Add("Alimentazione e adattamento scelti sono i migliori tra quelli provati (ROS " + Calcolatori.N(mio, 2) + ").");
+            // nessun adattamento sotto 2: perimetro che porta in risonanza (X = 0) alla frequenza di progetto
+            if (mRos > 2.0)
+            {
+                try
+                {
+                    double s1 = 1.0, s2 = 1.02;
+                    double x1 = ZDelta(Mazzo(tit, f, a, h, b, sl, ht, giu, ali, 50, s1), f).Imaginary, x2 = ZDelta(Mazzo(tit, f, a, h, b, sl, ht, giu, ali, 50, s2), f).Imaginary;
+                    if (Math.Abs(x2 - x1) > 1e-6)
+                    {
+                        double sc = s1 - x1 * (s2 - s1) / (x2 - x1);
+                        if (sc > 0.85 && sc < 1.15)
+                        {
+                            double P = b + 2 * sl;
+                            r.Add("Nessun adattamento porta il ROS sotto 2: con un perimetro di " + Calcolatori.N(P * sc, 2) + " m (" + (sc >= 1 ? "+" : "−") + Calcolatori.N(Math.Abs(P * (sc - 1)) * 100, 0) +
+                                  " cm) la delta risuona a " + Calcolatori.N(f, 3) + " MHz. Il pulsante «Porta in risonanza (NEC)» lo applica.");
+                        }
+                    }
+                }
+                catch { }
+            }
+            return r;
+        }
+
+        public static double Z0Adatt(int adatt) { return adatt == 3 ? 75.0 * 75.0 / 50.0 : 50.0 * RappAdatt[Math.Max(0, Math.Min(2, adatt))]; }
+
+        /// <summary>Modello NEC della delta (1.14.0, risposte di IC8TEM: spigoli infittiti; all'angolo la sorgente su un filo corto nello spigolo).</summary>
+        public static string Mazzo(string titolo, double f, double a, double h, double b, double sl, double ht, bool giu, int ali, double z0rif, double scala = 1)
+        {
+            double lam = C0 / f;
+            b *= scala; sl *= scala; ht *= scala;
+            double zb = giu ? h + ht : h, za = giu ? h : h + ht;
+            if (h <= 0) { zb = giu ? ht : 0; za = giu ? 0 : ht; }
+            double seg = lam / 60, fine = seg / 3;
+            NecDeck d = new NecDeck(titolo + " " + Calcolatori.N(f, 3) + " MHz");
+            // vertici nel piano YZ: angolo destro del lato orizzontale, vertice, angolo sinistro
+            double[] C1 = { b / 2, zb }, A = { 0, za }, C2 = { -b / 2, zb };
+            double D = Math.Min(0.10, 3 * fine);   // filo corto di alimentazione nello spigolo (10 cm come nel modello di IU4XCX)
+            int tagFeed = -1, segFeed = 1;
+            // lato con le estremita' a segmenti fitti: tre fili, il centrale a segmenti normali (dispari)
+            Func<double[], double[], bool, int[]> lato = (p, q, centroDispari) =>
+            {
+                double L = Math.Sqrt((q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1]));
+                double e = Math.Min(0.12 * L, lam / 30);
+                double ux = (q[0] - p[0]) / L, uz = (q[1] - p[1]) / L;
+                double[] p1 = { p[0] + ux * e, p[1] + uz * e }, q1 = { q[0] - ux * e, q[1] - uz * e };
+                int nE = Math.Max(3, (int)Math.Ceiling(e / fine));
+                int nM = Math.Max(5, (int)Math.Ceiling((L - 2 * e) / seg)) | 1;
+                int ta = d.W(nE, 0, p[0], p[1], 0, p1[0], p1[1], a);
+                int tm = d.W(nM, 0, p1[0], p1[1], 0, q1[0], q1[1], a);
+                int tb = d.W(nE, 0, q1[0], q1[1], 0, q[0], q[1], a);
+                return new[] { ta, tm, tb, nE, nM };
+            };
+            double[] Pc1 = C1;
+            if (ali == 2)
+            {
+                // all'angolo destro: lo spigolo si taglia con un filo di lunghezza D (uguale ai due tratti tolti per l'equilatera)
+                double lb = D / (2 * Math.Sin(Math.Max(0.2, Math.Acos(Math.Max(-1, Math.Min(1, (b / 2) / sl)))) / 2));
+                double[] uB = { -1, 0 };
+                double dx = A[0] - C1[0], dz = A[1] - C1[1], Ls = Math.Sqrt(dx * dx + dz * dz);
+                double[] pb = { C1[0] + uB[0] * lb, C1[1] }, ps = { C1[0] + dx / Ls * lb, C1[1] + dz / Ls * lb };
+                int[] t1 = lato(C2, pb, true);
+                tagFeed = d.W(1, 0, pb[0], pb[1], 0, ps[0], ps[1], a);
+                segFeed = 1;
+                lato(ps, A, false);
+                lato(A, C2, false);
+            }
+            else
+            {
+                int[] tBase = lato(C2, C1, true);
+                int[] tDx = lato(C1, A, false);
+                int[] tSx = lato(A, C2, false);
+                if (ali == 0) { tagFeed = tBase[1]; segFeed = (tBase[4] + 1) / 2; }
+                else if (ali == 1) { tagFeed = tDx[2]; segFeed = tDx[3]; }   // al vertice: ultimo segmento del lato destro
+                else
+                {
+                    // sul lato a lambda/4 dal centro del lato orizzontale (percorso: centro base -> angolo destro -> lato destro)
+                    double sp = lam / 4 * scala - b / 2;
+                    if (sp < 0) { tagFeed = tBase[1]; segFeed = Math.Max(1, (int)Math.Round((b / 2 + lam / 4 * scala) / b * tBase[4])); }
+                    else
+                    {
+                        double e = Math.Min(0.12 * sl, lam / 30);
+                        if (sp < e) { tagFeed = tDx[0]; segFeed = Math.Max(1, Math.Min(tDx[3], (int)Math.Floor(sp / e * tDx[3]) + 1)); }
+                        else if (sp < sl - e) { tagFeed = tDx[1]; segFeed = Math.Max(1, Math.Min(tDx[4], (int)Math.Floor((sp - e) / (sl - 2 * e) * tDx[4]) + 1)); }
+                        else { tagFeed = tDx[2]; segFeed = Math.Max(1, Math.Min(tDx[3], (int)Math.Floor((sp - sl + e) / e * tDx[3]) + 1)); }
+                    }
+                }
+            }
+            d.Ground(h > 0 ? 2 : 0);
+            d.Ex(tagFeed, segFeed);
+            return "CM YA-NEC Z0=" + z0rif.ToString("0.#", CultureInfo.InvariantCulture) + "\n" + d.End(f);
         }
         public override CalcOutput Compute()
         {
@@ -437,25 +584,19 @@ namespace YaNec.Engine
                 "Polarizzazione (ARRL, Cebik): balun al centro del lato orizzontale o al vertice -> orizzontale; balun sul lato inclinato a lambda/4 dal centro del lato orizzontale -> verticale; all'angolo -> mista.";
             double zb = giu ? h + ht : h, za = giu ? h : h + ht;     // quota del lato orizzontale e del vertice
             if (h <= 0) { zb = giu ? ht : 0; za = giu ? 0 : ht; }
-            NecDeck d = new NecDeck(Title + " " + Calcolatori.N(f, 3) + " MHz");
-            double seg = lam / 60;
-            int nb = Math.Max(11, (int)Math.Ceiling(b / seg)) | 1, nl = Math.Max(9, (int)Math.Ceiling(sl / seg));
-            int t1 = d.W(nb, 0, -b / 2, zb, 0, b / 2, zb, a);
-            int t2 = d.W(nl, 0, b / 2, zb, 0, 0, za, a);
-            int t3 = d.W(nl, 0, 0, za, 0, -b / 2, zb, a);
-            d.Ground(h > 0 ? 2 : 0);
-            // segmento della sorgente lungo il percorso
-            double sp = ((sFeed % Pm) + Pm) % Pm;
-            int tag, sg;
-            if (sp < b / 2) { tag = t1; sg = (int)Math.Floor((b / 2 + sp) / b * nb) + 1; }
-            else if (sp < b / 2 + sl) { tag = t2; sg = (int)Math.Floor((sp - b / 2) / sl * nl) + 1; }
-            else if (sp < b / 2 + 2 * sl) { tag = t3; sg = (int)Math.Floor((sp - b / 2 - sl) / sl * nl) + 1; }
-            else { tag = t1; sg = (int)Math.Floor((sp - b / 2 - 2 * sl) / b * nb) + 1; }
-            if (tag == t2 && ali == 1) sg = nl;          // al vertice: ultimo segmento del lato destro
-            if (tag != t1 && ali == 2) { tag = t2; sg = 1; }
-            sg = Math.Max(1, Math.Min(tag == t1 ? nb : nl, sg));
-            d.Ex(tag, sg);
-            o.Nec = d.End(f);
+            // 1.14.0: adattamento al cavo da 50 ohm, spigoli infittiti e filo corto di alimentazione all'angolo
+            int adatt = Math.Max(0, Math.Min(3, I("adatt")));
+            double z0rif = Z0Adatt(adatt);
+            o.Z0Rif = z0rif;
+            o.Card("Adattamento", NomiAdatt[adatt], adatt == 3 ? "lunga " + Calcolatori.N(lam / 4 * 0.66, 2) + " m (VF 0,66); ROS riferito a 112,5 Ω" : "ROS riferito a " + Calcolatori.N(z0rif, 0) + " Ω = 50 Ω × " + Calcolatori.N(RappAdatt[adatt], 0), true);
+            o.Card("Perdita dell'adattamento", "≈ " + Calcolatori.N(PerditaAdatt[adatt], 2) + " dB", "valore tipico, scritto a parte (ideale nel calcolo)");
+            o.Oks.Add("Choke 1:1 (balun di corrente) consigliato al punto di alimentazione, anche con il balun di rapporto: evita le correnti sulla calza del cavo.");
+            List<double> fb = new List<double> { f };
+            foreach (double[] bd in BandeRa) { double fc = (bd[0] + bd[1]) / 2; if (fc > f * 1.05 && fc < Math.Max(30, f * 1.2)) fb.Add(fc); }
+            o.Bande = fb.ToArray();
+            o.Nec = Mazzo(Title, f, a, h, b, sl, ht, giu, ali, z0rif);
+            double fA = f, aA = a, hA = h, bA = b, slA = sl, htA = ht; bool giuA = giu; int aliA = ali, adattA = adatt; string tit = Title;
+            o.DopoNec = () => AltreProve(tit, fA, aA, hA, bA, slA, htA, giuA, aliA, adattA);
             o.Plane = "yz";
             // freccia della polarizzazione
             double cxm = b * 0.75, cym = (zb + za) / 2;

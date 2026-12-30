@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC güncellendi: {0} sürümünden 
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Değişenler (GitHub sürüm sayfasındaki notlar, İtalyanca):
 Mostra le novità dopo ogni aggiornamento	Her güncellemeden sonra yenilikleri göster
 Tutte le versioni su GitHub	GitHub'daki tüm sürümler
+lati: +90° {0} · −90° {1} dB	yanlar: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Ana polarizasyon dikey: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Ana polarizasyon yatay: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	yok ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	İkinci model, açık modelin lobları üzerine turuncu çizilir. Tek tık B'yi son kullanılan dosyalardan seçer.
+Apri B...	B'yi aç...
+Apre un file come modello B, senza toccare il modello aperto (A).	Açık modele (A) dokunmadan bir dosyayı model B olarak açar.
+Quota B	B yüksekliği
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Model B'nin yerden en alçak noktası, metre olarak. Dosyada yükseklik değişkeni varsa onu değiştirir, yoksa tüm anteni kaydırır; sonra A ve B yeniden hesaplanır.
+stesso terreno di A	A ile aynı zemin
+alla frequenza di A	A'nın frekansında
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B, A için seçilen zemin üzerinde hesaplanır (lobları karşılaştırmak için önerilir). Kapalı: B dosyasının zemini.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B, A'nın frekansında ve aynı taramayla hesaplanır. Kapalı: B dosyasının frekansı (o zaman B için tarama yok).
+⇄ Scambia A e B	⇄ A ile B'yi değiştir
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B açık model olur; tablolar, Geometri ve Optimizasyon ile düzenlenir; A, B olarak çubuğa geçer.
+Togli B	B'yi kaldır
+B: da calcolare	B: hesaplanacak
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · yük. {1}° · DDO {2}
+Apri il modello B	Model B'yi aç
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. A ile birlikte hesaplanır ve diyagramlarda turuncu çizilir.
+Cosa faccio prima di scambiare A e B?	A ile B'yi değiştirmeden önce ne yapayım?
+Scambiati: ora A e' {0} e B e' {1}.	Değiştirildi: şimdi A {0}, B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, yükselme {4}°
+ (quota {0} m)	 (yükseklik {0} m)
+B: errore nel calcolo	B: hesaplama hatası
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	DDO, uyumlamadan sonra 50 Ω kabloda hesaplanır: ideal balun (tipik kayıp ayrıca yazılır) veya çeyrek dalga 75 Ω hat.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 75 Ω hat
+4 · Adattamento al cavo da 50 Ω	4 · 50 Ω kabloya uyumlama
+Perdita dell'adattamento	Uyumlama kaybı

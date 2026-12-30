@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC atnaujinta: iš {0} į {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Štai kas keičiasi (pastabos iš GitHub versijų puslapio, itališkai):
 Mostra le novità dopo ogni aggiornamento	Rodyti naujienas po kiekvieno atnaujinimo
 Tutte le versioni su GitHub	Visos versijos GitHub
+lati: +90° {0} · −90° {1} dB	šonai: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Pagrindinė poliarizacija vertikali: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Pagrindinė poliarizacija horizontali: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Modelis B:
+nessuno ▾	nėra ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Antrasis modelis, nupieštas oranžine spalva virš atidaryto modelio lapelių. Vienas spustelėjimas parenka B iš naujausių failų.
+Apri B...	Atidaryti B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Atidaro failą kaip modelį B, nekeičiant atidaryto modelio (A).
+Quota B	Aukštis B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Žemiausias modelio B taškas virš žemės, metrais. Keičia aukščio kintamąjį, jei faile jis yra, kitaip perkelia visą anteną; tada A ir B perskaičiuojami.
+stesso terreno di A	ta pati žemė kaip A
+alla frequenza di A	A dažniu
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B skaičiuojamas virš A pasirinktos žemės (rekomenduojama lapeliams palyginti). Išjungta: žemė iš B failo.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B skaičiuojamas A dažniu ir su tuo pačiu skenavimu. Išjungta: dažnis iš B failo (tada be B skenavimo).
+⇄ Scambia A e B	⇄ Sukeisti A ir B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B tampa atidarytu modeliu, keičiamu lentelėmis, Geometrija ir Optimizatoriumi; A pereina į juostą kaip B.
+Togli B	Pašalinti B
+B: da calcolare	B: dar neapskaičiuotas
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SBK {2}
+Apri il modello B	Atidaryti modelį B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Modelis B: {0}. Skaičiuojamas kartu su A ir piešiamas oranžine spalva diagramose.
+Cosa faccio prima di scambiare A e B?	Ką daryti prieš sukeičiant A ir B?
+Scambiati: ora A e' {0} e B e' {1}.	Sukeista: dabar A yra {0}, o B yra {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevacija {4}°
+ (quota {0} m)	 (aukštis {0} m)
+B: errore nel calcolo	B: skaičiavimo klaida
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SBK skaičiuojamas 50 Ω kabelyje po suderinimo: idealus balunas (tipiniai nuostoliai nurodyti atskirai) arba ketvirčio bangos 75 Ω linija.
+balun 1:1	balunas 1:1
+balun 4:1	balunas 4:1
+linea λ/4 da 75 Ω	λ/4 linija 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Suderinimas su 50 Ω kabeliu
+Perdita dell'adattamento	Suderinimo nuostoliai

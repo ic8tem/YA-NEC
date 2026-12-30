@@ -171,7 +171,10 @@ namespace YaNec
         }
 
         /// <summary>Se tutte le quote Z dei fili cominciano con la stessa variabile numerica, la cambia di dz; altrimenti null.</summary>
-        NecModel QuotaConVariabile(double dz, out string nome)
+        NecModel QuotaConVariabile(double dz, out string nome) { return QuotaConVariabile(model, dz, out nome); }
+
+        /// <summary>1.14.0: la stessa cosa su un modello qualsiasi (serve anche alla quota del modello B).</summary>
+        static NecModel QuotaConVariabile(NecModel model, double dz, out string nome)
         {
             nome = null;
             string v = null;

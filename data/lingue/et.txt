@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC on uuendatud: {0} → {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Mis muutub (märkused GitHubi versioonide lehelt, itaalia keeles):
 Mostra le novità dopo ogni aggiornamento	Näita uuendusi pärast iga värskendust
 Tutte le versioni su GitHub	Kõik versioonid GitHubis
+lati: +90° {0} · −90° {1} dB	küljed: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Peapolarisatsioon vertikaalne: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Peapolarisatsioon horisontaalne: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Mudel B:
+nessuno ▾	puudub ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Teine mudel, joonistatud oranžilt avatud mudeli kiirte peale. Üks klõps valib B viimaste failide hulgast.
+Apri B...	Ava B...
+Apre un file come modello B, senza toccare il modello aperto (A).	Avab faili mudelina B, avatud mudelit (A) puutumata.
+Quota B	Kõrgus B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Mudeli B madalaim punkt maapinnast, meetrites. Muudab kõrguse muutujat, kui failis see on, muidu nihutab kogu antenni; seejärel arvutatakse A ja B uuesti.
+stesso terreno di A	sama pinnas kui A
+alla frequenza di A	A sagedusel
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B arvutatakse A jaoks valitud pinnase kohal (soovitatav kiirte võrdlemiseks). Väljas: B faili pinnas.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B arvutatakse A sagedusel ja sama pühkimisega. Väljas: B faili sagedus (siis B pühkimist pole).
+⇄ Scambia A e B	⇄ Vaheta A ja B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B muutub avatud mudeliks, mida saab muuta tabelite, Geomeetria ja Optimeerijaga; A läheb ribale B-na.
+Togli B	Eemalda B
+B: da calcolare	B: arvutamata
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SWR {2}
+Apri il modello B	Ava mudel B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Mudel B: {0}. See arvutatakse koos A-ga ja joonistatakse diagrammidel oranžilt.
+Cosa faccio prima di scambiare A e B?	Mida teha enne A ja B vahetamist?
+Scambiati: ora A e' {0} e B e' {1}.	Vahetatud: nüüd on A {0} ja B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevatsioon {4}°
+ (quota {0} m)	 (kõrgus {0} m)
+B: errore nel calcolo	B: arvutusviga
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	SWR arvutatakse 50 Ω kaablil pärast sobitamist: ideaalne balun (tüüpiline kadu eraldi kirjas) või veerandlaine 75 Ω liin.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4 liin 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Sobitamine 50 Ω kaabliga
+Perdita dell'adattamento	Sobituse kadu

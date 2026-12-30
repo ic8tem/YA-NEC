@@ -515,6 +515,7 @@ namespace YaNec
                     f, g.N, r.Zin.Real, r.Zin.Imaginary, r.Swr, r.Z0, r.GmaxDbi, r.PhiMax, r.ElevationOfMax, Nz(r.FrontBack), r.Efficiency, Nz(r.AgtDb)));
                 Status(string.Format(CultureInfo.CurrentCulture, "Calcolato a {0:0.000} MHz in {1:0.0} s ({2} segmenti).", f, (DateTime.Now - t0).TotalSeconds, g.N));
                 using (Prestazioni.Misura("Aggiornamento delle linguette dopo il calcolo")) RefreshAll();
+                if (modelloB != null) CalcolaB(false);   // 1.14.0: con A si ricalcola anche B
                 Registro.Scrivi("RISORSE", Prestazioni.Risorse());
                 nCalcoli++;
                 if (grande) AffinaDiagrammaSeServe(r, tok);
@@ -638,6 +639,7 @@ namespace YaNec
                 Status(Lang.F("Sweep completato in {0} s: {1} punti{2}.", ((DateTime.Now - t0).TotalSeconds).ToString("0.0", CultureInfo.CurrentCulture), res.Count,
                     bad > 0 ? Lang.F(", {0} con errori", bad) : ""), bad > 0);
                 ShowSweep();
+                if (modelloB != null && bStessaFreq) CalcolaB(true);   // 1.14.0: sweep di B sulle stesse frequenze
                 nSweep++;
             }
             catch (OperationCanceledException) { }
@@ -678,7 +680,7 @@ namespace YaNec
         {
             if (run == null)
             {
-                foreach (string k in new[] { "z", "swr", "g", "dir", "fb", "fr", "bw", "eff", "agt" }) SetCard(k, "-", "");
+                foreach (string k in new[] { "z", "swr", "g", "dir", "fb", "fr", "fs", "bw", "eff", "agt" }) SetCard(k, "-", "");
                 SetCard("seg", geo != null ? geo.N.ToString() : "-", geo != null ? "fili: " + model.Geometry.Count : "");
                 return;
             }
@@ -697,6 +699,8 @@ namespace YaNec
             SetCard("dir", "az " + Fmt(run.PhiMax, 1) + "°", "elevazione " + Fmt(run.ElevationOfMax, 1) + "°");
             SetCard("fb", Fmt(Nz(run.FrontBack), 2) + " dB", "avanti / dietro (180°)");
             SetCard("fr", Fmt(Nz(run.FrontRear), 2) + " dB", "avanti / peggiore posteriore");
+            // 1.14.0: F/S, il piu' basso dei due lati; sotto i due valori
+            SetCard("fs", double.IsNaN(run.FrontSide) ? "-" : Fmt(Nz(run.FrontSide), 2) + " dB", double.IsNaN(run.FrontSide) ? "" : Lang.F("lati: +90° {0} · −90° {1} dB", Fmt(Nz(run.FrontSideP), 1), Fmt(Nz(run.FrontSideM), 1)));
             SetCard("bw", Fmt(run.HpbwAz, 1) + "° / " + Fmt(run.HpbwEl, 1) + "°", "orizzontale / verticale");
             SetCard("eff", Fmt(run.Efficiency, 2) + " %", run.StructureLoss > 0 ? "perdite nei fili e nei carichi" : "senza perdite");
             double agt = Nz(run.AgtDb);
@@ -907,17 +911,25 @@ namespace YaNec
                 }
                 if (terrSovrapponi && terrEsito != null) polEl.Traces.Add(TerrTraccia());   // 1.2.0: lobo sul terreno reale
                 polAz.MarkAngle = run.PhiMax;
+                polAz.LatiFs = double.IsNaN(run.FrontSide) ? null : new[] { Analysis.Norm360(run.PhiMax + 90), Analysis.Norm360(run.PhiMax - 90) };   // 1.14.0
                 polEl.MarkAngle = run.ElevationOfMax;
                 polAz.Notes = new[]
                 {
-                    Lang.F("Massimo {0} dBi a {1}°;  F/B {2} dB;  F/R {3} dB", Fmt(run.GmaxDbi, 2), Fmt(run.PhiMax, 1), Fmt(run.FrontBack, 2), Fmt(run.FrontRear, 2)),
+                    // 1.14.0 (IU4XCX via IC8TEM 30/12/2026 «non indica il fronte lato»; bozzetto e domande approvati): F/S verso i due lati in coda,
+                    // sigla uguale in tutte le lingue come F/B e F/R; sotto, gli stessi rapporti sulla polarizzazione principale
+                    // (miglioria di Claude) niente piu' "-0.00 dB" quando il rapporto e' zero (antenne bidirezionali)
+                    Lang.F("Massimo {0} dBi a {1}°;  F/B {2} dB;  F/R {3} dB", Fmt(run.GmaxDbi, 2), Fmt(run.PhiMax, 1), Fmt(Nz(run.FrontBack), 2), Fmt(Nz(run.FrontRear), 2)) +
+                        (double.IsNaN(run.FrontSide) ? "" : ";  F/S +90° " + Fmt(Nz(run.FrontSideP), 2) + " / −90° " + Fmt(Nz(run.FrontSideM), 2) + " dB"),
+                    double.IsNaN(run.FrontBackPol) ? "" : Lang.F(run.PolPrincipaleV ? "Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB" : "Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB",
+                        Fmt(Nz(run.FrontBackPol), 2), Fmt(Nz(run.FrontRearPol), 2), Fmt(Nz(run.FrontSidePPol), 2), Fmt(Nz(run.FrontSideMPol), 2)),
                     Lang.F("Apertura a -3 dB: {0}°;  {1} MHz", Fmt(run.HpbwAz, 1), Fmt(run.FreqMHz, 3))
-                }.Concat(noteFissati).ToArray();
+                }.Where(x => !string.IsNullOrEmpty(x)).Concat(noteFissati).ToArray();
                 polEl.Notes = new[]
                 {
                     Lang.F("Massimo a {0}° di elevazione;  apertura a -3 dB: {1}°", Fmt(run.ElevationOfMax, 1), Fmt(run.HpbwEl, 1)),
                     polEl.GroundHalf ? "Con il terreno solo la semisfera superiore" : "Spazio libero: 0° avanti, 180° dietro, sotto l'orizzonte in basso"
                 };
+                ModelloBNeiDiagrammi();   // 1.14.0: due modelli insieme (bozzetto B approvato)
             }
             polAz.InvalidateVisual();
             polEl.InvalidateVisual();
@@ -939,6 +951,7 @@ namespace YaNec
                 double z0 = model != null ? model.Z0 : 50;
                 chSwr.Title = Lang.F("ROS su Z0 = {0} ohm", Fmt(z0, 1));
                 FissatiNelloSweep(x);   // 1.6.0: risultati fissati, sotto quello attuale
+                ModelloBNelloSweep(x);   // 1.14.0: curve del modello B
                 // 1.7.0 (bozzetto «mining riviste» B, approvato da IC8TEM il 25/11/2026 20:41): curva piena dove R < Z0, tratteggiata dove R > Z0
                 // (I5WHC, RR 9/2026: a pari ROS con R bassa il finale porta piu' corrente). Ai cambi di lato il punto sta in tutte e due le curve.
                 double[] ros = ok.Select(p => Math.Min(p.Swr, 10)).ToArray();

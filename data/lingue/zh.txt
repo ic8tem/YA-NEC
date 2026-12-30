@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC 已更新：从 {0} 到 {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	更新内容（GitHub 版本页面的说明，意大利语）：
 Mostra le novità dopo ogni aggiornamento	每次更新后显示新功能
 Tutte le versioni su GitHub	GitHub 上的所有版本
+lati: +90° {0} · −90° {1} dB	两侧: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	主极化 垂直: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	主极化 水平: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	模型 B:
+nessuno ▾	无 ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	第二个模型，用橙色画在已打开模型的波瓣上。单击可从最近的文件中选择 B。
+Apri B...	打开 B...
+Apre un file come modello B, senza toccare il modello aperto (A).	把文件作为模型 B 打开，不改动已打开的模型 (A)。
+Quota B	B 的高度
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	模型 B 离地最低点，单位米。若文件有高度变量则修改它，否则移动整个天线；然后重新计算 A 和 B。
+stesso terreno di A	与 A 相同的地面
+alla frequenza di A	在 A 的频率
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B 在为 A 选择的地面上计算（建议用于比较波瓣）。关闭：B 文件中的地面。
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B 在 A 的频率并用相同的扫频计算。关闭：B 文件中的频率（此时 B 不扫频）。
+⇄ Scambia A e B	⇄ 交换 A 和 B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B 成为已打开的模型，可用表格、几何和优化器编辑；A 作为 B 移到工具条。
+Togli B	移除 B
+B: da calcolare	B: 待计算
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · 仰角 {1}° · 驻波比 {2}
+Apri il modello B	打开模型 B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	模型 B: {0}。与 A 一起计算，并在方向图中用橙色画出。
+Cosa faccio prima di scambiare A e B?	交换 A 和 B 之前该怎么办？
+Scambiati: ora A e' {0} e B e' {1}.	已交换：现在 A 是 {0}，B 是 {1}。
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, 仰角 {4}°
+ (quota {0} m)	 (高度 {0} m)
+B: errore nel calcolo	B: 计算出错
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	驻波比在匹配后的 50 Ω 电缆上计算：理想巴伦（典型损耗另行注明）或 75 Ω 四分之一波长线。
+balun 1:1	巴伦 1:1
+balun 4:1	巴伦 4:1
+linea λ/4 da 75 Ω	λ/4 线 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · 匹配到 50 Ω 电缆
+Perdita dell'adattamento	匹配损耗

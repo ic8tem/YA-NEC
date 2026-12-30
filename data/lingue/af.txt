@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC is opgedateer: van {0} na {1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Dit is wat verander (notas van die weergawebladsy op GitHub, in Italiaans):
 Mostra le novità dopo ogni aggiornamento	Wys die nuwighede na elke opdatering
 Tutte le versioni su GitHub	Alle weergawes op GitHub
+lati: +90° {0} · −90° {1} dB	kante: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Hoofpolarisasie vertikaal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	Hoofpolarisasie horisontaal: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	Model B:
+nessuno ▾	geen ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	Die tweede model, in oranje oor die lobbe van die oop model geteken. Een klik kies B uit die onlangse lêers.
+Apri B...	Maak B oop...
+Apre un file come modello B, senza toccare il modello aperto (A).	Maak 'n lêer as model B oop, sonder om die oop model (A) te verander.
+Quota B	Hoogte B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	Laagste punt van model B bo die grond, in meter. Verander die hoogteveranderlike as die lêer een het, anders skuif die hele antenna; dan word A en B herbereken.
+stesso terreno di A	dieselfde grond as A
+alla frequenza di A	op A se frekwensie
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B word oor die grond bereken wat vir A gekies is (aanbeveel om die lobbe te vergelyk). Af: die grond van B se lêer.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B word op A se frekwensie en met dieselfde sweep bereken. Af: die frekwensie van B se lêer (dan geen sweep van B).
+⇄ Scambia A e B	⇄ Ruil A en B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B word die oop model, om met tabelle, Geometrie en Optimeerder te wysig; A gaan na die balk as B.
+Togli B	Verwyder B
+B: da calcolare	B: nog te bereken
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · el. {1}° · SGV {2}
+Apri il modello B	Maak model B oop
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	Model B: {0}. Dit word saam met A bereken en in oranje in die diagramme geteken.
+Cosa faccio prima di scambiare A e B?	Wat moet ek doen voordat A en B geruil word?
+Scambiati: ora A e' {0} e B e' {1}.	Geruil: nou is A {0} en B {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevasie {4}°
+ (quota {0} m)	 (hoogte {0} m)
+B: errore nel calcolo	B: fout in die berekening
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	Die SGV word op die 50 Ω-kabel ná die aanpassing bereken: ideale balun (tipiese verlies apart geskryf) of 'n kwartgolf-lyn van 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	λ/4-lyn van 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · Aanpassing aan die 50 Ω-kabel
+Perdita dell'adattamento	Verlies van die aanpassing

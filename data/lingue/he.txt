@@ -7678,3 +7678,35 @@ YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC עודכן: מ-{0} ל-{1}
 Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	זה מה שמשתנה (הערות מדף הגרסאות ב-GitHub, באיטלקית):
 Mostra le novità dopo ogni aggiornamento	הצגת החידושים אחרי כל עדכון
 Tutte le versioni su GitHub	כל הגרסאות ב-GitHub
+lati: +90° {0} · −90° {1} dB	צדדים: +90° {0} · −90° {1} dB
+Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	קיטוב ראשי אנכי: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB	קיטוב ראשי אופקי: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB
+Modello B:	מודל B:
+nessuno ▾	אין ▾
+Il secondo modello, disegnato in arancio sopra i lobi del modello aperto. Un clic sceglie B tra i file recenti.	המודל השני, מצויר בכתום מעל האונות של המודל הפתוח. לחיצה אחת בוחרת את B מהקבצים האחרונים.
+Apri B...	פתיחת B...
+Apre un file come modello B, senza toccare il modello aperto (A).	פותח קובץ כמודל B בלי לשנות את המודל הפתוח (A).
+Quota B	גובה B
+Punto piu' basso del modello B sopra il suolo, in metri. Cambia la variabile dell'altezza se il file ne ha una, altrimenti sposta tutta l'antenna; poi si ricalcolano A e B.	הנקודה הנמוכה ביותר של מודל B מעל הקרקע, במטרים. משנה את משתנה הגובה אם יש כזה בקובץ, אחרת מזיז את כל האנטנה; אחר כך A ו-B מחושבים מחדש.
+stesso terreno di A	אותה קרקע כמו A
+alla frequenza di A	בתדר של A
+B si calcola sul terreno scelto per A (consigliato per confrontare i lobi). Spenta: il terreno del file di B.	B מחושב מעל הקרקע שנבחרה ל-A (מומלץ להשוואת האונות). כבוי: הקרקע מקובץ B.
+B si calcola alla frequenza di A e con lo stesso sweep. Spenta: la frequenza del file di B (allora niente sweep di B).	B מחושב בתדר של A ועם אותה סריקה. כבוי: התדר מקובץ B (ואז אין סריקה ל-B).
+⇄ Scambia A e B	⇄ החלפת A ו-B
+B diventa il modello aperto, da modificare con tabelle, Geometria e Ottimizzatore; A passa nella barra come B.	B הופך למודל הפתוח לעריכה בטבלאות, גאומטריה ומיטוב; A עובר לסרגל בתור B.
+Togli B	הסרת B
+B: da calcolare	B: טרם חושב
+B: {0} dBi · el. {1}° · ROS {2}	B: {0} dBi · זווית {1}° · SWR {2}
+Apri il modello B	פתיחת מודל B
+Modello B: {0}. Si calcola con A e si disegna in arancio nei diagrammi.	מודל B: {0}. מחושב יחד עם A ומצויר בכתום בדיאגרמות.
+Cosa faccio prima di scambiare A e B?	מה לעשות לפני החלפת A ו-B?
+Scambiati: ora A e' {0} e B e' {1}.	הוחלפו: עכשיו A הוא {0} ו-B הוא {1}.
+B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°	B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, זווית הגבהה {4}°
+ (quota {0} m)	 (גובה {0} מ')
+B: errore nel calcolo	B: שגיאה בחישוב
+Il ROS si calcola sul cavo da 50 Ω dopo l'adattamento: balun ideale (perdita tipica scritta a parte) o linea da un quarto d'onda di 75 Ω.	ה-SWR מחושב על כבל 50 Ω אחרי ההתאמה: balun אידיאלי (הפסד טיפוסי כתוב בנפרד) או קו רבע גל של 75 Ω.
+balun 1:1	balun 1:1
+balun 4:1	balun 4:1
+linea λ/4 da 75 Ω	קו λ/4 של 75 Ω
+4 · Adattamento al cavo da 50 Ω	4 · התאמה לכבל 50 Ω
+Perdita dell'adattamento	הפסד ההתאמה
