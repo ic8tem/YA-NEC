@@ -291,7 +291,7 @@ namespace YaNec
             foreach (PolarTrace t in polAz.Traces.Concat(polEl.Traces)) if (t.Db == run.AzCut || t.Db == run.ElCut) t.Name = "A " + NomeA;
             double z = ZMinLibero(modelloB);
             polAz.Notes = polAz.Notes.Concat(new[] { Lang.F("B {0}: {1} dBi, F/B {2} dB, F/S {3} dB, elevazione {4}°", NomeB, Fmt(runB.GmaxDbi, 2), Fmt(Nz(runB.FrontBack), 1),
-                double.IsNaN(runB.FrontSide) ? "-" : Fmt(Nz(runB.FrontSide), 1), Fmt(runB.ElevationOfMax, 0)) + (double.IsNaN(z) ? "" : Lang.F(" (quota {0} m)", FQ(z))) }).ToArray();
+                double.IsNaN(runB.FrontSide) ? "-" : FR2(runB.FrontSide, 1), Fmt(runB.ElevationOfMax, 0)) + (double.IsNaN(z) ? "" : Lang.F(" (quota {0} m)", FQ(z))) }).ToArray();
         }
 
         /// <summary>Curve di B nello sweep e nella carta di Smith (stesse frequenze di A).</summary>

@@ -77,6 +77,8 @@ namespace YaNec
 
         /// <summary>Toglie il "-0,00": i valori piu' piccoli di 0,005 diventano 0.</summary>
         static double Nz(double v) { return Math.Abs(v) < 0.005 ? 0 : v; }
+        /// <summary>1.14.0: rapporto da scrivere; con un nullo (guadagno -999,99) diventa "> 99".</summary>
+        static string FR2(double v, int dec = 2) { return v > 99 ? "> 99" : Fmt(Nz(v), dec); }
 
         // ------------------------------------------------------------------------------------------------
         // apertura e salvataggio
@@ -700,7 +702,7 @@ namespace YaNec
             SetCard("fb", Fmt(Nz(run.FrontBack), 2) + " dB", "avanti / dietro (180°)");
             SetCard("fr", Fmt(Nz(run.FrontRear), 2) + " dB", "avanti / peggiore posteriore");
             // 1.14.0: F/S, il piu' basso dei due lati; sotto i due valori
-            SetCard("fs", double.IsNaN(run.FrontSide) ? "-" : Fmt(Nz(run.FrontSide), 2) + " dB", double.IsNaN(run.FrontSide) ? "" : Lang.F("lati: +90° {0} · −90° {1} dB", Fmt(Nz(run.FrontSideP), 1), Fmt(Nz(run.FrontSideM), 1)));
+            SetCard("fs", double.IsNaN(run.FrontSide) ? "-" : FR2(run.FrontSide) + " dB", double.IsNaN(run.FrontSide) ? "" : Lang.F("lati: +90° {0} · −90° {1} dB", FR2(run.FrontSideP, 1), FR2(run.FrontSideM, 1)));
             SetCard("bw", Fmt(run.HpbwAz, 1) + "° / " + Fmt(run.HpbwEl, 1) + "°", "orizzontale / verticale");
             SetCard("eff", Fmt(run.Efficiency, 2) + " %", run.StructureLoss > 0 ? "perdite nei fili e nei carichi" : "senza perdite");
             double agt = Nz(run.AgtDb);
@@ -919,9 +921,9 @@ namespace YaNec
                     // sigla uguale in tutte le lingue come F/B e F/R; sotto, gli stessi rapporti sulla polarizzazione principale
                     // (miglioria di Claude) niente piu' "-0.00 dB" quando il rapporto e' zero (antenne bidirezionali)
                     Lang.F("Massimo {0} dBi a {1}°;  F/B {2} dB;  F/R {3} dB", Fmt(run.GmaxDbi, 2), Fmt(run.PhiMax, 1), Fmt(Nz(run.FrontBack), 2), Fmt(Nz(run.FrontRear), 2)) +
-                        (double.IsNaN(run.FrontSide) ? "" : ";  F/S +90° " + Fmt(Nz(run.FrontSideP), 2) + " / −90° " + Fmt(Nz(run.FrontSideM), 2) + " dB"),
+                        (double.IsNaN(run.FrontSide) ? "" : ";  F/S +90° " + FR2(run.FrontSideP) + " / −90° " + FR2(run.FrontSideM) + " dB"),
                     double.IsNaN(run.FrontBackPol) ? "" : Lang.F(run.PolPrincipaleV ? "Polarizzazione principale verticale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB" : "Polarizzazione principale orizzontale: F/B {0} dB;  F/R {1} dB;  F/S +90° {2} / −90° {3} dB",
-                        Fmt(Nz(run.FrontBackPol), 2), Fmt(Nz(run.FrontRearPol), 2), Fmt(Nz(run.FrontSidePPol), 2), Fmt(Nz(run.FrontSideMPol), 2)),
+                        FR2(run.FrontBackPol), FR2(run.FrontRearPol), FR2(run.FrontSidePPol), FR2(run.FrontSideMPol)),
                     Lang.F("Apertura a -3 dB: {0}°;  {1} MHz", Fmt(run.HpbwAz, 1), Fmt(run.FreqMHz, 3))
                 }.Where(x => !string.IsNullOrEmpty(x)).Concat(noteFissati).ToArray();
                 polEl.Notes = new[]
