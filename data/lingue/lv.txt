@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	log skala, absolūtie dBi (kā 4nec2)
 scala lineare, dBi assoluti ({0} dB)	lineāra skala, absolūtie dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	lauks E/Emax, lineārs amplitūdā
 potenza P/Pmax, lineare	jauda P/Pmax, lineāra
+Buon anno!	Laimīgu Jauno gadu!
+Recenti ▾	Nesenie ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Pēdējie atvērtie vai saglabātie faili: viens klikšķis atkal atver failu.
+Nessun file recente	Nav neseno failu
+non trovato	nav atrasts
+Cosa faccio prima di aprire il file?	Ko darīt pirms faila atvēršanas?
+Svuota l'elenco	Notīrīt sarakstu
+Novità della {0}	Jaunumi versijā {0}
+Novità di YA-NEC {0}	Jaunumi YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC ir atjaunināts: no {0} uz {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Lūk, kas mainās (piezīmes no GitHub versiju lapas, itāliski):
+Mostra le novità dopo ogni aggiornamento	Rādīt jaunumus pēc katras atjaunināšanas
+Tutte le versioni su GitHub	Visas versijas GitHub

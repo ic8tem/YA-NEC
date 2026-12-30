@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	scară log, dBi absoluți (ca 4nec2)
 scala lineare, dBi assoluti ({0} dB)	scară liniară, dBi absoluți ({0} dB)
 campo E/Emax, lineare in ampiezza	câmp E/Emax, liniar în amplitudine
 potenza P/Pmax, lineare	putere P/Pmax, liniară
+Buon anno!	La mulți ani!
+Recenti ▾	Recente ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Ultimele fișiere deschise sau salvate: un clic redeschide fișierul.
+Nessun file recente	Niciun fișier recent
+non trovato	negăsit
+Cosa faccio prima di aprire il file?	Ce fac înainte de a deschide fișierul?
+Svuota l'elenco	Golește lista
+Novità della {0}	Noutățile versiunii {0}
+Novità di YA-NEC {0}	Noutățile YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC a fost actualizat: de la {0} la {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Iată ce se schimbă (note de pe pagina versiunilor de pe GitHub, în italiană):
+Mostra le novità dopo ogni aggiornamento	Arată noutățile după fiecare actualizare
+Tutte le versioni su GitHub	Toate versiunile pe GitHub

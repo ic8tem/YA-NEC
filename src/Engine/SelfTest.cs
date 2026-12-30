@@ -280,6 +280,28 @@ namespace YaNec.Engine
                         esp ? "si" : "NO", ugualeGeo ? "si" : "NO", dmax, r0.Zin.Real, r0.Zin.Imaginary, ugualeZ ? "si" : "NO", fili, sp.Geometry.FindAll(q => q.Id == "GW" && Math.Abs(q.F3 - 2.5) < 1e-9).Count, sp.Loads.Count) });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Stack con GM: espansione e specchio", Pass = false, Detail = ex.Message }); }
+            // 1.12.3 (segnalazione di Andrea IU4XCX, 30/12/2026): spostare in verticale non deve piu' avvolgere le formule nelle parentesi.
+            // File di Andrea gia' rovinato da tre spostamenti: tre spostamenti ancora di 0,3 m devono dare HB+1.15 e lasciare -D/2.
+            try
+            {
+                string[] casi = { "-0.4+(0.7+(-0.05+(HB)))", "HB+0.25", "(((-D/2)))", "-D/2", "-(A-B)+2", "-A+B+2", "1.5E-3+X", "X+0.0015", "(A+B)*2+1", "(A+B)*2+1", "SQR(2)+(3-1)", "SQR(2)+2", "-X^2-(Y)", "-X^2-Y" };
+                string sbagli = "";
+                for (int i = 0; i < casi.Length; i += 2) { string r = TrasformaGeometria.Semplifica(casi[i]); if (r != casi[i + 1]) sbagli += casi[i] + " -> " + r + "; "; }
+                string nec = "CE\nSY HB=4.5\nSY LATO=5.00\nSY D=0.1\nSY R=0.001\n" +
+                    "GW 1 3 0 (((-D/2))) -0.4+(0.7+(-0.05+(HB))) 0 (((D/2))) -0.4+(0.7+(-0.05+(HB))) R\n" +
+                    "GW 2 63 0 (((D/2))) -0.4+(0.7+(-0.05+(HB))) 0 (((LATO/2))) -0.4+(0.7+(-0.05+(HB+LATO*0.866025))) R\n" +
+                    "GW 3 63 0 (((LATO/2))) -0.4+(0.7+(-0.05+(HB+LATO*0.866025))) 0 (((-LATO/2))) -0.4+(0.7+(-0.05+(HB+LATO*0.866025))) R\n" +
+                    "GE 1\nGN 2 0 0 0 20 0.0303\nEX 0 1 2 0 1 0\nFR 0 1 0 0 21.05 0\nEN\n";
+                NecModel m = NecModel.Parse(nec);
+                for (int k = 0; k < 3; k++) m = TrasformaGeometria.Applica(m, TrasformaGeometria.Sposta(0, 0, 0.3), null);
+                GeomCard g1 = m.Geometry.Find(q => q.Id == "GW" && q.I1 == 1), g2 = m.Geometry.Find(q => q.Id == "GW" && q.I1 == 2);
+                bool testi = g1.Src[3] == "-D/2" && g1.Src[4] == "HB+1.15" && g2.Src[7] == "HB+LATO*0.866025+1.15";
+                bool valori = Math.Abs(g1.F3 - 5.65) < 1e-9 && Math.Abs(g2.F6 - (5.65 + 5 * 0.866025)) < 1e-9;
+                res.Add(new Line { Name = "Quota: formule semplificate negli spostamenti", Pass = sbagli.Length == 0 && testi && valori,
+                    Detail = (sbagli.Length == 0 ? "14 formule semplificate giuste" : "sbagliate: " + sbagli) + "; file di IU4XCX dopo 3 spostamenti: Y \"" + g1.Src[3] + "\", Z \"" + g1.Src[4] + "\" e \"" + g2.Src[7] + "\", quota " +
+                        g1.F3.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " m (attesa 5,65)" });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Quota: formule semplificate negli spostamenti", Pass = false, Detail = ex.Message }); }
             // 1.12.0: scale dei diagrammi e polarizzazione circolare (turnstile: due dipoli incrociati alimentati a -90 gradi danno la destra verso +Z)
             try { foreach (var t in ScalaPolare.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Scale dei diagrammi", Pass = false, Detail = ex.Message }); }

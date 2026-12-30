@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	log skála, abszolút dBi (mint a 4nec2)
 scala lineare, dBi assoluti ({0} dB)	lineáris skála, abszolút dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	térerő E/Emax, amplitúdóban lineáris
 potenza P/Pmax, lineare	teljesítmény P/Pmax, lineáris
+Buon anno!	Boldog új évet!
+Recenti ▾	Legutóbbiak ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	A legutóbb megnyitott vagy mentett fájlok: egy kattintás újra megnyitja a fájlt.
+Nessun file recente	Nincs legutóbbi fájl
+non trovato	nem található
+Cosa faccio prima di aprire il file?	Mit tegyek a fájl megnyitása előtt?
+Svuota l'elenco	Lista ürítése
+Novità della {0}	A(z) {0} újdonságai
+Novità di YA-NEC {0}	A YA-NEC {0} újdonságai
+YA-NEC è aggiornato: dalla {0} alla {1}	A YA-NEC frissült: {0} → {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Ez változik (megjegyzések a GitHub verzióoldaláról, olaszul):
+Mostra le novità dopo ogni aggiornamento	Újdonságok mutatása minden frissítés után
+Tutte le versioni su GitHub	Minden verzió a GitHubon

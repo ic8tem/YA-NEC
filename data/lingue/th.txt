@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	สเกลล็อก dBi สัมบ�
 scala lineare, dBi assoluti ({0} dB)	สเกลเชิงเส้น dBi สัมบูรณ์ ({0} dB)
 campo E/Emax, lineare in ampiezza	สนาม E/Emax เชิงเส้นในแอมพลิจูด
 potenza P/Pmax, lineare	กำลัง P/Pmax เชิงเส้น
+Buon anno!	สวัสดีปีใหม่!
+Recenti ▾	ล่าสุด ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	ไฟล์ที่เปิดหรือบันทึกล่าสุด: คลิกครั้งเดียวเพื่อเปิดไฟล์อีกครั้ง
+Nessun file recente	ไม่มีไฟล์ล่าสุด
+non trovato	ไม่พบ
+Cosa faccio prima di aprire il file?	ควรทำอะไรก่อนเปิดไฟล์?
+Svuota l'elenco	ล้างรายการ
+Novità della {0}	มีอะไรใหม่ใน {0}
+Novità di YA-NEC {0}	มีอะไรใหม่ใน YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC อัปเดตแล้ว: จาก {0} เป็น {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	สิ่งที่เปลี่ยนแปลง (บันทึกจากหน้ารุ่นบน GitHub เป็นภาษาอิตาลี):
+Mostra le novità dopo ogni aggiornamento	แสดงสิ่งใหม่หลังการอัปเดตทุกครั้ง
+Tutte le versioni su GitHub	ทุกรุ่นบน GitHub

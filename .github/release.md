@@ -2,6 +2,13 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.12.3**:
+- **Quota dell'antenna**: cambiandola, le formule del file non si riempiono più di parentesi (prima `-0.4+(0.7+(-0.05+(HB)))`, ora `HB+0.25`); un file già rovinato torna pulito al primo cambio di quota. Vale anche per Sposta, Ruota e Scala (manuale 33.3).
+- **Recenti ▾** accanto ad «Apri modello...»: gli ultimi 10 file aperti o salvati.
+- **Novità dopo l'aggiornamento**: al primo avvio di una versione nuova una finestra mostra che cosa cambia.
+- **Finestra di chiusura** con i pulsanti GitHub e Ko-fi; dal 21 dicembre al 5 gennaio anche gli auguri di buon anno, in tutte le lingue.
+- Grazie a **IU4XCX (IK4WMG) Andrea** per le segnalazioni.
+
 **Novità della 1.12.2**:
 - La **finestra** ricorda dimensione, posizione, stato massimizzato e monitor; se non entra più nello schermo (desktop remoto, monitor staccato, risoluzione diversa) si riduce e torna dentro, con la barra del titolo sempre visibile.
 

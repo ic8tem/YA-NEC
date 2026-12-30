@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	لاگ پیمانہ، مطلق dBi (4nec2 �
 scala lineare, dBi assoluti ({0} dB)	خطی پیمانہ، مطلق dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	میدان E/Emax، طول میں خطی
 potenza P/Pmax, lineare	طاقت P/Pmax، خطی
+Buon anno!	نیا سال مبارک!
+Recenti ▾	حالیہ ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	آخری کھولی یا محفوظ کی گئی فائلیں: ایک کلک فائل دوبارہ کھولتا ہے۔
+Nessun file recente	کوئی حالیہ فائل نہیں
+non trovato	نہیں ملا
+Cosa faccio prima di aprire il file?	فائل کھولنے سے پہلے کیا کروں؟
+Svuota l'elenco	فہرست خالی کریں
+Novità della {0}	{0} میں نیا کیا ہے
+Novità di YA-NEC {0}	YA-NEC {0} میں نیا کیا ہے
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC اپ ڈیٹ ہو گیا: {0} سے {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	یہ تبدیل ہوا (GitHub کے ورژن صفحے کے نوٹس، اطالوی میں):
+Mostra le novità dopo ogni aggiornamento	ہر اپ ڈیٹ کے بعد نئی چیزیں دکھائیں
+Tutte le versioni su GitHub	GitHub پر تمام ورژن

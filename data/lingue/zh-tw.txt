@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	對數刻度,絕對 dBi(同 4nec2)
 scala lineare, dBi assoluti ({0} dB)	線性刻度,絕對 dBi({0} dB)
 campo E/Emax, lineare in ampiezza	場強 E/Emax,振幅線性
 potenza P/Pmax, lineare	功率 P/Pmax,線性
+Buon anno!	新年快樂！
+Recenti ▾	最近 ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	最近開啟或儲存的檔案：按一下即可重新開啟檔案。
+Nessun file recente	沒有最近的檔案
+non trovato	找不到
+Cosa faccio prima di aprire il file?	開啟檔案前我該怎麼做？
+Svuota l'elenco	清空清單
+Novità della {0}	{0} 的新功能
+Novità di YA-NEC {0}	YA-NEC {0} 的新功能
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC 已更新：從 {0} 到 {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	更新內容（GitHub 版本頁面的說明，義大利文）：
+Mostra le novità dopo ogni aggiornamento	每次更新後顯示新功能
+Tutte le versioni su GitHub	GitHub 上的所有版本

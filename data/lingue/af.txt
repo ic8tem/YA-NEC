@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	log-skaal, absolute dBi (soos 4nec2)
 scala lineare, dBi assoluti ({0} dB)	lineêre skaal, absolute dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	veld E/Emax, lineêr in amplitude
 potenza P/Pmax, lineare	drywing P/Pmax, lineêr
+Buon anno!	Gelukkige Nuwejaar!
+Recenti ▾	Onlangs ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Die laaste lêers wat oopgemaak of gestoor is: een klik maak die lêer weer oop.
+Nessun file recente	Geen onlangse lêers nie
+non trovato	nie gevind nie
+Cosa faccio prima di aprire il file?	Wat moet ek doen voordat ek die lêer oopmaak?
+Svuota l'elenco	Maak die lys skoon
+Novità della {0}	Nuut in {0}
+Novità di YA-NEC {0}	Nuut in YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC is opgedateer: van {0} na {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Dit is wat verander (notas van die weergawebladsy op GitHub, in Italiaans):
+Mostra le novità dopo ogni aggiornamento	Wys die nuwighede na elke opdatering
+Tutte le versioni su GitHub	Alle weergawes op GitHub

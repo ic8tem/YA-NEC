@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	λογ. κλίμακα, απόλυτα dBi 
 scala lineare, dBi assoluti ({0} dB)	γραμμική κλίμακα, απόλυτα dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	πεδίο E/Emax, γραμμικό στο πλάτος
 potenza P/Pmax, lineare	ισχύς P/Pmax, γραμμική
+Buon anno!	Καλή χρονιά!
+Recenti ▾	Πρόσφατα ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Τα τελευταία αρχεία που ανοίχτηκαν ή αποθηκεύτηκαν: ένα κλικ ανοίγει ξανά το αρχείο.
+Nessun file recente	Δεν υπάρχουν πρόσφατα αρχεία
+non trovato	δεν βρέθηκε
+Cosa faccio prima di aprire il file?	Τι να κάνω πριν ανοίξω το αρχείο;
+Svuota l'elenco	Άδειασμα λίστας
+Novità della {0}	Τι νέο στην {0}
+Novità di YA-NEC {0}	Τι νέο στο YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	Το YA-NEC ενημερώθηκε: από {0} σε {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Δείτε τι αλλάζει (σημειώσεις από τη σελίδα εκδόσεων στο GitHub, στα ιταλικά):
+Mostra le novità dopo ogni aggiornamento	Εμφάνιση νέων μετά από κάθε ενημέρωση
+Tutte le versioni su GitHub	Όλες οι εκδόσεις στο GitHub

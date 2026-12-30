@@ -1,5 +1,5 @@
 // YA-NEC 1.4 - finestra di chiusura come in LIVETROPOVHF (richiesta di IC8TEM del 18/11/2026 14:47, "inseriamo anche questo"):
-// icona, domanda, ringraziamento in corsivo, barra grigia con Si' e No. Invio = Si', Esc = No.
+// icona, domanda, barra grigia con Si' e No. Invio = Si', Esc = No. Dalla 1.12.3 al posto del ringraziamento i pulsanti GitHub e Ko-fi.
 using System;
 using System.Diagnostics;
 using Avalonia.Threading;
@@ -32,8 +32,22 @@ namespace YaNec
             }
             catch { }
             TextBlock q = new TextBlock { Text = "Vuoi chiudere YA-NEC?", FontSize = 17, FontWeight = FontWeight.Bold, Foreground = Pal.B(Pal.Fore), TextWrapping = TextWrapping.Wrap };
-            TextBlock grazie = new TextBlock { Text = "Grazie per avermi usato: spero di esserti stato utile.", FontSize = 14, FontStyle = FontStyle.Italic, Foreground = Pal.B(Pal.Muted), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
-            top.Children.Add(new StackPanel { Children = { q, grazie }, VerticalAlignment = VerticalAlignment.Center });
+            // 1.12.3 (IC8TEM 30/12/2026): «sul popup finale togli la frase di ringraziamento e metti i bottoni per github e ko-fi;
+            // dal 21 dicembre al 5 gennaio nella finestra popup di chiusura scrivi anche "buon anno" (in tutte le lingue)»
+            StackPanel testi = new StackPanel { Children = { q }, VerticalAlignment = VerticalAlignment.Center };
+            if (PeriodoBuonAnno(DateTime.Now))
+                testi.Children.Add(new TextBlock { Text = Lang.T("Buon anno!"), FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = Pal.B(Pal.Accent), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+            StackPanel link = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 10, 0, 0) };
+            foreach (string[] lk in new[] { new[] { "GitHub", "https://github.com/ic8tem/YA-NEC" }, new[] { "♥ Ko-fi", "https://ko-fi.com/ic8tem" } })
+            {
+                Button bLink = Btn(lk[0], false);
+                string url = lk[1];
+                ToolTip.SetTip(bLink, url);
+                bLink.Click += (s, e) => { Registro.Scrivi("AZIONE", "chiusura: aperto " + url); AboutWindow.OpenUrl(url); };
+                link.Children.Add(bLink);
+            }
+            testi.Children.Add(link);
+            top.Children.Add(testi);
             Button bSi = Btn("Sì", true), bNo = Btn("No", false);
             bSi.MinWidth = 90; bNo.MinWidth = 90;
             bSi.Click += (s, e) => { si = true; w.Close(); };
@@ -48,6 +62,12 @@ namespace YaNec
             await w.ShowDialog(this);
             Registro.Scrivi("AZIONE", "chiusura del programma: " + (si ? "si'" : "no"));
             return si;
+        }
+
+        /// <summary>1.12.3: vero dal 21 dicembre al 5 gennaio compresi (auguri di buon anno nella finestra di chiusura).</summary>
+        public static bool PeriodoBuonAnno(DateTime d)
+        {
+            return (d.Month == 12 && d.Day >= 21) || (d.Month == 1 && d.Day <= 5);
         }
 
         // 1.4.1 (IC8TEM 18/11/2026 16:18 "poi con un popup avvisa"; 16:27 "l'utente non potra' interagire" = solo avviso, poi riavvio):

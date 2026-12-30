@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	対数目盛、絶対 dBi(4nec2 と同じ)
 scala lineare, dBi assoluti ({0} dB)	リニア目盛、絶対 dBi({0} dB)
 campo E/Emax, lineare in ampiezza	電界 E/Emax、振幅でリニア
 potenza P/Pmax, lineare	電力 P/Pmax、リニア
+Buon anno!	あけましておめでとうございます！
+Recenti ▾	最近使ったファイル ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	最後に開いた、または保存したファイル：クリックでファイルを再び開きます。
+Nessun file recente	最近使ったファイルはありません
+non trovato	見つかりません
+Cosa faccio prima di aprire il file?	ファイルを開く前にどうしますか？
+Svuota l'elenco	一覧を消去
+Novità della {0}	{0} の新機能
+Novità di YA-NEC {0}	YA-NEC {0} の新機能
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC が更新されました：{0} から {1} へ
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	変更点（GitHub のリリースページのメモ、イタリア語）：
+Mostra le novità dopo ogni aggiornamento	更新のたびに新機能を表示
+Tutte le versioni su GitHub	GitHub のすべてのバージョン

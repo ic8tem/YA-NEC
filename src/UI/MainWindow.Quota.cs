@@ -182,7 +182,9 @@ namespace YaNec
                 if (c.Src == null || c.Src.Length < 8) return null;
                 foreach (int k in new[] { 4, 7 })
                 {
-                    string s = (c.Src[k] ?? "").Trim();
+                    // 1.12.3 (IU4XCX via IC8TEM 30/12/2026): si guarda la formula semplificata, cosi' anche (HB), 0+HB o un file gia' rovinato
+                    // dai vecchi spostamenti (-0.4+(0.7+(-0.05+(HB)))) cambiano la variabile invece di avvolgere la formula
+                    string s = TrasformaGeometria.Semplifica((c.Src[k] ?? "").Trim());
                     int i = 0;
                     while (i < s.Length && (char.IsLetterOrDigit(s[i]) || s[i] == '_')) i++;
                     if (i == 0 || !char.IsLetter(s[0])) return null;
@@ -201,6 +203,13 @@ namespace YaNec
             NecModel m = model.Clone();
             SyVar mv = m.Variables.Find(x => string.Equals(x.Name, v, StringComparison.OrdinalIgnoreCase));
             mv.Expr = (val + dz).ToString("0.####", CultureInfo.InvariantCulture);
+            // 1.12.3: le coordinate dei fili si riscrivono semplificate (stesso valore): un file rovinato torna leggibile
+            foreach (GeomCard c in m.Geometry)
+                if (c.Id == "GW" && c.Src != null && c.Src.Length >= 8)
+                {
+                    c.Src = (string[])c.Src.Clone();   // la copia del modello condivide i testi: si cambia solo la copia (Annulla resta giusto)
+                    for (int k = 2; k <= 7; k++) c.Src[k] = TrasformaGeometria.Semplifica(c.Src[k]);
+                }
             List<string> err = m.Reevaluate();
             if (err.Count > 0) return null;
             nome = sv.Name;

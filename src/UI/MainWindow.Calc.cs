@@ -186,6 +186,7 @@ namespace YaNec
             if (model == null || string.IsNullOrEmpty(path)) return;
             model.FileName = path;
             if (lblFile != null) lblFile.Text = Path.GetFileName(path);
+            AggiungiRecente(path);   // 1.12.3
         }
 
         /// <summary>1.11.4 (segnalazione di Andrea IU4XCX): file passato all'avvio (doppio clic su un .nec associato a YA-NEC, «Apri con»).</summary>
@@ -221,6 +222,7 @@ namespace YaNec
                 }
                 using (Prestazioni.Misura("Preparazione del modello a video", m.Geometry.Count + " schede")) SetModel(m, wires);
                 SegnaSalvato();   // 0.5.3: appena aperto il modello e' uguale al file
+                AggiungiRecente(path);   // 1.12.3
                 Registro.Scrivi("MODELLO", string.Format(CultureInfo.InvariantCulture, "formato {0}, {1} schede di geometria, {2} variabili, {3} sorgenti, {4} carichi, {5:0.###} MHz, Z0 {6} ohm, terreno {7}",
                     m.SourceFormat, m.Geometry.Count, m.Variables.Count, m.Sources.Count, m.Loads.Count, m.FreqMHz, m.Z0, m.Ground.Kind));
                 foreach (string w in m.Warnings) Registro.Scrivi("MODELLO", "avviso: " + w);

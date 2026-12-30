@@ -8787,3 +8787,16 @@ scala log, dBi assoluti (come 4nec2)	log. lestvica, absolutni dBi (kot 4nec2)
 scala lineare, dBi assoluti ({0} dB)	linearna lestvica, absolutni dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	polje E/Emax, linearno v amplitudi
 potenza P/Pmax, lineare	moč P/Pmax, linearno
+Buon anno!	Srečno novo leto!
+Recenti ▾	Nedavne ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Nazadnje odprte ali shranjene datoteke: en klik znova odpre datoteko.
+Nessun file recente	Ni nedavnih datotek
+non trovato	ni najdeno
+Cosa faccio prima di aprire il file?	Kaj naj storim pred odpiranjem datoteke?
+Svuota l'elenco	Izprazni seznam
+Novità della {0}	Novosti v {0}
+Novità di YA-NEC {0}	Novosti v YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC je posodobljen: z {0} na {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Tole se spremeni (opombe s strani različic na GitHubu, v italijanščini):
+Mostra le novità dopo ogni aggiornamento	Pokaži novosti po vsaki posodobitvi
+Tutte le versioni su GitHub	Vse različice na GitHubu

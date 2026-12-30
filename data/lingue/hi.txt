@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	लॉग पैमाना, निरप�
 scala lineare, dBi assoluti ({0} dB)	रैखिक पैमाना, निरपेक्ष dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	क्षेत्र E/Emax, आयाम में रैखिक
 potenza P/Pmax, lineare	शक्ति P/Pmax, रैखिक
+Buon anno!	नया साल मुबारक!
+Recenti ▾	हाल की ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	अंतिम खोली या सहेजी गई फ़ाइलें: एक क्लिक फ़ाइल फिर से खोलता है।
+Nessun file recente	कोई हाल की फ़ाइल नहीं
+non trovato	नहीं मिला
+Cosa faccio prima di aprire il file?	फ़ाइल खोलने से पहले क्या करूँ?
+Svuota l'elenco	सूची खाली करें
+Novità della {0}	{0} में नया क्या है
+Novità di YA-NEC {0}	YA-NEC {0} में नया क्या है
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC अपडेट हो गया: {0} से {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	यह बदला है (GitHub के संस्करण पृष्ठ के नोट्स, इतालवी में):
+Mostra le novità dopo ogni aggiornamento	हर अपडेट के बाद नया दिखाएँ
+Tutte le versioni su GitHub	GitHub पर सभी संस्करण

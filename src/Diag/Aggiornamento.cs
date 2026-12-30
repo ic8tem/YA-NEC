@@ -200,7 +200,7 @@ namespace YaNec
             return null;
         }
 
-        static Version Ver(string s)
+        public static Version Ver(string s)
         {
             s = (s ?? "").Trim().TrimStart('v', 'V');
             int i = s.IndexOfAny(new[] { '-', '+' });
@@ -310,6 +310,15 @@ namespace YaNec
                     using (FileStream fs = File.OpenRead(zip)) firmato = FirmaValida(fs, firma);
                     if (!firmato) { ImpostaStato("versione " + nuova + ": firma del pacchetto non valida, pacchetto scartato"); Registro.Scrivi("AGGIORNAMENTO", "FIRMA NON VALIDA per " + nomeZip + ": installazione rifiutata"); try { File.Delete(zip); } catch { } return; }
                     if (MainWindow.ProveAutomatiche) return;
+                    // 1.12.3 (segnalazione di Andrea IU4XCX, 30/12/2026: «sarebbe carino avere un dettagliato changelog quando il sw effettua
+                    // l'autoaggiornamento»): le note della versione pubblicata si salvano e dopo il riavvio si mostrano in una finestra
+                    try
+                    {
+                        using (JsonDocument d = JsonDocument.Parse(json))
+                            if (d.RootElement.TryGetProperty("body", out JsonElement b) && b.ValueKind == JsonValueKind.String)
+                                File.WriteAllText(Path.Combine(dir, "novita.md"), nuova + "\n" + b.GetString());
+                    }
+                    catch (Exception ex) { Registro.Scrivi("AGGIORNAMENTO", "note della versione non salvate: " + ex.Message); }
                     Installa(zip, attuale.ToString(), nuova.ToString());
                 }
             }

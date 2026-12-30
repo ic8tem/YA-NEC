@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	log ölçek, mutlak dBi (4nec2 gibi)
 scala lineare, dBi assoluti ({0} dB)	doğrusal ölçek, mutlak dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	alan E/Emax, genlikte doğrusal
 potenza P/Pmax, lineare	güç P/Pmax, doğrusal
+Buon anno!	Mutlu yıllar!
+Recenti ▾	Son kullanılanlar ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Son açılan veya kaydedilen dosyalar: tek tıklama dosyayı yeniden açar.
+Nessun file recente	Son kullanılan dosya yok
+non trovato	bulunamadı
+Cosa faccio prima di aprire il file?	Dosyayı açmadan önce ne yapayım?
+Svuota l'elenco	Listeyi temizle
+Novità della {0}	{0} sürümündeki yenilikler
+Novità di YA-NEC {0}	YA-NEC {0} yenilikleri
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC güncellendi: {0} sürümünden {1} sürümüne
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Değişenler (GitHub sürüm sayfasındaki notlar, İtalyanca):
+Mostra le novità dopo ogni aggiornamento	Her güncellemeden sonra yenilikleri göster
+Tutte le versioni su GitHub	GitHub'daki tüm sürümler

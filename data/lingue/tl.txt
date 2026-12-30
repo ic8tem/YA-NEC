@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	log na iskala, absolutong dBi (gaya ng 4nec
 scala lineare, dBi assoluti ({0} dB)	linear na iskala, absolutong dBi ({0} dB)
 campo E/Emax, lineare in ampiezza	field E/Emax, linear sa amplitude
 potenza P/Pmax, lineare	power P/Pmax, linear
+Buon anno!	Manigong Bagong Taon!
+Recenti ▾	Kamakailan ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	Ang mga huling file na binuksan o na-save: isang click ay muling binubuksan ang file.
+Nessun file recente	Walang kamakailang file
+non trovato	hindi nakita
+Cosa faccio prima di aprire il file?	Ano ang gagawin ko bago buksan ang file?
+Svuota l'elenco	Alisan ng laman ang listahan
+Novità della {0}	Bago sa {0}
+Novità di YA-NEC {0}	Bago sa YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	Na-update ang YA-NEC: mula {0} hanggang {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	Narito ang nagbabago (mga tala mula sa pahina ng mga bersyon sa GitHub, sa Italyano):
+Mostra le novità dopo ogni aggiornamento	Ipakita ang bago pagkatapos ng bawat update
+Tutte le versioni su GitHub	Lahat ng bersyon sa GitHub

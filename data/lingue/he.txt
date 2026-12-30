@@ -7665,3 +7665,16 @@ scala log, dBi assoluti (come 4nec2)	סולם לוג, dBi מוחלטים (כמו
 scala lineare, dBi assoluti ({0} dB)	סולם ליניארי, dBi מוחלטים ({0} dB)
 campo E/Emax, lineare in ampiezza	שדה E/Emax, ליניארי באמפליטודה
 potenza P/Pmax, lineare	הספק P/Pmax, ליניארי
+Buon anno!	שנה טובה!
+Recenti ▾	אחרונים ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.	הקבצים האחרונים שנפתחו או נשמרו: לחיצה אחת פותחת שוב את הקובץ.
+Nessun file recente	אין קבצים אחרונים
+non trovato	לא נמצא
+Cosa faccio prima di aprire il file?	מה לעשות לפני פתיחת הקובץ?
+Svuota l'elenco	ריקון הרשימה
+Novità della {0}	מה חדש ב-{0}
+Novità di YA-NEC {0}	מה חדש ב-YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}	YA-NEC עודכן: מ-{0} ל-{1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):	זה מה שמשתנה (הערות מדף הגרסאות ב-GitHub, באיטלקית):
+Mostra le novità dopo ogni aggiornamento	הצגת החידושים אחרי כל עדכון
+Tutte le versioni su GitHub	כל הגרסאות ב-GitHub

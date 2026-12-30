@@ -6,6 +6,11 @@ Un ringraziamento sentito a ciascuno di loro.
 RINGRAZIAMENTI
   Luis Mansutti IV3PRK (iv3prk.it), per le pubblicazioni gratuite sul suo sito: antenne riceventi, misure e modelli che YA-NEC
   usa nella linguetta Antenne riceventi e nei confronti di RDF.
+  IU4XCX (IK4WMG) Andrea, per le segnalazioni e le idee delle versioni 1.11.4 e 1.12.3: terreno «Dal modello», variabili nelle
+  linee e nei carichi, apertura con il doppio clic, salvataggio con nome nuovo, scale in dBi assoluti, sweep da-a, quota che non
+  rovina le formule, file recenti, novita' dopo l'aggiornamento.
+  Massimo I5MZY, per la segnalazione sullo specchio degli stack fatti con la scheda GM (1.11.7) e per i suoi modelli provati sul
+  campo, usati per le prove.
 
 ESEMPI YAGI 144 MHZ (MMANA)
   I4GBZ (11 el), Rainer Bertelsmeier DJ9BV (BVO2-3WL, 10 el), Martin Steyer DK7ZB (7 el EME), Makoto Kasahara JN1GLB

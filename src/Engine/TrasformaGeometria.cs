@@ -99,7 +99,95 @@ namespace YaNec.Engine
             string s = string.Join("+", t).Replace("+-", "-");
             if (Math.Abs(cost) > 1e-12) s = N(cost) + (s.StartsWith("-") ? "" : "+") + s;
             if (s.Length == 0) s = "0";
-            return s;
+            // 1.12.3 (segnalazione di Andrea IU4XCX girata da IC8TEM il 30/12/2026: cambiando la quota «ha fatto il disastro» nel file):
+            // ogni spostamento avvolgeva la formula in altre parentesi (-0.4+(0.7+(-0.05+(HB)))) e anche le coordinate ferme ((((-D/2))));
+            // ora i numeri della somma si sommano e le parentesi inutili spariscono: HB+0.25, -D/2.
+            return Semplifica(s);
+        }
+
+        /// <summary>1.12.3: semplifica una formula sommando i numeri della somma piu' esterna e togliendo le parentesi che racchiudono
+        /// soltanto una somma (anche annidate): "-0.4+(0.7+(-0.05+(HB)))" diventa "HB+0.25", "(((-D/2)))" diventa "-D/2".
+        /// Prodotti, potenze, funzioni e confronti restano come sono; il valore della formula non cambia mai.</summary>
+        public static string Semplifica(string formula)
+        {
+            if (string.IsNullOrWhiteSpace(formula)) return formula;
+            string f = formula.Replace(" ", "");
+            if (Numero(f)) return f;
+            if (f.IndexOfAny(new[] { '<', '>', '=', ',' }) >= 0 && Profondita0(f, new[] { '<', '>', '=' })) return formula;
+            List<KeyValuePair<int, string>> termini = new List<KeyValuePair<int, string>>();
+            if (!Appiattisci(f, 1, termini, 0)) return formula;
+            double somma = 0; bool numeri = false;
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            foreach (KeyValuePair<int, string> t in termini)
+            {
+                double v;
+                if (double.TryParse(t.Value, NumberStyles.Float, CI, out v)) { somma += t.Key * v; numeri = true; continue; }
+                if (sb.Length > 0 || t.Key < 0) sb.Append(t.Key < 0 ? "-" : "+");
+                sb.Append(t.Value);
+            }
+            somma = Math.Round(somma, 9);
+            if (sb.Length == 0) return numeri ? N(somma) : formula;
+            if (Math.Abs(somma) > 1e-12) sb.Append(somma < 0 ? "-" : "+").Append(N(Math.Abs(somma)));
+            return sb.ToString();
+        }
+
+        static bool Profondita0(string f, char[] c)
+        {
+            int d = 0;
+            foreach (char ch in f) { if (ch == '(') d++; else if (ch == ')') d--; else if (d == 0 && Array.IndexOf(c, ch) >= 0) return true; }
+            return false;
+        }
+
+        // spezza f nei termini della somma (segno, corpo); un corpo tutto tra parentesi viene aperto se dentro c'e' una somma o un termine solo
+        static bool Appiattisci(string f, int segno, List<KeyValuePair<int, string>> fuori, int livello)
+        {
+            if (livello > 60 || f.Length == 0) return false;
+            List<KeyValuePair<int, string>> pezzi = new List<KeyValuePair<int, string>>();
+            int d = 0, inizio = 0, sg = 1;
+            for (int i = 0; i < f.Length; i++)
+            {
+                char ch = f[i];
+                if (ch == '(') d++;
+                else if (ch == ')') { d--; if (d < 0) return false; }
+                else if (d == 0 && (ch == '+' || ch == '-'))
+                {
+                    string prima = f.Substring(inizio, i - inizio);
+                    bool unario = prima.Length == 0;
+                    bool esponente = prima.Length > 1 && (prima[prima.Length - 1] == 'E' || prima[prima.Length - 1] == 'e') &&
+                                     double.TryParse(prima.Substring(0, prima.Length - 1), NumberStyles.Float, CI, out _);
+                    bool dopoOperatore = prima.Length > 0 && "*/^".IndexOf(prima[prima.Length - 1]) >= 0;
+                    if (esponente || dopoOperatore) continue;
+                    if (unario) { if (ch == '-') sg = -sg; inizio = i + 1; continue; }
+                    pezzi.Add(new KeyValuePair<int, string>(sg, prima));
+                    sg = ch == '-' ? -1 : 1; inizio = i + 1;
+                }
+            }
+            if (d != 0) return false;
+            string ultimo = f.Substring(inizio);
+            if (ultimo.Length == 0) return false;
+            pezzi.Add(new KeyValuePair<int, string>(sg, ultimo));
+            foreach (KeyValuePair<int, string> p in pezzi)
+            {
+                string b = p.Value; int s = segno * p.Key;
+                if (b.Length > 1 && b[0] == '(' && Chiusa(b))
+                {
+                    if (!Appiattisci(b.Substring(1, b.Length - 2), s, fuori, livello + 1)) return false;
+                }
+                else fuori.Add(new KeyValuePair<int, string>(s, b));
+            }
+            return true;
+        }
+
+        // vero se la parentesi aperta al primo carattere si chiude all'ultimo
+        static bool Chiusa(string b)
+        {
+            int d = 0;
+            for (int i = 0; i < b.Length; i++)
+            {
+                if (b[i] == '(') d++;
+                else if (b[i] == ')') { d--; if (d == 0) return i == b.Length - 1; }
+            }
+            return false;
         }
 
         static string[] Testi(GeomCard g)

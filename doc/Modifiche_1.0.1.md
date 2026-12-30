@@ -529,3 +529,14 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - scelte per le due domande rimaste aperte: uno spostamento unico per lato e basso (come scritto da IC8TEM), solo polarizzazione + (H e V);
   - autotest: dalla sola serie H, REF V in X -0,750, Y -0,027, Z 4,453..5,493; circolare con 2 sorgenti; manuale 32.3.
 
+## 1.12.3
+- 30/12/2026 19:23, IC8TEM, con le segnalazioni di IU4XCX (IK4WMG) Andrea («se modifichi l'altezza dell'antenna da terra in alto a dx e poi vai a vedere il file, ha fatto il disastro»; «sarebbe carino avere una "recent" degli ultimi file aperti»; «sarebbe carino avere un dettagliato changelog quando il sw effettua l'autoaggiornamento»; «nella schermata di conferma del quit, ci fosse il link al tuo github invece della frase che c'e'») e le richieste di IC8TEM («sul popup finale togli la frase di ringraziamento e metti i bottoni per github e ko-fi. dal 21 dicembre al 5 gennaio nella finestra popup di chiusura scrivi anche "buon anno" (in tutte le lingue) ... nei ringraziamenti inserisci anche IU4XCX (IK4WMG) Andrea»):
+  - TrasformaGeometria.Semplifica: somma i numeri della somma piu' esterna e toglie le parentesi che racchiudono solo una somma; Coord la usa per ogni coordinata scritta come formula (Sposta, Ruota, Scala, quota). Prima ogni spostamento dava `-0.4+(0.7+(-0.05+(HB)))` e `(((-D/2)))`; ora `HB+0.25` e `-D/2`. Il valore non cambia mai (stesse regole del valutatore: il meno davanti vale per tutta la potenza);
+  - Quota: la variabile dell'altezza si riconosce sulla formula semplificata (anche `(HB)`, `0+HB` o un file gia' rovinato) e quando si cambia la variabile le coordinate dei fili si riscrivono semplificate (sulla copia del modello: Annulla torna al testo di prima);
+  - Recenti ▾ accanto ad Apri modello: ultimi 10 file aperti o salvati (config.ini, chiave recenti), esclusi esempi e copie dell'aggiornamento;
+  - novita' dopo l'aggiornamento: l'aggiornamento automatico salva le note della release in data/aggiornamenti/novita.md prima del riavvio; al primo avvio di una versione nuova (chiave versione_avviata, la prima volta dalla riga di applicato.txt) si mostrano le sezioni «Novità della x.y.z» tra la versione di prima e questa; se il file manca si leggono da GitHub (releases/tags); casella per spegnerle (novita_dopo_aggiornamento);
+  - finestra di chiusura: tolta la frase di ringraziamento, pulsanti GitHub e Ko-fi; dal 21/12 al 5/1 «Buon anno!» tradotto nelle 37 lingue;
+  - ringraziamenti: IU4XCX (IK4WMG) Andrea (Crediti, CREDITI.txt, README; in CREDITI.txt anche Massimo I5MZY);
+  - autotest «Quota: formule semplificate negli spostamenti» (14 formule e il file di Andrea spostato tre volte di 0,3 m: Y «-D/2», Z «HB+1.15», quota 5,65 m);
+  - 12 testi nuovi dell'interfaccia tradotti nelle 37 lingue.
+

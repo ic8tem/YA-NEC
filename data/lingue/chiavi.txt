@@ -7897,3 +7897,16 @@ scala log, dBi assoluti (come 4nec2)
 scala lineare, dBi assoluti ({0} dB)
 campo E/Emax, lineare in ampiezza
 potenza P/Pmax, lineare
+Buon anno!
+Recenti ▾
+Gli ultimi file aperti o salvati: un clic riapre il file.
+Nessun file recente
+non trovato
+Cosa faccio prima di aprire il file?
+Svuota l'elenco
+Novità della {0}
+Novità di YA-NEC {0}
+YA-NEC è aggiornato: dalla {0} alla {1}
+Ecco che cosa cambia (note della pagina delle versioni su GitHub, in italiano):
+Mostra le novità dopo ogni aggiornamento
+Tutte le versioni su GitHub
