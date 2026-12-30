@@ -62,7 +62,8 @@ namespace YaNec
                 string path = p;
                 bool c = File.Exists(path);
                 n++;
-                MenuItem mi = new MenuItem { Header = (n < 10 ? n + "  " : "") + Path.GetFileName(path) + (c ? "" : "  (" + Lang.T("non trovato") + ")"), IsEnabled = c };
+                // "_" nei menu e' il tasto di scelta rapida: si raddoppia, altrimenti delta_loop.nec diventa deltaloop.nec
+                MenuItem mi = new MenuItem { Header = ((n < 10 ? n + "  " : "") + Path.GetFileName(path)).Replace("_", "__") + (c ? "" : "  (" + Lang.T("non trovato") + ")"), IsEnabled = c };
                 ToolTip.SetTip(mi, path);
                 mi.Click += async (s2, e2) =>
                 {
