@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	γραμμή λ/4 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Προσαρμογή στο καλώδιο 50 Ω
 Perdita dell'adattamento	Απώλεια προσαρμογής
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Ξαναϋπολογίζει με 20, 40, 80 και 160 τμήματα ανά λ (και 320 αν χρειαστεί) και βλέπει πόσο αλλάζουν σύνθετη αντίσταση, κέρδος και F/B: αν αλλάζουν ακόμη, το μοντέλο δεν είναι αξιόπιστο. Ιδέα του Beppe IZ1BLH.
+Esegui la prova	Εκτέλεση δοκιμής
+Usa 80 segmenti per λ	Χρήση 80 τμημάτων ανά λ
+Usa {0} segmenti per λ	Χρήση {0} τμημάτων ανά λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Ξανατμηματοποιεί όλα τα σύρματα του ανοιχτού μοντέλου με τα τμήματα ανά λ που προτείνει η δοκιμή (πηγές και φορτία μένουν στο ίδιο σημείο του σύρματος). Αναιρείται.
+Rifai la prova dopo ogni calcolo (più lento)	Επανάληψη της δοκιμής μετά από κάθε υπολογισμό (πιο αργό)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Έλεγχος διαμέτρου: μήκος τμήματος ≥ 2,5 διάμετροι (όριο λεπτού σύρματος NEC-2· κάτω από αυτό χρειάζεται ο εκτεταμένος πυρήνας EK) και ≤ λ/10· αναφέρονται τα σύρματα εκτός ορίων. Κατώφλια: μεταβολή Z 2 %, κέρδους 0,2 dB. Η δοκιμή χρησιμοποιεί το ίδιο έδαφος και την ίδια συχνότητα με τον υπολογισμό.
+Prova di convergenza (segmenti)	Δοκιμή σύγκλισης (τμήματα)
+Segmenti per λ	Τμήματα ανά λ
+Segmento / diametro	Τμήμα / διάμετρος
+Impedenza (Ω)	Σύνθετη αντίσταση (Ω)
+Variazione Z	Μεταβολή Z
+Variazione G	Μεταβολή G
+(premi «Esegui la prova»)	(πατήστε «Εκτέλεση δοκιμής»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Με {0} τμήματα ανά λ, {1} τμήματα είναι μικρότερα από 2,5 διαμέτρους: χρειάζεται ο εκτεταμένος πυρήνας (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Στο ανοιχτό μοντέλο {0} τμήματα είναι μεγαλύτερα από λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Ούτε με 320 τμήματα ανά λ συγκλίνει: ελέγξτε διαμέτρους, ενώσεις και κοντινά σύρματα (Έλεγχος...).
+Prova non completa: servono almeno due passi calcolati.	Ελλιπής δοκιμή: χρειάζονται τουλάχιστον δύο υπολογισμένα βήματα.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Συγκλίνει: από {0} τμήματα ανά λ και πάνω το Z αλλάζει λιγότερο από 2 % και το κέρδος λιγότερο από 0,2 dB (τελευταίο βήμα: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Δεν συγκλίνει ακόμη: από {0} σε {1} τμήματα ανά λ η σύνθετη αντίσταση αλλάζει {2} % και το κέρδος {3} dB (κατώφλια 2 % και 0,2 dB).
+Prova di convergenza non riuscita: 	Η δοκιμή σύγκλισης απέτυχε: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} τμήματα ανά λ από τη δοκιμή σύγκλισης. Η "Αναίρεση" επιστρέφει.
+Z al variare dei segmenti per λ	Z ανάλογα με τα τμήματα ανά λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Δοκιμή σύγκλισης μετά από κάθε υπολογισμό (20-160 τμήματα ανά λ· προειδοποίηση αν dG > 0,2 dB ή dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Η δοκιμή γίνεται με «Εκτέλεση δοκιμής» στις Προειδοποιήσεις· ενεργή, επαναλαμβάνεται μετά από κάθε υπολογισμό (πιο αργό). Ιδέα του Beppe IZ1BLH.

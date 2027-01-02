@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 lína 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Samhæfing við 50 Ω kapalinn
 Perdita dell'adattamento	Tap samhæfingar
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Reiknar aftur með 20, 40, 80 og 160 bútum á λ (og 320 ef þarf) og skoðar hve mikið viðnám, mögnun og F/B breytast: ef þau breytast enn er líkanið ekki áreiðanlegt. Hugmynd frá Beppe IZ1BLH.
+Esegui la prova	Keyra prófið
+Usa 80 segmenti per λ	Nota 80 búta á λ
+Usa {0} segmenti per λ	Nota {0} búta á λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Skiptir öllum vírum opna líkansins aftur í búta með fjölda búta á λ sem prófið mælir með (uppsprettur og álag haldast á sama stað á vírnum). Má afturkalla.
+Rifai la prova dopo ogni calcolo (più lento)	Endurtaka prófið eftir hvern útreikning (hægara)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Þvermálsathugun: lengd búts ≥ 2,5 þvermál (mörk þunnvírs NEC-2; þar undir þarf útvíkkaðan kjarna EK) og ≤ λ/10; vírar utan marka eru tilkynntir. Þröskuldar: breyting á Z 2 %, á mögnun 0,2 dB. Prófið notar sömu jörð og tíðni og útreikningurinn.
+Prova di convergenza (segmenti)	Samleitnipróf (bútar)
+Segmenti per λ	Bútar á λ
+Segmento / diametro	Bútur / þvermál
+Impedenza (Ω)	Viðnám (Ω)
+Variazione Z	Breyting Z
+Variazione G	Breyting G
+(premi «Esegui la prova»)	(ýttu á «Keyra prófið»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Með {0} bútum á λ eru {1} bútar styttri en 2,5 þvermál: þarf útvíkkaðan kjarna (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Í opna líkaninu eru {0} bútar lengri en λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Jafnvel með 320 bútum á λ er ekki samleitni: athugaðu þvermál, samskeyti og nálæga víra (Athuga...).
+Prova non completa: servono almeno due passi calcolati.	Prófið ófullkomið: þarf minnst tvö reiknuð skref.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Samleitið: frá {0} bútum á λ breytist Z minna en 2 % og mögnunin minna en 0,2 dB (síðasta skref: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Ekki enn samleitið: frá {0} til {1} búta á λ breytist viðnámið um {2} % og mögnunin um {3} dB (þröskuldar 2 % og 0,2 dB).
+Prova di convergenza non riuscita: 	Samleitnipróf mistókst: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} bútar á λ úr samleitniprófinu. "Afturkalla" fer til baka.
+Z al variare dei segmenti per λ	Z eftir fjölda búta á λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Samleitnipróf eftir hvern útreikning (20-160 bútar á λ; viðvörun ef dG > 0,2 dB eða dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Prófið er keyrt með «Keyra prófið» í Viðvörunum; þegar kveikt er það endurtekið eftir hvern útreikning (hægara). Hugmynd frá Beppe IZ1BLH.

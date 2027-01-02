@@ -2545,3 +2545,18 @@ YA-NEC ricorda dimensione, posizione, stato massimizzato e monitor della finestr
 
 **Linea TL.** Se il modello ha una linea TL, un avviso ricorda che per il NEC-2 e' ideale: senza perdite e senza correnti sulla calza.
 
+### 34.3 Prova di convergenza dei segmenti (1.15.0)
+
+**A che cosa serve.** Il NEC divide ogni filo in segmenti e risolve le correnti segmento per segmento. Con pochi segmenti il risultato dipende dalla segmentazione stessa: se raddoppiando i segmenti impedenza e guadagno cambiano ancora, il modello non e' ancora affidabile. La prova lo dice prima di fidarsi dei numeri.
+
+**Come si usa.** Nella linguetta Avvisi il riquadro **Prova di convergenza (segmenti)** ha il pulsante **Esegui la prova**. Il programma rifa' il calcolo con il modello cosi' com'e' e poi con 20, 40, 80 e 160 segmenti per λ (e 320 se non e' ancora convergente), alla stessa frequenza e sullo stesso terreno del calcolo. La tabella mostra per ogni passo i segmenti totali, il rapporto piu' basso tra lunghezza del segmento e diametro, l'impedenza, la variazione di Z rispetto al passo prima, il guadagno, la sua variazione e il F/B; il grafico disegna R e X in funzione dei segmenti per λ.
+
+**Il giudizio.** Il modello e' convergente dal primo passo dopo il quale Z cambia meno del 2 % e il guadagno meno di 0,2 dB. Il riquadro diventa verde con i segmenti consigliati; se non converge resta arancione con le variazioni dell'ultimo passo. Il pulsante **Usa N segmenti per λ** risegmenta tutti i fili del modello aperto (numero dispari, almeno 3; i fili corti di un solo segmento restano come sono; sorgenti e carichi restano nello stesso punto del filo). Si torna indietro con Annulla.
+
+**Controllo del diametro.** Il NEC-2 con il filo sottile vuole segmenti lunghi almeno 2,5 volte il diametro (sotto serve il kernel esteso, scheda EK) e non piu' lunghi di λ/10. La prova avvisa quando i segmenti consigliati sono troppo corti per il diametro e quando il modello aperto ha segmenti piu' lunghi di λ/10.
+
+**Dopo ogni calcolo.** La casella «ripeti la prova dopo ogni calcolo» (anche in Impostazioni) la rifa' a ogni calcolo: e' piu' lenta, utile mentre si costruisce un modello nuovo.
+
+**Correzione.** Dalla 1.2.0, dopo aver aperto la linguetta Avvisi (la prova del guadagno medio, AGT), il modello aperto restava con i segmenti raddoppiati nel testo del file: salvando, il file aveva 2n+1 segmenti e la sorgente fuori centro. Ora la copia del modello usata dalle prove e' completamente separata.
+
+Idea di Beppe IZ1BLH.

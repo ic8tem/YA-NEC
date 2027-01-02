@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 লাইন 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · 50 Ω কেবলে ম্যাচিং
 Perdita dell'adattamento	ম্যাচিংয়ের ক্ষতি
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	প্রতি λ-তে 20, 40, 80 ও 160 খণ্ড (দরকারে 320) দিয়ে আবার গণনা করে দেখে প্রতিবন্ধকতা, লাভ ও F/B কতটা বদলায়: এখনও বদলালে মডেল নির্ভরযোগ্য নয়। Beppe IZ1BLH-এর ধারণা।
+Esegui la prova	পরীক্ষা চালান
+Usa 80 segmenti per λ	প্রতি λ-তে 80 খণ্ড ব্যবহার করুন
+Usa {0} segmenti per λ	প্রতি λ-তে {0} খণ্ড ব্যবহার করুন
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	খোলা মডেলের সব তার পরীক্ষার সুপারিশ করা প্রতি λ খণ্ডে আবার ভাগ করে (উৎস ও লোড তারের একই বিন্দুতে থাকে)। পূর্বাবস্থায় ফেরানো যায়।
+Rifai la prova dopo ogni calcolo (più lento)	প্রতিটি গণনার পরে পরীক্ষা আবার করুন (ধীর)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	ব্যাস পরীক্ষা: খণ্ডের দৈর্ঘ্য ≥ 2,5 ব্যাস (NEC-2 সরু তারের সীমা; এর নিচে বর্ধিত কার্নেল EK লাগে) এবং ≤ λ/10; সীমার বাইরের তার জানানো হয়। সীমা: Z-এর পরিবর্তন 2 %, লাভের 0,2 dB। পরীক্ষা গণনার একই মাটি ও কম্পাঙ্ক ব্যবহার করে।
+Prova di convergenza (segmenti)	অভিসরণ পরীক্ষা (খণ্ড)
+Segmenti per λ	প্রতি λ খণ্ড
+Segmento / diametro	খণ্ড / ব্যাস
+Impedenza (Ω)	প্রতিবন্ধকতা (Ω)
+Variazione Z	Z পরিবর্তন
+Variazione G	G পরিবর্তন
+(premi «Esegui la prova»)	(«পরীক্ষা চালান» চাপুন)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	প্রতি λ-তে {0} খণ্ডে {1}টি খণ্ড 2,5 ব্যাসের চেয়ে ছোট: বর্ধিত কার্নেল (EK) লাগবে।
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	খোলা মডেলে {0}টি খণ্ড λ/10-এর চেয়ে লম্বা।
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	প্রতি λ-তে 320 খণ্ডেও অভিসরণ নেই: ব্যাস, সংযোগ ও কাছের তার পরীক্ষা করুন (পরীক্ষা...)।
+Prova non completa: servono almeno due passi calcolati.	পরীক্ষা অসম্পূর্ণ: অন্তত দুটি গণনা করা ধাপ লাগবে।
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	অভিসারী: প্রতি λ-তে {0} খণ্ড থেকে Z 2 %-এর কম ও লাভ 0,2 dB-এর কম বদলায় (শেষ ধাপ: {1} %, {2} dB)।
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	এখনও অভিসারী নয়: প্রতি λ-তে {0} থেকে {1} খণ্ডে প্রতিবন্ধকতা {2} % ও লাভ {3} dB বদলায় (সীমা 2 % ও 0,2 dB)।
+Prova di convergenza non riuscita: 	অভিসরণ পরীক্ষা ব্যর্থ: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	অভিসরণ পরীক্ষা থেকে প্রতি λ-তে {0} খণ্ড। "পূর্বাবস্থা" ফিরিয়ে আনে।
+Z al variare dei segmenti per λ	প্রতি λ খণ্ড অনুযায়ী Z
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	প্রতিটি গণনার পরে অভিসরণ পরীক্ষা (প্রতি λ-তে 20-160 খণ্ড; dG > 0,2 dB বা dZ > 2% হলে সতর্কতা)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	পরীক্ষাটি সতর্কতায় «পরীক্ষা চালান» দিয়ে হয়; চালু থাকলে প্রতিটি গণনার পরে আবার হয় (ধীর)। Beppe IZ1BLH-এর ধারণা।

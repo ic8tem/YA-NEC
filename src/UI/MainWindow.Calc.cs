@@ -518,6 +518,7 @@ namespace YaNec
                 Status(string.Format(CultureInfo.CurrentCulture, "Calcolato a {0:0.000} MHz in {1:0.0} s ({2} segmenti).", f, (DateTime.Now - t0).TotalSeconds, g.N));
                 using (Prestazioni.Misura("Aggiornamento delle linguette dopo il calcolo")) RefreshAll();
                 if (modelloB != null) CalcolaB(false);   // 1.14.0: con A si ricalcola anche B
+                if (convAuto != null && convAuto.IsChecked == true) EseguiConvergenza();   // 1.15.0: prova di convergenza dopo ogni calcolo (casella)
                 Registro.Scrivi("RISORSE", Prestazioni.Risorse());
                 nCalcoli++;
                 if (grande) AffinaDiagrammaSeServe(r, tok);

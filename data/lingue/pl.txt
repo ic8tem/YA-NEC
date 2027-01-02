@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	linia λ/4 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Dopasowanie do kabla 50 Ω
 Perdita dell'adattamento	Strata dopasowania
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Przelicza z 20, 40, 80 i 160 segmentami na λ (i 320, jeśli trzeba) i sprawdza, jak zmieniają się impedancja, zysk i F/B: jeśli wciąż się zmieniają, model nie jest wiarygodny. Pomysł Beppe IZ1BLH.
+Esegui la prova	Uruchom test
+Usa 80 segmenti per λ	Użyj 80 segmentów na λ
+Usa {0} segmenti per λ	Użyj {0} segmentów na λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Ponownie segmentuje wszystkie przewody otwartego modelu liczbą segmentów na λ zaleconą przez test (źródła i obciążenia zostają w tym samym miejscu przewodu). Można cofnąć.
+Rifai la prova dopo ogni calcolo (più lento)	Powtarzaj test po każdym obliczeniu (wolniej)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Kontrola średnicy: długość segmentu ≥ 2,5 średnicy (granica cienkiego przewodu NEC-2; poniżej potrzebne jest rozszerzone jądro EK) i ≤ λ/10; przewody poza granicami są zgłaszane. Progi: zmiana Z 2 %, zysku 0,2 dB. Test używa tej samej ziemi i częstotliwości co obliczenie.
+Prova di convergenza (segmenti)	Test zbieżności (segmenty)
+Segmenti per λ	Segmentów na λ
+Segmento / diametro	Segment / średnica
+Impedenza (Ω)	Impedancja (Ω)
+Variazione Z	Zmiana Z
+Variazione G	Zmiana G
+(premi «Esegui la prova»)	(naciśnij «Uruchom test»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Przy {0} segmentach na λ {1} segmentów jest krótszych niż 2,5 średnicy: potrzebne jest rozszerzone jądro (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	W otwartym modelu {0} segmentów jest dłuższych niż λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Nawet przy 320 segmentach na λ nie jest zbieżny: sprawdź średnice, połączenia i bliskie przewody (Sprawdź...).
+Prova non completa: servono almeno due passi calcolati.	Test niepełny: potrzebne są co najmniej dwa obliczone kroki.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Zbieżny: od {0} segmentów na λ Z zmienia się mniej niż o 2 %, a zysk mniej niż o 0,2 dB (ostatni krok: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Jeszcze niezbieżny: z {0} do {1} segmentów na λ impedancja zmienia się o {2} %, a zysk o {3} dB (progi 2 % i 0,2 dB).
+Prova di convergenza non riuscita: 	Test zbieżności nie powiódł się: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmentów na λ z testu zbieżności. "Cofnij" wraca.
+Z al variare dei segmenti per λ	Z w funkcji segmentów na λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Test zbieżności po każdym obliczeniu (20-160 segmentów na λ; ostrzeżenie, gdy dG > 0,2 dB lub dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Test uruchamia się przyciskiem «Uruchom test» w Ostrzeżeniach; włączony powtarza się po każdym obliczeniu (wolniej). Pomysł Beppe IZ1BLH.

@@ -7710,3 +7710,28 @@ balun 4:1	балун 4:1
 linea λ/4 da 75 Ω	лінія λ/4 75 Ом
 4 · Adattamento al cavo da 50 Ω	4 · Узгодження з кабелем 50 Ом
 Perdita dell'adattamento	Втрати узгодження
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Перераховує з 20, 40, 80 і 160 сегментами на λ (і 320 за потреби) і дивиться, наскільки змінюються імпеданс, підсилення та F/B: якщо вони ще змінюються, модель ненадійна. Ідея Beppe IZ1BLH.
+Esegui la prova	Виконати перевірку
+Usa 80 segmenti per λ	Використати 80 сегментів на λ
+Usa {0} segmenti per λ	Використати {0} сегментів на λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Заново розбиває всі дроти відкритої моделі на рекомендовану перевіркою кількість сегментів на λ (джерела й навантаження лишаються в тій самій точці дроту). Можна скасувати.
+Rifai la prova dopo ogni calcolo (più lento)	Повторювати перевірку після кожного розрахунку (повільніше)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Перевірка діаметра: довжина сегмента ≥ 2,5 діаметра (межа тонкого дроту NEC-2; нижче потрібне розширене ядро EK) і ≤ λ/10; дроти поза межами позначаються. Пороги: зміна Z 2 %, підсилення 0,2 dB. Перевірка використовує ту саму землю й частоту, що й розрахунок.
+Prova di convergenza (segmenti)	Перевірка збіжності (сегменти)
+Segmenti per λ	Сегментів на λ
+Segmento / diametro	Сегмент / діаметр
+Impedenza (Ω)	Імпеданс (Ом)
+Variazione Z	Зміна Z
+Variazione G	Зміна G
+(premi «Esegui la prova»)	(натисніть «Виконати перевірку»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	При {0} сегментах на λ {1} сегментів коротші за 2,5 діаметра: потрібне розширене ядро (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	У відкритій моделі {0} сегментів довші за λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Навіть з 320 сегментами на λ немає збіжності: перевірте діаметри, з'єднання та близькі дроти (Перевірити...).
+Prova non completa: servono almeno due passi calcolati.	Перевірка неповна: потрібно принаймні два розраховані кроки.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Збігається: від {0} сегментів на λ Z змінюється менше ніж на 2 %, а підсилення менше ніж на 0,2 dB (останній крок: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Ще не збігається: від {0} до {1} сегментів на λ імпеданс змінюється на {2} %, а підсилення на {3} dB (пороги 2 % і 0,2 dB).
+Prova di convergenza non riuscita: 	Перевірка збіжності не вдалася: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} сегментів на λ за перевіркою збіжності. «Скасувати» повертає назад.
+Z al variare dei segmenti per λ	Z залежно від сегментів на λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Перевірка збіжності після кожного розрахунку (20-160 сегментів на λ; попередження, якщо dG > 0,2 dB або dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Перевірка виконується кнопкою «Виконати перевірку» в Попередженнях; увімкнена, повторюється після кожного розрахунку (повільніше). Ідея Beppe IZ1BLH.

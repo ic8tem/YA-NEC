@@ -896,6 +896,7 @@ namespace YaNec
             // 1.2.0 (bozzetto 11 D): sopra gli avvisi il test del guadagno medio fatto dal programma
             StackPanel sp = new StackPanel();
             sp.Children.Add(BuildAgtPanel());
+            sp.Children.Add(BuildConvergenzaPanel());   // 1.15.0: prova di convergenza (idea di Beppe IZ1BLH, bozzetto approvato)
             sp.Children.Add(Riquadro(txtNotes));
             return new ScrollViewer { Content = sp };
         }

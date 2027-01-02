@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4-lijn van 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Aanpassing aan de 50 Ω-kabel
 Perdita dell'adattamento	Verlies van de aanpassing
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Rekent opnieuw met 20, 40, 80 en 160 segmenten per λ (en 320 als nodig) en kijkt hoeveel impedantie, winst en F/B veranderen: veranderen ze nog, dan is het model niet betrouwbaar. Idee van Beppe IZ1BLH.
+Esegui la prova	Test uitvoeren
+Usa 80 segmenti per λ	80 segmenten per λ gebruiken
+Usa {0} segmenti per λ	{0} segmenten per λ gebruiken
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Hersegmenteert alle draden van het open model met de door de test aanbevolen segmenten per λ (bronnen en belastingen blijven op hetzelfde punt van de draad). Kan ongedaan worden.
+Rifai la prova dopo ogni calcolo (più lento)	Test na elke berekening herhalen (langzamer)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Diametercontrole: segmentlengte ≥ 2,5 diameters (grens van de NEC-2 dunne draad; daaronder is de uitgebreide kernel EK nodig) en ≤ λ/10; draden buiten de grenzen worden gemeld. Drempels: verandering van Z 2 %, van winst 0,2 dB. De test gebruikt dezelfde grond en frequentie als de berekening.
+Prova di convergenza (segmenti)	Convergentietest (segmenten)
+Segmenti per λ	Segmenten per λ
+Segmento / diametro	Segment / diameter
+Impedenza (Ω)	Impedantie (Ω)
+Variazione Z	Verandering Z
+Variazione G	Verandering G
+(premi «Esegui la prova»)	(druk op «Test uitvoeren»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Met {0} segmenten per λ zijn {1} segmenten korter dan 2,5 diameters: de uitgebreide kernel (EK) is nodig.
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	In het open model zijn {0} segmenten langer dan λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Ook met 320 segmenten per λ convergeert het niet: controleer diameters, verbindingen en nabije draden (Controleren...).
+Prova non completa: servono almeno due passi calcolati.	Test onvolledig: minstens twee berekende stappen zijn nodig.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Convergent: vanaf {0} segmenten per λ verandert Z minder dan 2 % en de winst minder dan 0,2 dB (laatste stap: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Nog niet convergent: van {0} naar {1} segmenten per λ verandert de impedantie {2} % en de winst {3} dB (drempels 2 % en 0,2 dB).
+Prova di convergenza non riuscita: 	Convergentietest mislukt: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmenten per λ uit de convergentietest. "Ongedaan maken" gaat terug.
+Z al variare dei segmenti per λ	Z afhankelijk van de segmenten per λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Convergentietest na elke berekening (20-160 segmenten per λ; waarschuwing bij dG > 0,2 dB of dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	De test wordt gedaan met «Test uitvoeren» onder Waarschuwingen; aan, wordt hij na elke berekening herhaald (langzamer). Idee van Beppe IZ1BLH.

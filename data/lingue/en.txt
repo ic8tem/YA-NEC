@@ -8388,3 +8388,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 75 Ω line
 4 · Adattamento al cavo da 50 Ω	4 · Matching to the 50 Ω cable
 Perdita dell'adattamento	Matching loss
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Recalculates with 20, 40, 80 and 160 segments per λ (and 320 if needed) and checks how much impedance, gain and F/B change: if they still change, the model is not reliable. Idea by Beppe IZ1BLH.
+Esegui la prova	Run the test
+Usa 80 segmenti per λ	Use 80 segments per λ
+Usa {0} segmenti per λ	Use {0} segments per λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Resegments all wires of the open model with the segments per λ recommended by the test (sources and loads stay at the same point of the wire). It can be undone.
+Rifai la prova dopo ogni calcolo (più lento)	Repeat the test after every calculation (slower)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Diameter check: segment length ≥ 2.5 diameters (limit of the NEC-2 thin wire; below it the extended kernel EK is needed) and ≤ λ/10; wires out of limits are reported. Thresholds: Z change 2 %, gain change 0.2 dB. The test uses the same ground and frequency as the calculation.
+Prova di convergenza (segmenti)	Convergence test (segments)
+Segmenti per λ	Segments per λ
+Segmento / diametro	Segment / diameter
+Impedenza (Ω)	Impedance (Ω)
+Variazione Z	Z change
+Variazione G	G change
+(premi «Esegui la prova»)	(press «Run the test»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	With {0} segments per λ, {1} segments are shorter than 2.5 diameters: the extended kernel (EK) is needed.
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	In the open model {0} segments are longer than λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Even with 320 segments per λ it does not converge: check diameters, junctions and close wires (Check...).
+Prova non completa: servono almeno due passi calcolati.	Incomplete test: at least two calculated steps are needed.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Converged: from {0} segments per λ up, Z changes less than 2 % and gain less than 0.2 dB (last step: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Not converged yet: from {0} to {1} segments per λ the impedance changes by {2} % and the gain by {3} dB (thresholds 2 % and 0.2 dB).
+Prova di convergenza non riuscita: 	Convergence test failed: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segments per λ from the convergence test. "Undo" goes back.
+Z al variare dei segmenti per λ	Z versus segments per λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Convergence test after every calculation (20-160 segments per λ; warning if dG > 0.2 dB or dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	The test is run with «Run the test» in Warnings; when on, it is repeated after every calculation (slower). Idea by Beppe IZ1BLH.

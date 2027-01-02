@@ -351,6 +351,24 @@ namespace YaNec.Engine
                     "dipolo a 1 m sui 20 m: GN 0 Z {0:0.0}{1:+0.0;-0.0}j, automatico Z {2:0.0}{3:+0.0;-0.0}j, avviso {4}", r0.Zin.Real, r0.Zin.Imaginary, r1.Zin.Real, r1.Zin.Imaginary, avv ? "si" : "NO") });
             }
             catch (Exception ex) { res.Add(new Line { Name = "Terreno: Sommerfeld automatico sotto 0,1 lambda", Pass = false, Detail = ex.Message }); }
+            // 1.15.0: il test AGT non deve cambiare il testo del modello aperto (prima GeomCard.Clone condivideva Src e il salvataggio scriveva
+            // i segmenti raddoppiati); prova di convergenza (idea di Beppe IZ1BLH) su un dipolo
+            try
+            {
+                NecModel m = NecModel.Parse("CE\nSY L=0.5\nGW 1 21 0 -L 0 0 L 0 0.002\nGE 0\nEX 0 1 11 0 1 0\nFR 0 1 0 0 144 0\nEN\n");
+                string prima = m.ToNec();
+                AgtTest.Esegui(m, System.Threading.CancellationToken.None);
+                bool uguale = m.ToNec() == prima;
+                Convergenza.Esito ce = Convergenza.Esegui(m, 144, System.Threading.CancellationToken.None);
+                bool uguale2 = m.ToNec() == prima;
+                NecModel r80 = Convergenza.Risegmenta(m, 144, 80);
+                GeomCard g80 = r80.Geometry.Find(q => q.Id == "GW");
+                bool seg = g80.I2 == 39 && r80.Sources[0].Seg == (g80.I2 + 1) / 2;
+                res.Add(new Line { Name = "Prova di convergenza e copia del modello", Pass = uguale && uguale2 && seg && ce.Passi.Count >= 5 && ce.Convergente,
+                    Detail = string.Format(System.Globalization.CultureInfo.InvariantCulture, "modello aperto {0} dopo il test AGT e {1} dopo la prova; 80 segmenti per lambda: {2} segmenti, sorgente al {3}; {4}",
+                        uguale ? "uguale" : "CAMBIATO", uguale2 ? "uguale" : "CAMBIATO", g80.I2, r80.Sources[0].Seg, ce.Verdetto) });
+            }
+            catch (Exception ex) { res.Add(new Line { Name = "Prova di convergenza e copia del modello", Pass = false, Detail = ex.Message }); }
             // 1.12.0: scale dei diagrammi e polarizzazione circolare (turnstile: due dipoli incrociati alimentati a -90 gradi danno la destra verso +Z)
             try { foreach (var t in ScalaPolare.Prove()) res.Add(new Line { Name = t.Item1, Pass = t.Item2, Detail = t.Item3 }); }
             catch (Exception ex) { res.Add(new Line { Name = "Scale dei diagrammi", Pass = false, Detail = ex.Message }); }

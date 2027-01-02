@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	linha λ/4 de 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Adaptação ao cabo de 50 Ω
 Perdita dell'adattamento	Perda da adaptação
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Refaz o cálculo com 20, 40, 80 e 160 segmentos por λ (e 320 se necessário) e vê quanto mudam a impedância, o ganho e a F/B: se ainda mudam, o modelo não é confiável. Ideia de Beppe IZ1BLH.
+Esegui la prova	Executar o teste
+Usa 80 segmenti per λ	Usar 80 segmentos por λ
+Usa {0} segmenti per λ	Usar {0} segmentos por λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Ressegmenta todos os fios do modelo aberto com os segmentos por λ aconselhados pelo teste (fontes e cargas ficam no mesmo ponto do fio). Pode ser anulado.
+Rifai la prova dopo ogni calcolo (più lento)	Repetir o teste após cada cálculo (mais lento)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Controle do diâmetro: comprimento do segmento ≥ 2,5 diâmetros (limite do fio fino do NEC-2; abaixo é preciso o núcleo estendido EK) e ≤ λ/10; são indicados os fios fora dos limites. Limiares: variação de Z 2 %, do ganho 0,2 dB. O teste usa o mesmo solo e a mesma frequência do cálculo.
+Prova di convergenza (segmenti)	Teste de convergência (segmentos)
+Segmenti per λ	Segmentos por λ
+Segmento / diametro	Segmento / diâmetro
+Impedenza (Ω)	Impedância (Ω)
+Variazione Z	Variação Z
+Variazione G	Variação G
+(premi «Esegui la prova»)	(clique em «Executar o teste»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Com {0} segmentos por λ, {1} segmentos são mais curtos que 2,5 diâmetros: é preciso o núcleo estendido (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	No modelo aberto {0} segmentos são mais longos que λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Nem com 320 segmentos por λ converge: verifique diâmetros, junções e fios próximos (Verificar...).
+Prova non completa: servono almeno due passi calcolati.	Teste incompleto: são precisos pelo menos dois passos calculados.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Convergente: a partir de {0} segmentos por λ Z muda menos de 2 % e o ganho menos de 0,2 dB (último passo: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Ainda não convergente: de {0} para {1} segmentos por λ a impedância muda {2} % e o ganho {3} dB (limiares 2 % e 0,2 dB).
+Prova di convergenza non riuscita: 	Teste de convergência com falha: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmentos por λ do teste de convergência. "Anular" volta atrás.
+Z al variare dei segmenti per λ	Z em função dos segmentos por λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Teste de convergência após cada cálculo (20-160 segmentos por λ; aviso se dG > 0,2 dB ou dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	O teste é feito com «Executar o teste» em Avisos; ligado, é repetido após cada cálculo (mais lento). Ideia de Beppe IZ1BLH.

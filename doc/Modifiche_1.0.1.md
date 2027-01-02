@@ -553,3 +553,12 @@ SI: a1 (raggio equivalente di tubi non tondi), a2 (reattanza del dipolo corto), 
   - 32 testi nuovi tradotti nelle 37 lingue; manuale 34.2.
   - Cambiano i risultati con le impostazioni di partenza: antenne sotto 0,1 lambda su terreno reale GN 0 (Sommerfeld automatico) e modelli creati dal calcolatore delta (spigoli e filo di alimentazione). Avvisato IC8TEM prima della pubblicazione.
 
+## 1.15.0
+- 02/01/2027, idea di Beppe IZ1BLH girata da IC8TEM («commit iz1blh Beppe, che ringraziamo»: limiti del modello, controllo di segmentazione, diametro e λ, prove di convergenza variando i segmenti); bozzetto approvato da IC8TEM («si approvato compila e pubblica»):
+  - Engine/Convergenza.cs: passi «modello aperto», 20/40/80/160 segmenti per λ (+320 se non converge), massimo 4000 segmenti; Risegmenta (dispari, almeno 3, fili corti di 1 segmento invariati, sorgenti e carichi rimappati come nell'AGT); segmento/diametro minimo; giudizio con soglie 2 % su Z e 0,2 dB sul guadagno;
+  - MainWindow.Convergenza.cs: riquadro nella linguetta Avvisi (tabella, grafico R/X in funzione dei segmenti per λ, giudizio, «Usa N segmenti per λ» con Annulla, casella «ripeti dopo ogni calcolo»); Impostazioni: casella della convergenza attiva (config.ini, chiave convergenza_auto);
+  - correzione (bug dalla 1.2.0): GeomCard.Clone non copiava Src e GcSrc, cosi' la prova AGT raddoppiava i segmenti anche nel testo del modello aperto; salvando dopo aver aperto gli Avvisi il file aveva 2n+1 segmenti con la sorgente fuori centro. Ora la copia e' profonda;
+  - autotest «Prova di convergenza e copia del modello» (dipolo SY, 144 MHz: testo del modello invariato dopo AGT e convergenza, 80 segmenti per λ → 39 segmenti con sorgente sul 20, almeno 5 passi, convergente);
+  - ringraziamenti: Beppe IZ1BLH (Crediti, CREDITI.txt, README); manuale 34.3;
+  - 25 testi nuovi tradotti nelle 37 lingue.
+  - I risultati con le impostazioni di partenza non cambiano: la prova si fa solo a richiesta (o con la casella accesa).

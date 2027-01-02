@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 लाइन 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · 50 Ω केबल से मिलान
 Perdita dell'adattamento	मिलान की हानि
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	प्रति λ 20, 40, 80 और 160 खंडों (और ज़रूरत हो तो 320) से दोबारा गणना करता है और देखता है कि प्रतिबाधा, लाभ और F/B कितने बदलते हैं: अगर अब भी बदलें तो मॉडल भरोसेमंद नहीं। Beppe IZ1BLH का विचार।
+Esegui la prova	परीक्षण चलाएँ
+Usa 80 segmenti per λ	प्रति λ 80 खंड उपयोग करें
+Usa {0} segmenti per λ	प्रति λ {0} खंड उपयोग करें
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	खुले मॉडल के सभी तारों को परीक्षण द्वारा सुझाए प्रति λ खंडों से फिर से बाँटता है (स्रोत और लोड तार के उसी बिंदु पर रहते हैं)। पूर्ववत किया जा सकता है।
+Rifai la prova dopo ogni calcolo (più lento)	हर गणना के बाद परीक्षण दोहराएँ (धीमा)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	व्यास जाँच: खंड की लंबाई ≥ 2,5 व्यास (NEC-2 पतले तार की सीमा; इससे नीचे विस्तारित कर्नेल EK चाहिए) और ≤ λ/10; सीमा से बाहर के तार बताए जाते हैं। सीमाएँ: Z में बदलाव 2 %, लाभ में 0,2 dB। परीक्षण गणना वाली ही ज़मीन और आवृत्ति उपयोग करता है।
+Prova di convergenza (segmenti)	अभिसरण परीक्षण (खंड)
+Segmenti per λ	खंड प्रति λ
+Segmento / diametro	खंड / व्यास
+Impedenza (Ω)	प्रतिबाधा (Ω)
+Variazione Z	Z में बदलाव
+Variazione G	G में बदलाव
+(premi «Esegui la prova»)	(«परीक्षण चलाएँ» दबाएँ)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	प्रति λ {0} खंडों पर {1} खंड 2,5 व्यास से छोटे हैं: विस्तारित कर्नेल (EK) चाहिए।
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	खुले मॉडल में {0} खंड λ/10 से लंबे हैं।
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	प्रति λ 320 खंडों पर भी अभिसरण नहीं: व्यास, जोड़ और पास के तार जाँचें (जाँचें...)।
+Prova non completa: servono almeno due passi calcolati.	परीक्षण अधूरा: कम से कम दो गणना किए चरण चाहिए।
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	अभिसरित: प्रति λ {0} खंडों से ऊपर Z 2 % से कम और लाभ 0,2 dB से कम बदलता है (अंतिम चरण: {1} %, {2} dB)।
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	अभी अभिसरित नहीं: प्रति λ {0} से {1} खंडों पर प्रतिबाधा {2} % और लाभ {3} dB बदलता है (सीमाएँ 2 % और 0,2 dB)।
+Prova di convergenza non riuscita: 	अभिसरण परीक्षण विफल: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	अभिसरण परीक्षण से प्रति λ {0} खंड। "पूर्ववत" वापस जाता है।
+Z al variare dei segmenti per λ	प्रति λ खंडों के अनुसार Z
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	हर गणना के बाद अभिसरण परीक्षण (प्रति λ 20-160 खंड; चेतावनी यदि dG > 0,2 dB या dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	परीक्षण चेतावनियों में «परीक्षण चलाएँ» से होता है; चालू होने पर हर गणना के बाद दोहराया जाता है (धीमा)। Beppe IZ1BLH का विचार।

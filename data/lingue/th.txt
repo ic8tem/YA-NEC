@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	สาย λ/4 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · การแมตช์กับสาย 50 Ω
 Perdita dell'adattamento	การสูญเสียของการแมตช์
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	คำนวณใหม่ด้วย 20, 40, 80 และ 160 เซกเมนต์ต่อ λ (และ 320 ถ้าจำเป็น) แล้วดูว่าอิมพีแดนซ์ อัตราขยาย และ F/B เปลี่ยนเท่าใด ถ้ายังเปลี่ยน แบบจำลองยังไม่น่าเชื่อถือ แนวคิดของ Beppe IZ1BLH
+Esegui la prova	เริ่มการทดสอบ
+Usa 80 segmenti per λ	ใช้ 80 เซกเมนต์ต่อ λ
+Usa {0} segmenti per λ	ใช้ {0} เซกเมนต์ต่อ λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	แบ่งเซกเมนต์ใหม่ให้ทุกลวดของแบบจำลองที่เปิดอยู่ตามจำนวนต่อ λ ที่การทดสอบแนะนำ (แหล่งจ่ายและโหลดอยู่ที่จุดเดิมของลวด) ยกเลิกได้
+Rifai la prova dopo ogni calcolo (più lento)	ทดสอบซ้ำหลังการคำนวณทุกครั้ง (ช้ากว่า)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	ตรวจเส้นผ่านศูนย์กลาง: ความยาวเซกเมนต์ ≥ 2,5 เท่าของเส้นผ่านศูนย์กลาง (ขีดจำกัดลวดบางของ NEC-2 ต่ำกว่านี้ต้องใช้เคอร์เนลขยาย EK) และ ≤ λ/10 ลวดที่เกินขีดจำกัดจะถูกแจ้ง เกณฑ์: Z เปลี่ยน 2 % อัตราขยายเปลี่ยน 0,2 dB การทดสอบใช้พื้นและความถี่เดียวกับการคำนวณ
+Prova di convergenza (segmenti)	การทดสอบการลู่เข้า (เซกเมนต์)
+Segmenti per λ	เซกเมนต์ต่อ λ
+Segmento / diametro	เซกเมนต์ / เส้นผ่านศูนย์กลาง
+Impedenza (Ω)	อิมพีแดนซ์ (Ω)
+Variazione Z	Z เปลี่ยน
+Variazione G	G เปลี่ยน
+(premi «Esegui la prova»)	(กด «เริ่มการทดสอบ»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	ที่ {0} เซกเมนต์ต่อ λ มี {1} เซกเมนต์สั้นกว่า 2,5 เท่าของเส้นผ่านศูนย์กลาง: ต้องใช้เคอร์เนลขยาย (EK)
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	ในแบบจำลองที่เปิดอยู่มี {0} เซกเมนต์ยาวกว่า λ/10
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	แม้ใช้ 320 เซกเมนต์ต่อ λ ก็ยังไม่ลู่เข้า: ตรวจเส้นผ่านศูนย์กลาง จุดต่อ และลวดที่อยู่ใกล้กัน (ตรวจสอบ...)
+Prova non completa: servono almeno due passi calcolati.	การทดสอบไม่สมบูรณ์: ต้องมีอย่างน้อยสองขั้นที่คำนวณแล้ว
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	ลู่เข้า: ตั้งแต่ {0} เซกเมนต์ต่อ λ ขึ้นไป Z เปลี่ยนน้อยกว่า 2 % และอัตราขยายน้อยกว่า 0,2 dB (ขั้นสุดท้าย: {1} %, {2} dB)
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	ยังไม่ลู่เข้า: จาก {0} ถึง {1} เซกเมนต์ต่อ λ อิมพีแดนซ์เปลี่ยน {2} % และอัตราขยาย {3} dB (เกณฑ์ 2 % และ 0,2 dB)
+Prova di convergenza non riuscita: 	การทดสอบการลู่เข้าล้มเหลว: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} เซกเมนต์ต่อ λ จากการทดสอบการลู่เข้า "เลิกทำ" ย้อนกลับ
+Z al variare dei segmenti per λ	Z ตามจำนวนเซกเมนต์ต่อ λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	ทดสอบการลู่เข้าหลังการคำนวณทุกครั้ง (20-160 เซกเมนต์ต่อ λ; เตือนถ้า dG > 0,2 dB หรือ dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	การทดสอบทำด้วย «เริ่มการทดสอบ» ในคำเตือน เมื่อเปิดจะทำซ้ำหลังการคำนวณทุกครั้ง (ช้ากว่า) แนวคิดของ Beppe IZ1BLH

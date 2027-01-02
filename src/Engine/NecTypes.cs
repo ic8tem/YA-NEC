@@ -24,7 +24,15 @@ namespace YaNec.Engine
         public string[] Src;
         public string[] GcSrc;
 
-        public GeomCard Clone() { return (GeomCard)MemberwiseClone(); }
+        // 1.15.0 (correzione): la copia ha i suoi testi. Prima Src e GcSrc erano condivisi con l'originale, e il test AGT (che raddoppia i
+        // segmenti su una copia, e parte da solo all'apertura degli Avvisi) riscriveva il numero dei segmenti anche nel modello aperto
+        public GeomCard Clone()
+        {
+            GeomCard c = (GeomCard)MemberwiseClone();
+            if (Src != null) c.Src = (string[])Src.Clone();
+            if (GcSrc != null) c.GcSrc = (string[])GcSrc.Clone();
+            return c;
+        }
     }
 
     /// <summary>Scheda di controllo (EX, LD, FR, GN, RP, EK, KH, ...).</summary>

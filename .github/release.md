@@ -2,6 +2,12 @@
 
 > *La storia di questo programma la farete voi: con i vostri progetti, con le vostre idee, con la vostra genialità, con le vostre scoperte e con le vostre certezze.*
 
+**Novità della 1.15.0**:
+- **Prova di convergenza dei segmenti** nella linguetta Avvisi: il calcolo rifatto con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) mostra quanto cambiano impedenza, guadagno e F/B, con un grafico e un giudizio (convergente sotto il 2 % su Z e 0,2 dB sul guadagno). «Usa N segmenti per λ» risegmenta il modello; controllo del rapporto segmento/diametro (kernel esteso EK) e dei segmenti più lunghi di λ/10 (manuale 34.3).
+- **Correzione**: dopo aver aperto gli Avvisi, il salvataggio scriveva i fili con i segmenti raddoppiati (2n+1) e la sorgente fuori centro (dalla 1.2.0). Chi ha salvato file in quel modo li controlli.
+- I risultati con le impostazioni di partenza non cambiano.
+- Grazie a **Beppe IZ1BLH** per l'idea.
+
 **Novità della 1.14.0**:
 - **Due modelli insieme**: nella linguetta Diagrammi la barra «Modello B» apre un secondo modello, disegnato in arancio sopra il primo nei lobi, nello sweep e nella carta di Smith. Con «Quota B» si alza e si abbassa B, e ogni calcolo ricalcola tutti e due: i lobi si confrontano subito. «⇄ Scambia A e B» fa di B il modello da modificare (manuale 34.2).
 - **Rapporto fronte/lato (F/S)** verso i due lati, nella scheda F/S, sotto il diagramma dell'azimut e con due pallini sui lati; anche F/B, F/R e F/S sulla polarizzazione principale.

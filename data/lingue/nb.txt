@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4-linje på 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Tilpasning til 50 Ω-kabelen
 Perdita dell'adattamento	Tap i tilpasningen
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Regner på nytt med 20, 40, 80 og 160 segmenter per λ (og 320 om nødvendig) og ser hvor mye impedans, forsterkning og F/B endres: endres de fortsatt, er modellen ikke pålitelig. Idé fra Beppe IZ1BLH.
+Esegui la prova	Kjør testen
+Usa 80 segmenti per λ	Bruk 80 segmenter per λ
+Usa {0} segmenti per λ	Bruk {0} segmenter per λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Segmenterer alle trådene i den åpne modellen på nytt med segmentene per λ testen anbefaler (kilder og laster blir på samme sted på tråden). Kan angres.
+Rifai la prova dopo ogni calcolo (più lento)	Gjenta testen etter hver beregning (tregere)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Diameterkontroll: segmentlengde ≥ 2,5 diametre (grensen for NEC-2 tynn tråd; under den trengs utvidet kjerne EK) og ≤ λ/10; tråder utenfor grensene meldes. Terskler: endring av Z 2 %, av forsterkning 0,2 dB. Testen bruker samme jord og frekvens som beregningen.
+Prova di convergenza (segmenti)	Konvergenstest (segmenter)
+Segmenti per λ	Segmenter per λ
+Segmento / diametro	Segment / diameter
+Impedenza (Ω)	Impedans (Ω)
+Variazione Z	Endring Z
+Variazione G	Endring G
+(premi «Esegui la prova»)	(trykk «Kjør testen»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Med {0} segmenter per λ er {1} segmenter kortere enn 2,5 diametre: utvidet kjerne (EK) trengs.
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	I den åpne modellen er {0} segmenter lengre enn λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Selv med 320 segmenter per λ konvergerer den ikke: sjekk diametre, skjøter og nære tråder (Kontroller...).
+Prova non completa: servono almeno due passi calcolati.	Test ufullstendig: minst to beregnede trinn trengs.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Konvergent: fra {0} segmenter per λ og oppover endres Z under 2 % og forsterkningen under 0,2 dB (siste trinn: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Ikke konvergent ennå: fra {0} til {1} segmenter per λ endres impedansen {2} % og forsterkningen {3} dB (terskler 2 % og 0,2 dB).
+Prova di convergenza non riuscita: 	Konvergenstesten mislyktes: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmenter per λ fra konvergenstesten. "Angre" går tilbake.
+Z al variare dei segmenti per λ	Z som funksjon av segmenter per λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Konvergenstest etter hver beregning (20-160 segmenter per λ; varsel hvis dG > 0,2 dB eller dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Testen kjøres med «Kjør testen» under Advarsler; slått på gjentas den etter hver beregning (tregere). Idé fra Beppe IZ1BLH.

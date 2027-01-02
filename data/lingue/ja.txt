@@ -7710,3 +7710,28 @@ balun 4:1	バラン 4:1
 linea λ/4 da 75 Ω	λ/4 線路 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · 50 Ω ケーブルへの整合
 Perdita dell'adattamento	整合の損失
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	1 λ あたり 20、40、80、160 セグメント（必要なら 320）で計算し直し、インピーダンス・利得・F/B がどれだけ変わるかを見ます。まだ変わるならモデルは信頼できません。Beppe IZ1BLH のアイデア。
+Esegui la prova	テストを実行
+Usa 80 segmenti per λ	1 λ あたり 80 セグメントを使う
+Usa {0} segmenti per λ	1 λ あたり {0} セグメントを使う
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	開いているモデルのすべてのワイヤを、テストが推奨する 1 λ あたりのセグメント数で分割し直します（給電点と負荷はワイヤ上の同じ位置に残ります）。元に戻せます。
+Rifai la prova dopo ogni calcolo (più lento)	計算のたびにテストを繰り返す（遅くなります）
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	直径のチェック: セグメント長 ≥ 直径の 2.5 倍（NEC-2 細線近似の限界。これ未満は拡張カーネル EK が必要）かつ ≤ λ/10。範囲外のワイヤを知らせます。しきい値: Z の変化 2 %、利得の変化 0.2 dB。テストは計算と同じ大地と周波数を使います。
+Prova di convergenza (segmenti)	収束テスト（セグメント）
+Segmenti per λ	1 λ あたりのセグメント
+Segmento / diametro	セグメント / 直径
+Impedenza (Ω)	インピーダンス (Ω)
+Variazione Z	Z の変化
+Variazione G	G の変化
+(premi «Esegui la prova»)	（「テストを実行」を押してください）
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	1 λ あたり {0} セグメントでは {1} 個のセグメントが直径の 2.5 倍より短くなります: 拡張カーネル (EK) が必要です。
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	開いているモデルでは {0} 個のセグメントが λ/10 より長くなっています。
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	1 λ あたり 320 セグメントでも収束しません: 直径、接続、近接するワイヤを確認してください（チェック...）。
+Prova non completa: servono almeno due passi calcolati.	テストが不完全です: 計算済みのステップが 2 つ以上必要です。
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	収束: 1 λ あたり {0} セグメント以上で Z の変化は 2 % 未満、利得の変化は 0.2 dB 未満です（最後のステップ: {1} %、{2} dB）。
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	まだ収束していません: 1 λ あたり {0} から {1} セグメントでインピーダンスが {2} %、利得が {3} dB 変化します（しきい値 2 % と 0.2 dB）。
+Prova di convergenza non riuscita: 	収束テストに失敗しました: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	収束テストによる 1 λ あたり {0} セグメント。「元に戻す」で戻ります。
+Z al variare dei segmenti per λ	1 λ あたりのセグメント数と Z
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	計算のたびに収束テスト（1 λ あたり 20〜160 セグメント。dG > 0.2 dB または dZ > 2% で警告）
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	テストは「警告」の「テストを実行」で行います。オンにすると計算のたびに繰り返します（遅くなります）。Beppe IZ1BLH のアイデア。

@@ -7710,3 +7710,28 @@ balun 4:1	balūns 4:1
 linea λ/4 da 75 Ω	λ/4 līnija 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Saskaņošana ar 50 Ω kabeli
 Perdita dell'adattamento	Saskaņošanas zudums
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Pārrēķina ar 20, 40, 80 un 160 segmentiem uz λ (un 320, ja vajag) un skatās, cik mainās pretestība, pastiprinājums un F/B: ja tie vēl mainās, modelis nav uzticams. Beppe IZ1BLH ideja.
+Esegui la prova	Palaist testu
+Usa 80 segmenti per λ	Lietot 80 segmentus uz λ
+Usa {0} segmenti per λ	Lietot {0} segmentus uz λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Pārsegmentē visus atvērtā modeļa vadus ar testa ieteikto segmentu skaitu uz λ (avoti un slodzes paliek tajā pašā vada vietā). Var atsaukt.
+Rifai la prova dopo ogni calcolo (più lento)	Atkārtot testu pēc katra aprēķina (lēnāk)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Diametra pārbaude: segmenta garums ≥ 2,5 diametri (NEC-2 plānā vada robeža; zem tās vajag paplašināto kodolu EK) un ≤ λ/10; vadi ārpus robežām tiek ziņoti. Sliekšņi: Z izmaiņa 2 %, pastiprinājuma 0,2 dB. Tests izmanto to pašu zemi un frekvenci kā aprēķins.
+Prova di convergenza (segmenti)	Konverģences tests (segmenti)
+Segmenti per λ	Segmenti uz λ
+Segmento / diametro	Segments / diametrs
+Impedenza (Ω)	Pretestība (Ω)
+Variazione Z	Z izmaiņa
+Variazione G	G izmaiņa
+(premi «Esegui la prova»)	(nospied «Palaist testu»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Ar {0} segmentiem uz λ {1} segmenti ir īsāki par 2,5 diametriem: vajag paplašināto kodolu (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Atvērtajā modelī {0} segmenti ir garāki par λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Pat ar 320 segmentiem uz λ nekonverģē: pārbaudi diametrus, savienojumus un tuvus vadus (Pārbaudīt...).
+Prova non completa: servono almeno due passi calcolati.	Tests nepilnīgs: vajag vismaz divus aprēķinātus soļus.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Konverģē: no {0} segmentiem uz λ Z mainās mazāk par 2 % un pastiprinājums mazāk par 0,2 dB (pēdējais solis: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Vēl nekonverģē: no {0} uz {1} segmentiem uz λ pretestība mainās par {2} % un pastiprinājums par {3} dB (sliekšņi 2 % un 0,2 dB).
+Prova di convergenza non riuscita: 	Konverģences tests neizdevās: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmenti uz λ no konverģences testa. "Atsaukt" atgriež.
+Z al variare dei segmenti per λ	Z atkarībā no segmentiem uz λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Konverģences tests pēc katra aprēķina (20-160 segmenti uz λ; brīdinājums, ja dG > 0,2 dB vai dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Tests tiek palaists ar «Palaist testu» Brīdinājumos; ieslēgts, tas atkārtojas pēc katra aprēķina (lēnāk). Beppe IZ1BLH ideja.

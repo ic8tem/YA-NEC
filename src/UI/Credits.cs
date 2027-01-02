@@ -33,6 +33,15 @@ namespace YaNec
                 Link = "",
                 License = "segnalazioni dell'autore, citate"
             },
+            // 1.15.0 (IC8TEM 2/1/2027: «commit iz1blh Beppe, che ringraziamo»)
+            new CreditEntry
+            {
+                Title = "Ringraziamenti",
+                Who = "Beppe IZ1BLH",
+                What = "Per l'idea della prova di convergenza della 1.15.0: rifare il calcolo con sempre piu' segmenti per lambda e guardare quanto cambiano impedenza e guadagno, con il controllo del rapporto tra segmento e diametro, per conoscere i limiti del modello prima di fidarsi dei risultati.",
+                Link = "",
+                License = "idea dell'autore, citata"
+            },
             // 1.11.7 (IC8TEM 23/12/2026): segnalazione di Massimo I5MZY sullo specchio degli stack fatti con la scheda GM
             new CreditEntry
             {

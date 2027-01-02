@@ -7710,3 +7710,28 @@ balun 4:1	巴倫 4:1
 linea λ/4 da 75 Ω	λ/4 線 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · 匹配到 50 Ω 電纜
 Perdita dell'adattamento	匹配損耗
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	以每 λ 20、40、80 和 160 段（必要時 320 段）重新計算，看阻抗、增益和前後比變化多少：如果仍在變化，模型就不可靠。Beppe IZ1BLH 的想法。
+Esegui la prova	執行測試
+Usa 80 segmenti per λ	使用每 λ 80 段
+Usa {0} segmenti per λ	使用每 λ {0} 段
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	按測試建議的每 λ 段數重新分段已開啟模型的所有導線（源和負載保持在導線上的同一點）。可以復原。
+Rifai la prova dopo ogni calcolo (più lento)	每次計算後重複測試（較慢）
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	直徑檢查：段長 ≥ 2.5 倍直徑（NEC-2 細線近似的限制；低於此需要擴展核 EK）且 ≤ λ/10；回報超出限制的導線。門檻：Z 變化 2 %，增益變化 0.2 dB。測試使用與計算相同的地面和頻率。
+Prova di convergenza (segmenti)	收斂測試（分段）
+Segmenti per λ	每 λ 段數
+Segmento / diametro	段長 / 直徑
+Impedenza (Ω)	阻抗 (Ω)
+Variazione Z	Z 變化
+Variazione G	G 變化
+(premi «Esegui la prova»)	（請按「執行測試」）
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	每 λ {0} 段時有 {1} 段短於 2.5 倍直徑：需要擴展核 (EK)。
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	已開啟的模型中有 {0} 段長於 λ/10。
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	即使每 λ 320 段也不收斂：請檢查直徑、連接點和相鄰導線（檢查...）。
+Prova non completa: servono almeno due passi calcolati.	測試不完整：至少需要兩個已計算的步驟。
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	收斂：從每 λ {0} 段起 Z 變化小於 2 %，增益變化小於 0.2 dB（最後一步：{1} %，{2} dB）。
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	尚未收斂：從每 λ {0} 段到 {1} 段，阻抗變化 {2} %，增益變化 {3} dB（門檻 2 % 和 0.2 dB）。
+Prova di convergenza non riuscita: 	收斂測試失敗：
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	收斂測試得出的每 λ {0} 段。「復原」可返回。
+Z al variare dei segmenti per λ	Z 隨每 λ 段數的變化
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	每次計算後進行收斂測試（每 λ 20-160 段；dG > 0.2 dB 或 dZ > 2% 時警告）
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	測試在「警告」中用「執行測試」進行；開啟後每次計算後都會重複（較慢）。Beppe IZ1BLH 的想法。

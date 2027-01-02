@@ -8832,3 +8832,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	vod λ/4 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Prilagoditev na kabel 50 Ω
 Perdita dell'adattamento	Izguba prilagoditve
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Ponovno izračuna z 20, 40, 80 in 160 segmenti na λ (in 320, če je treba) in pogleda, koliko se spremenijo impedanca, dobitek in F/B: če se še spreminjajo, model ni zanesljiv. Zamisel Beppeja IZ1BLH.
+Esegui la prova	Zaženi preizkus
+Usa 80 segmenti per λ	Uporabi 80 segmentov na λ
+Usa {0} segmenti per λ	Uporabi {0} segmentov na λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Ponovno razdeli vse žice odprtega modela s številom segmentov na λ, ki ga priporoča preizkus (viri in bremena ostanejo na istem mestu žice). Lahko se razveljavi.
+Rifai la prova dopo ogni calcolo (più lento)	Ponovi preizkus po vsakem izračunu (počasneje)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Preverjanje premera: dolžina segmenta ≥ 2,5 premera (meja tanke žice NEC-2; pod njo je potrebno razširjeno jedro EK) in ≤ λ/10; žice zunaj mej se javijo. Pragi: sprememba Z 2 %, dobitka 0,2 dB. Preizkus uporablja ista tla in isto frekvenco kot izračun.
+Prova di convergenza (segmenti)	Preizkus konvergence (segmenti)
+Segmenti per λ	Segmentov na λ
+Segmento / diametro	Segment / premer
+Impedenza (Ω)	Impedanca (Ω)
+Variazione Z	Sprememba Z
+Variazione G	Sprememba G
+(premi «Esegui la prova»)	(pritisni «Zaženi preizkus»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Pri {0} segmentih na λ je {1} segmentov krajših od 2,5 premera: potrebno je razširjeno jedro (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	V odprtem modelu je {0} segmentov daljših od λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Tudi s 320 segmenti na λ ne konvergira: preveri premere, spoje in bližnje žice (Preveri...).
+Prova non completa: servono almeno due passi calcolati.	Preizkus nepopoln: potrebna sta vsaj dva izračunana koraka.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Konvergira: od {0} segmentov na λ naprej se Z spremeni za manj kot 2 % in dobitek za manj kot 0,2 dB (zadnji korak: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Še ne konvergira: od {0} do {1} segmentov na λ se impedanca spremeni za {2} % in dobitek za {3} dB (pragi 2 % in 0,2 dB).
+Prova di convergenza non riuscita: 	Preizkus konvergence ni uspel: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmentov na λ iz preizkusa konvergence. "Razveljavi" vrne nazaj.
+Z al variare dei segmenti per λ	Z v odvisnosti od segmentov na λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Preizkus konvergence po vsakem izračunu (20-160 segmentov na λ; opozorilo, če dG > 0,2 dB ali dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Preizkus se zažene z «Zaženi preizkus» v Opozorilih; vklopljen se ponovi po vsakem izračunu (počasneje). Zamisel Beppeja IZ1BLH.

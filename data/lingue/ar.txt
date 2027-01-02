@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	خط λ/4 بمقاومة 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · المواءمة مع كابل 50 Ω
 Perdita dell'adattamento	فقد المواءمة
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	يعيد الحساب بـ 20 و40 و80 و160 مقطعًا لكل λ (و320 عند الحاجة) ويرى مقدار تغيّر الممانعة والكسب وF/B: إن كانت لا تزال تتغير فالنموذج غير موثوق. فكرة Beppe IZ1BLH.
+Esegui la prova	تشغيل الاختبار
+Usa 80 segmenti per λ	استخدام 80 مقطعًا لكل λ
+Usa {0} segmenti per λ	استخدام {0} مقطعًا لكل λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	يعيد تقسيم كل أسلاك النموذج المفتوح بعدد المقاطع لكل λ الذي يوصي به الاختبار (تبقى المصادر والأحمال في النقطة نفسها من السلك). يمكن التراجع.
+Rifai la prova dopo ogni calcolo (più lento)	إعادة الاختبار بعد كل حساب (أبطأ)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	فحص القطر: طول المقطع ≥ 2,5 قطر (حد السلك الرفيع في NEC-2؛ تحته تلزم النواة الموسعة EK) و≤ λ/10؛ يُبلَّغ عن الأسلاك خارج الحدود. العتبات: تغير Z بنسبة 2 %، والكسب 0,2 dB. يستخدم الاختبار الأرض والتردد نفسيهما للحساب.
+Prova di convergenza (segmenti)	اختبار التقارب (المقاطع)
+Segmenti per λ	مقاطع لكل λ
+Segmento / diametro	المقطع / القطر
+Impedenza (Ω)	الممانعة (Ω)
+Variazione Z	تغير Z
+Variazione G	تغير G
+(premi «Esegui la prova»)	(اضغط «تشغيل الاختبار»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	مع {0} مقطعًا لكل λ هناك {1} مقطعًا أقصر من 2,5 قطر: تلزم النواة الموسعة (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	في النموذج المفتوح {0} مقطعًا أطول من λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	حتى مع 320 مقطعًا لكل λ لا يتقارب: افحص الأقطار والوصلات والأسلاك القريبة (فحص...).
+Prova non completa: servono almeno due passi calcolati.	اختبار غير مكتمل: يلزم خطوتان محسوبتان على الأقل.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	متقارب: من {0} مقطعًا لكل λ فما فوق يتغير Z بأقل من 2 % والكسب بأقل من 0,2 dB (آخر خطوة: {1} %، {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	لم يتقارب بعد: من {0} إلى {1} مقطعًا لكل λ تتغير الممانعة بنسبة {2} % والكسب بمقدار {3} dB (العتبات 2 % و0,2 dB).
+Prova di convergenza non riuscita: 	فشل اختبار التقارب: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} مقطعًا لكل λ من اختبار التقارب. "تراجع" يعيد.
+Z al variare dei segmenti per λ	Z بحسب المقاطع لكل λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	اختبار التقارب بعد كل حساب (20-160 مقطعًا لكل λ؛ تحذير إذا dG > 0,2 dB أو dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	يُجرى الاختبار بزر «تشغيل الاختبار» في التحذيرات؛ وعند تفعيله يُعاد بعد كل حساب (أبطأ). فكرة Beppe IZ1BLH.

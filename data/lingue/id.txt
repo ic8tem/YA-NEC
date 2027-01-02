@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	saluran λ/4 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Penyesuaian ke kabel 50 Ω
 Perdita dell'adattamento	Rugi penyesuaian
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Menghitung ulang dengan 20, 40, 80 dan 160 segmen per λ (dan 320 bila perlu) dan melihat seberapa besar impedansi, gain dan F/B berubah: jika masih berubah, model tidak andal. Ide dari Beppe IZ1BLH.
+Esegui la prova	Jalankan uji
+Usa 80 segmenti per λ	Gunakan 80 segmen per λ
+Usa {0} segmenti per λ	Gunakan {0} segmen per λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Menyegmentasi ulang semua kawat model terbuka dengan segmen per λ yang disarankan uji (sumber dan beban tetap di titik yang sama pada kawat). Dapat dibatalkan.
+Rifai la prova dopo ogni calcolo (più lento)	Ulangi uji setelah setiap perhitungan (lebih lambat)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Pemeriksaan diameter: panjang segmen ≥ 2,5 diameter (batas kawat tipis NEC-2; di bawahnya perlu kernel diperluas EK) dan ≤ λ/10; kawat di luar batas dilaporkan. Ambang: perubahan Z 2 %, gain 0,2 dB. Uji memakai tanah dan frekuensi yang sama dengan perhitungan.
+Prova di convergenza (segmenti)	Uji konvergensi (segmen)
+Segmenti per λ	Segmen per λ
+Segmento / diametro	Segmen / diameter
+Impedenza (Ω)	Impedansi (Ω)
+Variazione Z	Perubahan Z
+Variazione G	Perubahan G
+(premi «Esegui la prova»)	(tekan «Jalankan uji»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Dengan {0} segmen per λ, {1} segmen lebih pendek dari 2,5 diameter: perlu kernel diperluas (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Dalam model terbuka {0} segmen lebih panjang dari λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Bahkan dengan 320 segmen per λ tidak konvergen: periksa diameter, sambungan dan kawat yang berdekatan (Periksa...).
+Prova non completa: servono almeno due passi calcolati.	Uji tidak lengkap: perlu minimal dua langkah terhitung.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Konvergen: mulai {0} segmen per λ Z berubah kurang dari 2 % dan gain kurang dari 0,2 dB (langkah terakhir: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Belum konvergen: dari {0} ke {1} segmen per λ impedansi berubah {2} % dan gain {3} dB (ambang 2 % dan 0,2 dB).
+Prova di convergenza non riuscita: 	Uji konvergensi gagal: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmen per λ dari uji konvergensi. "Batalkan" kembali.
+Z al variare dei segmenti per λ	Z menurut segmen per λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Uji konvergensi setelah setiap perhitungan (20-160 segmen per λ; peringatan jika dG > 0,2 dB atau dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Uji dijalankan dengan «Jalankan uji» di Peringatan; bila aktif, diulang setelah setiap perhitungan (lebih lambat). Ide dari Beppe IZ1BLH.

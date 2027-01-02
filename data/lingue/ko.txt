@@ -7710,3 +7710,28 @@ balun 4:1	발룬 4:1
 linea λ/4 da 75 Ω	λ/4 선로 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · 50 Ω 케이블 정합
 Perdita dell'adattamento	정합 손실
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	λ당 20, 40, 80, 160 세그먼트(필요하면 320)로 다시 계산하여 임피던스, 이득, F/B가 얼마나 바뀌는지 봅니다. 아직 바뀐다면 모델을 믿을 수 없습니다. Beppe IZ1BLH의 아이디어.
+Esegui la prova	테스트 실행
+Usa 80 segmenti per λ	λ당 80 세그먼트 사용
+Usa {0} segmenti per λ	λ당 {0} 세그먼트 사용
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	열린 모델의 모든 와이어를 테스트가 권장한 λ당 세그먼트 수로 다시 나눕니다(급전점과 부하는 와이어의 같은 지점에 남습니다). 되돌릴 수 있습니다.
+Rifai la prova dopo ogni calcolo (più lento)	계산할 때마다 테스트 반복(더 느림)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	직경 확인: 세그먼트 길이 ≥ 직경의 2.5배(NEC-2 가는 선 근사의 한계, 그 미만은 확장 커널 EK 필요) 및 ≤ λ/10. 범위를 벗어난 와이어를 알립니다. 임계값: Z 변화 2 %, 이득 변화 0.2 dB. 테스트는 계산과 같은 대지와 주파수를 씁니다.
+Prova di convergenza (segmenti)	수렴 테스트(세그먼트)
+Segmenti per λ	λ당 세그먼트
+Segmento / diametro	세그먼트 / 직경
+Impedenza (Ω)	임피던스 (Ω)
+Variazione Z	Z 변화
+Variazione G	G 변화
+(premi «Esegui la prova»)	(「테스트 실행」을 누르세요)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	λ당 {0} 세그먼트에서는 {1}개 세그먼트가 직경의 2.5배보다 짧습니다: 확장 커널(EK)이 필요합니다.
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	열린 모델에서 {0}개 세그먼트가 λ/10보다 깁니다.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	λ당 320 세그먼트로도 수렴하지 않습니다: 직경, 접합부, 가까운 와이어를 확인하세요(확인...).
+Prova non completa: servono almeno due passi calcolati.	테스트가 불완전합니다: 계산된 단계가 두 개 이상 필요합니다.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	수렴: λ당 {0} 세그먼트 이상에서 Z는 2 % 미만, 이득은 0.2 dB 미만으로 변합니다(마지막 단계: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	아직 수렴하지 않음: λ당 {0}에서 {1} 세그먼트로 임피던스가 {2} %, 이득이 {3} dB 변합니다(임계값 2 %와 0.2 dB).
+Prova di convergenza non riuscita: 	수렴 테스트 실패: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	수렴 테스트에 따른 λ당 {0} 세그먼트. "실행 취소"로 되돌립니다.
+Z al variare dei segmenti per λ	λ당 세그먼트에 따른 Z
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	계산할 때마다 수렴 테스트(λ당 20-160 세그먼트; dG > 0.2 dB 또는 dZ > 2%이면 경고)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	테스트는 경고 탭의 「테스트 실행」으로 합니다. 켜 두면 계산할 때마다 반복합니다(더 느림). Beppe IZ1BLH의 아이디어.

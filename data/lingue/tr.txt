@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 75 Ω hat
 4 · Adattamento al cavo da 50 Ω	4 · 50 Ω kabloya uyumlama
 Perdita dell'adattamento	Uyumlama kaybı
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	λ başına 20, 40, 80 ve 160 segmentle (gerekirse 320) yeniden hesaplar ve empedans, kazanç ve F/B'nin ne kadar değiştiğine bakar: hâlâ değişiyorsa model güvenilir değildir. Beppe IZ1BLH'nin fikri.
+Esegui la prova	Testi çalıştır
+Usa 80 segmenti per λ	λ başına 80 segment kullan
+Usa {0} segmenti per λ	λ başına {0} segment kullan
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Açık modelin tüm tellerini testin önerdiği λ başına segment sayısıyla yeniden böler (kaynaklar ve yükler telin aynı noktasında kalır). Geri alınabilir.
+Rifai la prova dopo ogni calcolo (più lento)	Her hesaplamadan sonra testi tekrarla (daha yavaş)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Çap kontrolü: segment uzunluğu ≥ 2,5 çap (NEC-2 ince tel sınırı; altında genişletilmiş çekirdek EK gerekir) ve ≤ λ/10; sınır dışındaki teller bildirilir. Eşikler: Z değişimi %2, kazanç değişimi 0,2 dB. Test, hesaplamayla aynı zemini ve frekansı kullanır.
+Prova di convergenza (segmenti)	Yakınsama testi (segmentler)
+Segmenti per λ	λ başına segment
+Segmento / diametro	Segment / çap
+Impedenza (Ω)	Empedans (Ω)
+Variazione Z	Z değişimi
+Variazione G	G değişimi
+(premi «Esegui la prova»)	(«Testi çalıştır»a basın)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	λ başına {0} segmentle {1} segment 2,5 çaptan kısadır: genişletilmiş çekirdek (EK) gerekir.
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Açık modelde {0} segment λ/10'dan uzundur.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	λ başına 320 segmentle bile yakınsamıyor: çapları, bağlantıları ve yakın telleri kontrol edin (Kontrol et...).
+Prova non completa: servono almeno due passi calcolati.	Test eksik: en az iki hesaplanmış adım gerekir.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Yakınsak: λ başına {0} segmentten itibaren Z %2'den az, kazanç 0,2 dB'den az değişir (son adım: %{1}, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Henüz yakınsak değil: λ başına {0}'dan {1} segmente empedans %{2}, kazanç {3} dB değişiyor (eşikler %2 ve 0,2 dB).
+Prova di convergenza non riuscita: 	Yakınsama testi başarısız: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	Yakınsama testinden λ başına {0} segment. "Geri al" geri döner.
+Z al variare dei segmenti per λ	λ başına segmente göre Z
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Her hesaplamadan sonra yakınsama testi (λ başına 20-160 segment; dG > 0,2 dB veya dZ > %2 ise uyarı)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Test Uyarılar'da «Testi çalıştır» ile yapılır; açıkken her hesaplamadan sonra tekrarlanır (daha yavaş). Beppe IZ1BLH'nin fikri.

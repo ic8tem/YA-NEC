@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 na linya 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Matching sa 50 Ω na kable
 Perdita dell'adattamento	Loss ng matching
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Muling kinakalkula gamit ang 20, 40, 80 at 160 segment bawat λ (at 320 kung kailangan) at tinitingnan kung gaano nagbabago ang impedance, gain at F/B: kung nagbabago pa, hindi maaasahan ang model. Ideya ni Beppe IZ1BLH.
+Esegui la prova	Patakbuhin ang pagsubok
+Usa 80 segmenti per λ	Gamitin ang 80 segment bawat λ
+Usa {0} segmenti per λ	Gamitin ang {0} segment bawat λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Muling hinahati ang lahat ng wire ng nakabukas na model ayon sa segment bawat λ na inirerekomenda ng pagsubok (nananatili ang mga source at load sa parehong punto ng wire). Maaaring i-undo.
+Rifai la prova dopo ogni calcolo (più lento)	Ulitin ang pagsubok pagkatapos ng bawat kalkulasyon (mas mabagal)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Pagsuri ng diameter: haba ng segment ≥ 2,5 diameter (limitasyon ng thin wire ng NEC-2; sa ibaba nito kailangan ang extended kernel EK) at ≤ λ/10; iniuulat ang mga wire na lampas sa limitasyon. Mga threshold: pagbabago ng Z 2 %, ng gain 0,2 dB. Ginagamit ng pagsubok ang parehong lupa at frequency ng kalkulasyon.
+Prova di convergenza (segmenti)	Pagsubok ng convergence (mga segment)
+Segmenti per λ	Segment bawat λ
+Segmento / diametro	Segment / diameter
+Impedenza (Ω)	Impedance (Ω)
+Variazione Z	Pagbabago ng Z
+Variazione G	Pagbabago ng G
+(premi «Esegui la prova»)	(pindutin ang «Patakbuhin ang pagsubok»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Sa {0} segment bawat λ, {1} segment ang mas maikli sa 2,5 diameter: kailangan ang extended kernel (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Sa nakabukas na model {0} segment ang mas mahaba sa λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Kahit sa 320 segment bawat λ hindi nagko-converge: suriin ang mga diameter, dugtungan at malalapit na wire (Suriin...).
+Prova non completa: servono almeno due passi calcolati.	Hindi kumpleto ang pagsubok: kailangan ng hindi bababa sa dalawang nakalkulang hakbang.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Nagko-converge: mula {0} segment bawat λ pataas, nagbabago ang Z nang mas mababa sa 2 % at ang gain nang mas mababa sa 0,2 dB (huling hakbang: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Hindi pa nagko-converge: mula {0} hanggang {1} segment bawat λ nagbabago ang impedance nang {2} % at ang gain nang {3} dB (mga threshold 2 % at 0,2 dB).
+Prova di convergenza non riuscita: 	Nabigo ang pagsubok ng convergence: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segment bawat λ mula sa pagsubok ng convergence. Bumabalik ang "I-undo".
+Z al variare dei segmenti per λ	Z ayon sa segment bawat λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Pagsubok ng convergence pagkatapos ng bawat kalkulasyon (20-160 segment bawat λ; babala kung dG > 0,2 dB o dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Ginagawa ang pagsubok gamit ang «Patakbuhin ang pagsubok» sa Mga Babala; kapag naka-on, inuulit pagkatapos ng bawat kalkulasyon (mas mabagal). Ideya ni Beppe IZ1BLH.

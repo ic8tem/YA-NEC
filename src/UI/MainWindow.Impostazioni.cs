@@ -151,7 +151,11 @@ namespace YaNec
             // ---- Convergenza ----
             StackPanel conv = new StackPanel();
             conv.Children.Add(Casella("AGT (test del guadagno medio) a ogni calcolo", true, false, "Riquadro AGT a ogni calcolo (vale in spazio libero e su terreno perfetto); la prova completa e' negli Avvisi (test AGT)."));
-            conv.Children.Add(Casella("Prova di convergenza: rifai con segmenti raddoppiati (avviso se dG > 0,2 dB o dZ > 2%)", true, false, "Non ancora automatica: si fa a mano con il test AGT negli Avvisi (ARRL 24a, 4nec2)."));
+            // 1.15.0: la prova di convergenza e' negli Avvisi (20, 40, 80, 160 segmenti per lambda); qui la casella per rifarla a ogni calcolo
+            CheckBox cConv = Casella("Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)", cfg.Get("convergenza_auto", "0") == "1", true,
+                "La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.");
+            cConv.IsCheckedChanged += (oC, aC) => { cfg.Set("convergenza_auto", cConv.IsChecked == true ? "1" : "0"); if (convAuto != null) convAuto.IsChecked = cConv.IsChecked; };
+            conv.Children.Add(cConv);
             conv.Children.Add(Casella("Controlli geometrici prima del calcolo (incroci, fili vicini, sorgenti, radiali)", true, false, "Le sei regole del Geometry Check di EZNEC, a ogni calcolo, nella linguetta Avvisi."));
             conv.Children.Add(Casella("Spia guadagno Yagi (WA2PHW): avviso se > +0,5 dB sull'atteso", true, false, "In un'altra forma: il controllo r5 dei Controlli dei dati segnala il guadagno sopra il massimo fisico per la lunghezza del boom."));
             conv.Children.Add(Casella("Stack: avviso se lobi della singola > -15 dB (DL6WU)", false, false, "I lobi si leggono nella tabella delle distanze di stack."));

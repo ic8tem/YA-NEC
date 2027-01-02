@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	vedenie λ/4 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Prispôsobenie ku káblu 50 Ω
 Perdita dell'adattamento	Strata prispôsobenia
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Prepočíta s 20, 40, 80 a 160 segmentmi na λ (a 320, ak treba) a sleduje, ako sa mení impedancia, zisk a F/B: ak sa stále menia, model nie je spoľahlivý. Nápad Beppe IZ1BLH.
+Esegui la prova	Spustiť test
+Usa 80 segmenti per λ	Použiť 80 segmentov na λ
+Usa {0} segmenti per λ	Použiť {0} segmentov na λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Presegmentuje všetky vodiče otvoreného modelu s počtom segmentov na λ odporúčaným testom (zdroje a záťaže zostanú na rovnakom mieste vodiča). Dá sa vrátiť.
+Rifai la prova dopo ogni calcolo (più lento)	Opakovať test po každom výpočte (pomalšie)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Kontrola priemeru: dĺžka segmentu ≥ 2,5 priemeru (hranica tenkého vodiča NEC-2; pod ňou treba rozšírené jadro EK) a ≤ λ/10; vodiče mimo hraníc sa hlásia. Prahy: zmena Z 2 %, zisku 0,2 dB. Test používa rovnakú zem a frekvenciu ako výpočet.
+Prova di convergenza (segmenti)	Test konvergencie (segmenty)
+Segmenti per λ	Segmentov na λ
+Segmento / diametro	Segment / priemer
+Impedenza (Ω)	Impedancia (Ω)
+Variazione Z	Zmena Z
+Variazione G	Zmena G
+(premi «Esegui la prova»)	(stlačte «Spustiť test»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Pri {0} segmentoch na λ je {1} segmentov kratších ako 2,5 priemeru: treba rozšírené jadro (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	V otvorenom modeli je {0} segmentov dlhších ako λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Ani s 320 segmentmi na λ nekonverguje: skontrolujte priemery, spoje a blízke vodiče (Kontrola...).
+Prova non completa: servono almeno due passi calcolati.	Test neúplný: treba aspoň dva vypočítané kroky.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Konverguje: od {0} segmentov na λ sa Z mení menej ako o 2 % a zisk menej ako o 0,2 dB (posledný krok: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Zatiaľ nekonverguje: z {0} na {1} segmentov na λ sa impedancia mení o {2} % a zisk o {3} dB (prahy 2 % a 0,2 dB).
+Prova di convergenza non riuscita: 	Test konvergencie zlyhal: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmentov na λ z testu konvergencie. "Späť" vráti.
+Z al variare dei segmenti per λ	Z v závislosti od segmentov na λ
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Test konvergencie po každom výpočte (20-160 segmentov na λ; varovanie, ak dG > 0,2 dB alebo dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Test sa spúšťa tlačidlom «Spustiť test» v Upozorneniach; zapnutý sa opakuje po každom výpočte (pomalšie). Nápad Beppe IZ1BLH.

@@ -7710,3 +7710,28 @@ balun 4:1	balun 4:1
 linea λ/4 da 75 Ω	λ/4 liin 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Sobitamine 50 Ω kaabliga
 Perdita dell'adattamento	Sobituse kadu
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Arvutab uuesti 20, 40, 80 ja 160 segmendiga λ kohta (ja vajadusel 320-ga) ning vaatab, kui palju muutuvad impedants, võimendus ja F/B: kui need veel muutuvad, pole mudel usaldusväärne. Beppe IZ1BLH idee.
+Esegui la prova	Käivita test
+Usa 80 segmenti per λ	Kasuta 80 segmenti λ kohta
+Usa {0} segmenti per λ	Kasuta {0} segmenti λ kohta
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Segmenteerib avatud mudeli kõik juhtmed uuesti testi soovitatud segmentide arvuga λ kohta (allikad ja koormused jäävad juhtme samasse kohta). Saab tagasi võtta.
+Rifai la prova dopo ogni calcolo (più lento)	Korda testi pärast iga arvutust (aeglasem)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Läbimõõdu kontroll: segmendi pikkus ≥ 2,5 läbimõõtu (NEC-2 peenikese juhtme piir; allpool on vaja laiendatud tuuma EK) ja ≤ λ/10; piiridest väljas olevad juhtmed teatatakse. Lävendid: Z muutus 2 %, võimenduse muutus 0,2 dB. Test kasutab sama pinnast ja sagedust mis arvutus.
+Prova di convergenza (segmenti)	Koonduvustest (segmendid)
+Segmenti per λ	Segmente λ kohta
+Segmento / diametro	Segment / läbimõõt
+Impedenza (Ω)	Impedants (Ω)
+Variazione Z	Z muutus
+Variazione G	G muutus
+(premi «Esegui la prova»)	(vajuta «Käivita test»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	{0} segmendiga λ kohta on {1} segmenti lühemad kui 2,5 läbimõõtu: vaja on laiendatud tuuma (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Avatud mudelis on {0} segmenti pikemad kui λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Isegi 320 segmendiga λ kohta ei koondu: kontrolli läbimõõte, ühendusi ja lähedasi juhtmeid (Kontrolli...).
+Prova non completa: servono almeno due passi calcolati.	Test pole täielik: vaja on vähemalt kahte arvutatud sammu.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Koondub: alates {0} segmendist λ kohta muutub Z alla 2 % ja võimendus alla 0,2 dB (viimane samm: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Veel ei koondu: {0}-lt {1} segmendile λ kohta muutub impedants {2} % ja võimendus {3} dB (lävendid 2 % ja 0,2 dB).
+Prova di convergenza non riuscita: 	Koonduvustest ebaõnnestus: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmenti λ kohta koonduvustestist. "Võta tagasi" läheb tagasi.
+Z al variare dei segmenti per λ	Z sõltuvalt segmentidest λ kohta
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Koonduvustest pärast iga arvutust (20-160 segmenti λ kohta; hoiatus, kui dG > 0,2 dB või dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Test tehakse nupuga «Käivita test» hoiatuste all; sisse lülitatult korratakse seda pärast iga arvutust (aeglasem). Beppe IZ1BLH idee.

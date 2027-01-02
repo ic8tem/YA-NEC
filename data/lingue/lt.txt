@@ -7710,3 +7710,28 @@ balun 4:1	balunas 4:1
 linea λ/4 da 75 Ω	λ/4 linija 75 Ω
 4 · Adattamento al cavo da 50 Ω	4 · Suderinimas su 50 Ω kabeliu
 Perdita dell'adattamento	Suderinimo nuostoliai
+Rifà il calcolo con 20, 40, 80 e 160 segmenti per λ (e 320 se serve) e guarda quanto cambiano impedenza, guadagno e F/B: se cambiano ancora, il modello non è affidabile. Idea di Beppe IZ1BLH.	Perskaičiuoja su 20, 40, 80 ir 160 segmentų λ (ir 320, jei reikia) ir žiūri, kiek keičiasi varža, stiprinimas ir F/B: jei dar keičiasi, modelis nepatikimas. Beppe IZ1BLH idėja.
+Esegui la prova	Vykdyti bandymą
+Usa 80 segmenti per λ	Naudoti 80 segmentų λ
+Usa {0} segmenti per λ	Naudoti {0} segmentų λ
+Risegmenta tutti i fili del modello aperto con i segmenti per λ consigliati dalla prova (sorgenti e carichi restano allo stesso punto del filo). Si può annullare.	Iš naujo suskaido visus atidaryto modelio laidus bandymo rekomenduotu segmentų skaičiumi λ (šaltiniai ir apkrovos lieka toje pačioje laido vietoje). Galima atšaukti.
+Rifai la prova dopo ogni calcolo (più lento)	Kartoti bandymą po kiekvieno skaičiavimo (lėčiau)
+Controllo del diametro: lunghezza del segmento ≥ 2,5 diametri (limite del thin-wire NEC-2; sotto serve il kernel esteso EK) e ≤ λ/10; si segnalano i fili fuori limite. Soglie: variazione di Z 2 %, di guadagno 0,2 dB. La prova usa lo stesso terreno e la stessa frequenza del calcolo.	Skersmens patikra: segmento ilgis ≥ 2,5 skersmens (NEC-2 plono laido riba; žemiau reikia išplėstinio branduolio EK) ir ≤ λ/10; laidai už ribų pranešami. Slenksčiai: Z pokytis 2 %, stiprinimo 0,2 dB. Bandymas naudoja tą pačią žemę ir dažnį kaip skaičiavimas.
+Prova di convergenza (segmenti)	Konvergencijos bandymas (segmentai)
+Segmenti per λ	Segmentų λ
+Segmento / diametro	Segmentas / skersmuo
+Impedenza (Ω)	Varža (Ω)
+Variazione Z	Z pokytis
+Variazione G	G pokytis
+(premi «Esegui la prova»)	(spauskite «Vykdyti bandymą»)
+Con {0} segmenti per λ {1} segmenti sono più corti di 2,5 diametri: serve il kernel esteso (EK).	Su {0} segmentų λ {1} segmentai trumpesni nei 2,5 skersmens: reikia išplėstinio branduolio (EK).
+Nel modello aperto {0} segmenti sono più lunghi di λ/10.	Atidarytame modelyje {0} segmentai ilgesni nei λ/10.
+Anche con 320 segmenti per λ non converge: controlla diametri, giunzioni e fili vicini (Controlla...).	Net su 320 segmentų λ nekonverguoja: patikrinkite skersmenis, jungtis ir artimus laidus (Tikrinti...).
+Prova non completa: servono almeno due passi calcolati.	Bandymas nepilnas: reikia bent dviejų apskaičiuotų žingsnių.
+Convergente: da {0} segmenti per λ in su Z cambia meno del 2 % e il guadagno meno di 0,2 dB (ultimo passo: {1} %, {2} dB).	Konverguoja: nuo {0} segmentų λ Z keičiasi mažiau nei 2 %, o stiprinimas mažiau nei 0,2 dB (paskutinis žingsnis: {1} %, {2} dB).
+Non ancora convergente: da {0} a {1} segmenti per λ l'impedenza cambia del {2} % e il guadagno di {3} dB (soglie 2 % e 0,2 dB).	Dar nekonverguoja: nuo {0} iki {1} segmentų λ varža keičiasi {2} %, o stiprinimas {3} dB (slenksčiai 2 % ir 0,2 dB).
+Prova di convergenza non riuscita: 	Konvergencijos bandymas nepavyko: 
+{0} segmenti per λ dalla prova di convergenza. "Annulla" torna indietro.	{0} segmentų λ iš konvergencijos bandymo. "Atšaukti" grąžina.
+Z al variare dei segmenti per λ	Z pagal segmentų λ skaičių
+Prova di convergenza dopo ogni calcolo (20-160 segmenti per λ; avviso se dG > 0,2 dB o dZ > 2%)	Konvergencijos bandymas po kiekvieno skaičiavimo (20-160 segmentų λ; įspėjimas, jei dG > 0,2 dB arba dZ > 2%)
+La prova si fa con «Esegui la prova» negli Avvisi; accesa, si rifà dopo ogni calcolo (più lento). Idea di Beppe IZ1BLH.	Bandymas vykdomas mygtuku «Vykdyti bandymą» Įspėjimuose; įjungtas kartojamas po kiekvieno skaičiavimo (lėčiau). Beppe IZ1BLH idėja.
